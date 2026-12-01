@@ -1,7 +1,16 @@
 """E6 analysis: accuracies, admission gates, information accounting, cost.
 
-Usage: python scripts/e6_scibench/analyze.py [--models deepseek-flash glm-4.7]
+Usage: python scripts/e6_scibench/analyze.py [--models deepseek-flash] [--partial glm-4.7]
 Reads runs/raw/e6/<model>/<arm>.jsonl, writes runs/results/e6/results.json and tables.md.
+
+Records whose API call failed (error set) are treated as MISSING, never as wrong answers.
+An arm is used only when >= 95% of its records are present; otherwise it is reported as pending.
+
+Prior-recoverability:
+  probe  (the definition in the plan): >= 2 of 3 independent T=0.7 direct samples correct
+         (cache seeds 200-202, disjoint from every gate sample). Needs the 'prior' arm.
+  greedy (proxy, used while the probe is missing): >= 2 of the 3 T=0 direct runs correct.
+         Not independent of the NL stream of the dual-stream gate; see REPORT.md.
 """
 from __future__ import annotations
 
@@ -10,7 +19,6 @@ import datetime as dt
 import json
 import re
 import sqlite3
-import statistics as st
 import sys
 from pathlib import Path
 
@@ -24,6 +32,7 @@ SC_SEEDS = {s: list(range(100 + 5 * s, 105 + 5 * s)) for s in range(3)}
 PRIOR_SEEDS = [200, 201, 202]
 T0_SEEDS = [0, 1, 2]
 NEAR_DUP_COS = 0.5
+MIN_COVERAGE = 0.95
 PREAMBLES = [r"Assume that all gases are perfect and that data refer to 298\.15 K unless otherwise stated\.",
              r"Assume all gases are perfect unless stated otherwise\.",
              r"Unless otherwise stated, thermodynamic data are for 298\.15 K\."]
@@ -38,6 +47,8 @@ def load_preds(model: str) -> dict[str, dict]:
         if p.exists():
             for line in p.open():
                 r = json.loads(line)
+                if r.get("error"):
+                    continue  # API failure -> missing
                 d[arm][(r["key"], r["seed"])] = r
     return d
 
@@ -62,207 +73,250 @@ def mstd(xs):
     return float(np.mean(xs)), (float(np.std(xs, ddof=1)) if len(xs) > 1 else 0.0)
 
 
+def ms(xs):
+    return dict(zip(("mean", "std"), mstd(xs)))
+
+
 def fmt(m, s=None, pct=True, nd=1):
     if m is None:
-        return "–"
+        return "pending"
     k = 100 if pct else 1
     if s is None:
         return f"{m*k:.{nd}f}"
     return f"{m*k:.{nd}f} ± {s*k:.{nd}f}"
 
 
-def neighbors(items: list[Item]) -> list[set[int]]:
+def _clean(t):
+    t = norm_text(t)
+    for p in PREAMBLES:
+        t = re.sub(p, "", t)
+    return t.strip()
+
+
+def similarity(items: list[Item]) -> np.ndarray:
     from sklearn.feature_extraction.text import TfidfVectorizer
+    X = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True).fit_transform([_clean(i.text) for i in items])
+    return (X @ X.T).toarray()
 
-    def clean(t):
-        t = norm_text(t)
-        for p in PREAMBLES:
-            t = re.sub(p, "", t)
-        return t.strip()
 
-    X = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True).fit_transform([clean(i.text) for i in items])
-    S = (X @ X.T).toarray()
+def neighbors(items: list[Item]) -> list[set[int]]:
+    """Near-duplicates: same Atkins exercise number (e1.1(a) / e1.1(b) / e1.1(a)(b) ...), or TF-IDF cosine
+    >= NEAR_DUP_COS on the problem text after removing the shared Atkins preambles."""
+    S = similarity(items)
 
     def stem(it):
         m = re.match(r"^([ep]\d+\.\d+)", it.problemid)
         return it.subset + ":" + m.group(1) if (it.subset == "atkins" and m) else None
 
     stems = [stem(i) for i in items]
-    out = []
-    for a in range(len(items)):
-        nb = {b for b in range(len(items)) if b != a and (S[a, b] >= NEAR_DUP_COS or
-                                                           (stems[a] is not None and stems[a] == stems[b]))}
-        out.append(nb)
-    return out
+    return [{b for b in range(len(items)) if b != a and (S[a, b] >= NEAR_DUP_COS or
+                                                         (stems[a] is not None and stems[a] == stems[b]))}
+            for a in range(len(items))]
 
 
-def per_item(model: str, items: list[Item], P: dict) -> dict:
-    """Per-item correctness / answers for every arm and seed."""
-    n = len(items)
-    R = {"direct": {}, "pot": {}, "sc": {}, "sc_sup": {}, "sc_pred": {}, "prior": {}, "dpred": {}, "ppred": {},
-         "how": {"full": 0, "scaled": 0}, "missing": 0, "pot_exec_fail": 0, "pot_n": 0, "nl_unparsed": 0, "nl_n": 0}
+def per_item(items: list[Item], P: dict) -> dict:
+    """Per-item answers / correctness. None = missing record."""
+    R = {"direct": {}, "pot": {}, "dpred": {}, "ppred": {}, "sc": {}, "sc_sup": {}, "sc_pred": {}, "prior": {},
+         "how": {"full": 0, "scaled": 0}, "pot_exec_fail": 0, "pot_present": 0, "nl_unparsed": 0, "nl_present": 0}
     for r in T0_SEEDS:
         dc, pc, dp, pp = [], [], [], []
         for it in items:
-            rd = P["direct"].get((it.key, r))
-            rp = P["pot"].get((it.key, r))
-            if rd is None or rp is None:
-                R["missing"] += 1
+            rd, rp = P["direct"].get((it.key, r)), P["pot"].get((it.key, r))
             a = rd["pred"] if rd else None
             b = rp["pred"] if rp else None
             dp.append(a)
             pp.append(b)
-            dc.append(score(a, it))
-            pc.append(score(b, it))
-            h = score_how(a, it)
-            if h != "wrong":
-                R["how"][h] += 1
-            R["nl_n"] += 1
-            R["nl_unparsed"] += a is None
-            R["pot_n"] += 1
-            R["pot_exec_fail"] += (rp is None) or (not rp.get("exec_ok"))
+            dc.append(score(a, it) if rd else None)
+            pc.append(score(b, it) if rp else None)
+            if rd:
+                R["nl_present"] += 1
+                R["nl_unparsed"] += a is None
+                h = score_how(a, it)
+                if h != "wrong":
+                    R["how"][h] += 1
+            if rp:
+                R["pot_present"] += 1
+                R["pot_exec_fail"] += not rp.get("exec_ok")
         R["direct"][r], R["pot"][r], R["dpred"][r], R["ppred"][r] = dc, pc, dp, pp
     for s, seeds in SC_SEEDS.items():
         cor, sup, prd = [], [], []
         for it in items:
-            preds = [P["sc"].get((it.key, x), {}).get("pred") for x in seeds]
-            if any((it.key, x) not in P["sc"] for x in seeds):
-                R["missing"] += 1
-            v, k = sc_vote(preds)
-            cor.append(score(v, it))
-            sup.append(k)
-            prd.append(v)
+            recs = [P["sc"].get((it.key, x)) for x in seeds]
+            if any(x is None for x in recs):
+                cor.append(None), sup.append(None), prd.append(None)
+                continue
+            v, k = sc_vote([x["pred"] for x in recs])
+            cor.append(score(v, it)), sup.append(k), prd.append(v)
         R["sc"][s], R["sc_sup"][s], R["sc_pred"][s] = cor, sup, prd
     pk = []
-    for it in items:
-        k = 0
-        for x in PRIOR_SEEDS:
-            rr = P["prior"].get((it.key, x))
-            if rr is None:
-                R["missing"] += 1
-            k += score(rr["pred"] if rr else None, it)
-        pk.append(k)
-    R["prior_k"] = pk
-    # single T=0.7 samples as an accuracy row (3 prior-probe samples)
     for j, x in enumerate(PRIOR_SEEDS):
-        R["prior"][j] = [score(P["prior"].get((it.key, x), {}).get("pred"), it) for it in items]
+        R["prior"][j] = [score(P["prior"][(it.key, x)]["pred"], it) if (it.key, x) in P["prior"] else None
+                         for it in items]
+    for i in range(len(items)):
+        v = [R["prior"][j][i] for j in range(3)]
+        pk.append(None if any(x is None for x in v) else sum(v))
+    R["prior_k"] = pk
+    R["greedy_k"] = [None if any(R["direct"][r][i] is None for r in T0_SEEDS) else sum(R["direct"][r][i] for r in T0_SEEDS)
+                     for i in range(len(items))]
     return R
 
 
+def coverage(flags) -> float:
+    return sum(1 for f in flags if f is not None) / len(flags)
+
+
 def subset_acc(flags, items):
+    if coverage(flags) < MIN_COVERAGE:
+        return None
     out = {}
     for s in SUBSETS:
-        idx = [i for i, it in enumerate(items) if it.subset == s]
-        out[s] = sum(flags[i] for i in idx) / len(idx)
-    out["all"] = sum(flags) / len(flags)
+        v = [flags[i] for i, it in enumerate(items) if it.subset == s and flags[i] is not None]
+        out[s] = sum(v) / len(v)
+    v = [f for f in flags if f is not None]
+    out["all"] = sum(v) / len(v)
+    out["n_scored"] = len(v)
     out["macro"] = float(np.mean([out[s] for s in SUBSETS]))
     return out
 
 
 def analyze_model(model: str, version: str) -> dict:
     items = load_version(version)
-    P = load_preds(model)
-    R = per_item(model, items, P)
     n = len(items)
-    res = {"model": model, "version": version, "n": n, "missing_records": R["missing"],
-           "scored_via_scaled_unit_clause": R["how"]["scaled"],
-           "nl_unparsed_rate": R["nl_unparsed"] / max(1, R["nl_n"]),
-           "pot_exec_fail_rate": R["pot_exec_fail"] / max(1, R["pot_n"])}
+    P = load_preds(model)
+    R = per_item(items, P)
+    res = {"model": model, "version": version, "n": n,
+           "coverage": {"direct": [coverage(R["direct"][r]) for r in T0_SEEDS],
+                        "pot": [coverage(R["pot"][r]) for r in T0_SEEDS],
+                        "sc": [coverage(R["sc"][s]) for s in range(3)],
+                        "prior_probe": coverage(R["prior_k"])},
+           "scored_via_scaled_unit_clause": R["how"]["scaled"], "scored_via_full_value": R["how"]["full"],
+           "nl_unparsed_rate": R["nl_unparsed"] / max(1, R["nl_present"]),
+           "pot_no_output_rate": R["pot_exec_fail"] / max(1, R["pot_present"])}
+    have_sc = all(c >= MIN_COVERAGE for c in res["coverage"]["sc"])
+    have_probe = res["coverage"]["prior_probe"] >= MIN_COVERAGE
+    res["have_sc"], res["have_prior_probe"] = have_sc, have_probe
 
     # ---------------- accuracy per method
     acc = {}
-    for name, key, seeds in [("Direct CoT (T=0)", "direct", T0_SEEDS), ("Direct CoT, 1 sample (T=0.7)", "prior", [0, 1, 2]),
-                             ("Self-consistency 5 (T=0.7)", "sc", [0, 1, 2]), ("Program-of-thought (T=0)", "pot", T0_SEEDS)]:
+    for name, key, seeds in [("Direct CoT (T=0)", "direct", T0_SEEDS), ("Program-of-thought (T=0)", "pot", T0_SEEDS),
+                             ("Self-consistency 5 (T=0.7)", "sc", [0, 1, 2]),
+                             ("Direct CoT, 1 sample (T=0.7)", "prior", [0, 1, 2])]:
         per_seed = [subset_acc(R[key][s], items) for s in seeds]
-        acc[name] = {"per_seed": per_seed,
-                     **{f: dict(zip(("mean", "std"), mstd([p[f] for p in per_seed]))) for f in list(SUBSETS) + ["all", "macro"]}}
-    # dual-stream final answer: use agreed answer when admitted, otherwise NL answer (for reference only)
+        ok = [p for p in per_seed if p is not None]
+        acc[name] = {"per_seed": per_seed, "n_runs": len(ok),
+                     **{f: ms([p[f] for p in ok]) for f in list(SUBSETS) + ["all", "macro", "n_scored"]}}
     res["accuracy"] = acc
 
-    # ---------------- gates
-    PR = [k >= 2 for k in R["prior_k"]]
-    PR3 = [k == 3 for k in R["prior_k"]]
+    # ---------------- gates and information accounting
     nbrs = neighbors(items)
     res["near_duplicates"] = {"threshold_cos": NEAR_DUP_COS, "items_with_neighbor": sum(1 for x in nbrs if x),
                               "mean_neighbors": float(np.mean([len(x) for x in nbrs]))}
-    res["prior_recoverable_rate_all_items"] = sum(PR) / n
-    res["prior_recoverable3_rate_all_items"] = sum(PR3) / n
-    # accuracy-vs-prior sanity: P(PR | direct T0 correct)
+    PRg = [k is not None and k >= 2 for k in R["greedy_k"]]
+    PRp = [k is not None and k >= 2 for k in R["prior_k"]] if have_probe else None
+    res["base_rate_prior_recoverable"] = {"greedy_proxy": sum(PRg) / n, "probe": (sum(PRp) / n) if PRp else None}
+    res["greedy_k_hist"] = {str(k): R["greedy_k"].count(k) for k in range(4)}
+    res["prior_k_hist"] = {str(k): R["prior_k"].count(k) for k in range(4)} if have_probe else None
     gates = {}
 
-    def gate_stats(name, admitted_by_seed, correct_by_seed, stored_correct_by_seed):
+    def gate_stats(name, admitted, stored_correct, note=""):
         per = []
         for s in range(3):
-            A = admitted_by_seed[s]
-            C = correct_by_seed[s]
-            SC_ = stored_correct_by_seed[s]
+            A = [bool(a) for a in admitted[s]]
+            SC_ = [bool(c) for c in stored_correct[s]]
             idxA = [i for i in range(n) if A[i]]
             nA = len(idxA)
-            prec = (sum(SC_[i] for i in idxA) / nA) if nA else None
-            frac_pr = (sum(PR[i] for i in idxA) / nA) if nA else None
-            frac_pr3 = (sum(PR3[i] for i in idxA) / nA) if nA else None
-            nonpr = [i for i in idxA if not PR[i]]
-            nonpr_correct = sum(SC_[i] for i in nonpr)
-            pr_correct = sum(SC_[i] for i in idxA if PR[i])
-            # gain proxy: stateless-wrong items (direct T=0, same seed) with an admitted near-duplicate
-            wrong = [i for i in range(n) if not R["direct"][s][i]]
+            d = {"n_admitted": nA, "admission_rate": nA / n, "precision": (sum(SC_[i] for i in idxA) / nA) if nA else None}
+            for tag, PR in (("greedy", PRg), ("probe", PRp)):
+                if PR is None:
+                    d[f"frac_prior_recoverable_{tag}"] = None
+                    d[f"n_admitted_not_pr_{tag}"] = None
+                    d[f"n_admitted_not_pr_correct_{tag}"] = None
+                    continue
+                d[f"frac_prior_recoverable_{tag}"] = (sum(PR[i] for i in idxA) / nA) if nA else None
+                nonpr = [i for i in idxA if not PR[i]]
+                d[f"n_admitted_not_pr_{tag}"] = len(nonpr)
+                d[f"n_admitted_not_pr_correct_{tag}"] = sum(SC_[i] for i in nonpr)
+            # admitted AND correct: fraction prior-recoverable
+            idxAC = [i for i in idxA if SC_[i]]
+            d["frac_pr_among_admitted_correct_greedy"] = (sum(PRg[i] for i in idxAC) / len(idxAC)) if idxAC else None
+            d["frac_pr_among_admitted_correct_probe"] = ((sum(PRp[i] for i in idxAC) / len(idxAC)) if (idxAC and PRp) else None)
+            # gain proxy: stateless-wrong (direct T=0, same run) items with an admitted, correct near-duplicate
+            wrong = [i for i in range(n) if R["direct"][s][i] is False]
             ub_any = [i for i in wrong if any(A[j] for j in nbrs[i])]
             ub_cor = [i for i in wrong if any(A[j] and SC_[j] for j in nbrs[i])]
-            ub_cor_novel = [i for i in wrong if any(A[j] and SC_[j] and not PR[j] for j in nbrs[i])]
-            per.append({"n_admitted": nA, "admission_rate": nA / n, "precision": prec,
-                        "frac_prior_recoverable": frac_pr, "frac_prior_recoverable_3of3": frac_pr3,
-                        "n_admitted_not_prior_recoverable": len(nonpr),
-                        "n_admitted_not_prior_recoverable_correct": nonpr_correct,
-                        "n_admitted_prior_recoverable_correct": pr_correct,
-                        "n_stateless_wrong": len(wrong),
-                        "gain_ub_items_any_admitted_neighbor": len(ub_any),
-                        "gain_ub_items_correct_admitted_neighbor": len(ub_cor),
-                        "gain_ub_items_correct_novel_neighbor": len(ub_cor_novel),
-                        "gain_ub_pp_correct_neighbor": len(ub_cor) / n,
-                        "ub_item_uids": [items[i].uid for i in ub_cor]})
-        summ = {}
-        for f in per[0]:
-            if f == "ub_item_uids":
-                continue
-            summ[f] = dict(zip(("mean", "std"), mstd([p[f] for p in per])))
-        gates[name] = {"per_seed": per, **summ}
+            d.update({"n_stateless_wrong": len(wrong), "gain_ub_items_any_admitted_neighbor": len(ub_any),
+                      "gain_ub_items_correct_admitted_neighbor": len(ub_cor), "gain_ub_pp": len(ub_cor) / n,
+                      "ub_item_uids": [items[i].uid for i in ub_cor]})
+            per.append(d)
+        summ = {f: ms([p[f] for p in per]) for f in per[0] if f != "ub_item_uids"}
+        gates[name] = {"note": note, "per_seed": per, **summ}
 
-    agree = {s: [isclose(R["dpred"][s][i], R["ppred"][s][i]) for i in range(n)] for s in range(3)}
-    gate_stats("Dual-stream agreement (NL vs program, 5%)", agree, R["direct"], R["direct"])
-    # same gate, judged on the program answer (what the competitor stores)
-    gate_stats("Dual-stream agreement, program answer stored", agree, R["pot"], R["pot"])
-    sc4 = {s: [k >= 4 for k in R["sc_sup"][s]] for s in range(3)}
-    gate_stats("NL self-consistency majority >= 4/5", sc4, R["sc"], R["sc"])
-    sc3 = {s: [k >= 3 for k in R["sc_sup"][s]] for s in range(3)}
-    gate_stats("NL self-consistency majority >= 3/5", sc3, R["sc"], R["sc"])
-    gate_stats("Oracle: direct answer verified correct by gold", R["direct"], R["direct"], R["direct"])
+    agree = {s: [R["dpred"][s][i] is not None and R["ppred"][s][i] is not None and isclose(R["dpred"][s][i], R["ppred"][s][i])
+                 for i in range(n)] for s in range(3)}
+    gate_stats("Dual-stream agreement (NL vs program within 5%)", agree, R["direct"],
+               "precision judged on the NL answer")
+    gate_stats("Dual-stream agreement, program answer stored", agree, R["pot"], "precision judged on the program answer")
+    if have_sc:
+        gate_stats("NL self-consistency majority >= 4/5", {s: [k is not None and k >= 4 for k in R["sc_sup"][s]] for s in range(3)}, R["sc"])
+        gate_stats("NL self-consistency majority >= 3/5", {s: [k is not None and k >= 3 for k in R["sc_sup"][s]] for s in range(3)}, R["sc"])
+    gate_stats("Oracle: NL answer verified by gold", {s: [bool(x) for x in R["direct"][s]] for s in range(3)}, R["direct"])
+    any_ok = {s: [bool(R["direct"][s][i]) or bool(R["pot"][s][i]) for i in range(n)] for s in range(3)}
+    gate_stats("Oracle: NL or program answer verified by gold", any_ok, any_ok, "stores whichever stream is correct")
     res["gates"] = gates
     res["stream_accuracy"] = {"NL (direct T=0)": acc["Direct CoT (T=0)"]["all"],
                               "Program (PoT T=0)": acc["Program-of-thought (T=0)"]["all"]}
-    # coverage: how many items ever admitted that are not PR
-    res["prior_k_hist"] = {str(k): R["prior_k"].count(k) for k in range(4)}
-    # per-item flags without problem text (for later joins)
-    res["_items"] = [{"uid": it.uid, "pid": it.problemid, "key": it.key, "prior_k": R["prior_k"][i],
-                      "direct": [int(R["direct"][s][i]) for s in range(3)],
-                      "pot": [int(R["pot"][s][i]) for s in range(3)],
-                      "sc": [int(R["sc"][s][i]) for s in range(3)], "sc_sup": [R["sc_sup"][s][i] for s in range(3)],
-                      "agree": [int(agree[s][i]) for s in range(3)], "n_neighbors": len(nbrs[i])}
+    # disagreement structure of the two streams (run-averaged counts)
+    cells = []
+    for s in range(3):
+        c = {"nl_right_prog_right": 0, "nl_right_prog_wrong": 0, "nl_wrong_prog_right": 0, "nl_wrong_prog_wrong": 0,
+             "both_wrong_but_agree": 0, "prog_missing": 0}
+        for i in range(n):
+            if R["pot"][s][i] is None:
+                c["prog_missing"] += 1
+                continue
+            a, b = bool(R["direct"][s][i]), bool(R["pot"][s][i])
+            c[f"nl_{'right' if a else 'wrong'}_prog_{'right' if b else 'wrong'}"] += 1
+            if not a and not b and agree[s][i]:
+                c["both_wrong_but_agree"] += 1
+        cells.append(c)
+    res["stream_2x2"] = {k: ms([c[k] for c in cells]) for k in cells[0]}
+    # what the agreed-but-wrong admissions look like (NL answer vs gold)
+    cat = {"sign flip": 0, "power-of-ten off": 0, "within 5-15%": 0, "other": 0}
+    for s in range(3):
+        for i, it in enumerate(items):
+            if not agree[s][i] or R["direct"][s][i]:
+                continue
+            a, g = R["dpred"][s][i], it.gold
+            ratio = abs(a / g) if (a and g) else None
+            if isclose(-a, g) or (it.pow10 and isclose(-a, it.answer_number)):
+                cat["sign flip"] += 1
+            elif ratio and round(np.log10(ratio)) != 0 and abs(np.log10(ratio) - round(np.log10(ratio))) < 0.03:
+                cat["power-of-ten off"] += 1
+            elif ratio and abs(a / g - 1) < 0.15:
+                cat["within 5-15%"] += 1
+            else:
+                cat["other"] += 1
+    res["agreed_wrong_breakdown_per_run"] = {k: v / 3 for k, v in cat.items()}
+    res["_items"] = [{"uid": it.uid, "pid": it.problemid, "key": it.key, "prior_k": R["prior_k"][i], "greedy_k": R["greedy_k"][i],
+                      "direct": [R["direct"][s][i] for s in range(3)], "pot": [R["pot"][s][i] for s in range(3)],
+                      "sc": [R["sc"][s][i] for s in range(3)], "sc_sup": [R["sc_sup"][s][i] for s in range(3)],
+                      "agree": [agree[s][i] for s in range(3)], "n_neighbors": len(nbrs[i])}
                      for i, it in enumerate(items)]
     return res
 
 
 def partial_direct(model: str, ref: str, version: str) -> dict | None:
-    """Direct T=0 accuracy of `model` on the items whose 3 runs all completed, paired with `ref`."""
+    """Direct T=0 accuracy of `model` on the items whose 3 runs all completed, paired with `ref` on the same items."""
     items = load_version(version)
     P, Q = load_preds(model), load_preds(ref)
-    ok = [it for it in items if all((it.key, r) in P["direct"] and not P["direct"][(it.key, r)]["error"] for r in T0_SEEDS)]
+    ok = [it for it in items if all((it.key, r) in P["direct"] for r in T0_SEEDS)]
     if not ok:
         return None
     out = {"model": model, "ref": ref, "version": version, "n_items": len(ok),
            "subset_counts": {s: sum(1 for it in ok if it.subset == s) for s in SUBSETS}}
     for name, PP in ((model, P), (ref, Q)):
         accs = [sum(score(PP["direct"].get((it.key, r), {}).get("pred"), it) for it in ok) / len(ok) for r in T0_SEEDS]
-        out[name] = dict(zip(("mean", "std"), mstd(accs)))
+        out[name] = ms(accs)
     return out
 
 
@@ -279,13 +333,12 @@ def costs(rmb_per_usd: float = 7.1) -> dict:
     for prov, model, tag, usage, ts in rows:
         u = json.loads(usage or "{}")
         i, o = u.get("prompt_tokens", 0) or 0, u.get("completion_tokens", 0) or 0
-        hit = (u.get("prompt_cache_hit_tokens") or 0)
         d = out.setdefault(model, {"calls": 0, "in_tokens": 0, "out_tokens": 0, "usd": 0.0, "rmb": 0.0,
                                    "peak_calls": 0, "cache_hit_in_tokens": 0, "by_tag": {}})
         d["calls"] += 1
         d["in_tokens"] += i
         d["out_tokens"] += o
-        d["cache_hit_in_tokens"] += hit
+        d["cache_hit_in_tokens"] += u.get("prompt_cache_hit_tokens") or 0
         d["by_tag"][tag] = d["by_tag"].get(tag, 0) + 1
         if prov == "deepseek":
             c = (i * 0.15 + o * 0.60) / 1e6  # cache-miss input price for all input: upper bound
@@ -295,13 +348,13 @@ def costs(rmb_per_usd: float = 7.1) -> dict:
             d["usd"] += c
         else:
             if model.endswith("-flash"):  # free Zhipu models
-                rin, rout = (0.0, 0.0)
+                rin, rout = 0.0, 0.0
             elif model == "glm-4.7":
                 rin, rout = (2.0, 8.0) if o < 200 else (3.0, 14.0)
             elif model == "glm-4.5-air":
                 rin, rout = (0.8, 2.0) if o < 200 else (0.8, 6.0)
             else:
-                rin, rout = (3.0, 14.0)
+                rin, rout = 3.0, 14.0
             c = (i * rin + o * rout) / 1e6
             d["rmb"] += c
             d["usd"] += c / rmb_per_usd
@@ -309,110 +362,103 @@ def costs(rmb_per_usd: float = 7.1) -> dict:
 
 
 # ---------------------------------------------------------------- tables
-def tables(all_res: dict, cost: dict) -> str:
+def tables(all_res: dict, partial: dict, cost: dict) -> str:
     L = []
-    models = sorted({r["model"] for r in all_res.values()}, key=lambda m: (m != "deepseek-flash", m))
+    keys = list(all_res)
     for version in ("v229", "v223"):
-        L.append(f"\n### Accuracy, SciBench-chem {version[1:]}-item version (%, mean ± std over 3 runs; micro = all items)\n")
-        L.append("| Backbone | Method | atkins | chemmc | quan | matter | micro (all) | macro |")
-        L.append("|---|---|---|---|---|---|---|---|")
-        for m in models:
-            r = all_res.get(f"{m}|{version}")
-            if not r:
+        L.append(f"\n### Accuracy, SciBench-chem {version[1:]}-item version (%, mean ± std over 3 runs)\n")
+        L.append("| Backbone | Method | runs | atkins | chemmc | quan | matter | **micro (all items)** | macro (4 subsets) |")
+        L.append("|---|---|---|---|---|---|---|---|---|")
+        for k in keys:
+            r = all_res[k]
+            if r["version"] != version:
                 continue
-            ns = {s: sum(1 for it in r["_items"] if it["uid"].split("/")[1] == s) for s in SUBSETS}
             for meth, a in r["accuracy"].items():
-                L.append(f"| {m} | {meth} | " + " | ".join(fmt(a[s]["mean"], a[s]["std"]) for s in SUBSETS)
+                L.append(f"| {r['model']} | {meth} | {a['n_runs']} | " + " | ".join(fmt(a[s]["mean"], a[s]["std"]) for s in SUBSETS)
                          + f" | **{fmt(a['all']['mean'], a['all']['std'])}** | {fmt(a['macro']['mean'], a['macro']['std'])} |")
-        L.append(f"\nn items: " + ", ".join(f"{s} {ns[s]}" for s in SUBSETS) + f", total {sum(ns.values())}.")
-    for version in ("v229",):
-        L.append(f"\n### Admission gates ({version[1:]}-item version; mean ± std over 3 runs)\n")
-        L.append("| Backbone | Gate | admitted (of n) | admission rate % | precision % (admitted & correct) | NL stream acc % | program stream acc % |")
-        L.append("|---|---|---|---|---|---|---|")
-        for m in models:
-            r = all_res.get(f"{m}|{version}")
-            if not r:
+            its = load_version(version)
+            L.append(f"\nn items: " + ", ".join(f"{s} {sum(1 for i in its if i.subset == s)}" for s in SUBSETS)
+                     + f", total {len(its)}. PoT runs scored over the items whose API call succeeded "
+                     f"(coverage {', '.join(f'{c*100:.1f}%' for c in r['coverage']['pot'])}).")
+        for k, p in partial.items():
+            if p["version"] != version:
                 continue
-            nl = r["stream_accuracy"]["NL (direct T=0)"]
-            pg = r["stream_accuracy"]["Program (PoT T=0)"]
-            for g, d in r["gates"].items():
-                L.append(f"| {m} | {g} | {d['n_admitted']['mean']:.1f} / {r['n']} | {fmt(d['admission_rate']['mean'], d['admission_rate']['std'])}"
-                         f" | {fmt(d['precision']['mean'], d['precision']['std'])} | {fmt(nl['mean'], nl['std'])} | {fmt(pg['mean'], pg['std'])} |")
-        L.append(f"\n### Information accounting ({version[1:]}-item version)\n")
-        L.append("Prior-recoverable = the same model, with no memory, answers the item correctly in at least 2 of 3 "
-                 "independent T=0.7 samples (probe samples are disjoint from all gate samples).\n")
-        L.append("| Backbone | Gate | admitted | % admitted that are prior-recoverable | admitted & NOT prior-recoverable | ... of which correct | base rate: % of all items prior-recoverable |")
-        L.append("|---|---|---|---|---|---|---|")
-        for m in models:
-            r = all_res.get(f"{m}|{version}")
-            if not r:
+            L.append(f"\nPartial second backbone, direct CoT T=0 only (paid GLM balance ran out after {p['n_items']} items): "
+                     f"{p['model']} {fmt(p[p['model']]['mean'], p[p['model']]['std'])} vs {p['ref']} "
+                     f"{fmt(p[p['ref']]['mean'], p[p['ref']]['std'])} on the same {p['n_items']} items "
+                     f"({', '.join(f'{s} {c}' for s, c in p['subset_counts'].items())}).")
+    version = "v229"
+    for k in keys:
+        r = all_res[k]
+        if r["version"] != version:
+            continue
+        m = r["model"]
+        L.append(f"\n### Admission gates, {m}, {version[1:]}-item version (mean ± std over 3 runs)\n")
+        L.append("| Gate | admitted (of n) | admission rate % | precision % (admitted and correct) |")
+        L.append("|---|---|---|---|")
+        for g, d in r["gates"].items():
+            L.append(f"| {g} | {d['n_admitted']['mean']:.1f} / {r['n']} | {fmt(d['admission_rate']['mean'], d['admission_rate']['std'])}"
+                     f" | {fmt(d['precision']['mean'], d['precision']['std'])} |")
+        nl, pg = r["stream_accuracy"]["NL (direct T=0)"], r["stream_accuracy"]["Program (PoT T=0)"]
+        L.append(f"\nStream accuracies: NL {fmt(nl['mean'], nl['std'])}, program {fmt(pg['mean'], pg['std'])}. "
+                 "Two-stream outcome per run (mean counts): " + ", ".join(f"{a} {b['mean']:.1f}" for a, b in r["stream_2x2"].items()) + ". "
+                 "Agreed-but-wrong admissions per run, by how the NL answer misses the gold: "
+                 + ", ".join(f"{a} {b:.1f}" for a, b in r["agreed_wrong_breakdown_per_run"].items()) + ".")
+        L.append(f"\n### Information accounting, {m}, {version[1:]}-item version\n")
+        L.append("| Gate | admitted | % of admitted that are prior-recoverable (T=0.7 probe) | same, greedy proxy | admitted, NOT prior-recoverable (greedy) | ... of which correct |")
+        L.append("|---|---|---|---|---|---|")
+        for g, d in r["gates"].items():
+            if "program answer stored" in g:
                 continue
-            for g, d in r["gates"].items():
-                L.append(f"| {m} | {g} | {d['n_admitted']['mean']:.1f} | **{fmt(d['frac_prior_recoverable']['mean'], d['frac_prior_recoverable']['std'])}**"
-                         f" | {d['n_admitted_not_prior_recoverable']['mean']:.1f} | {d['n_admitted_not_prior_recoverable_correct']['mean']:.1f}"
-                         f" | {fmt(r['prior_recoverable_rate_all_items'])} |")
-        L.append(f"\n### Upper-bound gain proxy from storing admitted items ({version[1:]}-item version)\n")
-        L.append("Stateless-wrong = the direct T=0 answer (same run) is wrong. An item counts toward the upper bound if at "
-                 "least one near-duplicate item (same Atkins exercise number, or TF-IDF cosine >= 0.5 after removing "
-                 "shared preambles) was admitted with a correct stored answer. Order is ignored (any neighbour counts), "
-                 "so this is an upper bound for a streaming memory.\n")
-        L.append("| Backbone | Gate | stateless-wrong items | with an admitted near-duplicate (any) | ... with a correct admitted near-duplicate | ... whose correct neighbour is NOT prior-recoverable | upper-bound gain (pp of n) |")
-        L.append("|---|---|---|---|---|---|---|")
-        for m in models:
-            r = all_res.get(f"{m}|{version}")
-            if not r:
+            L.append(f"| {g} | {d['n_admitted']['mean']:.1f} | {fmt(d['frac_prior_recoverable_probe']['mean'], d['frac_prior_recoverable_probe']['std'])}"
+                     f" | **{fmt(d['frac_prior_recoverable_greedy']['mean'], d['frac_prior_recoverable_greedy']['std'])}**"
+                     f" | {d['n_admitted_not_pr_greedy']['mean']:.1f} | {d['n_admitted_not_pr_correct_greedy']['mean']:.1f} |")
+        br = r["base_rate_prior_recoverable"]
+        L.append(f"\nBase rate over all {r['n']} items: greedy proxy {fmt(br['greedy_proxy'])}%, T=0.7 probe {fmt(br['probe'])}"
+                 f"{'%' if br['probe'] is not None else ''}. Greedy runs correct per item (0/1/2/3 of 3): "
+                 + "/".join(str(r['greedy_k_hist'][str(i)]) for i in range(4)) + ".")
+        L.append(f"\n### Upper-bound gain proxy, {m}, {version[1:]}-item version\n")
+        L.append("| Gate | stateless-wrong items | with an admitted near-duplicate | ... with a correct admitted near-duplicate | upper-bound gain (pp of n) |")
+        L.append("|---|---|---|---|---|")
+        for g, d in r["gates"].items():
+            if "program answer stored" in g or ">= 3/5" in g:
                 continue
-            for g, d in r["gates"].items():
-                if "program answer stored" in g or ">= 3/5" in g:
-                    continue
-                L.append(f"| {m} | {g} | {d['n_stateless_wrong']['mean']:.1f} | {d['gain_ub_items_any_admitted_neighbor']['mean']:.1f}"
-                         f" | {d['gain_ub_items_correct_admitted_neighbor']['mean']:.1f} | {d['gain_ub_items_correct_novel_neighbor']['mean']:.1f}"
-                         f" | {fmt(d['gain_ub_pp_correct_neighbor']['mean'], d['gain_ub_pp_correct_neighbor']['std'])} |")
-        L.append(f"\nNear-duplicate graph: " + "; ".join(
-            f"{m}: {all_res[f'{m}|{version}']['near_duplicates']['items_with_neighbor']} of {all_res[f'{m}|{version}']['n']} items have >= 1 neighbour"
-            for m in models[:1] if f"{m}|{version}" in all_res) + ".")
-    L.append("\n### Cost (calls tagged e6_*, including pilots)\n")
-    L.append("| Model | calls | input tokens | output tokens | cost | calls at DeepSeek peak price |")
+            L.append(f"| {g} | {d['n_stateless_wrong']['mean']:.1f} | {d['gain_ub_items_any_admitted_neighbor']['mean']:.1f}"
+                     f" | {d['gain_ub_items_correct_admitted_neighbor']['mean']:.1f} | {fmt(d['gain_ub_pp']['mean'], d['gain_ub_pp']['std'])} |")
+        nd = r["near_duplicates"]
+        L.append(f"\nNear-duplicate graph: {nd['items_with_neighbor']} of {r['n']} items have at least one near-duplicate.")
+    L.append("\n### Cost (all calls tagged e6_*, including pilots; DeepSeek at list price with cache-miss input, x2 for peak-hour calls)\n")
+    L.append("| Model | successful calls | input tokens | output tokens | cost | calls at peak price |")
     L.append("|---|---|---|---|---|---|")
     for m, d in cost.items():
-        c = f"US$ {d['usd']:.3f}" if m.startswith("deepseek") else f"RMB {d['rmb']:.1f} (≈ US$ {d['usd']:.2f})"
+        c = f"US$ {d['usd']:.3f}" if m.startswith("deepseek") else f"RMB {d['rmb']:.2f} (≈ US$ {d['usd']:.2f})"
         L.append(f"| {m} | {d['calls']} | {d['in_tokens']:,} | {d['out_tokens']:,} | {c} | {d['peak_calls'] if m.startswith('deepseek') else '–'} |")
     return "\n".join(L)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--models", nargs="+", default=["deepseek-flash", "glm-4.7"])
+    ap.add_argument("--models", nargs="+", default=["deepseek-flash"])
     ap.add_argument("--partial", nargs="*", default=["glm-4.7"],
                     help="models with only a partial direct-T=0 run (paired with the first --models entry)")
     args = ap.parse_args()
     all_res = {}
     for m in args.models:
-        if not (RAW / m.replace(":", "_") / "sc.jsonl").exists():
-            print("skip (incomplete)", m)
-            continue
         for v in ("v229", "v223"):
             all_res[f"{m}|{v}"] = analyze_model(m, v)
-    cost = costs()
     partial = {}
     for m in args.partial:
         for v in ("v229", "v223"):
             p = partial_direct(m, args.models[0], v)
             if p:
                 partial[f"{m}|{v}"] = p
+    cost = costs()
     RES.mkdir(parents=True, exist_ok=True)
     slim = {k: {kk: vv for kk, vv in v.items() if kk != "_items"} for k, v in all_res.items()}
     (RES / "results.json").write_text(json.dumps({"results": slim, "partial_direct_only": partial, "cost": cost,
                                                   "generated": dt.datetime.now(dt.timezone.utc).isoformat()}, indent=1))
-    items_out = {k: v["_items"] for k, v in all_res.items()}
-    (RAW / "per_item_flags.json").write_text(json.dumps(items_out))
-    t = tables(all_res, cost)
-    if partial:
-        t += "\n\n### Partial second backbone (direct CoT T=0 only, items where all 3 runs completed)\n\n"
-        t += "| Model | version | n items | model acc % | " + args.models[0] + " acc % (same items) |\n|---|---|---|---|---|\n"
-        for k, p in partial.items():
-            t += (f"| {p['model']} | {p['version']} | {p['n_items']} | {fmt(p[p['model']]['mean'], p[p['model']]['std'])}"
-                  f" | {fmt(p[p['ref']]['mean'], p[p['ref']]['std'])} |\n")
+    (RAW / "per_item_flags.json").write_text(json.dumps({k: v["_items"] for k, v in all_res.items()}))
+    t = tables(all_res, partial, cost)
     (RES / "tables.md").write_text(t)
     print(t)
 

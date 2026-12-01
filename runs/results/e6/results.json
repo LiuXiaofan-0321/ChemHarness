@@ -1,0 +1,1810 @@
+{
+ "results": {
+  "deepseek-flash|v229": {
+   "model": "deepseek-flash",
+   "version": "v229",
+   "n": 229,
+   "coverage": {
+    "direct": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "pot": [
+     0.982532751091703,
+     0.9912663755458515,
+     0.9737991266375546
+    ],
+    "sc": [
+     0.008733624454148471,
+     0.017467248908296942,
+     0.017467248908296942
+    ],
+    "prior_probe": 0.0
+   },
+   "scored_via_scaled_unit_clause": 0,
+   "scored_via_full_value": 532,
+   "nl_unparsed_rate": 0.00727802037845706,
+   "pot_no_output_rate": 0.028148148148148148,
+   "have_sc": false,
+   "have_prior_probe": false,
+   "accuracy": {
+    "Direct CoT (T=0)": {
+     "per_seed": [
+      {
+       "atkins": 0.7663551401869159,
+       "chemmc": 0.8461538461538461,
+       "quan": 0.8529411764705882,
+       "matter": 0.6938775510204082,
+       "all": 0.777292576419214,
+       "n_scored": 229,
+       "macro": 0.7898319284579396
+      },
+      {
+       "atkins": 0.7476635514018691,
+       "chemmc": 0.8461538461538461,
+       "quan": 0.8823529411764706,
+       "matter": 0.6938775510204082,
+       "all": 0.7729257641921398,
+       "n_scored": 229,
+       "macro": 0.7925119724381485
+      },
+      {
+       "atkins": 0.7476635514018691,
+       "chemmc": 0.8461538461538461,
+       "quan": 0.8529411764705882,
+       "matter": 0.7142857142857143,
+       "all": 0.7729257641921398,
+       "n_scored": 229,
+       "macro": 0.7902610720780044
+      }
+     ],
+     "n_runs": 3,
+     "atkins": {
+      "mean": 0.7538940809968847,
+      "std": 0.010791593816628519
+     },
+     "chemmc": {
+      "mean": 0.8461538461538461,
+      "std": 0.0
+     },
+     "quan": {
+      "mean": 0.8627450980392157,
+      "std": 0.016980890270283114
+     },
+     "matter": {
+      "mean": 0.7006802721088435,
+      "std": 0.011782658554890335
+     },
+     "all": {
+      "mean": 0.7743813682678312,
+      "std": 0.002521180214801865
+     },
+     "macro": {
+      "mean": 0.7908683243246976,
+      "std": 0.001439522630005822
+     },
+     "n_scored": {
+      "mean": 229.0,
+      "std": 0.0
+     }
+    },
+    "Program-of-thought (T=0)": {
+     "per_seed": [
+      {
+       "atkins": 0.7307692307692307,
+       "chemmc": 0.8205128205128205,
+       "quan": 0.6176470588235294,
+       "matter": 0.6458333333333334,
+       "all": 0.7111111111111111,
+       "n_scored": 225,
+       "macro": 0.7036906108597285
+      },
+      {
+       "atkins": 0.7358490566037735,
+       "chemmc": 0.8157894736842105,
+       "quan": 0.6470588235294118,
+       "matter": 0.673469387755102,
+       "all": 0.7224669603524229,
+       "n_scored": 227,
+       "macro": 0.7180416853931245
+      },
+      {
+       "atkins": 0.7169811320754716,
+       "chemmc": 0.8717948717948718,
+       "quan": 0.71875,
+       "matter": 0.7608695652173914,
+       "all": 0.7533632286995515,
+       "n_scored": 223,
+       "macro": 0.7670988922719337
+      }
+     ],
+     "n_runs": 3,
+     "atkins": {
+      "mean": 0.727866473149492,
+      "std": 0.009763152428935929
+     },
+     "chemmc": {
+      "mean": 0.8360323886639676,
+      "std": 0.031061131677419467
+     },
+     "quan": {
+      "mean": 0.6611519607843137,
+      "std": 0.05200397645274201
+     },
+     "matter": {
+      "mean": 0.6933907621019423,
+      "std": 0.06004980872926156
+     },
+     "all": {
+      "mean": 0.7289804333876951,
+      "std": 0.0218661692669924
+     },
+     "macro": {
+      "mean": 0.7296103961749288,
+      "std": 0.03324949382738226
+     },
+     "n_scored": {
+      "mean": 225.0,
+      "std": 2.0
+     }
+    },
+    "Self-consistency 5 (T=0.7)": {
+     "per_seed": [
+      null,
+      null,
+      null
+     ],
+     "n_runs": 0,
+     "atkins": {
+      "mean": null,
+      "std": null
+     },
+     "chemmc": {
+      "mean": null,
+      "std": null
+     },
+     "quan": {
+      "mean": null,
+      "std": null
+     },
+     "matter": {
+      "mean": null,
+      "std": null
+     },
+     "all": {
+      "mean": null,
+      "std": null
+     },
+     "macro": {
+      "mean": null,
+      "std": null
+     },
+     "n_scored": {
+      "mean": null,
+      "std": null
+     }
+    },
+    "Direct CoT, 1 sample (T=0.7)": {
+     "per_seed": [
+      null,
+      null,
+      null
+     ],
+     "n_runs": 0,
+     "atkins": {
+      "mean": null,
+      "std": null
+     },
+     "chemmc": {
+      "mean": null,
+      "std": null
+     },
+     "quan": {
+      "mean": null,
+      "std": null
+     },
+     "matter": {
+      "mean": null,
+      "std": null
+     },
+     "all": {
+      "mean": null,
+      "std": null
+     },
+     "macro": {
+      "mean": null,
+      "std": null
+     },
+     "n_scored": {
+      "mean": null,
+      "std": null
+     }
+    }
+   },
+   "near_duplicates": {
+    "threshold_cos": 0.5,
+    "items_with_neighbor": 89,
+    "mean_neighbors": 0.5851528384279476
+   },
+   "base_rate_prior_recoverable": {
+    "greedy_proxy": 0.7685589519650655,
+    "probe": null
+   },
+   "greedy_k_hist": {
+    "0": 47,
+    "1": 6,
+    "2": 2,
+    "3": 174
+   },
+   "prior_k_hist": null,
+   "gates": {
+    "Dual-stream agreement (NL vs program within 5%)": {
+     "note": "precision judged on the NL answer",
+     "per_seed": [
+      {
+       "n_admitted": 192,
+       "admission_rate": 0.8384279475982532,
+       "precision": 0.8125,
+       "frac_prior_recoverable_greedy": 0.8072916666666666,
+       "n_admitted_not_pr_greedy": 37,
+       "n_admitted_not_pr_correct_greedy": 1,
+       "frac_prior_recoverable_probe": null,
+       "n_admitted_not_pr_probe": null,
+       "n_admitted_not_pr_correct_probe": null,
+       "frac_pr_among_admitted_correct_greedy": 0.9935897435897436,
+       "frac_pr_among_admitted_correct_probe": null,
+       "n_stateless_wrong": 51,
+       "gain_ub_items_any_admitted_neighbor": 17,
+       "gain_ub_items_correct_admitted_neighbor": 7,
+       "gain_ub_pp": 0.03056768558951965,
+       "ub_item_uids": [
+        "v229/atkins/8",
+        "v229/atkins/31",
+        "v229/atkins/40",
+        "v229/atkins/67",
+        "v229/atkins/87",
+        "v229/chemmc/3",
+        "v229/chemmc/35"
+       ]
+      },
+      {
+       "n_admitted": 191,
+       "admission_rate": 0.834061135371179,
+       "precision": 0.8324607329842932,
+       "frac_prior_recoverable_greedy": 0.837696335078534,
+       "n_admitted_not_pr_greedy": 31,
+       "n_admitted_not_pr_correct_greedy": 0,
+       "frac_prior_recoverable_probe": null,
+       "n_admitted_not_pr_probe": null,
+       "n_admitted_not_pr_correct_probe": null,
+       "frac_pr_among_admitted_correct_greedy": 1.0,
+       "frac_pr_among_admitted_correct_probe": null,
+       "n_stateless_wrong": 52,
+       "gain_ub_items_any_admitted_neighbor": 16,
+       "gain_ub_items_correct_admitted_neighbor": 7,
+       "gain_ub_pp": 0.03056768558951965,
+       "ub_item_uids": [
+        "v229/atkins/31",
+        "v229/atkins/59",
+        "v229/atkins/67",
+        "v229/atkins/80",
+        "v229/atkins/81",
+        "v229/atkins/87",
+        "v229/chemmc/3"
+       ]
+      },
+      {
+       "n_admitted": 188,
+       "admission_rate": 0.8209606986899564,
+       "precision": 0.8563829787234043,
+       "frac_prior_recoverable_greedy": 0.8457446808510638,
+       "n_admitted_not_pr_greedy": 29,
+       "n_admitted_not_pr_correct_greedy": 2,
+       "frac_prior_recoverable_probe": null,
+       "n_admitted_not_pr_probe": null,
+       "n_admitted_not_pr_correct_probe": null,
+       "frac_pr_among_admitted_correct_greedy": 0.9875776397515528,
+       "frac_pr_among_admitted_correct_probe": null,
+       "n_stateless_wrong": 52,
+       "gain_ub_items_any_admitted_neighbor": 13,
+       "gain_ub_items_correct_admitted_neighbor": 8,
+       "gain_ub_pp": 0.034934497816593885,
+       "ub_item_uids": [
+        "v229/atkins/8",
+        "v229/atkins/31",
+        "v229/atkins/40",
+        "v229/atkins/59",
+        "v229/atkins/67",
+        "v229/atkins/87",
+        "v229/chemmc/3",
+        "v229/chemmc/35"
+       ]
+      }
+     ],
+     "n_admitted": {
+      "mean": 190.33333333333334,
+      "std": 2.081665999466133
+     },
+     "admission_rate": {
+      "mean": 0.8311499272197963,
+      "std": 0.009090244539153377
+     },
+     "precision": {
+      "mean": 0.8337812372358991,
+      "std": 0.021971271106118795
+     },
+     "frac_prior_recoverable_greedy": {
+      "mean": 0.8302442275320882,
+      "std": 0.02028075455029248
+     },
+     "n_admitted_not_pr_greedy": {
+      "mean": 32.333333333333336,
+      "std": 4.163331998932266
+     },
+     "n_admitted_not_pr_correct_greedy": {
+      "mean": 1.0,
+      "std": 1.0
+     },
+     "frac_prior_recoverable_probe": {
+      "mean": null,
+      "std": null
+     },
+     "n_admitted_not_pr_probe": {
+      "mean": null,
+      "std": null
+     },
+     "n_admitted_not_pr_correct_probe": {
+      "mean": null,
+      "std": null
+     },
+     "frac_pr_among_admitted_correct_greedy": {
+      "mean": 0.9937224611137655,
+      "std": 0.006212243474899977
+     },
+     "frac_pr_among_admitted_correct_probe": {
+      "mean": null,
+      "std": null
+     },
+     "n_stateless_wrong": {
+      "mean": 51.666666666666664,
+      "std": 0.5773502691896258
+     },
+     "gain_ub_items_any_admitted_neighbor": {
+      "mean": 15.333333333333334,
+      "std": 2.081665999466133
+     },
+     "gain_ub_items_correct_admitted_neighbor": {
+      "mean": 7.333333333333333,
+      "std": 0.5773502691896258
+     },
+     "gain_ub_pp": {
+      "mean": 0.03202328966521106,
+      "std": 0.002521180214801859
+     }
+    },
+    "Dual-stream agreement, program answer stored": {
+     "note": "precision judged on the program answer",
+     "per_seed": [
+      {
+       "n_admitted": 192,
+       "admission_rate": 0.8384279475982532,
+       "precision": 0.8177083333333334,
+       "frac_prior_recoverable_greedy": 0.8072916666666666,
+       "n_admitted_not_pr_greedy": 37,
+       "n_admitted_not_pr_correct_greedy": 2,
+       "frac_prior_recoverable_probe": null,
+       "n_admitted_not_pr_probe": null,
+       "n_admitted_not_pr_correct_probe": null,
+       "frac_pr_among_admitted_correct_greedy": 0.9872611464968153,
+       "frac_pr_among_admitted_correct_probe": null,
+       "n_stateless_wrong": 51,
+       "gain_ub_items_any_admitted_neighbor": 17,
+       "gain_ub_items_correct_admitted_neighbor": 7,
+       "gain_ub_pp": 0.03056768558951965,
+       "ub_item_uids": [
+        "v229/atkins/8",
+        "v229/atkins/31",
+        "v229/atkins/40",
+        "v229/atkins/67",
+        "v229/atkins/87",
+        "v229/chemmc/3",
+        "v229/chemmc/35"
+       ]
+      },
+      {
+       "n_admitted": 191,
+       "admission_rate": 0.834061135371179,
+       "precision": 0.837696335078534,
+       "frac_prior_recoverable_greedy": 0.837696335078534,
+       "n_admitted_not_pr_greedy": 31,
+       "n_admitted_not_pr_correct_greedy": 1,
+       "frac_prior_recoverable_probe": null,
+       "n_admitted_not_pr_probe": null,
+       "n_admitted_not_pr_correct_probe": null,
+       "frac_pr_among_admitted_correct_greedy": 0.99375,
+       "frac_pr_among_admitted_correct_probe": null,
+       "n_stateless_wrong": 52,
+       "gain_ub_items_any_admitted_neighbor": 16,
+       "gain_ub_items_correct_admitted_neighbor": 7,
+       "gain_ub_pp": 0.03056768558951965,
+       "ub_item_uids": [
+        "v229/atkins/31",
+        "v229/atkins/59",
+        "v229/atkins/67",
+        "v229/atkins/80",
+        "v229/atkins/81",
+        "v229/atkins/87",
+        "v229/chemmc/3"
+       ]
+      },
+      {
+       "n_admitted": 188,
+       "admission_rate": 0.8209606986899564,
+       "precision": 0.8617021276595744,
+       "frac_prior_recoverable_greedy": 0.8457446808510638,
+       "n_admitted_not_pr_greedy": 29,
+       "n_admitted_not_pr_correct_greedy": 3,
+       "frac_prior_recoverable_probe": null,
+       "n_admitted_not_pr_probe": null,
+       "n_admitted_not_pr_correct_probe": null,
+       "frac_pr_among_admitted_correct_greedy": 0.9814814814814815,
+       "frac_pr_among_admitted_correct_probe": null,
+       "n_stateless_wrong": 52,
+       "gain_ub_items_any_admitted_neighbor": 13,
+       "gain_ub_items_correct_admitted_neighbor": 8,
+       "gain_ub_pp": 0.034934497816593885,
+       "ub_item_uids": [
+        "v229/atkins/8",
+        "v229/atkins/31",
+        "v229/atkins/40",
+        "v229/atkins/59",
+        "v229/atkins/67",
+        "v229/atkins/87",
+        "v229/chemmc/3",
+        "v229/chemmc/35"
+       ]
+      }
+     ],
+     "n_admitted": {
+      "mean": 190.33333333333334,
+      "std": 2.081665999466133
+     },
+     "admission_rate": {
+      "mean": 0.8311499272197963,
+      "std": 0.009090244539153377
+     },
+     "precision": {
+      "mean": 0.8390355986904806,
+      "std": 0.02202745344045955
+     },
+     "frac_prior_recoverable_greedy": {
+      "mean": 0.8302442275320882,
+      "std": 0.02028075455029248
+     },
+     "n_admitted_not_pr_greedy": {
+      "mean": 32.333333333333336,
+      "std": 4.163331998932266
+     },
+     "n_admitted_not_pr_correct_greedy": {
+      "mean": 2.0,
+      "std": 1.0
+     },
+     "frac_prior_recoverable_probe": {
+      "mean": null,
+      "std": null
+     },
+     "n_admitted_not_pr_probe": {
+      "mean": null,
+      "std": null
+     },
+     "n_admitted_not_pr_correct_probe": {
+      "mean": null,
+      "std": null
+     },
+     "frac_pr_among_admitted_correct_greedy": {
+      "mean": 0.9874975426594322,
+      "std": 0.006137674561190332
+     },
+     "frac_pr_among_admitted_correct_probe": {
+      "mean": null,
+      "std": null
+     },
+     "n_stateless_wrong": {
+      "mean": 51.666666666666664,
+      "std": 0.5773502691896258
+     },
+     "gain_ub_items_any_admitted_neighbor": {
+      "mean": 15.333333333333334,
+      "std": 2.081665999466133
+     },
+     "gain_ub_items_correct_admitted_neighbor": {
+      "mean": 7.333333333333333,
+      "std": 0.5773502691896258
+     },
+     "gain_ub_pp": {
+      "mean": 0.03202328966521106,
+      "std": 0.002521180214801859
+     }
+    },
+    "Oracle: NL answer verified by gold": {
+     "note": "",
+     "per_seed": [
+      {
+       "n_admitted": 178,
+       "admission_rate": 0.777292576419214,
+       "precision": 1.0,
+       "frac_prior_recoverable_greedy": 0.9887640449438202,
+       "n_admitted_not_pr_greedy": 2,
+       "n_admitted_not_pr_correct_greedy": 2,
+       "frac_prior_recoverable_probe": null,
+       "n_admitted_not_pr_probe": null,
+       "n_admitted_not_pr_correct_probe": null,
+       "frac_pr_among_admitted_correct_greedy": 0.9887640449438202,
+       "frac_pr_among_admitted_correct_probe": null,
+       "n_stateless_wrong": 51,
+       "gain_ub_items_any_admitted_neighbor": 11,
+       "gain_ub_items_correct_admitted_neighbor": 11,
+       "gain_ub_pp": 0.048034934497816595,
+       "ub_item_uids": [
+        "v229/atkins/8",
+        "v229/atkins/20",
+        "v229/atkins/28",
+        "v229/atkins/31",
+        "v229/atkins/40",
+        "v229/atkins/67",
+        "v229/atkins/80",
+        "v229/atkins/81",
+        "v229/atkins/87",
+        "v229/chemmc/3",
+        "v229/chemmc/35"
+       ]
+      },
+      {
+       "n_admitted": 177,
+       "admission_rate": 0.7729257641921398,
+       "precision": 1.0,
+       "frac_prior_recoverable_greedy": 0.9887005649717514,
+       "n_admitted_not_pr_greedy": 2,
+       "n_admitted_not_pr_correct_greedy": 2,
+       "frac_prior_recoverable_probe": null,
+       "n_admitted_not_pr_probe": null,
+       "n_admitted_not_pr_correct_probe": null,
+       "frac_pr_among_admitted_correct_greedy": 0.9887005649717514,
+       "frac_pr_among_admitted_correct_probe": null,
+       "n_stateless_wrong": 52,
+       "gain_ub_items_any_admitted_neighbor": 11,
+       "gain_ub_items_correct_admitted_neighbor": 11,
+       "gain_ub_pp": 0.048034934497816595,
+       "ub_item_uids": [
+        "v229/atkins/20",
+        "v229/atkins/28",
+        "v229/atkins/31",
+        "v229/atkins/40",
+        "v229/atkins/59",
+        "v229/atkins/67",
+        "v229/atkins/80",
+        "v229/atkins/81",
+        "v229/atkins/87",
+        "v229/chemmc/3",
+        "v229/chemmc/35"
+       ]
+      },
+      {
+       "n_admitted": 177,
+       "admission_rate": 0.7729257641921398,
+       "precision": 1.0,
+       "frac_prior_recoverable_greedy": 0.9887005649717514,
+       "n_admitted_not_pr_greedy": 2,
+       "n_admitted_not_pr_correct_greedy": 2,
+       "frac_prior_recoverable_probe": null,
+       "n_admitted_not_pr_probe": null,
+       "n_admitted_not_pr_correct_probe": null,
+       "frac_pr_among_admitted_correct_greedy": 0.9887005649717514,
+       "frac_pr_among_admitted_correct_probe": null,
+       "n_stateless_wrong": 52,
+       "gain_ub_items_any_admitted_neighbor": 12,
+       "gain_ub_items_correct_admitted_neighbor": 12,
+       "gain_ub_pp": 0.05240174672489083,
+       "ub_item_uids": [
+        "v229/atkins/8",
+        "v229/atkins/20",
+        "v229/atkins/28",
+        "v229/atkins/31",
+        "v229/atkins/40",
+        "v229/atkins/59",
+        "v229/atkins/67",
+        "v229/atkins/80",
+        "v229/atkins/81",
+        "v229/atkins/87",
+        "v229/chemmc/3",
+        "v229/chemmc/35"
+       ]
+      }
+     ],
+     "n_admitted": {
+      "mean": 177.33333333333334,
+      "std": 0.5773502691896258
+     },
+     "admission_rate": {
+      "mean": 0.7743813682678312,
+      "std": 0.002521180214801865
+     },
+     "precision": {
+      "mean": 1.0,
+      "std": 0.0
+     },
+     "frac_prior_recoverable_greedy": {
+      "mean": 0.988721724962441,
+      "std": 3.665017896206684e-05
+     },
+     "n_admitted_not_pr_greedy": {
+      "mean": 2.0,
+      "std": 0.0
+     },
+     "n_admitted_not_pr_correct_greedy": {
+      "mean": 2.0,
+      "std": 0.0
+     },
+     "frac_prior_recoverable_probe": {
+      "mean": null,
+      "std": null
+     },
+     "n_admitted_not_pr_probe": {
+      "mean": null,
+      "std": null
+     },
+     "n_admitted_not_pr_correct_probe": {
+      "mean": null,
+      "std": null
+     },
+     "frac_pr_among_admitted_correct_greedy": {
+      "mean": 0.988721724962441,
+      "std": 3.665017896206684e-05
+     },
+     "frac_pr_among_admitted_correct_probe": {
+      "mean": null,
+      "std": null
+     },
+     "n_stateless_wrong": {
+      "mean": 51.666666666666664,
+      "std": 0.5773502691896258
+     },
+     "gain_ub_items_any_admitted_neighbor": {
+      "mean": 11.333333333333334,
+      "std": 0.5773502691896257
+     },
+     "gain_ub_items_correct_admitted_neighbor": {
+      "mean": 11.333333333333334,
+      "std": 0.5773502691896257
+     },
+     "gain_ub_pp": {
+      "mean": 0.04949053857350801,
+      "std": 0.0025211802148018573
+     }
+    },
+    "Oracle: NL or program answer verified by gold": {
+     "note": "stores whichever stream is correct",
+     "per_seed": [
+      {
+       "n_admitted": 182,
+       "admission_rate": 0.7947598253275109,
+       "precision": 1.0,
+       "frac_prior_recoverable_greedy": 0.967032967032967,
+       "n_admitted_not_pr_greedy": 6,
+       "n_admitted_not_pr_correct_greedy": 6,
+       "frac_prior_recoverable_probe": null,
+       "n_admitted_not_pr_probe": null,
+       "n_admitted_not_pr_correct_probe": null,
+       "frac_pr_among_admitted_correct_greedy": 0.967032967032967,
+       "frac_pr_among_admitted_correct_probe": null,
+       "n_stateless_wrong": 51,
+       "gain_ub_items_any_admitted_neighbor": 11,
+       "gain_ub_items_correct_admitted_neighbor": 11,
+       "gain_ub_pp": 0.048034934497816595,
+       "ub_item_uids": [
+        "v229/atkins/8",
+        "v229/atkins/20",
+        "v229/atkins/28",
+        "v229/atkins/31",
+        "v229/atkins/40",
+        "v229/atkins/67",
+        "v229/atkins/80",
+        "v229/atkins/81",
+        "v229/atkins/87",
+        "v229/chemmc/3",
+        "v229/chemmc/35"
+       ]
+      },
+      {
+       "n_admitted": 182,
+       "admission_rate": 0.7947598253275109,
+       "precision": 1.0,
+       "frac_prior_recoverable_greedy": 0.9615384615384616,
+       "n_admitted_not_pr_greedy": 7,
+       "n_admitted_not_pr_correct_greedy": 7,
+       "frac_prior_recoverable_probe": null,
+       "n_admitted_not_pr_probe": null,
+       "n_admitted_not_pr_correct_probe": null,
+       "frac_pr_among_admitted_correct_greedy": 0.9615384615384616,
+       "frac_pr_among_admitted_correct_probe": null,
+       "n_stateless_wrong": 52,
+       "gain_ub_items_any_admitted_neighbor": 12,
+       "gain_ub_items_correct_admitted_neighbor": 12,
+       "gain_ub_pp": 0.05240174672489083,
+       "ub_item_uids": [
+        "v229/atkins/20",
+        "v229/atkins/28",
+        "v229/atkins/31",
+        "v229/atkins/40",
+        "v229/atkins/50",
+        "v229/atkins/59",
+        "v229/atkins/67",
+        "v229/atkins/80",
+        "v229/atkins/81",
+        "v229/atkins/87",
+        "v229/chemmc/3",
+        "v229/chemmc/35"
+       ]
+      },
+      {
+       "n_admitted": 184,
+       "admission_rate": 0.8034934497816594,
+       "precision": 1.0,
+       "frac_prior_recoverable_greedy": 0.9565217391304348,
+       "n_admitted_not_pr_greedy": 8,
+       "n_admitted_not_pr_correct_greedy": 8,
+       "frac_prior_recoverable_probe": null,
+       "n_admitted_not_pr_probe": null,
+       "n_admitted_not_pr_correct_probe": null,
+       "frac_pr_among_admitted_correct_greedy": 0.9565217391304348,
+       "frac_pr_among_admitted_correct_probe": null,
+       "n_stateless_wrong": 52,
+       "gain_ub_items_any_admitted_neighbor": 14,
+       "gain_ub_items_correct_admitted_neighbor": 14,
+       "gain_ub_pp": 0.0611353711790393,
+       "ub_item_uids": [
+        "v229/atkins/8",
+        "v229/atkins/20",
+        "v229/atkins/28",
+        "v229/atkins/31",
+        "v229/atkins/40",
+        "v229/atkins/46",
+        "v229/atkins/59",
+        "v229/atkins/63",
+        "v229/atkins/67",
+        "v229/atkins/80",
+        "v229/atkins/81",
+        "v229/atkins/87",
+        "v229/chemmc/3",
+        "v229/chemmc/35"
+       ]
+      }
+     ],
+     "n_admitted": {
+      "mean": 182.66666666666666,
+      "std": 1.1547005383792515
+     },
+     "admission_rate": {
+      "mean": 0.7976710334788937,
+      "std": 0.00504236042960373
+     },
+     "precision": {
+      "mean": 1.0,
+      "std": 0.0
+     },
+     "frac_prior_recoverable_greedy": {
+      "mean": 0.9616977225672878,
+      "std": 0.005257423424189848
+     },
+     "n_admitted_not_pr_greedy": {
+      "mean": 7.0,
+      "std": 1.0
+     },
+     "n_admitted_not_pr_correct_greedy": {
+      "mean": 7.0,
+      "std": 1.0
+     },
+     "frac_prior_recoverable_probe": {
+      "mean": null,
+      "std": null
+     },
+     "n_admitted_not_pr_probe": {
+      "mean": null,
+      "std": null
+     },
+     "n_admitted_not_pr_correct_probe": {
+      "mean": null,
+      "std": null
+     },
+     "frac_pr_among_admitted_correct_greedy": {
+      "mean": 0.9616977225672878,
+      "std": 0.005257423424189848
+     },
+     "frac_pr_among_admitted_correct_probe": {
+      "mean": null,
+      "std": null
+     },
+     "n_stateless_wrong": {
+      "mean": 51.666666666666664,
+      "std": 0.5773502691896258
+     },
+     "gain_ub_items_any_admitted_neighbor": {
+      "mean": 12.333333333333334,
+      "std": 1.5275252316519468
+     },
+     "gain_ub_items_correct_admitted_neighbor": {
+      "mean": 12.333333333333334,
+      "std": 1.5275252316519468
+     },
+     "gain_ub_pp": {
+      "mean": 0.05385735080058224,
+      "std": 0.006670415858742123
+     }
+    }
+   },
+   "stream_accuracy": {
+    "NL (direct T=0)": {
+     "mean": 0.7743813682678312,
+     "std": 0.002521180214801865
+    },
+    "Program (PoT T=0)": {
+     "mean": 0.7289804333876951,
+     "std": 0.0218661692669924
+    }
+   },
+   "stream_2x2": {
+    "nl_right_prog_right": {
+     "mean": 158.66666666666666,
+     "std": 2.5166114784235836
+    },
+    "nl_right_prog_wrong": {
+     "mean": 15.666666666666666,
+     "std": 3.511884584284246
+    },
+    "nl_wrong_prog_right": {
+     "mean": 5.333333333333333,
+     "std": 1.5275252316519465
+    },
+    "nl_wrong_prog_wrong": {
+     "mean": 45.333333333333336,
+     "std": 2.0816659994661326
+    },
+    "both_wrong_but_agree": {
+     "mean": 30.666666666666668,
+     "std": 4.509249752822894
+    },
+    "prog_missing": {
+     "mean": 4.0,
+     "std": 2.0
+    }
+   },
+   "agreed_wrong_breakdown_per_run": {
+    "sign flip": 5.666666666666667,
+    "power-of-ten off": 2.3333333333333335,
+    "within 5-15%": 8.0,
+    "other": 15.666666666666666
+   }
+  },
+  "deepseek-flash|v223": {
+   "model": "deepseek-flash",
+   "version": "v223",
+   "n": 223,
+   "coverage": {
+    "direct": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "pot": [
+     0.9865470852017937,
+     0.9910313901345291,
+     0.9820627802690582
+    ],
+    "sc": [
+     0.008968609865470852,
+     0.017937219730941704,
+     0.017937219730941704
+    ],
+    "prior_probe": 0.0
+   },
+   "scored_via_scaled_unit_clause": 0,
+   "scored_via_full_value": 533,
+   "nl_unparsed_rate": 0.008968609865470852,
+   "pot_no_output_rate": 0.031818181818181815,
+   "have_sc": false,
+   "have_prior_probe": false,
+   "accuracy": {
+    "Direct CoT (T=0)": {
+     "per_seed": [
+      {
+       "atkins": 0.7904761904761904,
+       "chemmc": 0.8947368421052632,
+       "quan": 0.8484848484848485,
+       "matter": 0.7021276595744681,
+       "all": 0.7982062780269058,
+       "n_scored": 223,
+       "macro": 0.8089563851601926
+      },
+      {
+       "atkins": 0.7714285714285715,
+       "chemmc": 0.8947368421052632,
+       "quan": 0.8787878787878788,
+       "matter": 0.723404255319149,
+       "all": 0.7982062780269058,
+       "n_scored": 223,
+       "macro": 0.8170893869102156
+      },
+      {
+       "atkins": 0.7714285714285715,
+       "chemmc": 0.8947368421052632,
+       "quan": 0.8484848484848485,
+       "matter": 0.723404255319149,
+       "all": 0.7937219730941704,
+       "n_scored": 223,
+       "macro": 0.809513629334458
+      }
+     ],
+     "n_runs": 3,
+     "atkins": {
+      "mean": 0.7777777777777778,
+      "std": 0.01099714798456426
+     },
+     "chemmc": {
+      "mean": 0.8947368421052632,
+      "std": 0.0
+     },
+     "quan": {
+      "mean": 0.8585858585858586,
+      "std": 0.017495462702715917
+     },
+     "matter": {
+      "mean": 0.7163120567375887,
+      "std": 0.012284048280630353
+     },
+     "all": {
+      "mean": 0.796711509715994,
+      "std": 0.002589014660043172
+     },
+     "macro": {
+      "mean": 0.811853133801622,
+      "std": 0.004543279677763585
+     },
+     "n_scored": {
+      "mean": 223.0,
+      "std": 0.0
+     }
+    },
+    "Program-of-thought (T=0)": {
+     "per_seed": [
+      {
+       "atkins": 0.7572815533980582,
+       "chemmc": 0.868421052631579,
+       "quan": 0.6060606060606061,
+       "matter": 0.6521739130434783,
+       "all": 0.7318181818181818,
+       "n_scored": 220,
+       "macro": 0.7209842812834304
+      },
+      {
+       "atkins": 0.7596153846153846,
+       "chemmc": 0.8648648648648649,
+       "quan": 0.6363636363636364,
+       "matter": 0.6808510638297872,
+       "all": 0.7420814479638009,
+       "n_scored": 221,
+       "macro": 0.7354237374184183
+      },
+      {
+       "atkins": 0.7428571428571429,
+       "chemmc": 0.8947368421052632,
+       "quan": 0.7096774193548387,
+       "matter": 0.7333333333333333,
+       "all": 0.7625570776255708,
+       "n_scored": 219,
+       "macro": 0.7701511844126445
+      }
+     ],
+     "n_runs": 3,
+     "atkins": {
+      "mean": 0.7532513602901952,
+      "std": 0.009076976868534967
+     },
+     "chemmc": {
+      "mean": 0.8760075865339023,
+      "std": 0.016317180471853713
+     },
+     "quan": {
+      "mean": 0.6507005539263604,
+      "std": 0.053275429638936056
+     },
+     "matter": {
+      "mean": 0.6887861034021996,
+      "std": 0.04115746001890964
+     },
+     "all": {
+      "mean": 0.7454855691358512,
+      "std": 0.015649631292138467
+     },
+     "macro": {
+      "mean": 0.7421864010381644,
+      "std": 0.025271452377233085
+     },
+     "n_scored": {
+      "mean": 220.0,
+      "std": 1.0
+     }
+    },
+    "Self-consistency 5 (T=0.7)": {
+     "per_seed": [
+      null,
+      null,
+      null
+     ],
+     "n_runs": 0,
+     "atkins": {
+      "mean": null,
+      "std": null
+     },
+     "chemmc": {
+      "mean": null,
+      "std": null
+     },
+     "quan": {
+      "mean": null,
+      "std": null
+     },
+     "matter": {
+      "mean": null,
+      "std": null
+     },
+     "all": {
+      "mean": null,
+      "std": null
+     },
+     "macro": {
+      "mean": null,
+      "std": null
+     },
+     "n_scored": {
+      "mean": null,
+      "std": null
+     }
+    },
+    "Direct CoT, 1 sample (T=0.7)": {
+     "per_seed": [
+      null,
+      null,
+      null
+     ],
+     "n_runs": 0,
+     "atkins": {
+      "mean": null,
+      "std": null
+     },
+     "chemmc": {
+      "mean": null,
+      "std": null
+     },
+     "quan": {
+      "mean": null,
+      "std": null
+     },
+     "matter": {
+      "mean": null,
+      "std": null
+     },
+     "all": {
+      "mean": null,
+      "std": null
+     },
+     "macro": {
+      "mean": null,
+      "std": null
+     },
+     "n_scored": {
+      "mean": null,
+      "std": null
+     }
+    }
+   },
+   "near_duplicates": {
+    "threshold_cos": 0.5,
+    "items_with_neighbor": 81,
+    "mean_neighbors": 0.5381165919282511
+   },
+   "base_rate_prior_recoverable": {
+    "greedy_proxy": 0.7892376681614349,
+    "probe": null
+   },
+   "greedy_k_hist": {
+    "0": 40,
+    "1": 7,
+    "2": 2,
+    "3": 174
+   },
+   "prior_k_hist": null,
+   "gates": {
+    "Dual-stream agreement (NL vs program within 5%)": {
+     "note": "precision judged on the NL answer",
+     "per_seed": [
+      {
+       "n_admitted": 188,
+       "admission_rate": 0.8430493273542601,
+       "precision": 0.8351063829787234,
+       "frac_prior_recoverable_greedy": 0.8297872340425532,
+       "n_admitted_not_pr_greedy": 32,
+       "n_admitted_not_pr_correct_greedy": 1,
+       "frac_prior_recoverable_probe": null,
+       "n_admitted_not_pr_probe": null,
+       "n_admitted_not_pr_correct_probe": null,
+       "frac_pr_among_admitted_correct_greedy": 0.9936305732484076,
+       "frac_pr_among_admitted_correct_probe": null,
+       "n_stateless_wrong": 45,
+       "gain_ub_items_any_admitted_neighbor": 12,
+       "gain_ub_items_correct_admitted_neighbor": 4,
+       "gain_ub_pp": 0.017937219730941704,
+       "ub_item_uids": [
+        "v223/atkins/8",
+        "v223/atkins/31",
+        "v223/atkins/40",
+        "v223/atkins/67"
+       ]
+      },
+      {
+       "n_admitted": 187,
+       "admission_rate": 0.8385650224215246,
+       "precision": 0.8556149732620321,
+       "frac_prior_recoverable_greedy": 0.8556149732620321,
+       "n_admitted_not_pr_greedy": 27,
+       "n_admitted_not_pr_correct_greedy": 1,
+       "frac_prior_recoverable_probe": null,
+       "n_admitted_not_pr_probe": null,
+       "n_admitted_not_pr_correct_probe": null,
+       "frac_pr_among_admitted_correct_greedy": 0.99375,
+       "frac_pr_among_admitted_correct_probe": null,
+       "n_stateless_wrong": 45,
+       "gain_ub_items_any_admitted_neighbor": 10,
+       "gain_ub_items_correct_admitted_neighbor": 3,
+       "gain_ub_pp": 0.013452914798206279,
+       "ub_item_uids": [
+        "v223/atkins/31",
+        "v223/atkins/59",
+        "v223/atkins/67"
+       ]
+      },
+      {
+       "n_admitted": 186,
+       "admission_rate": 0.8340807174887892,
+       "precision": 0.8655913978494624,
+       "frac_prior_recoverable_greedy": 0.8602150537634409,
+       "n_admitted_not_pr_greedy": 26,
+       "n_admitted_not_pr_correct_greedy": 1,
+       "frac_prior_recoverable_probe": null,
+       "n_admitted_not_pr_probe": null,
+       "n_admitted_not_pr_correct_probe": null,
+       "frac_pr_among_admitted_correct_greedy": 0.9937888198757764,
+       "frac_pr_among_admitted_correct_probe": null,
+       "n_stateless_wrong": 46,
+       "gain_ub_items_any_admitted_neighbor": 10,
+       "gain_ub_items_correct_admitted_neighbor": 5,
+       "gain_ub_pp": 0.02242152466367713,
+       "ub_item_uids": [
+        "v223/atkins/8",
+        "v223/atkins/31",
+        "v223/atkins/40",
+        "v223/atkins/59",
+        "v223/atkins/67"
+       ]
+      }
+     ],
+     "n_admitted": {
+      "mean": 187.0,
+      "std": 1.0
+     },
+     "admission_rate": {
+      "mean": 0.8385650224215246,
+      "std": 0.004484304932735439
+     },
+     "precision": {
+      "mean": 0.852104251363406,
+      "std": 0.015542776750131024
+     },
+     "frac_prior_recoverable_greedy": {
+      "mean": 0.8485390870226754,
+      "std": 0.01640165167889956
+     },
+     "n_admitted_not_pr_greedy": {
+      "mean": 28.333333333333332,
+      "std": 3.2145502536643185
+     },
+     "n_admitted_not_pr_correct_greedy": {
+      "mean": 1.0,
+      "std": 0.0
+     },
+     "frac_prior_recoverable_probe": {
+      "mean": null,
+      "std": null
+     },
+     "n_admitted_not_pr_probe": {
+      "mean": null,
+      "std": null
+     },
+     "n_admitted_not_pr_correct_probe": {
+      "mean": null,
+      "std": null
+     },
+     "frac_pr_among_admitted_correct_greedy": {
+      "mean": 0.9937231310413948,
+      "std": 8.24739623808437e-05
+     },
+     "frac_pr_among_admitted_correct_probe": {
+      "mean": null,
+      "std": null
+     },
+     "n_stateless_wrong": {
+      "mean": 45.333333333333336,
+      "std": 0.5773502691896258
+     },
+     "gain_ub_items_any_admitted_neighbor": {
+      "mean": 10.666666666666666,
+      "std": 1.1547005383792517
+     },
+     "gain_ub_items_correct_admitted_neighbor": {
+      "mean": 4.0,
+      "std": 1.0
+     },
+     "gain_ub_pp": {
+      "mean": 0.017937219730941704,
+      "std": 0.004484304932735425
+     }
+    },
+    "Dual-stream agreement, program answer stored": {
+     "note": "precision judged on the program answer",
+     "per_seed": [
+      {
+       "n_admitted": 188,
+       "admission_rate": 0.8430493273542601,
+       "precision": 0.8404255319148937,
+       "frac_prior_recoverable_greedy": 0.8297872340425532,
+       "n_admitted_not_pr_greedy": 32,
+       "n_admitted_not_pr_correct_greedy": 2,
+       "frac_prior_recoverable_probe": null,
+       "n_admitted_not_pr_probe": null,
+       "n_admitted_not_pr_correct_probe": null,
+       "frac_pr_among_admitted_correct_greedy": 0.9873417721518988,
+       "frac_pr_among_admitted_correct_probe": null,
+       "n_stateless_wrong": 45,
+       "gain_ub_items_any_admitted_neighbor": 12,
+       "gain_ub_items_correct_admitted_neighbor": 4,
+       "gain_ub_pp": 0.017937219730941704,
+       "ub_item_uids": [
+        "v223/atkins/8",
+        "v223/atkins/31",
+        "v223/atkins/40",
+        "v223/atkins/67"
+       ]
+      },
+      {
+       "n_admitted": 187,
+       "admission_rate": 0.8385650224215246,
+       "precision": 0.8609625668449198,
+       "frac_prior_recoverable_greedy": 0.8556149732620321,
+       "n_admitted_not_pr_greedy": 27,
+       "n_admitted_not_pr_correct_greedy": 2,
+       "frac_prior_recoverable_probe": null,
+       "n_admitted_not_pr_probe": null,
+       "n_admitted_not_pr_correct_probe": null,
+       "frac_pr_among_admitted_correct_greedy": 0.9875776397515528,
+       "frac_pr_among_admitted_correct_probe": null,
+       "n_stateless_wrong": 45,
+       "gain_ub_items_any_admitted_neighbor": 10,
+       "gain_ub_items_correct_admitted_neighbor": 3,
+       "gain_ub_pp": 0.013452914798206279,
+       "ub_item_uids": [
+        "v223/atkins/31",
+        "v223/atkins/59",
+        "v223/atkins/67"
+       ]
+      },
+      {
+       "n_admitted": 186,
+       "admission_rate": 0.8340807174887892,
+       "precision": 0.8709677419354839,
+       "frac_prior_recoverable_greedy": 0.8602150537634409,
+       "n_admitted_not_pr_greedy": 26,
+       "n_admitted_not_pr_correct_greedy": 2,
+       "frac_prior_recoverable_probe": null,
+       "n_admitted_not_pr_probe": null,
+       "n_admitted_not_pr_correct_probe": null,
+       "frac_pr_among_admitted_correct_greedy": 0.9876543209876543,
+       "frac_pr_among_admitted_correct_probe": null,
+       "n_stateless_wrong": 46,
+       "gain_ub_items_any_admitted_neighbor": 10,
+       "gain_ub_items_correct_admitted_neighbor": 5,
+       "gain_ub_pp": 0.02242152466367713,
+       "ub_item_uids": [
+        "v223/atkins/8",
+        "v223/atkins/31",
+        "v223/atkins/40",
+        "v223/atkins/59",
+        "v223/atkins/67"
+       ]
+      }
+     ],
+     "n_admitted": {
+      "mean": 187.0,
+      "std": 1.0
+     },
+     "admission_rate": {
+      "mean": 0.8385650224215246,
+      "std": 0.004484304932735439
+     },
+     "precision": {
+      "mean": 0.8574519468984324,
+      "std": 0.01557080561634389
+     },
+     "frac_prior_recoverable_greedy": {
+      "mean": 0.8485390870226754,
+      "std": 0.01640165167889956
+     },
+     "n_admitted_not_pr_greedy": {
+      "mean": 28.333333333333332,
+      "std": 3.2145502536643185
+     },
+     "n_admitted_not_pr_correct_greedy": {
+      "mean": 2.0,
+      "std": 0.0
+     },
+     "frac_prior_recoverable_probe": {
+      "mean": null,
+      "std": null
+     },
+     "n_admitted_not_pr_probe": {
+      "mean": null,
+      "std": null
+     },
+     "n_admitted_not_pr_correct_probe": {
+      "mean": null,
+      "std": null
+     },
+     "frac_pr_among_admitted_correct_greedy": {
+      "mean": 0.9875245776303686,
+      "std": 0.0001628907155471121
+     },
+     "frac_pr_among_admitted_correct_probe": {
+      "mean": null,
+      "std": null
+     },
+     "n_stateless_wrong": {
+      "mean": 45.333333333333336,
+      "std": 0.5773502691896258
+     },
+     "gain_ub_items_any_admitted_neighbor": {
+      "mean": 10.666666666666666,
+      "std": 1.1547005383792517
+     },
+     "gain_ub_items_correct_admitted_neighbor": {
+      "mean": 4.0,
+      "std": 1.0
+     },
+     "gain_ub_pp": {
+      "mean": 0.017937219730941704,
+      "std": 0.004484304932735425
+     }
+    },
+    "Oracle: NL answer verified by gold": {
+     "note": "",
+     "per_seed": [
+      {
+       "n_admitted": 178,
+       "admission_rate": 0.7982062780269058,
+       "precision": 1.0,
+       "frac_prior_recoverable_greedy": 0.9887640449438202,
+       "n_admitted_not_pr_greedy": 2,
+       "n_admitted_not_pr_correct_greedy": 2,
+       "frac_prior_recoverable_probe": null,
+       "n_admitted_not_pr_probe": null,
+       "n_admitted_not_pr_correct_probe": null,
+       "frac_pr_among_admitted_correct_greedy": 0.9887640449438202,
+       "frac_pr_among_admitted_correct_probe": null,
+       "n_stateless_wrong": 45,
+       "gain_ub_items_any_admitted_neighbor": 6,
+       "gain_ub_items_correct_admitted_neighbor": 6,
+       "gain_ub_pp": 0.026905829596412557,
+       "ub_item_uids": [
+        "v223/atkins/8",
+        "v223/atkins/20",
+        "v223/atkins/28",
+        "v223/atkins/31",
+        "v223/atkins/40",
+        "v223/atkins/67"
+       ]
+      },
+      {
+       "n_admitted": 178,
+       "admission_rate": 0.7982062780269058,
+       "precision": 1.0,
+       "frac_prior_recoverable_greedy": 0.9831460674157303,
+       "n_admitted_not_pr_greedy": 3,
+       "n_admitted_not_pr_correct_greedy": 3,
+       "frac_prior_recoverable_probe": null,
+       "n_admitted_not_pr_probe": null,
+       "n_admitted_not_pr_correct_probe": null,
+       "frac_pr_among_admitted_correct_greedy": 0.9831460674157303,
+       "frac_pr_among_admitted_correct_probe": null,
+       "n_stateless_wrong": 45,
+       "gain_ub_items_any_admitted_neighbor": 6,
+       "gain_ub_items_correct_admitted_neighbor": 6,
+       "gain_ub_pp": 0.026905829596412557,
+       "ub_item_uids": [
+        "v223/atkins/20",
+        "v223/atkins/28",
+        "v223/atkins/31",
+        "v223/atkins/40",
+        "v223/atkins/59",
+        "v223/atkins/67"
+       ]
+      },
+      {
+       "n_admitted": 177,
+       "admission_rate": 0.7937219730941704,
+       "precision": 1.0,
+       "frac_prior_recoverable_greedy": 0.9887005649717514,
+       "n_admitted_not_pr_greedy": 2,
+       "n_admitted_not_pr_correct_greedy": 2,
+       "frac_prior_recoverable_probe": null,
+       "n_admitted_not_pr_probe": null,
+       "n_admitted_not_pr_correct_probe": null,
+       "frac_pr_among_admitted_correct_greedy": 0.9887005649717514,
+       "frac_pr_among_admitted_correct_probe": null,
+       "n_stateless_wrong": 46,
+       "gain_ub_items_any_admitted_neighbor": 7,
+       "gain_ub_items_correct_admitted_neighbor": 7,
+       "gain_ub_pp": 0.03139013452914798,
+       "ub_item_uids": [
+        "v223/atkins/8",
+        "v223/atkins/20",
+        "v223/atkins/28",
+        "v223/atkins/31",
+        "v223/atkins/40",
+        "v223/atkins/59",
+        "v223/atkins/67"
+       ]
+      }
+     ],
+     "n_admitted": {
+      "mean": 177.66666666666666,
+      "std": 0.5773502691896258
+     },
+     "admission_rate": {
+      "mean": 0.796711509715994,
+      "std": 0.002589014660043172
+     },
+     "precision": {
+      "mean": 1.0,
+      "std": 0.0
+     },
+     "frac_prior_recoverable_greedy": {
+      "mean": 0.9868702257771006,
+      "std": 0.003225371924621548
+     },
+     "n_admitted_not_pr_greedy": {
+      "mean": 2.3333333333333335,
+      "std": 0.5773502691896258
+     },
+     "n_admitted_not_pr_correct_greedy": {
+      "mean": 2.3333333333333335,
+      "std": 0.5773502691896258
+     },
+     "frac_prior_recoverable_probe": {
+      "mean": null,
+      "std": null
+     },
+     "n_admitted_not_pr_probe": {
+      "mean": null,
+      "std": null
+     },
+     "n_admitted_not_pr_correct_probe": {
+      "mean": null,
+      "std": null
+     },
+     "frac_pr_among_admitted_correct_greedy": {
+      "mean": 0.9868702257771006,
+      "std": 0.003225371924621548
+     },
+     "frac_pr_among_admitted_correct_probe": {
+      "mean": null,
+      "std": null
+     },
+     "n_stateless_wrong": {
+      "mean": 45.333333333333336,
+      "std": 0.5773502691896258
+     },
+     "gain_ub_items_any_admitted_neighbor": {
+      "mean": 6.333333333333333,
+      "std": 0.5773502691896258
+     },
+     "gain_ub_items_correct_admitted_neighbor": {
+      "mean": 6.333333333333333,
+      "std": 0.5773502691896258
+     },
+     "gain_ub_pp": {
+      "mean": 0.028400597907324365,
+      "std": 0.0025890146600431644
+     }
+    },
+    "Oracle: NL or program answer verified by gold": {
+     "note": "stores whichever stream is correct",
+     "per_seed": [
+      {
+       "n_admitted": 182,
+       "admission_rate": 0.8161434977578476,
+       "precision": 1.0,
+       "frac_prior_recoverable_greedy": 0.967032967032967,
+       "n_admitted_not_pr_greedy": 6,
+       "n_admitted_not_pr_correct_greedy": 6,
+       "frac_prior_recoverable_probe": null,
+       "n_admitted_not_pr_probe": null,
+       "n_admitted_not_pr_correct_probe": null,
+       "frac_pr_among_admitted_correct_greedy": 0.967032967032967,
+       "frac_pr_among_admitted_correct_probe": null,
+       "n_stateless_wrong": 45,
+       "gain_ub_items_any_admitted_neighbor": 6,
+       "gain_ub_items_correct_admitted_neighbor": 6,
+       "gain_ub_pp": 0.026905829596412557,
+       "ub_item_uids": [
+        "v223/atkins/8",
+        "v223/atkins/20",
+        "v223/atkins/28",
+        "v223/atkins/31",
+        "v223/atkins/40",
+        "v223/atkins/67"
+       ]
+      },
+      {
+       "n_admitted": 182,
+       "admission_rate": 0.8161434977578476,
+       "precision": 1.0,
+       "frac_prior_recoverable_greedy": 0.9615384615384616,
+       "n_admitted_not_pr_greedy": 7,
+       "n_admitted_not_pr_correct_greedy": 7,
+       "frac_prior_recoverable_probe": null,
+       "n_admitted_not_pr_probe": null,
+       "n_admitted_not_pr_correct_probe": null,
+       "frac_pr_among_admitted_correct_greedy": 0.9615384615384616,
+       "frac_pr_among_admitted_correct_probe": null,
+       "n_stateless_wrong": 45,
+       "gain_ub_items_any_admitted_neighbor": 7,
+       "gain_ub_items_correct_admitted_neighbor": 7,
+       "gain_ub_pp": 0.03139013452914798,
+       "ub_item_uids": [
+        "v223/atkins/20",
+        "v223/atkins/28",
+        "v223/atkins/31",
+        "v223/atkins/40",
+        "v223/atkins/50",
+        "v223/atkins/59",
+        "v223/atkins/67"
+       ]
+      },
+      {
+       "n_admitted": 183,
+       "admission_rate": 0.820627802690583,
+       "precision": 1.0,
+       "frac_prior_recoverable_greedy": 0.9617486338797814,
+       "n_admitted_not_pr_greedy": 7,
+       "n_admitted_not_pr_correct_greedy": 7,
+       "frac_prior_recoverable_probe": null,
+       "n_admitted_not_pr_probe": null,
+       "n_admitted_not_pr_correct_probe": null,
+       "frac_pr_among_admitted_correct_greedy": 0.9617486338797814,
+       "frac_pr_among_admitted_correct_probe": null,
+       "n_stateless_wrong": 46,
+       "gain_ub_items_any_admitted_neighbor": 9,
+       "gain_ub_items_correct_admitted_neighbor": 9,
+       "gain_ub_pp": 0.04035874439461883,
+       "ub_item_uids": [
+        "v223/atkins/8",
+        "v223/atkins/20",
+        "v223/atkins/28",
+        "v223/atkins/31",
+        "v223/atkins/40",
+        "v223/atkins/46",
+        "v223/atkins/59",
+        "v223/atkins/63",
+        "v223/atkins/67"
+       ]
+      }
+     ],
+     "n_admitted": {
+      "mean": 182.33333333333334,
+      "std": 0.5773502691896258
+     },
+     "admission_rate": {
+      "mean": 0.8176382660687594,
+      "std": 0.002589014660043172
+     },
+     "precision": {
+      "mean": 1.0,
+      "std": 0.0
+     },
+     "frac_prior_recoverable_greedy": {
+      "mean": 0.96344002081707,
+      "std": 0.003113356707158792
+     },
+     "n_admitted_not_pr_greedy": {
+      "mean": 6.666666666666667,
+      "std": 0.5773502691896258
+     },
+     "n_admitted_not_pr_correct_greedy": {
+      "mean": 6.666666666666667,
+      "std": 0.5773502691896258
+     },
+     "frac_prior_recoverable_probe": {
+      "mean": null,
+      "std": null
+     },
+     "n_admitted_not_pr_probe": {
+      "mean": null,
+      "std": null
+     },
+     "n_admitted_not_pr_correct_probe": {
+      "mean": null,
+      "std": null
+     },
+     "frac_pr_among_admitted_correct_greedy": {
+      "mean": 0.96344002081707,
+      "std": 0.003113356707158792
+     },
+     "frac_pr_among_admitted_correct_probe": {
+      "mean": null,
+      "std": null
+     },
+     "n_stateless_wrong": {
+      "mean": 45.333333333333336,
+      "std": 0.5773502691896258
+     },
+     "gain_ub_items_any_admitted_neighbor": {
+      "mean": 7.333333333333333,
+      "std": 1.5275252316519465
+     },
+     "gain_ub_items_correct_admitted_neighbor": {
+      "mean": 7.333333333333333,
+      "std": 1.5275252316519465
+     },
+     "gain_ub_pp": {
+      "mean": 0.03288490284005979,
+      "std": 0.006849888931174647
+     }
+    }
+   },
+   "stream_accuracy": {
+    "NL (direct T=0)": {
+     "mean": 0.796711509715994,
+     "std": 0.002589014660043172
+    },
+    "Program (PoT T=0)": {
+     "mean": 0.7454855691358512,
+     "std": 0.015649631292138467
+    }
+   },
+   "stream_2x2": {
+    "nl_right_prog_right": {
+     "mean": 159.33333333333334,
+     "std": 2.081665999466133
+    },
+    "nl_right_prog_wrong": {
+     "mean": 16.0,
+     "std": 3.0
+    },
+    "nl_wrong_prog_right": {
+     "mean": 4.666666666666667,
+     "std": 1.1547005383792517
+    },
+    "nl_wrong_prog_wrong": {
+     "mean": 40.0,
+     "std": 1.0
+    },
+    "both_wrong_but_agree": {
+     "mean": 26.666666666666668,
+     "std": 3.0550504633038935
+    },
+    "prog_missing": {
+     "mean": 3.0,
+     "std": 1.0
+    }
+   },
+   "agreed_wrong_breakdown_per_run": {
+    "sign flip": 5.666666666666667,
+    "power-of-ten off": 1.3333333333333333,
+    "within 5-15%": 8.666666666666666,
+    "other": 12.0
+   }
+  }
+ },
+ "partial_direct_only": {
+  "glm-4.7|v229": {
+   "model": "glm-4.7",
+   "ref": "deepseek-flash",
+   "version": "v229",
+   "n_items": 91,
+   "subset_counts": {
+    "atkins": 48,
+    "chemmc": 14,
+    "quan": 11,
+    "matter": 18
+   },
+   "glm-4.7": {
+    "mean": 0.7435897435897436,
+    "std": 0.022875450543583902
+   },
+   "deepseek-flash": {
+    "mean": 0.7838827838827839,
+    "std": 0.006344508452633227
+   }
+  },
+  "glm-4.7|v223": {
+   "model": "glm-4.7",
+   "ref": "deepseek-flash",
+   "version": "v223",
+   "n_items": 88,
+   "subset_counts": {
+    "atkins": 47,
+    "chemmc": 13,
+    "quan": 11,
+    "matter": 17
+   },
+   "glm-4.7": {
+    "mean": 0.7878787878787877,
+    "std": 0.017358241268772105
+   },
+   "deepseek-flash": {
+    "mean": 0.8181818181818182,
+    "std": 0.011363636363636409
+   }
+  }
+ },
+ "cost": {
+  "glm-4.7": {
+   "calls": 300,
+   "in_tokens": 58563,
+   "out_tokens": 203021,
+   "usd": 0.42420887323943696,
+   "rmb": 3.0118829999999988,
+   "peak_calls": 0,
+   "cache_hit_in_tokens": 0,
+   "by_tag": {
+    "e6_direct": 291,
+    "e6_pot": 9
+   }
+  },
+  "deepseek-flash": {
+   "calls": 1535,
+   "in_tokens": 313957,
+   "out_tokens": 696520,
+   "usd": 0.49117514999999956,
+   "rmb": 0.0,
+   "peak_calls": 108,
+   "cache_hit_in_tokens": 13051,
+   "by_tag": {
+    "e6_direct": 726,
+    "e6_pot": 739,
+    "e6_sc": 70
+   }
+  },
+  "glm-4.7-flash": {
+   "calls": 2,
+   "in_tokens": 553,
+   "out_tokens": 2563,
+   "usd": 0.0,
+   "rmb": 0.0,
+   "peak_calls": 0,
+   "cache_hit_in_tokens": 0,
+   "by_tag": {
+    "e6_direct": 2
+   }
+  }
+ },
+ "generated": "2026-12-01T10:08:59.476609+00:00"
+}
