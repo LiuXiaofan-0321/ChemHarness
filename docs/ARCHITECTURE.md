@@ -1,6 +1,6 @@
 # ChemHarness 架构：以实验为根的智能体 harness
 
-版本 0.2（2026-12-01）｜ 代码：`chemharness/` ｜ 测试：`tests/`（5 个，全部通过；其中 2 个在缓存数据上逐位复现 RxnOptBench 主结果）
+版本 0.2（2026-12-01）｜ 代码：`chemharness/` ｜ 测试：`tests/`（6 个，全部通过；其中 2 个在缓存数据上逐位复现 RxnOptBench 主结果）
 
 ## 1. 核心命题
 
@@ -16,7 +16,7 @@
 
 ChemHarness 反过来设计：**唯一能写进记忆的是实测结果；模型只负责说清楚"这是什么条件、哪些旧数据和哪个因素相关"。**
 
-## 2. 五条设计原则（每条都有实验支撑）
+## 2. 六条设计原则（每条都有实验支撑）
 
 | # | 原则 | 支撑证据 |
 | --- | --- | --- |
@@ -24,6 +24,7 @@ ChemHarness 反过来设计：**唯一能写进记忆的是实测结果；模型
 | P2 | **记忆只收测量值**：拒绝一切模型生成内容 | 自我验证的收录门放进的 83% 是已知内容、17% 是错的，最多能多做对 3–5 个百分点（E6） |
 | P3 | **按实验设计组织记忆，不按文本相似**：键是"因素 × 水平"，不是向量相似度 | 先例规则比"把先例塞进提示词"高 +5.8（DeepSeek）/ +19.4（GLM-4.5-Air）个百分点；去掉 112 道泄漏题后不变。换成文本相似或"离最好先例最近"，准确率降到 0.216 |
 | P4 | **按因素分路迁移**：不同因素参考不同的旧课题 | Suzuki 上：不分路 10.5 次，按规则分路 3.5 次。同一组 DFT 相似度，分路后从 10.2 次降到 4.0 次 |
+| P6 | **模型给的结构要先过闸门**：用已完成课题做留一检验，比备选方案好才采用 | 模型给的"取值相似度"只在和数据一致的那一类（硼试剂，r = 0.70）上有效，少 4.0–4.5 次实验；其余三类与数据无关甚至相反。旧课题只有 3–4 个时，平凡的"属性等权"先验已能拿到大部分增益 |
 | P5 | **永不比底座模型差，并且可审计**：每个决定都带来源；用有遗憾界的闸门控制修正强度 | 规则与模型一致时（84%），正确率 0.648；不一致时，规则 0.596、模型 0.294。每个决定都能追溯到设计、数据、结构或模型 |
 
 ## 3. 分层架构
@@ -91,11 +92,13 @@ flowchart LR
 - **实验账本** `ExperimentLedger`：只追加，只收测量值，模型生成的内容会被拒绝（`AdmissionError`）。每条记录都带来源：实测、文献先例。
 - **主效应** `main_effects`：某个水平比课题平均好多少，这是对 DoE 主效应模型的直接读取。
 - **按因素分路迁移** `FactorRoutedTransfer`：新课题的先验等于各因素上旧课题主效应的加权和，**每个因素有自己的一组来源权重**。
-- **结构判断** `StructureOracle`：回答"哪些旧课题和哪个因素相关"。有四种可互换的实现：
+- **结构判断** `StructureOracle`：回答"哪些旧课题和哪个因素相关"。有六种可互换的实现：
   - 一视同仁；
+  - 属性等权（不用模型的平凡对照）；
   - 按属性分路（化学家规则，或模型声明的规则）；
   - 模型两两打分，用留一法校准锐度；
-  - 从已完成课题里学出分路。
+  - 从已完成课题里学出分路；
+  - **结构闸门** `GatedStructure`：对每个因素，把模型给的分路和备选分路都在已完成课题上做留一检验，模型的不比备选差才采用，裁决记录在案。
 
 这样，"模型给的结构"和"数据学到的结构"可以在同一个接口下公平对比。
 
@@ -147,7 +150,7 @@ flowchart LR
 | 类型 | `types.py` | `Condition`、`Observation`、`Design`、`Decision`、`Provenance`、`Source` |
 | L1 | `design.py` | `DesignCompiler.compile(item)`、`design_centre`、`resolve_level` |
 | L2 | `memory.py` | `ExperimentLedger.admit`、`main_effects`、`FactorRoutedTransfer.prior`、`OnlineCorrector` |
-| L2b | `structure.py` | `UniformStructure`、`AttributeRouting`、`ElicitedStructure`、`DataLearnedStructure` |
+| L2b | `structure.py` | `UniformStructure`、`FlatAttributeStructure`、`AttributeRouting`、`ElicitedStructure`、`DataLearnedStructure`、`GatedStructure` |
 | L3a | `decode.py` | `DesignStructuredDecoder.decide(design, prior, llm_with_refs)` |
 | L3b | `acquire.py` | `SequentialPlanner.run(prior, run_experiment, budget)` |
 | L4 | `gates.py` | `Hedge`、`Exp3`、`AgreementGate` |
@@ -162,14 +165,15 @@ flowchart LR
 ```
 
 - `test_design_repro.py`：用缓存的 DeepSeek-V4.1-Flash 输出，复现 RxnOptBench 先例子集的主结果。单变量 850 题：规则 0.631、DSD 0.640、按差距把关 0.649；全变量 310 题：设计中心 0.423、DSD 0.426。
-- `test_memory_structure.py`：在合成的"分路世界"里检查三件事：
+- `test_memory_structure.py`：在合成的"分路世界"里检查四件事：
   - 账本只收测量值；
   - 按属性分路和"从数据学分路"都优于一视同仁；
-  - 好的先验让序贯采集更快达到最优。
+  - 好的先验让序贯采集更快达到最优；
+  - 结构闸门拒绝错误的分路、保留正确的分路。
 
 ## 7. 还没完成的部分（如实列出）
 
-- **模型给结构的独特价值尚未证明。** 在 Suzuki 上它和"从数据学结构"打平。"旧课题只有 2–5 个"和"没见过的属性值"两种情形的定论实验正在跑。
+- **模型给的结构只在少数情形有独特价值**（见 P6）。所以架构把它当可选先验，并用结构闸门把关；闸门在真实数据上的效果正在评测。
 - **ChemAgent 式和两路自洽式记忆还没在我们的任务上复现**，它们是必须的基线。
 - **谱图核验层只做了诊断**，还没接入完整的序贯流程。
 - **序贯层还没接入 RxnOptBench 之外的公开课题**（Shields 芳基化数据已下载）。

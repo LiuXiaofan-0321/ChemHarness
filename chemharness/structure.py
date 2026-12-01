@@ -143,3 +143,70 @@ class DataLearnedStructure:
             route = {f: best_attr} if best_attr is not None and gain[best_attr] > 0 else {}
             out[f] = AttributeRouting(route).weights(target, sources, [f])[f]
         return out
+
+
+@dataclass
+class FlatAttributeStructure:
+    """No-LLM baseline: every attribute counts equally for every factor; a source's weight is the
+    share of attributes it has in common with the target. On Suzuki with 3-4 source campaigns this
+    trivial prior recovers most of the gain of LLM-declared structure (REPORT_addendum_v6.md)."""
+
+    attributes: list[str]
+    eps: float = 0.02
+
+    def weights(self, target, sources, factors):
+        w = {s.name: max(self.eps, float(np.mean([s.attributes.get(a) == target.attributes.get(a)
+                                                     for a in self.attributes]))) for s in sources}
+        return {f: dict(w) for f in factors}
+
+
+def _loo_agreement(oracle, sources: list[Campaign], factor: str) -> float:
+    """Leave-one-source-out: how well does `oracle`'s routing predict each completed campaign's
+    main effects for `factor` from the other completed campaigns? Mean Pearson r."""
+    rs = []
+    for t in sources:
+        rest = [s for s in sources if s.name != t.name]
+        if len(rest) < 1:
+            continue
+        w = oracle.weights(t, rest, [factor])[factor]
+        tot = sum(w.values())
+        if tot <= 0:
+            continue
+        true = main_effects(t.observations, [factor])[factor]
+        effs = {s.name: main_effects(s.observations, [factor])[factor] for s in rest}
+        levels = list(true)
+        if len(levels) < 3:
+            continue
+        pred = np.array([sum(w[s] * effs[s].get(lv, 0.0) for s in w) / tot for lv in levels])
+        y = np.array([true[lv] for lv in levels])
+        if pred.std() > 0 and y.std() > 0:
+            rs.append(float(np.corrcoef(pred, y)[0, 1]))
+    return float(np.mean(rs)) if rs else float("nan")
+
+
+@dataclass
+class GatedStructure:
+    """Structure gate: accept a proposed routing (e.g. LLM-declared) for a factor only if, on the
+    completed campaigns, it predicts held-out main effects at least as well as the fallback routing
+    (leave-one-source-out). With fewer than `min_sources` completed campaigns there is no evidence
+    either way and the proposal is used as a prior. Records the per-factor verdicts for audit."""
+
+    proposal: StructureOracle
+    fallback: StructureOracle
+    min_sources: int = 3
+    tolerance: float = 0.0
+    verdicts: dict = field(default_factory=dict)
+
+    def weights(self, target, sources, factors):
+        out = {}
+        wp = self.proposal.weights(target, sources, factors)
+        wf = self.fallback.weights(target, sources, factors)
+        for f in factors:
+            if len(sources) < self.min_sources:
+                out[f], self.verdicts[f] = wp[f], ("prior: too few sources", None, None)
+                continue
+            ap, af = _loo_agreement(self.proposal, sources, f), _loo_agreement(self.fallback, sources, f)
+            accept = not np.isfinite(af) or (np.isfinite(ap) and ap >= af - self.tolerance)
+            out[f] = wp[f] if accept else wf[f]
+            self.verdicts[f] = ("accept" if accept else "reject", ap, af)
+        return out

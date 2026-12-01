@@ -77,3 +77,18 @@ def test_planner_with_good_prior_is_faster():
         steps[name] = tr.steps_to(0.95 * best, censor=21)
         assert len(h.ledger) == len(tr.picks)          # every experiment was written to memory
     assert steps["rule"] <= steps["uniform"]
+
+
+def test_structure_gate_rejects_wrong_routing_and_keeps_right_one():
+    from chemharness.structure import FlatAttributeStructure, GatedStructure
+    camps = make_world(2)
+    target, sources = camps[0], camps[1:]
+    wrong = AttributeRouting({"ligand": "nu", "base": "lg"})        # a confident but wrong "LLM" routing
+    right = AttributeRouting({"ligand": "lg", "base": "nu"})
+    flat = FlatAttributeStructure(["lg", "nu"])
+    g_wrong = GatedStructure(wrong, fallback=flat)
+    g_wrong.weights(target, sources, FACTORS)
+    assert all(v[0] == "reject" for v in g_wrong.verdicts.values())
+    g_right = GatedStructure(right, fallback=flat)
+    g_right.weights(target, sources, FACTORS)
+    assert all(v[0] == "accept" for v in g_right.verdicts.values())
