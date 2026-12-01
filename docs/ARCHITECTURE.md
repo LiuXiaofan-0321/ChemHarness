@@ -1,6 +1,6 @@
 # ChemHarness 架构：以实验为根的智能体 harness
 
-版本 0.2（2026-12-01）｜ 代码：`chemharness/` ｜ 测试：`tests/`（6 个，全部通过；其中 2 个在缓存数据上逐位复现 RxnOptBench 主结果）
+版本 0.2（2026-12-01）｜ 代码：`chemharness/` ｜ 测试：`tests/`（8 个，全部通过；其中 2 个在缓存数据上逐位复现 RxnOptBench 主结果）
 
 ## 1. 核心命题
 
@@ -121,6 +121,8 @@ flowchart LR
 
 这一层作为工具，用于候选筛选和错误诊断。
 
+`elucidate.py` 把它接成完整流程（`ChemHarness.elucidate`）：模型采样若干候选 → 精确核验 → 都不过就把核验报告发回去修正 → 模型在通过的候选里排序；每个答案都标明是"通过核验"还是"最不违规的兜底"。提示词和采样参数与头脑风暴 C 完全一致，所以能直接复用缓存。
+
 ### 审计：信息来源核算（`harness.py`）
 
 每个决定都记录来源：设计 / 数据 / 结构 / 模型先验 / 模型兜底。`ChemHarness.provenance()` 汇总四件事：
@@ -154,8 +156,8 @@ flowchart LR
 | L3a | `decode.py` | `DesignStructuredDecoder.decide(design, prior, llm_with_refs)` |
 | L3b | `acquire.py` | `SequentialPlanner.run(prior, run_experiment, budget)` |
 | L4 | `gates.py` | `Hedge`、`Exp3`、`AgreementGate` |
-| L5 | `spectra.py` | `verify(smiles, formula, c13, h1)` |
-| 编排 | `harness.py` | `ChemHarness.answer / optimise / verify_structure / provenance` |
+| L5 | `spectra.py`、`elucidate.py` | `verify(smiles, formula, c13, h1)`、`VerifiedElucidator.solve(item)` |
+| 编排 | `harness.py` | `ChemHarness.answer / optimise / elucidate / verify_structure / provenance` |
 | 基础设施 | `llm.py`、`rxnopt.py`、`features.py`、`ledger.py`、`stream.py` | 带缓存的模型客户端、数据加载、化学解析、Δ-Ledger（保留作消融） |
 
 ## 6. 复现与测试
@@ -170,10 +172,10 @@ flowchart LR
   - 按属性分路和"从数据学分路"都优于一视同仁；
   - 好的先验让序贯采集更快达到最优；
   - 结构闸门拒绝错误的分路、保留正确的分路。
+- `test_elucidate_cache.py`：分子式核验的正反例；谱图解析流程完全从缓存运行，不产生新调用。
 
 ## 7. 还没完成的部分（如实列出）
 
 - **模型给的结构只在少数情形有独特价值**（见 P6）。所以架构把它当可选先验，并用结构闸门把关；闸门在真实数据上的效果正在评测。
 - **ChemAgent 式和两路自洽式记忆还没在我们的任务上复现**，它们是必须的基线。
-- **谱图核验层只做了诊断**，还没接入完整的序贯流程。
 - **序贯层还没接入 RxnOptBench 之外的公开课题**（Shields 芳基化数据已下载）。

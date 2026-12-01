@@ -13,6 +13,7 @@ only measurements, so everything it stores is information the model could not ha
 Static questions (RxnOptBench):      ChemHarness.answer(item, prior_yields, refs_yields)
 Sequential campaigns (HTE):          ChemHarness.optimise(target, candidates, run_experiment, sources, factors)
 Structure verification (NMR tasks):  ChemHarness.verify_structure(smiles, formula, c13, h1)
+Structure elucidation (NMR tasks):   ChemHarness.elucidate(item, model)
 """
 from __future__ import annotations
 
@@ -76,6 +77,14 @@ class ChemHarness:
     def verify_structure(smiles: str, formula: str, c13: str | None, h1: str | None, **kw):
         from .spectra import verify
         return verify(smiles, formula, c13, h1, **kw)
+
+    def elucidate(self, item: dict, model: str, n_samples: int = 4) -> dict:
+        """Propose -> exact verify -> refine -> rank (spectral structure elucidation)."""
+        from .elucidate import VerifiedElucidator
+        out = VerifiedElucidator(model, n_samples=n_samples).solve(item)
+        self.log.append({"task": item.get("id", ""), "kind": "elucidation", "source": out["provenance"].source.value,
+                         "rule": out["provenance"].rule})
+        return out
 
     # ------------------------------------------------------------------ audit
     def provenance(self) -> dict:
