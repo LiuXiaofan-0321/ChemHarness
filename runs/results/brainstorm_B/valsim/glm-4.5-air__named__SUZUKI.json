@@ -1,0 +1,276 @@
+{
+ "model": "glm-4.5-air",
+ "variant": "named",
+ "table": "SUZUKI",
+ "attrs": [
+  "leaving_group",
+  "boron_species"
+ ],
+ "values": {
+  "leaving_group": [
+   "Br",
+   "Cl",
+   "I",
+   "OTf"
+  ],
+  "boron_species": [
+   "B(OH)2",
+   "BF3K",
+   "Bpin"
+  ]
+ },
+ "n_calls": 9,
+ "n_parsed": 9,
+ "new_cost_usd": 0.0032936666666666665,
+ "samples": {
+  "ligand": {
+   "0": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.8,
+      "sim": {
+       "Br|Cl": 0.7,
+       "Br|I": 0.5,
+       "Br|OTf": 0.3,
+       "Cl|I": 0.6,
+       "Cl|OTf": 0.2,
+       "I|OTf": 0.4
+      }
+     },
+     "boron_species": {
+      "importance": 0.6,
+      "sim": {
+       "B(OH)2|BF3K": 0.8,
+       "B(OH)2|Bpin": 0.4,
+       "BF3K|Bpin": 0.5
+      }
+     },
+     "reason": "The leaving group significantly impacts ligand performance due to varying oxidative addition rates, with halogens showing more similar rankings than triflate. Boron species similarity is high between boronic acid and trifluoroborate due to similar transmetalation mechanisms, but pinacol ester shows different behavior due to slower transmetalation."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.8,\"similarity\":{\"Br|Cl\":0.7,\"Br|I\":0.5,\"Br|OTf\":0.3,\"Cl|I\":0.6,\"Cl|OTf\":0.2,\"I|OTf\":0.4}},\"boron_species\":{\"importance\":0.6,\"similarity\":{\"B(OH)2|BF3K\":0.8,\"B(OH)2|Bpin\":0.4,\"BF3K|Bpin\":0.5}},\"reason\":\"The leaving group significantly impacts ligand performance due to varying oxidative addition rates, with halogens showing more similar rankings than triflate. Boron species similarity is high between boronic acid and trifluoroborate due to similar transmetalation mechanisms, but pinacol ester shows different behavior due to slower transmetalation.\"}",
+    "model_reported": "glm-4.5-air"
+   },
+   "1": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.8,
+      "sim": {
+       "Br|Cl": 0.6,
+       "Br|I": 0.3,
+       "Br|OTf": 0.2,
+       "Cl|I": 0.4,
+       "Cl|OTf": 0.2,
+       "I|OTf": 0.1
+      }
+     },
+     "boron_species": {
+      "importance": 0.6,
+      "sim": {
+       "B(OH)2|BF3K": 0.7,
+       "B(OH)2|Bpin": 0.3,
+       "BF3K|Bpin": 0.4
+      }
+     },
+     "reason": "The leaving group significantly impacts ligand performance due to varying oxidative addition rates, with halogens showing moderate similarity while OTf behaves very differently. Boron species similarity is higher between B(OH)2 and BF3K due to similar electronic properties, while Bpin shows distinct behavior due to steric effects."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.8,\"similarity\":{\"Br|Cl\":0.6,\"Br|I\":0.3,\"Br|OTf\":0.2,\"Cl|I\":0.4,\"Cl|OTf\":0.2,\"I|OTf\":0.1}},\"boron_species\":{\"importance\":0.6,\"similarity\":{\"B(OH)2|BF3K\":0.7,\"B(OH)2|Bpin\":0.3,\"BF3K|Bpin\":0.4}},\"reason\":\"The leaving group significantly impacts ligand performance due to varying oxidative addition rates, with halogens showing moderate similarity while OTf behaves very differently. Boron species similarity is higher between B(OH)2 and BF3K due to similar electronic properties, while Bpin shows distinct behavior due to steric effects.\"}",
+    "model_reported": "glm-4.5-air"
+   },
+   "2": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.8,
+      "sim": {
+       "Br|Cl": 0.6,
+       "Br|I": 0.3,
+       "Br|OTf": 0.2,
+       "Cl|I": 0.4,
+       "Cl|OTf": 0.3,
+       "I|OTf": 0.1
+      }
+     },
+     "boron_species": {
+      "importance": 0.7,
+      "sim": {
+       "B(OH)2|BF3K": 0.8,
+       "B(OH)2|Bpin": 0.4,
+       "BF3K|Bpin": 0.5
+      }
+     },
+     "reason": "The leaving group significantly impacts ligand performance due to varying oxidative addition rates, with halogens showing more similar rankings than triflate. Boron species similarity is high between boronic acid and trifluoroborate due to similar electronic properties, while pinacol ester differs due to slower transmetalation."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.8,\"similarity\":{\"Br|Cl\":0.6,\"Br|I\":0.3,\"Br|OTf\":0.2,\"Cl|I\":0.4,\"Cl|OTf\":0.3,\"I|OTf\":0.1}},\"boron_species\":{\"importance\":0.7,\"similarity\":{\"B(OH)2|BF3K\":0.8,\"B(OH)2|Bpin\":0.4,\"BF3K|Bpin\":0.5}},\"reason\":\"The leaving group significantly impacts ligand performance due to varying oxidative addition rates, with halogens showing more similar rankings than triflate. Boron species similarity is high between boronic acid and trifluoroborate due to similar electronic properties, while pinacol ester differs due to slower transmetalation.\"}",
+    "model_reported": "glm-4.5-air"
+   }
+  },
+  "base": {
+   "0": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.8,
+      "sim": {
+       "Br|Cl": 0.6,
+       "Br|I": 0.3,
+       "Br|OTf": 0.2,
+       "Cl|I": 0.4,
+       "Cl|OTf": 0.2,
+       "I|OTf": 0.1
+      }
+     },
+     "boron_species": {
+      "importance": 0.7,
+      "sim": {
+       "B(OH)2|BF3K": 0.8,
+       "B(OH)2|Bpin": 0.3,
+       "BF3K|Bpin": 0.4
+      }
+     },
+     "reason": "The leaving group significantly impacts base performance due to varying reactivity of halides and triflate, with Br and Cl showing moderate similarity in base ranking while I and OTf behave quite differently. The boron species also affects base selection, with B(OH)2 and BF3K showing similar base preferences due to comparable reactivity, while Bpin behaves differently due to its ester protecting group."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.8,\"similarity\":{\"Br|Cl\":0.6,\"Br|I\":0.3,\"Br|OTf\":0.2,\"Cl|I\":0.4,\"Cl|OTf\":0.2,\"I|OTf\":0.1}},\"boron_species\":{\"importance\":0.7,\"similarity\":{\"B(OH)2|BF3K\":0.8,\"B(OH)2|Bpin\":0.3,\"BF3K|Bpin\":0.4}},\"reason\":\"The leaving group significantly impacts base performance due to varying reactivity of halides and triflate, with Br and Cl showing moderate similarity in base ranking while I and OTf behave quite differently. The boron species also affects base selection, with B(OH)2 and BF3K showing similar base preferences due to comparable reactivity, while Bpin behaves differently due to its ester protecting group.\"}",
+    "model_reported": "glm-4.5-air"
+   },
+   "1": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.8,
+      "sim": {
+       "Br|Cl": 0.7,
+       "Br|I": 0.9,
+       "Br|OTf": 0.3,
+       "Cl|I": 0.8,
+       "Cl|OTf": 0.4,
+       "I|OTf": 0.3
+      }
+     },
+     "boron_species": {
+      "importance": 0.6,
+      "sim": {
+       "B(OH)2|BF3K": 0.8,
+       "B(OH)2|Bpin": 0.4,
+       "BF3K|Bpin": 0.5
+      }
+     },
+     "reason": "The leaving group significantly impacts base performance due to varying reactivity of halides vs. triflate, with iodide and bromide showing similar base preferences while triflate behaves differently. The boron species also affects base ranking, with boronic acid and trifluoroborate showing more similar behavior than pinacol ester due to similar activation requirements."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.8,\"similarity\":{\"Br|Cl\":0.7,\"Br|I\":0.9,\"Br|OTf\":0.3,\"Cl|I\":0.8,\"Cl|OTf\":0.4,\"I|OTf\":0.3}},\"boron_species\":{\"importance\":0.6,\"similarity\":{\"B(OH)2|BF3K\":0.8,\"B(OH)2|Bpin\":0.4,\"BF3K|Bpin\":0.5}},\"reason\":\"The leaving group significantly impacts base performance due to varying reactivity of halides vs. triflate, with iodide and bromide showing similar base preferences while triflate behaves differently. The boron species also affects base ranking, with boronic acid and trifluoroborate showing more similar behavior than pinacol ester due to similar activation requirements.\"}",
+    "model_reported": "glm-4.5-air"
+   },
+   "2": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.7,
+      "sim": {
+       "Br|Cl": 0.9,
+       "Br|I": 0.6,
+       "Br|OTf": 0.3,
+       "Cl|I": 0.7,
+       "Cl|OTf": 0.4,
+       "I|OTf": 0.3
+      }
+     },
+     "boron_species": {
+      "importance": 0.8,
+      "sim": {
+       "B(OH)2|BF3K": 0.9,
+       "B(OH)2|Bpin": 0.4,
+       "BF3K|Bpin": 0.5
+      }
+     },
+     "reason": "The leaving group similarity is high between halogens due to similar electronic and steric properties, but lower for OTf which has superior leaving group ability. Boronic acid and trifluoroborate show high similarity as both are activated species, while boronic ester behaves differently due to slower transmetalation."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.7,\"similarity\":{\"Br|Cl\":0.9,\"Br|I\":0.6,\"Br|OTf\":0.3,\"Cl|I\":0.7,\"Cl|OTf\":0.4,\"I|OTf\":0.3}},\"boron_species\":{\"importance\":0.8,\"similarity\":{\"B(OH)2|BF3K\":0.9,\"B(OH)2|Bpin\":0.4,\"BF3K|Bpin\":0.5}},\"reason\":\"The leaving group similarity is high between halogens due to similar electronic and steric properties, but lower for OTf which has superior leaving group ability. Boronic acid and trifluoroborate show high similarity as both are activated species, while boronic ester behaves differently due to slower transmetalation.\"}",
+    "model_reported": "glm-4.5-air"
+   }
+  },
+  "solvent": {
+   "0": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.8,
+      "sim": {
+       "Br|Cl": 0.6,
+       "Br|I": 0.3,
+       "Br|OTf": 0.2,
+       "Cl|I": 0.4,
+       "Cl|OTf": 0.2,
+       "I|OTf": 0.1
+      }
+     },
+     "boron_species": {
+      "importance": 0.7,
+      "sim": {
+       "B(OH)2|BF3K": 0.8,
+       "B(OH)2|Bpin": 0.4,
+       "BF3K|Bpin": 0.5
+      }
+     },
+     "reason": "The leaving group significantly impacts solvent preference due to varying reactivity and stability, with halogens showing moderate similarity while triflate behaves distinctly. Boron species similarity is higher between boronic acid and trifluoroborate due to similar solubility and reactivity profiles, while pinacol ester shows different behavior due to steric and electronic effects."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.8,\"similarity\":{\"Br|Cl\":0.6,\"Br|I\":0.3,\"Br|OTf\":0.2,\"Cl|I\":0.4,\"Cl|OTf\":0.2,\"I|OTf\":0.1}},\"boron_species\":{\"importance\":0.7,\"similarity\":{\"B(OH)2|BF3K\":0.8,\"B(OH)2|Bpin\":0.4,\"BF3K|Bpin\":0.5}},\"reason\":\"The leaving group significantly impacts solvent preference due to varying reactivity and stability, with halogens showing moderate similarity while triflate behaves distinctly. Boron species similarity is higher between boronic acid and trifluoroborate due to similar solubility and reactivity profiles, while pinacol ester shows different behavior due to steric and electronic effects.\"}",
+    "model_reported": "glm-4.5-air"
+   },
+   "1": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.8,
+      "sim": {
+       "Br|Cl": 0.3,
+       "Br|I": 0.7,
+       "Br|OTf": 0.2,
+       "Cl|I": 0.6,
+       "Cl|OTf": 0.1,
+       "I|OTf": 0.2
+      }
+     },
+     "boron_species": {
+      "importance": 0.6,
+      "sim": {
+       "B(OH)2|BF3K": 0.8,
+       "B(OH)2|Bpin": 0.3,
+       "BF3K|Bpin": 0.4
+      }
+     },
+     "reason": "The leaving group significantly impacts solvent ranking due to varying reactivity, with iodide and bromide showing more similar behavior than chloride or triflate. Boronic acid and trifluoroborate salts likely have similar solvent preferences, while the pinacol ester behaves differently due to its steric bulk and lipophilicity."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.8,\"similarity\":{\"Br|Cl\":0.3,\"Br|I\":0.7,\"Br|OTf\":0.2,\"Cl|I\":0.6,\"Cl|OTf\":0.1,\"I|OTf\":0.2}},\"boron_species\":{\"importance\":0.6,\"similarity\":{\"B(OH)2|BF3K\":0.8,\"B(OH)2|Bpin\":0.3,\"BF3K|Bpin\":0.4}},\"reason\":\"The leaving group significantly impacts solvent ranking due to varying reactivity, with iodide and bromide showing more similar behavior than chloride or triflate. Boronic acid and trifluoroborate salts likely have similar solvent preferences, while the pinacol ester behaves differently due to its steric bulk and lipophilicity.\"}",
+    "model_reported": "glm-4.5-air"
+   },
+   "2": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.7,
+      "sim": {
+       "Br|Cl": 0.6,
+       "Br|I": 0.4,
+       "Br|OTf": 0.2,
+       "Cl|I": 0.5,
+       "Cl|OTf": 0.3,
+       "I|OTf": 0.1
+      }
+     },
+     "boron_species": {
+      "importance": 0.8,
+      "sim": {
+       "B(OH)2|BF3K": 0.7,
+       "B(OH)2|Bpin": 0.3,
+       "BF3K|Bpin": 0.4
+      }
+     },
+     "reason": "The leaving group significantly affects solvent preference due to varying reactivity of halides vs. triflate, with Br and Cl showing moderate similarity in solvent ranking, while I and OTf behave distinctly. The boron species has even greater impact on solvent ranking, with B(OH)2 and BF3K showing more similar behavior compared to Bpin due to similar solubility and transmetalation characteristics."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.7,\"similarity\":{\"Br|Cl\":0.6,\"Br|I\":0.4,\"Br|OTf\":0.2,\"Cl|I\":0.5,\"Cl|OTf\":0.3,\"I|OTf\":0.1}},\"boron_species\":{\"importance\":0.8,\"similarity\":{\"B(OH)2|BF3K\":0.7,\"B(OH)2|Bpin\":0.3,\"BF3K|Bpin\":0.4}},\"reason\":\"The leaving group significantly affects solvent preference due to varying reactivity of halides vs. triflate, with Br and Cl showing moderate similarity in solvent ranking, while I and OTf behave distinctly. The boron species has even greater impact on solvent ranking, with B(OH)2 and BF3K showing more similar behavior compared to Bpin due to similar solubility and transmetalation characteristics.\"}",
+    "model_reported": "glm-4.5-air"
+   }
+  }
+ }
+}

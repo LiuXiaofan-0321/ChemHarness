@@ -1,0 +1,276 @@
+{
+ "model": "glm-4.7",
+ "variant": "masked",
+ "table": "SUZUKI",
+ "attrs": [
+  "leaving_group",
+  "boron_species"
+ ],
+ "values": {
+  "leaving_group": [
+   "Br",
+   "Cl",
+   "I",
+   "OTf"
+  ],
+  "boron_species": [
+   "B(OH)2",
+   "BF3K",
+   "Bpin"
+  ]
+ },
+ "n_calls": 9,
+ "n_parsed": 9,
+ "new_cost_usd": 0.009714444444444446,
+ "samples": {
+  "ligand": {
+   "0": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.35,
+      "sim": {
+       "Br|Cl": 0.55,
+       "Br|I": 0.75,
+       "Br|OTf": 0.45,
+       "Cl|I": 0.5,
+       "Cl|OTf": 0.4,
+       "I|OTf": 0.45
+      }
+     },
+     "boron_species": {
+      "importance": 0.7,
+      "sim": {
+       "B(OH)2|BF3K": 0.3,
+       "B(OH)2|Bpin": 0.55,
+       "BF3K|Bpin": 0.35
+      }
+     },
+     "reason": "The boron species strongly governs ligand ranking because transmetalation rate and by-product formation differ dramatically between boronic acids, trifluoroborates, and MIDA boronates, altering which ligand/Pd-speciation is optimal. The leaving group has a milder effect: I and Br behave similarly (oxidative addition is fast for both), while Cl and triflate diverge more due to slower or mechanistically distinct oxidative addition pathways."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.35,\"similarity\":{\"E1|E2\":0.55,\"E1|E3\":0.75,\"E1|E4\":0.45,\"E2|E3\":0.5,\"E2|E4\":0.4,\"E3|E4\":0.45}},\"boron_species\":{\"importance\":0.7,\"similarity\":{\"N1|N2\":0.3,\"N1|N3\":0.55,\"N2|N3\":0.35}},\"reason\":\"The boron species strongly governs ligand ranking because transmetalation rate and by-product formation differ dramatically between boronic acids, trifluoroborates, and MIDA boronates, altering which ligand/Pd-speciation is optimal. The leaving group has a milder effect: I and Br behave similarly (oxidative addition is fast for both), while Cl and triflate diverge more due to slower or mechanistically distinct oxidative addition pathways.\"}",
+    "model_reported": "glm-4.7"
+   },
+   "1": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.35,
+      "sim": {
+       "Br|Cl": 0.55,
+       "Br|I": 0.75,
+       "Br|OTf": 0.45,
+       "Cl|I": 0.5,
+       "Cl|OTf": 0.4,
+       "I|OTf": 0.45
+      }
+     },
+     "boron_species": {
+      "importance": 0.7,
+      "sim": {
+       "B(OH)2|BF3K": 0.3,
+       "B(OH)2|Bpin": 0.65,
+       "BF3K|Bpin": 0.35
+      }
+     },
+     "reason": "The boron species strongly governs ligand ranking because transmetalation is rate-limiting and its mechanism differs fundamentally between boronic acids (N1), trifluoroborates (N2, requiring hydrolysis and often favoring electron-rich biaryl phosphines), and MIDA boronates (N3, needing slow deprotection, which can align N3 closer to N1 under aqueous-base conditions). The leaving group has a milder effect on ligand preference since oxidative addition of haloquinolines is generally fast with modern Pd catalysts, though the triflate (E4) can diverge from halides (E1–E3) due to different Pd(0) oxi"
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.35,\"similarity\":{\"E1|E2\":0.55,\"E1|E3\":0.75,\"E1|E4\":0.45,\"E2|E3\":0.5,\"E2|E4\":0.4,\"E3|E4\":0.45}},\"boron_species\":{\"importance\":0.7,\"similarity\":{\"N1|N2\":0.3,\"N1|N3\":0.65,\"N2|N3\":0.35}},\"reason\":\"The boron species strongly governs ligand ranking because transmetalation is rate-limiting and its mechanism differs fundamentally between boronic acids (N1), trifluoroborates (N2, requiring hydrolysis and often favoring electron-rich biaryl phosphines), and MIDA boronates (N3, needing slow deprotection, which can align N3 closer to N1 under aqueous-base conditions). The leaving group has a milder effect on ligand preference since oxidative addition of haloquinolines is generally fast with modern Pd catalysts, though the triflate (E4) can diverge from halides (E1–E3) due to different Pd(0) oxidation-state sensitivities and base-promoted side reactions.\"}",
+    "model_reported": "glm-4.7"
+   },
+   "2": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.35,
+      "sim": {
+       "Br|Cl": 0.6,
+       "Br|I": 0.7,
+       "Br|OTf": 0.4,
+       "Cl|I": 0.5,
+       "Cl|OTf": 0.35,
+       "I|OTf": 0.4
+      }
+     },
+     "boron_species": {
+      "importance": 0.7,
+      "sim": {
+       "B(OH)2|BF3K": 0.2,
+       "B(OH)2|Bpin": 0.55,
+       "BF3K|Bpin": 0.3
+      }
+     },
+     "reason": "The boron species strongly governs ligand ranking because boronic acids, trifluoroborates, and MIDA boronates undergo transmetallation via distinct mechanisms and rates, so the palladium-ligand complex that performs best depends heavily on which boron form is used. The leaving group has a moderate effect: iodides and bromides generally converge on similar oxidative-addition-compatible ligand rankings, while chlorides and triflates diverge more due to slower or mechanistically distinct oxidative addition pathways."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.35,\"similarity\":{\"E1|E2\":0.6,\"E1|E3\":0.7,\"E1|E4\":0.4,\"E2|E3\":0.5,\"E2|E4\":0.35,\"E3|E4\":0.4}},\"boron_species\":{\"importance\":0.7,\"similarity\":{\"N1|N2\":0.2,\"N1|N3\":0.55,\"N2|N3\":0.3}},\"reason\":\"The boron species strongly governs ligand ranking because boronic acids, trifluoroborates, and MIDA boronates undergo transmetallation via distinct mechanisms and rates, so the palladium-ligand complex that performs best depends heavily on which boron form is used. The leaving group has a moderate effect: iodides and bromides generally converge on similar oxidative-addition-compatible ligand rankings, while chlorides and triflates diverge more due to slower or mechanistically distinct oxidative addition pathways.\"}",
+    "model_reported": "glm-4.7"
+   }
+  },
+  "base": {
+   "0": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.25,
+      "sim": {
+       "Br|Cl": 0.55,
+       "Br|I": 0.75,
+       "Br|OTf": 0.45,
+       "Cl|I": 0.55,
+       "Cl|OTf": 0.4,
+       "I|OTf": 0.45
+      }
+     },
+     "boron_species": {
+      "importance": 0.7,
+      "sim": {
+       "B(OH)2|BF3K": 0.3,
+       "B(OH)2|Bpin": 0.55,
+       "BF3K|Bpin": 0.35
+      }
+     },
+     "reason": "The boron species strongly governs base ranking because transmetallation kinetics and the need for base-mediated boronate formation differ dramatically between boronic acids, trifluoroborates, and MIDA boronates, leading to distinct base preferences. The leaving group has a milder effect on base ranking since oxidative addition rates (I > Br > Cl > OTf) shift the optimal Pd/ligand/base window but do not fundamentally alter how each base activates the boron nucleophile."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.25,\"similarity\":{\"E1|E2\":0.55,\"E1|E3\":0.75,\"E1|E4\":0.45,\"E2|E3\":0.55,\"E2|E4\":0.4,\"E3|E4\":0.45}},\"boron_species\":{\"importance\":0.7,\"similarity\":{\"N1|N2\":0.3,\"N1|N3\":0.55,\"N2|N3\":0.35}},\"reason\":\"The boron species strongly governs base ranking because transmetallation kinetics and the need for base-mediated boronate formation differ dramatically between boronic acids, trifluoroborates, and MIDA boronates, leading to distinct base preferences. The leaving group has a milder effect on base ranking since oxidative addition rates (I > Br > Cl > OTf) shift the optimal Pd/ligand/base window but do not fundamentally alter how each base activates the boron nucleophile.\"}",
+    "model_reported": "glm-4.7"
+   },
+   "1": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.25,
+      "sim": {
+       "Br|Cl": 0.75,
+       "Br|I": 0.85,
+       "Br|OTf": 0.4,
+       "Cl|I": 0.7,
+       "Cl|OTf": 0.4,
+       "I|OTf": 0.4
+      }
+     },
+     "boron_species": {
+      "importance": 0.7,
+      "sim": {
+       "B(OH)2|BF3K": 0.3,
+       "B(OH)2|Bpin": 0.55,
+       "BF3K|Bpin": 0.3
+      }
+     },
+     "reason": "The boron species strongly governs base compatibility because boronic acids, trifluoroborates, and MIDA esters require different base strengths and rates of hydrolysis/transmetalation, so the optimal base shifts substantially across N1–N3. The leaving group has a milder effect on base ranking since oxidative addition facility (I > Br > Cl > triflate) mainly scales overall conversion rather than inverting base preference, though triflate's base-sensitivity introduces some divergence from the halides."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.25,\"similarity\":{\"E1|E2\":0.75,\"E1|E3\":0.85,\"E1|E4\":0.4,\"E2|E3\":0.7,\"E2|E4\":0.4,\"E3|E4\":0.4}},\"boron_species\":{\"importance\":0.7,\"similarity\":{\"N1|N2\":0.3,\"N1|N3\":0.55,\"N2|N3\":0.3}},\"reason\":\"The boron species strongly governs base compatibility because boronic acids, trifluoroborates, and MIDA esters require different base strengths and rates of hydrolysis/transmetalation, so the optimal base shifts substantially across N1–N3. The leaving group has a milder effect on base ranking since oxidative addition facility (I > Br > Cl > triflate) mainly scales overall conversion rather than inverting base preference, though triflate's base-sensitivity introduces some divergence from the halides.\"}",
+    "model_reported": "glm-4.7"
+   },
+   "2": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.35,
+      "sim": {
+       "Br|Cl": 0.85,
+       "Br|I": 0.75,
+       "Br|OTf": 0.55,
+       "Cl|I": 0.8,
+       "Cl|OTf": 0.5,
+       "I|OTf": 0.5
+      }
+     },
+     "boron_species": {
+      "importance": 0.7,
+      "sim": {
+       "B(OH)2|BF3K": 0.55,
+       "B(OH)2|Bpin": 0.45,
+       "BF3K|Bpin": 0.6
+      }
+     },
+     "reason": "The boron species strongly governs base ranking because transmetallation rates differ dramatically between boronic acids, trifluoroborates, and boronic esters, with each requiring different base strength and solubility profiles to generate the active boronate. The leaving group has a milder effect since oxidative addition facility (I>Br~Cl>triflate) shifts the optimal Pd/ligand/base interplay but does not fundamentally reorder base preferences for a given boron species."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.35,\"similarity\":{\"E1|E2\":0.85,\"E1|E3\":0.75,\"E1|E4\":0.55,\"E2|E3\":0.8,\"E2|E4\":0.5,\"E3|E4\":0.5}},\"boron_species\":{\"importance\":0.7,\"similarity\":{\"N1|N2\":0.55,\"N1|N3\":0.45,\"N2|N3\":0.6}},\"reason\":\"The boron species strongly governs base ranking because transmetallation rates differ dramatically between boronic acids, trifluoroborates, and boronic esters, with each requiring different base strength and solubility profiles to generate the active boronate. The leaving group has a milder effect since oxidative addition facility (I>Br~Cl>triflate) shifts the optimal Pd/ligand/base interplay but does not fundamentally reorder base preferences for a given boron species.\"}",
+    "model_reported": "glm-4.7"
+   }
+  },
+  "solvent": {
+   "0": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.2,
+      "sim": {
+       "Br|Cl": 0.7,
+       "Br|I": 0.8,
+       "Br|OTf": 0.4,
+       "Cl|I": 0.7,
+       "Cl|OTf": 0.4,
+       "I|OTf": 0.4
+      }
+     },
+     "boron_species": {
+      "importance": 0.6,
+      "sim": {
+       "B(OH)2|BF3K": 0.5,
+       "B(OH)2|Bpin": 0.3,
+       "BF3K|Bpin": 0.4
+      }
+     },
+     "reason": "The leaving group mainly affects oxidative addition rate rather than solvent preference, so halide/triflate rankings are broadly similar (with triflate diverging most due to its distinct solvolysis and ion-pairing behaviour). The boron species strongly governs transmetalation kinetics and phase behaviour: boronic acids and MIDA esters have different solubility and activation requirements across polar aprotic vs. protic solvents, while potassium trifluoroborates need hydrolytic or fluoride-mediated activation, making solvent rankings more sensitive to this attribute and only moderately correlat"
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.2,\"similarity\":{\"E1|E2\":0.7,\"E1|E3\":0.8,\"E1|E4\":0.4,\"E2|E3\":0.7,\"E2|E4\":0.4,\"E3|E4\":0.4}},\"boron_species\":{\"importance\":0.6,\"similarity\":{\"N1|N2\":0.5,\"N1|N3\":0.3,\"N2|N3\":0.4}},\"reason\":\"The leaving group mainly affects oxidative addition rate rather than solvent preference, so halide/triflate rankings are broadly similar (with triflate diverging most due to its distinct solvolysis and ion-pairing behaviour). The boron species strongly governs transmetalation kinetics and phase behaviour: boronic acids and MIDA esters have different solubility and activation requirements across polar aprotic vs. protic solvents, while potassium trifluoroborates need hydrolytic or fluoride-mediated activation, making solvent rankings more sensitive to this attribute and only moderately correlated across the three forms.\"}",
+    "model_reported": "glm-4.7"
+   },
+   "1": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.25,
+      "sim": {
+       "Br|Cl": 0.85,
+       "Br|I": 0.75,
+       "Br|OTf": 0.55,
+       "Cl|I": 0.8,
+       "Cl|OTf": 0.55,
+       "I|OTf": 0.5
+      }
+     },
+     "boron_species": {
+      "importance": 0.7,
+      "sim": {
+       "B(OH)2|BF3K": 0.4,
+       "B(OH)2|Bpin": 0.65,
+       "BF3K|Bpin": 0.45
+      }
+     },
+     "reason": "The boron species strongly governs solvent ranking because boronic acid (N1) and potassium trifluoroborate (N2) have opposite solubility and transmetalation-rate profiles across polar aprotic versus protic solvents, whereas the MIDA boronate (N3) is more inert and its ranking partially overlaps with N1 in solvents that facilitate hydrolysis. The leaving group has a milder, mostly oxidative-addition-rate-driven effect that is largely orthogonal to solvent choice, so halide rankings (E1–E3) track closely while the triflate (E4) diverges somewhat due to its distinct solvolysis and base-sensitivit"
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.25,\"similarity\":{\"E1|E2\":0.85,\"E1|E3\":0.75,\"E1|E4\":0.55,\"E2|E3\":0.8,\"E2|E4\":0.55,\"E3|E4\":0.5}},\"boron_species\":{\"importance\":0.7,\"similarity\":{\"N1|N2\":0.4,\"N1|N3\":0.65,\"N2|N3\":0.45}},\"reason\":\"The boron species strongly governs solvent ranking because boronic acid (N1) and potassium trifluoroborate (N2) have opposite solubility and transmetalation-rate profiles across polar aprotic versus protic solvents, whereas the MIDA boronate (N3) is more inert and its ranking partially overlaps with N1 in solvents that facilitate hydrolysis. The leaving group has a milder, mostly oxidative-addition-rate-driven effect that is largely orthogonal to solvent choice, so halide rankings (E1–E3) track closely while the triflate (E4) diverges somewhat due to its distinct solvolysis and base-sensitivity behaviour.\"}",
+    "model_reported": "glm-4.7"
+   },
+   "2": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.25,
+      "sim": {
+       "Br|Cl": 0.55,
+       "Br|I": 0.75,
+       "Br|OTf": 0.5,
+       "Cl|I": 0.55,
+       "Cl|OTf": 0.45,
+       "I|OTf": 0.5
+      }
+     },
+     "boron_species": {
+      "importance": 0.7,
+      "sim": {
+       "B(OH)2|BF3K": 0.3,
+       "B(OH)2|Bpin": 0.85,
+       "BF3K|Bpin": 0.3
+      }
+     },
+     "reason": "The boron species strongly governs solvent ranking because the boronate form (N2, K3PO4-compatible) shifts the optimal solvent toward DMF/MeCN, whereas boronic acid (N1) and MIDA boronate (N3) both rely on protic or coordinating solvents (MeOH/THF) for effective transmetallation, giving them high mutual similarity. The leaving group has a weaker, secondary effect on solvent preference since oxidative addition rates differ across halides/pseudohalides but do not fundamentally alter the solvation requirements of the transmetallation step, so all leaving-group pairs retain moderate similarity."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.25,\"similarity\":{\"E1|E2\":0.55,\"E1|E3\":0.75,\"E1|E4\":0.5,\"E2|E3\":0.55,\"E2|E4\":0.45,\"E3|E4\":0.5}},\"boron_species\":{\"importance\":0.7,\"similarity\":{\"N1|N2\":0.3,\"N1|N3\":0.85,\"N2|N3\":0.3}},\"reason\":\"The boron species strongly governs solvent ranking because the boronate form (N2, K3PO4-compatible) shifts the optimal solvent toward DMF/MeCN, whereas boronic acid (N1) and MIDA boronate (N3) both rely on protic or coordinating solvents (MeOH/THF) for effective transmetallation, giving them high mutual similarity. The leaving group has a weaker, secondary effect on solvent preference since oxidative addition rates differ across halides/pseudohalides but do not fundamentally alter the solvation requirements of the transmetallation step, so all leaving-group pairs retain moderate similarity.\"}",
+    "model_reported": "glm-4.7"
+   }
+  }
+ }
+}

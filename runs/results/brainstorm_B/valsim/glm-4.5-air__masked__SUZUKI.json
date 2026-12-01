@@ -1,0 +1,276 @@
+{
+ "model": "glm-4.5-air",
+ "variant": "masked",
+ "table": "SUZUKI",
+ "attrs": [
+  "leaving_group",
+  "boron_species"
+ ],
+ "values": {
+  "leaving_group": [
+   "Br",
+   "Cl",
+   "I",
+   "OTf"
+  ],
+  "boron_species": [
+   "B(OH)2",
+   "BF3K",
+   "Bpin"
+  ]
+ },
+ "n_calls": 9,
+ "n_parsed": 9,
+ "new_cost_usd": 0.003254,
+ "samples": {
+  "ligand": {
+   "0": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.8,
+      "sim": {
+       "Br|Cl": 0.9,
+       "Br|I": 0.7,
+       "Br|OTf": 0.3,
+       "Cl|I": 0.8,
+       "Cl|OTf": 0.2,
+       "I|OTf": 0.4
+      }
+     },
+     "boron_species": {
+      "importance": 0.7,
+      "sim": {
+       "B(OH)2|BF3K": 0.6,
+       "B(OH)2|Bpin": 0.4,
+       "BF3K|Bpin": 0.5
+      }
+     },
+     "reason": "The leaving group similarity is high for halides (E1-E3) due to similar electronic properties and oxidative addition rates, but lower for the triflate (E4) which has different reactivity. The boron species show moderate similarity as different forms may have varying transmetalation efficiencies but still follow similar ligand trends."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.8,\"similarity\":{\"E1|E2\":0.9,\"E1|E3\":0.7,\"E1|E4\":0.3,\"E2|E3\":0.8,\"E2|E4\":0.2,\"E3|E4\":0.4}},\"boron_species\":{\"importance\":0.7,\"similarity\":{\"N1|N2\":0.6,\"N1|N3\":0.4,\"N2|N3\":0.5}},\"reason\":\"The leaving group similarity is high for halides (E1-E3) due to similar electronic properties and oxidative addition rates, but lower for the triflate (E4) which has different reactivity. The boron species show moderate similarity as different forms may have varying transmetalation efficiencies but still follow similar ligand trends.\"}",
+    "model_reported": "glm-4.5-air"
+   },
+   "1": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.7,
+      "sim": {
+       "Br|Cl": 0.9,
+       "Br|I": 0.8,
+       "Br|OTf": 0.3,
+       "Cl|I": 0.8,
+       "Cl|OTf": 0.3,
+       "I|OTf": 0.3
+      }
+     },
+     "boron_species": {
+      "importance": 0.8,
+      "sim": {
+       "B(OH)2|BF3K": 0.6,
+       "B(OH)2|Bpin": 0.4,
+       "BF3K|Bpin": 0.4
+      }
+     },
+     "reason": "The leaving group similarity is high for halides (E1-E3) due to similar electronic properties and oxidative addition rates, but lower for the triflate (E4) which has different reactivity. Boron species similarity varies more significantly due to differences in transmetalation efficiency and stability, with N1 showing moderate similarity to N2 but lower to N3."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.7,\"similarity\":{\"E1|E2\":0.9,\"E1|E3\":0.8,\"E1|E4\":0.3,\"E2|E3\":0.8,\"E2|E4\":0.3,\"E3|E4\":0.3}},\"boron_species\":{\"importance\":0.8,\"similarity\":{\"N1|N2\":0.6,\"N1|N3\":0.4,\"N2|N3\":0.4}},\"reason\":\"The leaving group similarity is high for halides (E1-E3) due to similar electronic properties and oxidative addition rates, but lower for the triflate (E4) which has different reactivity. Boron species similarity varies more significantly due to differences in transmetalation efficiency and stability, with N1 showing moderate similarity to N2 but lower to N3.\"}",
+    "model_reported": "glm-4.5-air"
+   },
+   "2": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.7,
+      "sim": {
+       "Br|Cl": 0.9,
+       "Br|I": 0.7,
+       "Br|OTf": 0.3,
+       "Cl|I": 0.8,
+       "Cl|OTf": 0.3,
+       "I|OTf": 0.3
+      }
+     },
+     "boron_species": {
+      "importance": 0.8,
+      "sim": {
+       "B(OH)2|BF3K": 0.4,
+       "B(OH)2|Bpin": 0.6,
+       "BF3K|Bpin": 0.5
+      }
+     },
+     "reason": "Halogens (Br, Cl, I) generally show similar reactivity trends in Pd-catalyzed couplings, with bromide and chloride behaving most similarly, while triflate (E4) shows different behavior due to its enhanced leaving group ability. The boron species show moderate similarity as all are viable coupling partners but their different electronic properties and steric demands lead to different ligand preferences across the screening campaigns."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.7,\"similarity\":{\"E1|E2\":0.9,\"E1|E3\":0.7,\"E1|E4\":0.3,\"E2|E3\":0.8,\"E2|E4\":0.3,\"E3|E4\":0.3}},\"boron_species\":{\"importance\":0.8,\"similarity\":{\"N1|N2\":0.4,\"N1|N3\":0.6,\"N2|N3\":0.5}},\"reason\":\"Halogens (Br, Cl, I) generally show similar reactivity trends in Pd-catalyzed couplings, with bromide and chloride behaving most similarly, while triflate (E4) shows different behavior due to its enhanced leaving group ability. The boron species show moderate similarity as all are viable coupling partners but their different electronic properties and steric demands lead to different ligand preferences across the screening campaigns.\"}",
+    "model_reported": "glm-4.5-air"
+   }
+  },
+  "base": {
+   "0": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.8,
+      "sim": {
+       "Br|Cl": 0.9,
+       "Br|I": 0.8,
+       "Br|OTf": 0.3,
+       "Cl|I": 0.9,
+       "Cl|OTf": 0.3,
+       "I|OTf": 0.3
+      }
+     },
+     "boron_species": {
+      "importance": 0.7,
+      "sim": {
+       "B(OH)2|BF3K": 0.6,
+       "B(OH)2|Bpin": 0.4,
+       "BF3K|Bpin": 0.5
+      }
+     },
+     "reason": "Halogens (Br, Cl, I) typically show similar reactivity patterns in Pd-catalyzed couplings, while triflates exhibit distinct behavior due to their superior leaving group ability. Boron species similarity varies based on their stability and transmetalation efficiency, with pinacol boronate (N3) showing different behavior compared to boronic acid (N1) and trifluoroborate (N2)."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.8,\"similarity\":{\"E1|E2\":0.9,\"E1|E3\":0.8,\"E1|E4\":0.3,\"E2|E3\":0.9,\"E2|E4\":0.3,\"E3|E4\":0.3}},\"boron_species\":{\"importance\":0.7,\"similarity\":{\"N1|N2\":0.6,\"N1|N3\":0.4,\"N2|N3\":0.5}},\"reason\":\"Halogens (Br, Cl, I) typically show similar reactivity patterns in Pd-catalyzed couplings, while triflates exhibit distinct behavior due to their superior leaving group ability. Boron species similarity varies based on their stability and transmetalation efficiency, with pinacol boronate (N3) showing different behavior compared to boronic acid (N1) and trifluoroborate (N2).\"}",
+    "model_reported": "glm-4.5-air"
+   },
+   "1": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.8,
+      "sim": {
+       "Br|Cl": 0.9,
+       "Br|I": 0.7,
+       "Br|OTf": 0.3,
+       "Cl|I": 0.8,
+       "Cl|OTf": 0.2,
+       "I|OTf": 0.4
+      }
+     },
+     "boron_species": {
+      "importance": 0.7,
+      "sim": {
+       "B(OH)2|BF3K": 0.6,
+       "B(OH)2|Bpin": 0.4,
+       "BF3K|Bpin": 0.5
+      }
+     },
+     "reason": "The leaving group similarity is high between halides (E1-E3) due to similar electronic properties, but drops significantly for the sulfonate (E4) which has different reactivity. Boron species show moderate similarity as the different forms (pinacol, trifluoroborate, boronic acid) have varying stability and reactivity profiles that affect base ranking."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.8,\"similarity\":{\"E1|E2\":0.9,\"E1|E3\":0.7,\"E1|E4\":0.3,\"E2|E3\":0.8,\"E2|E4\":0.2,\"E3|E4\":0.4}},\"boron_species\":{\"importance\":0.7,\"similarity\":{\"N1|N2\":0.6,\"N1|N3\":0.4,\"N2|N3\":0.5}},\"reason\":\"The leaving group similarity is high between halides (E1-E3) due to similar electronic properties, but drops significantly for the sulfonate (E4) which has different reactivity. Boron species show moderate similarity as the different forms (pinacol, trifluoroborate, boronic acid) have varying stability and reactivity profiles that affect base ranking.\"}",
+    "model_reported": "glm-4.5-air"
+   },
+   "2": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.7,
+      "sim": {
+       "Br|Cl": 0.9,
+       "Br|I": 0.8,
+       "Br|OTf": 0.3,
+       "Cl|I": 0.9,
+       "Cl|OTf": 0.3,
+       "I|OTf": 0.3
+      }
+     },
+     "boron_species": {
+      "importance": 0.8,
+      "sim": {
+       "B(OH)2|BF3K": 0.4,
+       "B(OH)2|Bpin": 0.3,
+       "BF3K|Bpin": 0.3
+      }
+     },
+     "reason": "The leaving group similarity is high for halides (E1-E3) due to similar electronic properties but low for the triflate (E4) which is more reactive. Boron species show low similarity as different boron forms have varying reactivity and stability, significantly affecting base performance."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.7,\"similarity\":{\"E1|E2\":0.9,\"E1|E3\":0.8,\"E1|E4\":0.3,\"E2|E3\":0.9,\"E2|E4\":0.3,\"E3|E4\":0.3}},\"boron_species\":{\"importance\":0.8,\"similarity\":{\"N1|N2\":0.4,\"N1|N3\":0.3,\"N2|N3\":0.3}},\"reason\":\"The leaving group similarity is high for halides (E1-E3) due to similar electronic properties but low for the triflate (E4) which is more reactive. Boron species show low similarity as different boron forms have varying reactivity and stability, significantly affecting base performance.\"}",
+    "model_reported": "glm-4.5-air"
+   }
+  },
+  "solvent": {
+   "0": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.7,
+      "sim": {
+       "Br|Cl": 0.9,
+       "Br|I": 0.8,
+       "Br|OTf": 0.3,
+       "Cl|I": 0.9,
+       "Cl|OTf": 0.3,
+       "I|OTf": 0.3
+      }
+     },
+     "boron_species": {
+      "importance": 0.8,
+      "sim": {
+       "B(OH)2|BF3K": 0.4,
+       "B(OH)2|Bpin": 0.3,
+       "BF3K|Bpin": 0.3
+      }
+     },
+     "reason": "The leaving group similarity is high for halide leaving groups (E1-E3) due to similar electronic properties and reactivity patterns, but drops significantly for the triflate leaving group (E4) which has different solubility and reactivity characteristics. The boron species show low similarity between all pairs as different boron forms (boronic acid, boronate, trifluoroborate) have distinct solubility, stability, and reactivity profiles that would significantly impact solvent performance rankings."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.7,\"similarity\":{\"E1|E2\":0.9,\"E1|E3\":0.8,\"E1|E4\":0.3,\"E2|E3\":0.9,\"E2|E4\":0.3,\"E3|E4\":0.3}},\"boron_species\":{\"importance\":0.8,\"similarity\":{\"N1|N2\":0.4,\"N1|N3\":0.3,\"N2|N3\":0.3}},\"reason\":\"The leaving group similarity is high for halide leaving groups (E1-E3) due to similar electronic properties and reactivity patterns, but drops significantly for the triflate leaving group (E4) which has different solubility and reactivity characteristics. The boron species show low similarity between all pairs as different boron forms (boronic acid, boronate, trifluoroborate) have distinct solubility, stability, and reactivity profiles that would significantly impact solvent performance rankings.\"}",
+    "model_reported": "glm-4.5-air"
+   },
+   "1": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.7,
+      "sim": {
+       "Br|Cl": 0.9,
+       "Br|I": 0.8,
+       "Br|OTf": 0.3,
+       "Cl|I": 0.8,
+       "Cl|OTf": 0.3,
+       "I|OTf": 0.3
+      }
+     },
+     "boron_species": {
+      "importance": 0.8,
+      "sim": {
+       "B(OH)2|BF3K": 0.4,
+       "B(OH)2|Bpin": 0.2,
+       "BF3K|Bpin": 0.3
+      }
+     },
+     "reason": "The leaving group similarity is high for halide leaving groups (E1-E3) due to similar electronic properties and reactivity patterns, but drops significantly for the triflate leaving group (E4) which has different reactivity. The boron species show lower similarity across all pairs as different boron forms (boronic acid, trifluoroborate, ester) have distinct solubility, stability, and reactivity profiles that significantly impact solvent performance rankings."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.7,\"similarity\":{\"E1|E2\":0.9,\"E1|E3\":0.8,\"E1|E4\":0.3,\"E2|E3\":0.8,\"E2|E4\":0.3,\"E3|E4\":0.3}},\"boron_species\":{\"importance\":0.8,\"similarity\":{\"N1|N2\":0.4,\"N1|N3\":0.2,\"N2|N3\":0.3}},\"reason\":\"The leaving group similarity is high for halide leaving groups (E1-E3) due to similar electronic properties and reactivity patterns, but drops significantly for the triflate leaving group (E4) which has different reactivity. The boron species show lower similarity across all pairs as different boron forms (boronic acid, trifluoroborate, ester) have distinct solubility, stability, and reactivity profiles that significantly impact solvent performance rankings.\"}",
+    "model_reported": "glm-4.5-air"
+   },
+   "2": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.8,
+      "sim": {
+       "Br|Cl": 0.9,
+       "Br|I": 0.8,
+       "Br|OTf": 0.3,
+       "Cl|I": 0.9,
+       "Cl|OTf": 0.3,
+       "I|OTf": 0.3
+      }
+     },
+     "boron_species": {
+      "importance": 0.7,
+      "sim": {
+       "B(OH)2|BF3K": 0.6,
+       "B(OH)2|Bpin": 0.4,
+       "BF3K|Bpin": 0.5
+      }
+     },
+     "reason": "Halogen leaving groups (E1-E3) are expected to show similar solvent preferences due to comparable reactivity and solubility profiles, while the triflate leaving group (E4) behaves differently due to its enhanced reactivity. The boron species show moderate similarity as different forms may have varying solubility but generally follow similar trends across solvents."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.8,\"similarity\":{\"E1|E2\":0.9,\"E1|E3\":0.8,\"E1|E4\":0.3,\"E2|E3\":0.9,\"E2|E4\":0.3,\"E3|E4\":0.3}},\"boron_species\":{\"importance\":0.7,\"similarity\":{\"N1|N2\":0.6,\"N1|N3\":0.4,\"N2|N3\":0.5}},\"reason\":\"Halogen leaving groups (E1-E3) are expected to show similar solvent preferences due to comparable reactivity and solubility profiles, while the triflate leaving group (E4) behaves differently due to its enhanced reactivity. The boron species show moderate similarity as different forms may have varying solubility but generally follow similar trends across solvents.\"}",
+    "model_reported": "glm-4.5-air"
+   }
+  }
+ }
+}

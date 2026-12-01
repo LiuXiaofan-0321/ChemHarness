@@ -1,0 +1,313 @@
+{
+ "model": "glm-4.7",
+ "variant": "masked",
+ "table": "BH",
+ "attrs": [
+  "halogen",
+  "arene"
+ ],
+ "values": {
+  "halogen": [
+   "Br",
+   "Cl",
+   "I"
+  ],
+  "arene": [
+   "2-pyridyl",
+   "3-pyridyl",
+   "4-CF3-phenyl",
+   "4-Et-phenyl",
+   "4-OMe-phenyl"
+  ]
+ },
+ "n_calls": 9,
+ "n_parsed": 9,
+ "new_cost_usd": 0.01204166666666667,
+ "samples": {
+  "ligand": {
+   "0": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.3,
+      "sim": {
+       "Br|Cl": 0.5,
+       "Br|I": 0.7,
+       "Cl|I": 0.5
+      }
+     },
+     "arene": {
+      "importance": 0.7,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.8,
+       "2-pyridyl|4-CF3-phenyl": 0.2,
+       "2-pyridyl|4-Et-phenyl": 0.2,
+       "2-pyridyl|4-OMe-phenyl": 0.2,
+       "3-pyridyl|4-CF3-phenyl": 0.2,
+       "3-pyridyl|4-Et-phenyl": 0.2,
+       "3-pyridyl|4-OMe-phenyl": 0.2,
+       "4-CF3-phenyl|4-Et-phenyl": 0.7,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.5,
+       "4-Et-phenyl|4-OMe-phenyl": 0.6
+      }
+     },
+     "reason": "The arene substituent strongly governs ligand ranking because heteroaryl substrates (R1/R2) require distinct ligand electronic and steric profiles compared to electron-rich or electron-poor carbocyclic arenes (R3–R5), which cluster more tightly. Halogen identity (Br/Cl/I) has a milder, more predictable effect on ligand preference since oxidative addition rates shift but do not typically invert the relative ordering of a fixed ligand set, giving moderate-to-high cross-halogen similarities."
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.3,\"similarity\":{\"X1|X2\":0.5,\"X1|X3\":0.7,\"X2|X3\":0.5}},\"arene\":{\"importance\":0.7,\"similarity\":{\"R1|R2\":0.8,\"R1|R3\":0.2,\"R1|R4\":0.2,\"R1|R5\":0.2,\"R2|R3\":0.2,\"R2|R4\":0.2,\"R2|R5\":0.2,\"R3|R4\":0.7,\"R3|R5\":0.5,\"R4|R5\":0.6}},\"reason\":\"The arene substituent strongly governs ligand ranking because heteroaryl substrates (R1/R2) require distinct ligand electronic and steric profiles compared to electron-rich or electron-poor carbocyclic arenes (R3–R5), which cluster more tightly. Halogen identity (Br/Cl/I) has a milder, more predictable effect on ligand preference since oxidative addition rates shift but do not typically invert the relative ordering of a fixed ligand set, giving moderate-to-high cross-halogen similarities.\"}",
+    "model_reported": "glm-4.7"
+   },
+   "1": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.7,
+      "sim": {
+       "Br|Cl": 0.3,
+       "Br|I": 0.5,
+       "Cl|I": 0.3
+      }
+     },
+     "arene": {
+      "importance": 0.5,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.7,
+       "2-pyridyl|4-CF3-phenyl": 0.2,
+       "2-pyridyl|4-Et-phenyl": 0.2,
+       "2-pyridyl|4-OMe-phenyl": 0.2,
+       "3-pyridyl|4-CF3-phenyl": 0.2,
+       "3-pyridyl|4-Et-phenyl": 0.2,
+       "3-pyridyl|4-OMe-phenyl": 0.2,
+       "4-CF3-phenyl|4-Et-phenyl": 0.6,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.4,
+       "4-Et-phenyl|4-OMe-phenyl": 0.6
+      }
+     },
+     "reason": "The halogen strongly governs oxidative addition kinetics: aryl iodides (X3) are facile and less discriminating of ligand, while aryl chlorides (X2) require the most electron-rich, bulky biaryl phosphines (L1/L3), making X1–X2 and X2–X3 rankings diverge. Among arenes, the two heteroaryl systems (R1, R2) behave similarly to each other, and the electron-rich/electron-neutral carbocycles (R3–R5) cluster together, but heteroaryl versus carbocyclic rankings differ because C–X bond activation and catalyst inhibition pathways change."
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.7,\"similarity\":{\"X1|X2\":0.3,\"X1|X3\":0.5,\"X2|X3\":0.3}},\"arene\":{\"importance\":0.5,\"similarity\":{\"R1|R2\":0.7,\"R1|R3\":0.2,\"R1|R4\":0.2,\"R1|R5\":0.2,\"R2|R3\":0.2,\"R2|R4\":0.2,\"R2|R5\":0.2,\"R3|R4\":0.6,\"R3|R5\":0.4,\"R4|R5\":0.6}},\"reason\":\"The halogen strongly governs oxidative addition kinetics: aryl iodides (X3) are facile and less discriminating of ligand, while aryl chlorides (X2) require the most electron-rich, bulky biaryl phosphines (L1/L3), making X1–X2 and X2–X3 rankings diverge. Among arenes, the two heteroaryl systems (R1, R2) behave similarly to each other, and the electron-rich/electron-neutral carbocycles (R3–R5) cluster together, but heteroaryl versus carbocyclic rankings differ because C–X bond activation and catalyst inhibition pathways change.\"}",
+    "model_reported": "glm-4.7"
+   },
+   "2": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.35,
+      "sim": {
+       "Br|Cl": 0.4,
+       "Br|I": 0.6,
+       "Cl|I": 0.4
+      }
+     },
+     "arene": {
+      "importance": 0.65,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.55,
+       "2-pyridyl|4-CF3-phenyl": 0.2,
+       "2-pyridyl|4-Et-phenyl": 0.2,
+       "2-pyridyl|4-OMe-phenyl": 0.2,
+       "3-pyridyl|4-CF3-phenyl": 0.2,
+       "3-pyridyl|4-Et-phenyl": 0.2,
+       "3-pyridyl|4-OMe-phenyl": 0.2,
+       "4-CF3-phenyl|4-Et-phenyl": 0.6,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.5,
+       "4-Et-phenyl|4-OMe-phenyl": 0.6
+      }
+     },
+     "reason": "The arene substituent strongly modulates oxidative addition rates and catalyst stability, so ligand rankings depend heavily on whether the substrate is electron-rich, electron-poor, or heteroaryl; the two heteroaryl classes (R1/R2) are moderately alike, and the three aryl variants (R3-R5) are more alike among themselves. Halogen identity (Br vs Cl vs I) shifts the overall rate but has a comparatively smaller effect on relative ligand performance, with Br and I being slightly more similar to each other than either is to Cl."
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.35,\"similarity\":{\"X1|X2\":0.4,\"X1|X3\":0.6,\"X2|X3\":0.4}},\"arene\":{\"importance\":0.65,\"similarity\":{\"R1|R2\":0.55,\"R1|R3\":0.2,\"R1|R4\":0.2,\"R1|R5\":0.2,\"R2|R3\":0.2,\"R2|R4\":0.2,\"R2|R5\":0.2,\"R3|R4\":0.6,\"R3|R5\":0.5,\"R4|R5\":0.6}},\"reason\":\"The arene substituent strongly modulates oxidative addition rates and catalyst stability, so ligand rankings depend heavily on whether the substrate is electron-rich, electron-poor, or heteroaryl; the two heteroaryl classes (R1/R2) are moderately alike, and the three aryl variants (R3-R5) are more alike among themselves. Halogen identity (Br vs Cl vs I) shifts the overall rate but has a comparatively smaller effect on relative ligand performance, with Br and I being slightly more similar to each other than either is to Cl.\"}",
+    "model_reported": "glm-4.7"
+   }
+  },
+  "base": {
+   "0": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.3,
+      "sim": {
+       "Br|Cl": 0.5,
+       "Br|I": 0.7,
+       "Cl|I": 0.5
+      }
+     },
+     "arene": {
+      "importance": 0.7,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.85,
+       "2-pyridyl|4-CF3-phenyl": 0.3,
+       "2-pyridyl|4-Et-phenyl": 0.3,
+       "2-pyridyl|4-OMe-phenyl": 0.25,
+       "3-pyridyl|4-CF3-phenyl": 0.3,
+       "3-pyridyl|4-Et-phenyl": 0.3,
+       "3-pyridyl|4-OMe-phenyl": 0.25,
+       "4-CF3-phenyl|4-Et-phenyl": 0.8,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.55,
+       "4-Et-phenyl|4-OMe-phenyl": 0.6
+      }
+     },
+     "reason": "The arene substituent strongly governs base ranking because heteroaryl substrates (R1/R2) require different deprotonation/coordination regimes than electron-rich or neutral aryl rings (R3–R5), making the arene attribute the dominant factor. Within the aryl group, para-substituted carbocycles (R3/R4) behave very similarly, while R5 (methoxy) diverges somewhat due to stronger electron donation; the two heteroaryl classes (R1/R2) are highly similar to each other but dissimilar to carbocycles. Halogen identity (Br/Cl/I) has a milder, secondary effect on base preference, with Br and I (both readily"
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.3,\"similarity\":{\"X1|X2\":0.5,\"X1|X3\":0.7,\"X2|X3\":0.5}},\"arene\":{\"importance\":0.7,\"similarity\":{\"R1|R2\":0.85,\"R1|R3\":0.3,\"R1|R4\":0.3,\"R1|R5\":0.25,\"R2|R3\":0.3,\"R2|R4\":0.3,\"R2|R5\":0.25,\"R3|R4\":0.8,\"R3|R5\":0.55,\"R4|R5\":0.6}},\"reason\":\"The arene substituent strongly governs base ranking because heteroaryl substrates (R1/R2) require different deprotonation/coordination regimes than electron-rich or neutral aryl rings (R3–R5), making the arene attribute the dominant factor. Within the aryl group, para-substituted carbocycles (R3/R4) behave very similarly, while R5 (methoxy) diverges somewhat due to stronger electron donation; the two heteroaryl classes (R1/R2) are highly similar to each other but dissimilar to carbocycles. Halogen identity (Br/Cl/I) has a milder, secondary effect on base preference, with Br and I (both readily undergoing oxidative addition) showing the closest alignment, while Cl is the outlier.\"}",
+    "model_reported": "glm-4.7"
+   },
+   "1": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.3,
+      "sim": {
+       "Br|Cl": 0.65,
+       "Br|I": 0.8,
+       "Cl|I": 0.65
+      }
+     },
+     "arene": {
+      "importance": 0.7,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.85,
+       "2-pyridyl|4-CF3-phenyl": 0.3,
+       "2-pyridyl|4-Et-phenyl": 0.3,
+       "2-pyridyl|4-OMe-phenyl": 0.25,
+       "3-pyridyl|4-CF3-phenyl": 0.3,
+       "3-pyridyl|4-Et-phenyl": 0.3,
+       "3-pyridyl|4-OMe-phenyl": 0.25,
+       "4-CF3-phenyl|4-Et-phenyl": 0.75,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.55,
+       "4-Et-phenyl|4-OMe-phenyl": 0.6
+      }
+     },
+     "reason": "The arene substituent strongly governs base-ranking behaviour because heteroaryl substrates (R1/R2) require distinct deprotonation/coordination regimes versus electron-rich or electron-poor carbocyclic arenes (R3–R5), whereas the halogen identity (Br/Cl/I) mainly modulates oxidative-addition rate and has a comparatively minor, mostly consistent influence on base preference. Among arenes, the two heterocycles behave most alike, the two para-alkyl/aryl carbocycles are fairly similar, and cross-pairs between heteroaryl and carbocyclic classes are least similar."
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.3,\"similarity\":{\"X1|X2\":0.65,\"X1|X3\":0.8,\"X2|X3\":0.65}},\"arene\":{\"importance\":0.7,\"similarity\":{\"R1|R2\":0.85,\"R1|R3\":0.3,\"R1|R4\":0.3,\"R1|R5\":0.25,\"R2|R3\":0.3,\"R2|R4\":0.3,\"R2|R5\":0.25,\"R3|R4\":0.75,\"R3|R5\":0.55,\"R4|R5\":0.6}},\"reason\":\"The arene substituent strongly governs base-ranking behaviour because heteroaryl substrates (R1/R2) require distinct deprotonation/coordination regimes versus electron-rich or electron-poor carbocyclic arenes (R3–R5), whereas the halogen identity (Br/Cl/I) mainly modulates oxidative-addition rate and has a comparatively minor, mostly consistent influence on base preference. Among arenes, the two heterocycles behave most alike, the two para-alkyl/aryl carbocycles are fairly similar, and cross-pairs between heteroaryl and carbocyclic classes are least similar.\"}",
+    "model_reported": "glm-4.7"
+   },
+   "2": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.3,
+      "sim": {
+       "Br|Cl": 0.45,
+       "Br|I": 0.7,
+       "Cl|I": 0.45
+      }
+     },
+     "arene": {
+      "importance": 0.8,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.7,
+       "2-pyridyl|4-CF3-phenyl": 0.15,
+       "2-pyridyl|4-Et-phenyl": 0.15,
+       "2-pyridyl|4-OMe-phenyl": 0.15,
+       "3-pyridyl|4-CF3-phenyl": 0.15,
+       "3-pyridyl|4-Et-phenyl": 0.15,
+       "3-pyridyl|4-OMe-phenyl": 0.15,
+       "4-CF3-phenyl|4-Et-phenyl": 0.55,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.4,
+       "4-Et-phenyl|4-OMe-phenyl": 0.55
+      }
+     },
+     "reason": "The base ranking depends most strongly on the arene: heteroaryl substrates (R1/R2) require different base deprotonation/coordination behaviour than electron-rich or neutral aryls, and electron-poor CF3 (R3) perturbs the ranking relative to electron-donating alkyl/alkoxy aryls (R4/R5), which behave similarly to each other. Halogen identity has a weaker effect: Br (X1) and I (X3) are both readily oxidatively added, giving similar base rankings, whereas Cl (X2) is more demanding and shifts the optimal base, lowering similarity with the other two."
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.3,\"similarity\":{\"X1|X2\":0.45,\"X1|X3\":0.7,\"X2|X3\":0.45}},\"arene\":{\"importance\":0.8,\"similarity\":{\"R1|R2\":0.7,\"R1|R3\":0.15,\"R1|R4\":0.15,\"R1|R5\":0.15,\"R2|R3\":0.15,\"R2|R4\":0.15,\"R2|R5\":0.15,\"R3|R4\":0.55,\"R3|R5\":0.4,\"R4|R5\":0.55}},\"reason\":\"The base ranking depends most strongly on the arene: heteroaryl substrates (R1/R2) require different base deprotonation/coordination behaviour than electron-rich or neutral aryls, and electron-poor CF3 (R3) perturbs the ranking relative to electron-donating alkyl/alkoxy aryls (R4/R5), which behave similarly to each other. Halogen identity has a weaker effect: Br (X1) and I (X3) are both readily oxidatively added, giving similar base rankings, whereas Cl (X2) is more demanding and shifts the optimal base, lowering similarity with the other two.\"}",
+    "model_reported": "glm-4.7"
+   }
+  },
+  "additive": {
+   "0": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.35,
+      "sim": {
+       "Br|Cl": 0.55,
+       "Br|I": 0.75,
+       "Cl|I": 0.55
+      }
+     },
+     "arene": {
+      "importance": 0.65,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.85,
+       "2-pyridyl|4-CF3-phenyl": 0.35,
+       "2-pyridyl|4-Et-phenyl": 0.35,
+       "2-pyridyl|4-OMe-phenyl": 0.3,
+       "3-pyridyl|4-CF3-phenyl": 0.35,
+       "3-pyridyl|4-Et-phenyl": 0.35,
+       "3-pyridyl|4-OMe-phenyl": 0.3,
+       "4-CF3-phenyl|4-Et-phenyl": 0.8,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.55,
+       "4-Et-phenyl|4-OMe-phenyl": 0.55
+      }
+     },
+     "reason": "The arene substituent strongly governs additive ranking because heteroaryl substrates (R1/R2) and electron-rich/para-substituted aryls (R3/R4) present distinct steric/electronic environments that change which isoxazole additives best facilitate coupling, whereas halide identity (Br/Cl/I) has a weaker, more secondary influence on additive preference. Within the halogen axis, Br and I behave most similarly since both undergo efficient oxidative addition with the bulky biaryl phosphine ligands, while Cl is more idiosyncratic. Among arenes, the two heterocycles (R1/R2) and the two para-alkyl/CF3 a"
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.35,\"similarity\":{\"X1|X2\":0.55,\"X1|X3\":0.75,\"X2|X3\":0.55}},\"arene\":{\"importance\":0.65,\"similarity\":{\"R1|R2\":0.85,\"R1|R3\":0.35,\"R1|R4\":0.35,\"R1|R5\":0.30,\"R2|R3\":0.35,\"R2|R4\":0.35,\"R2|R5\":0.30,\"R3|R4\":0.80,\"R3|R5\":0.55,\"R4|R5\":0.55}},\"reason\":\"The arene substituent strongly governs additive ranking because heteroaryl substrates (R1/R2) and electron-rich/para-substituted aryls (R3/R4) present distinct steric/electronic environments that change which isoxazole additives best facilitate coupling, whereas halide identity (Br/Cl/I) has a weaker, more secondary influence on additive preference. Within the halogen axis, Br and I behave most similarly since both undergo efficient oxidative addition with the bulky biaryl phosphine ligands, while Cl is more idiosyncratic. Among arenes, the two heterocycles (R1/R2) and the two para-alkyl/CF3 aryls (R3/R4) form tight clusters, but cross-cluster similarity is low.\"}",
+    "model_reported": "glm-4.7"
+   },
+   "1": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.3,
+      "sim": {
+       "Br|Cl": 0.5,
+       "Br|I": 0.7,
+       "Cl|I": 0.5
+      }
+     },
+     "arene": {
+      "importance": 0.7,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.85,
+       "2-pyridyl|4-CF3-phenyl": 0.3,
+       "2-pyridyl|4-Et-phenyl": 0.3,
+       "2-pyridyl|4-OMe-phenyl": 0.25,
+       "3-pyridyl|4-CF3-phenyl": 0.3,
+       "3-pyridyl|4-Et-phenyl": 0.3,
+       "3-pyridyl|4-OMe-phenyl": 0.25,
+       "4-CF3-phenyl|4-Et-phenyl": 0.75,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.55,
+       "4-Et-phenyl|4-OMe-phenyl": 0.6
+      }
+     },
+     "reason": "The arene substituent strongly governs oxidative addition rates and catalyst resting states, so heteroaryl (R1/R2) versus electron-rich/rich-aryl (R3-R5) classes diverge most in additive ranking, while electron-neutral aryls (R3/R4) behave similarly. Halogen identity (Br/Cl/I) has a secondary effect: Br and I are closer to each other than either is to Cl, because Cl requires harsher oxidative addition and shifts optimal additive preferences more."
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.3,\"similarity\":{\"X1|X2\":0.5,\"X1|X3\":0.7,\"X2|X3\":0.5}},\"arene\":{\"importance\":0.7,\"similarity\":{\"R1|R2\":0.85,\"R1|R3\":0.3,\"R1|R4\":0.3,\"R1|R5\":0.25,\"R2|R3\":0.3,\"R2|R4\":0.3,\"R2|R5\":0.25,\"R3|R4\":0.75,\"R3|R5\":0.55,\"R4|R5\":0.6}},\"reason\":\"The arene substituent strongly governs oxidative addition rates and catalyst resting states, so heteroaryl (R1/R2) versus electron-rich/rich-aryl (R3-R5) classes diverge most in additive ranking, while electron-neutral aryls (R3/R4) behave similarly. Halogen identity (Br/Cl/I) has a secondary effect: Br and I are closer to each other than either is to Cl, because Cl requires harsher oxidative addition and shifts optimal additive preferences more.\"}",
+    "model_reported": "glm-4.7"
+   },
+   "2": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.3,
+      "sim": {
+       "Br|Cl": 0.7,
+       "Br|I": 0.8,
+       "Cl|I": 0.7
+      }
+     },
+     "arene": {
+      "importance": 0.5,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.85,
+       "2-pyridyl|4-CF3-phenyl": 0.4,
+       "2-pyridyl|4-Et-phenyl": 0.4,
+       "2-pyridyl|4-OMe-phenyl": 0.35,
+       "3-pyridyl|4-CF3-phenyl": 0.4,
+       "3-pyridyl|4-Et-phenyl": 0.4,
+       "3-pyridyl|4-OMe-phenyl": 0.35,
+       "4-CF3-phenyl|4-Et-phenyl": 0.75,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.55,
+       "4-Et-phenyl|4-OMe-phenyl": 0.6
+      }
+     },
+     "reason": "The halogen attribute has a moderate-to-low importance because the oxidative addition step (and thus the additive's role in catalyst turnover) is somewhat conserved across Cl, Br, and I, but the differing C–X bond strengths can still subtly alter which additive best facilitates the rate-limiting step. The arene attribute is more important because the electronic and steric nature of the aryl ring directly influences the Pd centre's electronics during amine coordination and reductive elimination, causing heteroaryl (R1/R2) and electron-rich/neutral aryl (R3/R4/R5) classes to diverge in additive "
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.3,\"similarity\":{\"X1|X2\":0.7,\"X1|X3\":0.8,\"X2|X3\":0.7}},\"arene\":{\"importance\":0.5,\"similarity\":{\"R1|R2\":0.85,\"R1|R3\":0.4,\"R1|R4\":0.4,\"R1|R5\":0.35,\"R2|R3\":0.4,\"R2|R4\":0.4,\"R2|R5\":0.35,\"R3|R4\":0.75,\"R3|R5\":0.55,\"R4|R5\":0.6}},\"reason\":\"The halogen attribute has a moderate-to-low importance because the oxidative addition step (and thus the additive's role in catalyst turnover) is somewhat conserved across Cl, Br, and I, but the differing C–X bond strengths can still subtly alter which additive best facilitates the rate-limiting step. The arene attribute is more important because the electronic and steric nature of the aryl ring directly influences the Pd centre's electronics during amine coordination and reductive elimination, causing heteroaryl (R1/R2) and electron-rich/neutral aryl (R3/R4/R5) classes to diverge in additive preferences, while similar arene types (e.g., the two heterocycles R1 and R2, or the two para-substituted benzenes R3 and R4) behave more alike.\"}",
+    "model_reported": "glm-4.7"
+   }
+  }
+ }
+}

@@ -1,0 +1,313 @@
+{
+ "model": "glm-4.7",
+ "variant": "named",
+ "table": "BH",
+ "attrs": [
+  "halogen",
+  "arene"
+ ],
+ "values": {
+  "halogen": [
+   "Br",
+   "Cl",
+   "I"
+  ],
+  "arene": [
+   "2-pyridyl",
+   "3-pyridyl",
+   "4-CF3-phenyl",
+   "4-Et-phenyl",
+   "4-OMe-phenyl"
+  ]
+ },
+ "n_calls": 9,
+ "n_parsed": 9,
+ "new_cost_usd": 0.015703055555555557,
+ "samples": {
+  "ligand": {
+   "0": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.3,
+      "sim": {
+       "Br|Cl": 0.6,
+       "Br|I": 0.7,
+       "Cl|I": 0.5
+      }
+     },
+     "arene": {
+      "importance": 0.8,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.4,
+       "2-pyridyl|4-CF3-phenyl": 0.2,
+       "2-pyridyl|4-Et-phenyl": 0.2,
+       "2-pyridyl|4-OMe-phenyl": 0.2,
+       "3-pyridyl|4-CF3-phenyl": 0.3,
+       "3-pyridyl|4-Et-phenyl": 0.3,
+       "3-pyridyl|4-OMe-phenyl": 0.3,
+       "4-CF3-phenyl|4-Et-phenyl": 0.7,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.5,
+       "4-Et-phenyl|4-OMe-phenyl": 0.7
+      }
+     },
+     "reason": "The arene class strongly governs ligand ranking because heteroaryl substrates undergo catalyst poisoning and C–N bond formation via distinct pathways compared to electron-rich or electron-poor phenyl rings, leading to divergent optimal ligand-biaryl combinations. Halogen identity has a secondary effect: Br and I generally show similar rankings due to facile oxidative addition, while Cl is more sensitive to ligand sterics and can reorder preferences, especially with challenging heteroaryl substrates."
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.3,\"similarity\":{\"Br|Cl\":0.6,\"Br|I\":0.7,\"Cl|I\":0.5}},\"arene\":{\"importance\":0.8,\"similarity\":{\"2-pyridyl|3-pyridyl\":0.4,\"2-pyridyl|4-CF3-phenyl\":0.2,\"2-pyridyl|4-Et-phenyl\":0.2,\"2-pyridyl|4-OMe-phenyl\":0.2,\"3-pyridyl|4-CF3-phenyl\":0.3,\"3-pyridyl|4-Et-phenyl\":0.3,\"3-pyridyl|4-OMe-phenyl\":0.3,\"4-CF3-phenyl|4-Et-phenyl\":0.7,\"4-CF3-phenyl|4-OMe-phenyl\":0.5,\"4-Et-phenyl|4-OMe-phenyl\":0.7}},\"reason\":\"The arene class strongly governs ligand ranking because heteroaryl substrates undergo catalyst poisoning and C–N bond formation via distinct pathways compared to electron-rich or electron-poor phenyl rings, leading to divergent optimal ligand-biaryl combinations. Halogen identity has a secondary effect: Br and I generally show similar rankings due to facile oxidative addition, while Cl is more sensitive to ligand sterics and can reorder preferences, especially with challenging heteroaryl substrates.\"}",
+    "model_reported": "glm-4.7"
+   },
+   "1": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.2,
+      "sim": {
+       "Br|Cl": 0.7,
+       "Br|I": 0.8,
+       "Cl|I": 0.7
+      }
+     },
+     "arene": {
+      "importance": 0.8,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.4,
+       "2-pyridyl|4-CF3-phenyl": 0.2,
+       "2-pyridyl|4-Et-phenyl": 0.2,
+       "2-pyridyl|4-OMe-phenyl": 0.2,
+       "3-pyridyl|4-CF3-phenyl": 0.3,
+       "3-pyridyl|4-Et-phenyl": 0.3,
+       "3-pyridyl|4-OMe-phenyl": 0.3,
+       "4-CF3-phenyl|4-Et-phenyl": 0.7,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.5,
+       "4-Et-phenyl|4-OMe-phenyl": 0.7
+      }
+     },
+     "reason": "The arene strongly governs ligand ranking because heteroaryl substrates (especially 2-pyridyl) undergo catalyst poisoning and C–H activation side-reactions that reshape ligand preferences relative to electron-poor or electron-rich carbocycles, whereas the halide primarily modulates oxidative-addition rate and has a milder, more predictable effect on ligand ordering. Among arenes, the two simple electron-rich/neutral phenyl variants (4-Et, 4-OMe) behave most alike, the electron-poor 4-CF3-phenyl is intermediate, and the pyridyls diverge substantially from phenyls and from each other. Among halo"
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.2,\"similarity\":{\"Br|Cl\":0.7,\"Br|I\":0.8,\"Cl|I\":0.7}},\"arene\":{\"importance\":0.8,\"similarity\":{\"2-pyridyl|3-pyridyl\":0.4,\"2-pyridyl|4-CF3-phenyl\":0.2,\"2-pyridyl|4-Et-phenyl\":0.2,\"2-pyridyl|4-OMe-phenyl\":0.2,\"3-pyridyl|4-CF3-phenyl\":0.3,\"3-pyridyl|4-Et-phenyl\":0.3,\"3-pyridyl|4-OMe-phenyl\":0.3,\"4-CF3-phenyl|4-Et-phenyl\":0.7,\"4-CF3-phenyl|4-OMe-phenyl\":0.5,\"4-Et-phenyl|4-OMe-phenyl\":0.7}},\"reason\":\"The arene strongly governs ligand ranking because heteroaryl substrates (especially 2-pyridyl) undergo catalyst poisoning and C–H activation side-reactions that reshape ligand preferences relative to electron-poor or electron-rich carbocycles, whereas the halide primarily modulates oxidative-addition rate and has a milder, more predictable effect on ligand ordering. Among arenes, the two simple electron-rich/neutral phenyl variants (4-Et, 4-OMe) behave most alike, the electron-poor 4-CF3-phenyl is intermediate, and the pyridyls diverge substantially from phenyls and from each other. Among halogens, Br and I are most similar (both readily undergo oxidative addition), with Cl somewhat more differentiated due to its greater C–X bond strength.\"}",
+    "model_reported": "glm-4.7"
+   },
+   "2": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.25,
+      "sim": {
+       "Br|Cl": 0.65,
+       "Br|I": 0.7,
+       "Cl|I": 0.6
+      }
+     },
+     "arene": {
+      "importance": 0.8,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.35,
+       "2-pyridyl|4-CF3-phenyl": 0.15,
+       "2-pyridyl|4-Et-phenyl": 0.15,
+       "2-pyridyl|4-OMe-phenyl": 0.15,
+       "3-pyridyl|4-CF3-phenyl": 0.25,
+       "3-pyridyl|4-Et-phenyl": 0.25,
+       "3-pyridyl|4-OMe-phenyl": 0.25,
+       "4-CF3-phenyl|4-Et-phenyl": 0.75,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.6,
+       "4-Et-phenyl|4-OMe-phenyl": 0.8
+      }
+     },
+     "reason": "The arene class is the dominant driver of ligand ranking because heteroaryl substrates (especially 2-pyridyl) require distinct ligand steric/electronic profiles to manage coordination and oxidative addition, whereas simple para-substituted phenyl rings behave similarly. Within phenyl substrates, electron-donating groups (Et, OMe) cluster together and differ somewhat from the electron-poor CF3 analogue. Halogen identity has a smaller effect on ligand ranking since oxidative addition kinetics shift yields but do not fundamentally reorder ligand preferences, with Br and I being most alike."
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.25,\"similarity\":{\"Br|Cl\":0.65,\"Br|I\":0.7,\"Cl|I\":0.6}},\"arene\":{\"importance\":0.8,\"similarity\":{\"2-pyridyl|3-pyridyl\":0.35,\"2-pyridyl|4-CF3-phenyl\":0.15,\"2-pyridyl|4-Et-phenyl\":0.15,\"2-pyridyl|4-OMe-phenyl\":0.15,\"3-pyridyl|4-CF3-phenyl\":0.25,\"3-pyridyl|4-Et-phenyl\":0.25,\"3-pyridyl|4-OMe-phenyl\":0.25,\"4-CF3-phenyl|4-Et-phenyl\":0.75,\"4-CF3-phenyl|4-OMe-phenyl\":0.6,\"4-Et-phenyl|4-OMe-phenyl\":0.8}},\"reason\":\"The arene class is the dominant driver of ligand ranking because heteroaryl substrates (especially 2-pyridyl) require distinct ligand steric/electronic profiles to manage coordination and oxidative addition, whereas simple para-substituted phenyl rings behave similarly. Within phenyl substrates, electron-donating groups (Et, OMe) cluster together and differ somewhat from the electron-poor CF3 analogue. Halogen identity has a smaller effect on ligand ranking since oxidative addition kinetics shift yields but do not fundamentally reorder ligand preferences, with Br and I being most alike.\"}",
+    "model_reported": "glm-4.7"
+   }
+  },
+  "base": {
+   "0": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.2,
+      "sim": {
+       "Br|Cl": 0.7,
+       "Br|I": 0.8,
+       "Cl|I": 0.7
+      }
+     },
+     "arene": {
+      "importance": 0.8,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.3,
+       "2-pyridyl|4-CF3-phenyl": 0.1,
+       "2-pyridyl|4-Et-phenyl": 0.1,
+       "2-pyridyl|4-OMe-phenyl": 0.1,
+       "3-pyridyl|4-CF3-phenyl": 0.2,
+       "3-pyridyl|4-Et-phenyl": 0.2,
+       "3-pyridyl|4-OMe-phenyl": 0.2,
+       "4-CF3-phenyl|4-Et-phenyl": 0.7,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.5,
+       "4-Et-phenyl|4-OMe-phenyl": 0.7
+      }
+     },
+     "reason": "The arene class strongly governs base ranking because heteroaryl substrates undergo competing coordination and deprotonation pathways with amidine versus phosphazene bases, producing rankings that diverge sharply from electron-poor or electron-rich phenyl substrates. Halogen identity has a comparatively minor effect on base preference, as oxidative addition kinetics shift the overall rate but rarely reorder the relative performance of the three bases."
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.2,\"similarity\":{\"Br|Cl\":0.7,\"Br|I\":0.8,\"Cl|I\":0.7}},\"arene\":{\"importance\":0.8,\"similarity\":{\"2-pyridyl|3-pyridyl\":0.3,\"2-pyridyl|4-CF3-phenyl\":0.1,\"2-pyridyl|4-Et-phenyl\":0.1,\"2-pyridyl|4-OMe-phenyl\":0.1,\"3-pyridyl|4-CF3-phenyl\":0.2,\"3-pyridyl|4-Et-phenyl\":0.2,\"3-pyridyl|4-OMe-phenyl\":0.2,\"4-CF3-phenyl|4-Et-phenyl\":0.7,\"4-CF3-phenyl|4-OMe-phenyl\":0.5,\"4-Et-phenyl|4-OMe-phenyl\":0.7}},\"reason\":\"The arene class strongly governs base ranking because heteroaryl substrates undergo competing coordination and deprotonation pathways with amidine versus phosphazene bases, producing rankings that diverge sharply from electron-poor or electron-rich phenyl substrates. Halogen identity has a comparatively minor effect on base preference, as oxidative addition kinetics shift the overall rate but rarely reorder the relative performance of the three bases.\"}",
+    "model_reported": "glm-4.7"
+   },
+   "1": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.2,
+      "sim": {
+       "Br|Cl": 0.7,
+       "Br|I": 0.7,
+       "Cl|I": 0.6
+      }
+     },
+     "arene": {
+      "importance": 0.8,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.4,
+       "2-pyridyl|4-CF3-phenyl": 0.2,
+       "2-pyridyl|4-Et-phenyl": 0.2,
+       "2-pyridyl|4-OMe-phenyl": 0.2,
+       "3-pyridyl|4-CF3-phenyl": 0.3,
+       "3-pyridyl|4-Et-phenyl": 0.3,
+       "3-pyridyl|4-OMe-phenyl": 0.3,
+       "4-CF3-phenyl|4-Et-phenyl": 0.7,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.6,
+       "4-Et-phenyl|4-OMe-phenyl": 0.8
+      }
+     },
+     "reason": "The arene strongly governs base-ranking because heteroaryl substrates undergo competing coordination/deprotonation pathways with amidine versus phosphazene bases, whereas electron-poor/electron-rich phenyls share a common oxidative-addition-limited regime in which base strength and solubility dominate similarly. Halogen identity exerts a weaker, mostly rate-scaling effect on oxidative addition, so base rankings are broadly conserved across Br/Cl/I with only mild divergence for Cl versus I at the reactivity extremes."
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.2,\"similarity\":{\"Br|Cl\":0.7,\"Br|I\":0.7,\"Cl|I\":0.6}},\"arene\":{\"importance\":0.8,\"similarity\":{\"2-pyridyl|3-pyridyl\":0.4,\"2-pyridyl|4-CF3-phenyl\":0.2,\"2-pyridyl|4-Et-phenyl\":0.2,\"2-pyridyl|4-OMe-phenyl\":0.2,\"3-pyridyl|4-CF3-phenyl\":0.3,\"3-pyridyl|4-Et-phenyl\":0.3,\"3-pyridyl|4-OMe-phenyl\":0.3,\"4-CF3-phenyl|4-Et-phenyl\":0.7,\"4-CF3-phenyl|4-OMe-phenyl\":0.6,\"4-Et-phenyl|4-OMe-phenyl\":0.8}},\"reason\":\"The arene strongly governs base-ranking because heteroaryl substrates undergo competing coordination/deprotonation pathways with amidine versus phosphazene bases, whereas electron-poor/electron-rich phenyls share a common oxidative-addition-limited regime in which base strength and solubility dominate similarly. Halogen identity exerts a weaker, mostly rate-scaling effect on oxidative addition, so base rankings are broadly conserved across Br/Cl/I with only mild divergence for Cl versus I at the reactivity extremes.\"}",
+    "model_reported": "glm-4.7"
+   },
+   "2": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.2,
+      "sim": {
+       "Br|Cl": 0.85,
+       "Br|I": 0.8,
+       "Cl|I": 0.8
+      }
+     },
+     "arene": {
+      "importance": 0.75,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.4,
+       "2-pyridyl|4-CF3-phenyl": 0.15,
+       "2-pyridyl|4-Et-phenyl": 0.15,
+       "2-pyridyl|4-OMe-phenyl": 0.15,
+       "3-pyridyl|4-CF3-phenyl": 0.2,
+       "3-pyridyl|4-Et-phenyl": 0.2,
+       "3-pyridyl|4-OMe-phenyl": 0.2,
+       "4-CF3-phenyl|4-Et-phenyl": 0.75,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.6,
+       "4-Et-phenyl|4-OMe-phenyl": 0.8
+      }
+     },
+     "reason": "The arene identity is the dominant factor governing base ranking: pyridyl substrates (especially 2-pyridyl) suffer from competing coordination and deprotonation side-reactions that drastically alter base efficacy relative to phenyl substrates, whereas electron-rich and electron-poor phenyls behave similarly. Halogen identity has a minor influence on base ranking since oxidative addition kinetics primarily shift absolute yields rather than reordering the relative performance of the three strong, non-nucleophilic bases."
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.2,\"similarity\":{\"Br|Cl\":0.85,\"Br|I\":0.8,\"Cl|I\":0.8}},\"arene\":{\"importance\":0.75,\"similarity\":{\"2-pyridyl|3-pyridyl\":0.4,\"2-pyridyl|4-CF3-phenyl\":0.15,\"2-pyridyl|4-Et-phenyl\":0.15,\"2-pyridyl|4-OMe-phenyl\":0.15,\"3-pyridyl|4-CF3-phenyl\":0.2,\"3-pyridyl|4-Et-phenyl\":0.2,\"3-pyridyl|4-OMe-phenyl\":0.2,\"4-CF3-phenyl|4-Et-phenyl\":0.75,\"4-CF3-phenyl|4-OMe-phenyl\":0.6,\"4-Et-phenyl|4-OMe-phenyl\":0.8}},\"reason\":\"The arene identity is the dominant factor governing base ranking: pyridyl substrates (especially 2-pyridyl) suffer from competing coordination and deprotonation side-reactions that drastically alter base efficacy relative to phenyl substrates, whereas electron-rich and electron-poor phenyls behave similarly. Halogen identity has a minor influence on base ranking since oxidative addition kinetics primarily shift absolute yields rather than reordering the relative performance of the three strong, non-nucleophilic bases.\"}",
+    "model_reported": "glm-4.7"
+   }
+  },
+  "additive": {
+   "0": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.2,
+      "sim": {
+       "Br|Cl": 0.7,
+       "Br|I": 0.75,
+       "Cl|I": 0.65
+      }
+     },
+     "arene": {
+      "importance": 0.85,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.4,
+       "2-pyridyl|4-CF3-phenyl": 0.15,
+       "2-pyridyl|4-Et-phenyl": 0.15,
+       "2-pyridyl|4-OMe-phenyl": 0.15,
+       "3-pyridyl|4-CF3-phenyl": 0.2,
+       "3-pyridyl|4-Et-phenyl": 0.2,
+       "3-pyridyl|4-OMe-phenyl": 0.2,
+       "4-CF3-phenyl|4-Et-phenyl": 0.6,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.5,
+       "4-Et-phenyl|4-OMe-phenyl": 0.75
+      }
+     },
+     "reason": "The arene identity strongly governs additive rankings because heteroaryl substrates undergo distinct Pd-catalysed pathways (coordination, protodehalogenation) versus electron-rich or electron-poor phenyls, leading to divergent isoxazole-structure–activity relationships. Halogen identity has a secondary effect: it modulates oxidative-addition rate and catalyst resting state but generally does not reorder the additive landscape, so Br/Cl/I rankings remain moderately similar."
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.2,\"similarity\":{\"Br|Cl\":0.7,\"Br|I\":0.75,\"Cl|I\":0.65}},\"arene\":{\"importance\":0.85,\"similarity\":{\"2-pyridyl|3-pyridyl\":0.4,\"2-pyridyl|4-CF3-phenyl\":0.15,\"2-pyridyl|4-Et-phenyl\":0.15,\"2-pyridyl|4-OMe-phenyl\":0.15,\"3-pyridyl|4-CF3-phenyl\":0.2,\"3-pyridyl|4-Et-phenyl\":0.2,\"3-pyridyl|4-OMe-phenyl\":0.2,\"4-CF3-phenyl|4-Et-phenyl\":0.6,\"4-CF3-phenyl|4-OMe-phenyl\":0.5,\"4-Et-phenyl|4-OMe-phenyl\":0.75}},\"reason\":\"The arene identity strongly governs additive rankings because heteroaryl substrates undergo distinct Pd-catalysed pathways (coordination, protodehalogenation) versus electron-rich or electron-poor phenyls, leading to divergent isoxazole-structure–activity relationships. Halogen identity has a secondary effect: it modulates oxidative-addition rate and catalyst resting state but generally does not reorder the additive landscape, so Br/Cl/I rankings remain moderately similar.\"}",
+    "model_reported": "glm-4.7"
+   },
+   "1": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.2,
+      "sim": {
+       "Br|Cl": 0.7,
+       "Br|I": 0.8,
+       "Cl|I": 0.7
+      }
+     },
+     "arene": {
+      "importance": 0.8,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.3,
+       "2-pyridyl|4-CF3-phenyl": 0.15,
+       "2-pyridyl|4-Et-phenyl": 0.15,
+       "2-pyridyl|4-OMe-phenyl": 0.15,
+       "3-pyridyl|4-CF3-phenyl": 0.2,
+       "3-pyridyl|4-Et-phenyl": 0.2,
+       "3-pyridyl|4-OMe-phenyl": 0.2,
+       "4-CF3-phenyl|4-Et-phenyl": 0.7,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.5,
+       "4-Et-phenyl|4-OMe-phenyl": 0.7
+      }
+     },
+     "reason": "The arene identity strongly governs additive effects because heteroaryl substrates undergo distinct coordination and catalyst-inhibition pathways versus simple aryl substrates, fundamentally changing which isoxazole additives rescue or accelerate the reaction. Within the aryl family, electron-poor (4-CF3) and electron-rich (4-OMe, 4-Et) phenyls show moderate-to-high similarity since the same oxidative-addition and catalyst-resting-state regime broadly applies, whereas 2- and 3-pyridyl diverge sharply from each other and from phenyls due to differing N-coordination modes. Halogen identity has a"
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.2,\"similarity\":{\"Br|Cl\":0.7,\"Br|I\":0.8,\"Cl|I\":0.7}},\"arene\":{\"importance\":0.8,\"similarity\":{\"2-pyridyl|3-pyridyl\":0.3,\"2-pyridyl|4-CF3-phenyl\":0.15,\"2-pyridyl|4-Et-phenyl\":0.15,\"2-pyridyl|4-OMe-phenyl\":0.15,\"3-pyridyl|4-CF3-phenyl\":0.2,\"3-pyridyl|4-Et-phenyl\":0.2,\"3-pyridyl|4-OMe-phenyl\":0.2,\"4-CF3-phenyl|4-Et-phenyl\":0.7,\"4-CF3-phenyl|4-OMe-phenyl\":0.5,\"4-Et-phenyl|4-OMe-phenyl\":0.7}},\"reason\":\"The arene identity strongly governs additive effects because heteroaryl substrates undergo distinct coordination and catalyst-inhibition pathways versus simple aryl substrates, fundamentally changing which isoxazole additives rescue or accelerate the reaction. Within the aryl family, electron-poor (4-CF3) and electron-rich (4-OMe, 4-Et) phenyls show moderate-to-high similarity since the same oxidative-addition and catalyst-resting-state regime broadly applies, whereas 2- and 3-pyridyl diverge sharply from each other and from phenyls due to differing N-coordination modes. Halogen identity has a comparatively minor influence on additive ranking, as the additive interacts primarily with the Pd centre and substrate coordination rather than with the leaving group, though Cl (sluggish oxidative addition) perturbs rankings slightly more than Br/I.\"}",
+    "model_reported": "glm-4.7"
+   },
+   "2": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.15,
+      "sim": {
+       "Br|Cl": 0.75,
+       "Br|I": 0.85,
+       "Cl|I": 0.7
+      }
+     },
+     "arene": {
+      "importance": 0.75,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.45,
+       "2-pyridyl|4-CF3-phenyl": 0.2,
+       "2-pyridyl|4-Et-phenyl": 0.2,
+       "2-pyridyl|4-OMe-phenyl": 0.2,
+       "3-pyridyl|4-CF3-phenyl": 0.25,
+       "3-pyridyl|4-Et-phenyl": 0.25,
+       "3-pyridyl|4-OMe-phenyl": 0.25,
+       "4-CF3-phenyl|4-Et-phenyl": 0.7,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.55,
+       "4-Et-phenyl|4-OMe-phenyl": 0.75
+      }
+     },
+     "reason": "The additive ranking is expected to depend most strongly on the arene, because the arene dictates the electronics and coordination mode of the Pd intermediate, which in turn determines which isoxazole additives best facilitate catalyst turnover; pyridyl substrates behave quite differently from electron-rich or electron-poor phenyl substrates. The halogen plays a secondary role: changing the leaving group mainly affects oxidative-addition rate and is unlikely to reorder additive preferences, so Br, Cl, and I campaigns should show broadly similar additive rankings."
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.15,\"similarity\":{\"Br|Cl\":0.75,\"Br|I\":0.85,\"Cl|I\":0.7}},\"arene\":{\"importance\":0.75,\"similarity\":{\"2-pyridyl|3-pyridyl\":0.45,\"2-pyridyl|4-CF3-phenyl\":0.2,\"2-pyridyl|4-Et-phenyl\":0.2,\"2-pyridyl|4-OMe-phenyl\":0.2,\"3-pyridyl|4-CF3-phenyl\":0.25,\"3-pyridyl|4-Et-phenyl\":0.25,\"3-pyridyl|4-OMe-phenyl\":0.25,\"4-CF3-phenyl|4-Et-phenyl\":0.7,\"4-CF3-phenyl|4-OMe-phenyl\":0.55,\"4-Et-phenyl|4-OMe-phenyl\":0.75}},\"reason\":\"The additive ranking is expected to depend most strongly on the arene, because the arene dictates the electronics and coordination mode of the Pd intermediate, which in turn determines which isoxazole additives best facilitate catalyst turnover; pyridyl substrates behave quite differently from electron-rich or electron-poor phenyl substrates. The halogen plays a secondary role: changing the leaving group mainly affects oxidative-addition rate and is unlikely to reorder additive preferences, so Br, Cl, and I campaigns should show broadly similar additive rankings.\"}",
+    "model_reported": "glm-4.7"
+   }
+  }
+ }
+}

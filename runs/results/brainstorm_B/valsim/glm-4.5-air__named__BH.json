@@ -1,0 +1,313 @@
+{
+ "model": "glm-4.5-air",
+ "variant": "named",
+ "table": "BH",
+ "attrs": [
+  "halogen",
+  "arene"
+ ],
+ "values": {
+  "halogen": [
+   "Br",
+   "Cl",
+   "I"
+  ],
+  "arene": [
+   "2-pyridyl",
+   "3-pyridyl",
+   "4-CF3-phenyl",
+   "4-Et-phenyl",
+   "4-OMe-phenyl"
+  ]
+ },
+ "n_calls": 9,
+ "n_parsed": 9,
+ "new_cost_usd": 0.005152833333333334,
+ "samples": {
+  "ligand": {
+   "0": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.7,
+      "sim": {
+       "Br|Cl": 0.6,
+       "Br|I": 0.3,
+       "Cl|I": 0.4
+      }
+     },
+     "arene": {
+      "importance": 0.9,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.8,
+       "2-pyridyl|4-CF3-phenyl": 0.2,
+       "2-pyridyl|4-Et-phenyl": 0.3,
+       "2-pyridyl|4-OMe-phenyl": 0.3,
+       "3-pyridyl|4-CF3-phenyl": 0.2,
+       "3-pyridyl|4-Et-phenyl": 0.3,
+       "3-pyridyl|4-OMe-phenyl": 0.3,
+       "4-CF3-phenyl|4-Et-phenyl": 0.7,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.6,
+       "4-Et-phenyl|4-OMe-phenyl": 0.8
+      }
+     },
+     "reason": "The arene structure has a stronger influence on ligand performance than the halogen type due to electronic and steric effects on the oxidative addition step. Pyridyl substrates show similar ligand rankings to each other but differ significantly from phenyl derivatives. Among phenyl derivatives, those with similar electronic properties (CF3 vs Et vs OMe) show more comparable ligand rankings."
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.7,\"similarity\":{\"Br|Cl\":0.6,\"Br|I\":0.3,\"Cl|I\":0.4}},\"arene\":{\"importance\":0.9,\"similarity\":{\"2-pyridyl|3-pyridyl\":0.8,\"2-pyridyl|4-CF3-phenyl\":0.2,\"2-pyridyl|4-Et-phenyl\":0.3,\"2-pyridyl|4-OMe-phenyl\":0.3,\"3-pyridyl|4-CF3-phenyl\":0.2,\"3-pyridyl|4-Et-phenyl\":0.3,\"3-pyridyl|4-OMe-phenyl\":0.3,\"4-CF3-phenyl|4-Et-phenyl\":0.7,\"4-CF3-phenyl|4-OMe-phenyl\":0.6,\"4-Et-phenyl|4-OMe-phenyl\":0.8}},\"reason\":\"The arene structure has a stronger influence on ligand performance than the halogen type due to electronic and steric effects on the oxidative addition step. Pyridyl substrates show similar ligand rankings to each other but differ significantly from phenyl derivatives. Among phenyl derivatives, those with similar electronic properties (CF3 vs Et vs OMe) show more comparable ligand rankings.\"}",
+    "model_reported": "glm-4.5-air"
+   },
+   "1": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.7,
+      "sim": {
+       "Br|Cl": 0.6,
+       "Br|I": 0.3,
+       "Cl|I": 0.4
+      }
+     },
+     "arene": {
+      "importance": 0.9,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.8,
+       "2-pyridyl|4-CF3-phenyl": 0.2,
+       "2-pyridyl|4-Et-phenyl": 0.3,
+       "2-pyridyl|4-OMe-phenyl": 0.3,
+       "3-pyridyl|4-CF3-phenyl": 0.2,
+       "3-pyridyl|4-Et-phenyl": 0.3,
+       "3-pyridyl|4-OMe-phenyl": 0.3,
+       "4-CF3-phenyl|4-Et-phenyl": 0.7,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.7,
+       "4-Et-phenyl|4-OMe-phenyl": 0.8
+      }
+     },
+     "reason": "The arene structure has a stronger influence on ligand performance than the halogen type due to electronic and steric effects. Pyridyl substrates behave similarly to each other but differently from phenyl derivatives, while phenyl substituents show moderate similarity. Halogen effects are less pronounced but still significant, with iodine showing the most distinct behavior due to its superior oxidative addition ability."
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.7,\"similarity\":{\"Br|Cl\":0.6,\"Br|I\":0.3,\"Cl|I\":0.4}},\"arene\":{\"importance\":0.9,\"similarity\":{\"2-pyridyl|3-pyridyl\":0.8,\"2-pyridyl|4-CF3-phenyl\":0.2,\"2-pyridyl|4-Et-phenyl\":0.3,\"2-pyridyl|4-OMe-phenyl\":0.3,\"3-pyridyl|4-CF3-phenyl\":0.2,\"3-pyridyl|4-Et-phenyl\":0.3,\"3-pyridyl|4-OMe-phenyl\":0.3,\"4-CF3-phenyl|4-Et-phenyl\":0.7,\"4-CF3-phenyl|4-OMe-phenyl\":0.7,\"4-Et-phenyl|4-OMe-phenyl\":0.8}},\"reason\":\"The arene structure has a stronger influence on ligand performance than the halogen type due to electronic and steric effects. Pyridyl substrates behave similarly to each other but differently from phenyl derivatives, while phenyl substituents show moderate similarity. Halogen effects are less pronounced but still significant, with iodine showing the most distinct behavior due to its superior oxidative addition ability.\"}",
+    "model_reported": "glm-4.5-air"
+   },
+   "2": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.6,
+      "sim": {
+       "Br|Cl": 0.7,
+       "Br|I": 0.3,
+       "Cl|I": 0.4
+      }
+     },
+     "arene": {
+      "importance": 0.8,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.8,
+       "2-pyridyl|4-CF3-phenyl": 0.2,
+       "2-pyridyl|4-Et-phenyl": 0.3,
+       "2-pyridyl|4-OMe-phenyl": 0.3,
+       "3-pyridyl|4-CF3-phenyl": 0.2,
+       "3-pyridyl|4-Et-phenyl": 0.3,
+       "3-pyridyl|4-OMe-phenyl": 0.3,
+       "4-CF3-phenyl|4-Et-phenyl": 0.7,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.6,
+       "4-Et-phenyl|4-OMe-phenyl": 0.8
+      }
+     },
+     "reason": "The halogen identity moderately affects ligand performance, with bromide and chloride showing similar behavior due to comparable reactivity, while iodide differs significantly due to its enhanced reactivity. The arene structure strongly influences ligand selection, with pyridyl rings showing distinct behavior from substituted phenyls, and electron-donating/withdrawing groups causing substantial differences in ligand performance rankings."
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.6,\"similarity\":{\"Br|Cl\":0.7,\"Br|I\":0.3,\"Cl|I\":0.4}},\"arene\":{\"importance\":0.8,\"similarity\":{\"2-pyridyl|3-pyridyl\":0.8,\"2-pyridyl|4-CF3-phenyl\":0.2,\"2-pyridyl|4-Et-phenyl\":0.3,\"2-pyridyl|4-OMe-phenyl\":0.3,\"3-pyridyl|4-CF3-phenyl\":0.2,\"3-pyridyl|4-Et-phenyl\":0.3,\"3-pyridyl|4-OMe-phenyl\":0.3,\"4-CF3-phenyl|4-Et-phenyl\":0.7,\"4-CF3-phenyl|4-OMe-phenyl\":0.6,\"4-Et-phenyl|4-OMe-phenyl\":0.8}},\"reason\":\"The halogen identity moderately affects ligand performance, with bromide and chloride showing similar behavior due to comparable reactivity, while iodide differs significantly due to its enhanced reactivity. The arene structure strongly influences ligand selection, with pyridyl rings showing distinct behavior from substituted phenyls, and electron-donating/withdrawing groups causing substantial differences in ligand performance rankings.\"}",
+    "model_reported": "glm-4.5-air"
+   }
+  },
+  "base": {
+   "0": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.7,
+      "sim": {
+       "Br|Cl": 0.6,
+       "Br|I": 0.3,
+       "Cl|I": 0.4
+      }
+     },
+     "arene": {
+      "importance": 0.9,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.8,
+       "2-pyridyl|4-CF3-phenyl": 0.2,
+       "2-pyridyl|4-Et-phenyl": 0.3,
+       "2-pyridyl|4-OMe-phenyl": 0.3,
+       "3-pyridyl|4-CF3-phenyl": 0.2,
+       "3-pyridyl|4-Et-phenyl": 0.3,
+       "3-pyridyl|4-OMe-phenyl": 0.3,
+       "4-CF3-phenyl|4-Et-phenyl": 0.7,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.7,
+       "4-Et-phenyl|4-OMe-phenyl": 0.8
+      }
+     },
+     "reason": "The arene structure has a stronger influence on base selection than halogen type due to electronic and steric effects on the reaction mechanism. Pyridyl substrates show similar base preferences to each other but differ significantly from phenyl derivatives. Halogen effects are moderate, with iodine showing the most distinct behavior due to its higher reactivity."
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.7,\"similarity\":{\"Br|Cl\":0.6,\"Br|I\":0.3,\"Cl|I\":0.4}},\"arene\":{\"importance\":0.9,\"similarity\":{\"2-pyridyl|3-pyridyl\":0.8,\"2-pyridyl|4-CF3-phenyl\":0.2,\"2-pyridyl|4-Et-phenyl\":0.3,\"2-pyridyl|4-OMe-phenyl\":0.3,\"3-pyridyl|4-CF3-phenyl\":0.2,\"3-pyridyl|4-Et-phenyl\":0.3,\"3-pyridyl|4-OMe-phenyl\":0.3,\"4-CF3-phenyl|4-Et-phenyl\":0.7,\"4-CF3-phenyl|4-OMe-phenyl\":0.7,\"4-Et-phenyl|4-OMe-phenyl\":0.8}},\"reason\":\"The arene structure has a stronger influence on base selection than halogen type due to electronic and steric effects on the reaction mechanism. Pyridyl substrates show similar base preferences to each other but differ significantly from phenyl derivatives. Halogen effects are moderate, with iodine showing the most distinct behavior due to its higher reactivity.\"}",
+    "model_reported": "glm-4.5-air"
+   },
+   "1": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.7,
+      "sim": {
+       "Br|Cl": 0.6,
+       "Br|I": 0.3,
+       "Cl|I": 0.4
+      }
+     },
+     "arene": {
+      "importance": 0.9,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.8,
+       "2-pyridyl|4-CF3-phenyl": 0.2,
+       "2-pyridyl|4-Et-phenyl": 0.3,
+       "2-pyridyl|4-OMe-phenyl": 0.3,
+       "3-pyridyl|4-CF3-phenyl": 0.2,
+       "3-pyridyl|4-Et-phenyl": 0.3,
+       "3-pyridyl|4-OMe-phenyl": 0.3,
+       "4-CF3-phenyl|4-Et-phenyl": 0.7,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.6,
+       "4-Et-phenyl|4-OMe-phenyl": 0.7
+      }
+     },
+     "reason": "The arene structure has a stronger influence on base selection than the halogen due to electronic and steric effects on the reaction mechanism. Pyridyl substrates show similar base preferences but differ significantly from phenyl derivatives. Halogen effects are more moderate, with bromide and chloride showing more similar behavior than iodide."
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.7,\"similarity\":{\"Br|Cl\":0.6,\"Br|I\":0.3,\"Cl|I\":0.4}},\"arene\":{\"importance\":0.9,\"similarity\":{\"2-pyridyl|3-pyridyl\":0.8,\"2-pyridyl|4-CF3-phenyl\":0.2,\"2-pyridyl|4-Et-phenyl\":0.3,\"2-pyridyl|4-OMe-phenyl\":0.3,\"3-pyridyl|4-CF3-phenyl\":0.2,\"3-pyridyl|4-Et-phenyl\":0.3,\"3-pyridyl|4-OMe-phenyl\":0.3,\"4-CF3-phenyl|4-Et-phenyl\":0.7,\"4-CF3-phenyl|4-OMe-phenyl\":0.6,\"4-Et-phenyl|4-OMe-phenyl\":0.7}},\"reason\":\"The arene structure has a stronger influence on base selection than the halogen due to electronic and steric effects on the reaction mechanism. Pyridyl substrates show similar base preferences but differ significantly from phenyl derivatives. Halogen effects are more moderate, with bromide and chloride showing more similar behavior than iodide.\"}",
+    "model_reported": "glm-4.5-air"
+   },
+   "2": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.7,
+      "sim": {
+       "Br|Cl": 0.4,
+       "Br|I": 0.8,
+       "Cl|I": 0.3
+      }
+     },
+     "arene": {
+      "importance": 0.9,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.7,
+       "2-pyridyl|4-CF3-phenyl": 0.2,
+       "2-pyridyl|4-Et-phenyl": 0.3,
+       "2-pyridyl|4-OMe-phenyl": 0.2,
+       "3-pyridyl|4-CF3-phenyl": 0.2,
+       "3-pyridyl|4-Et-phenyl": 0.3,
+       "3-pyridyl|4-OMe-phenyl": 0.2,
+       "4-CF3-phenyl|4-Et-phenyl": 0.6,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.5,
+       "4-Et-phenyl|4-OMe-phenyl": 0.7
+      }
+     },
+     "reason": "The base ranking is strongly influenced by the arene structure due to electronic effects, with pyridyl substrates showing different base preferences compared to phenyl derivatives. Halogen effects are moderate, with iodide showing more similarity to bromide than chloride due to similar reactivity in oxidative addition. The importance of the arene attribute is higher as it fundamentally alters the electronic environment and coordination chemistry of the palladium catalyst."
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.7,\"similarity\":{\"Br|Cl\":0.4,\"Br|I\":0.8,\"Cl|I\":0.3}},\"arene\":{\"importance\":0.9,\"similarity\":{\"2-pyridyl|3-pyridyl\":0.7,\"2-pyridyl|4-CF3-phenyl\":0.2,\"2-pyridyl|4-Et-phenyl\":0.3,\"2-pyridyl|4-OMe-phenyl\":0.2,\"3-pyridyl|4-CF3-phenyl\":0.2,\"3-pyridyl|4-Et-phenyl\":0.3,\"3-pyridyl|4-OMe-phenyl\":0.2,\"4-CF3-phenyl|4-Et-phenyl\":0.6,\"4-CF3-phenyl|4-OMe-phenyl\":0.5,\"4-Et-phenyl|4-OMe-phenyl\":0.7}},\"reason\":\"The base ranking is strongly influenced by the arene structure due to electronic effects, with pyridyl substrates showing different base preferences compared to phenyl derivatives. Halogen effects are moderate, with iodide showing more similarity to bromide than chloride due to similar reactivity in oxidative addition. The importance of the arene attribute is higher as it fundamentally alters the electronic environment and coordination chemistry of the palladium catalyst.\"}",
+    "model_reported": "glm-4.5-air"
+   }
+  },
+  "additive": {
+   "0": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.7,
+      "sim": {
+       "Br|Cl": 0.6,
+       "Br|I": 0.3,
+       "Cl|I": 0.4
+      }
+     },
+     "arene": {
+      "importance": 0.9,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.8,
+       "2-pyridyl|4-CF3-phenyl": 0.2,
+       "2-pyridyl|4-Et-phenyl": 0.3,
+       "2-pyridyl|4-OMe-phenyl": 0.3,
+       "3-pyridyl|4-CF3-phenyl": 0.2,
+       "3-pyridyl|4-Et-phenyl": 0.3,
+       "3-pyridyl|4-OMe-phenyl": 0.3,
+       "4-CF3-phenyl|4-Et-phenyl": 0.7,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.7,
+       "4-Et-phenyl|4-OMe-phenyl": 0.8
+      }
+     },
+     "reason": "The arene structure has a stronger influence on additive performance than the halogen type, with pyridyl substrates showing similar additive preferences but differing significantly from phenyl substrates. Halogen effects are moderate, with bromide and chloride showing more similar additive rankings than either with iodide. Electron-rich phenyl substrates (4-Et-phenyl and 4-OMe-phenyl) behave similarly, while electron-deficient 4-CF3-phenyl shows distinct additive preferences."
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.7,\"similarity\":{\"Br|Cl\":0.6,\"Br|I\":0.3,\"Cl|I\":0.4}},\"arene\":{\"importance\":0.9,\"similarity\":{\"2-pyridyl|3-pyridyl\":0.8,\"2-pyridyl|4-CF3-phenyl\":0.2,\"2-pyridyl|4-Et-phenyl\":0.3,\"2-pyridyl|4-OMe-phenyl\":0.3,\"3-pyridyl|4-CF3-phenyl\":0.2,\"3-pyridyl|4-Et-phenyl\":0.3,\"3-pyridyl|4-OMe-phenyl\":0.3,\"4-CF3-phenyl|4-Et-phenyl\":0.7,\"4-CF3-phenyl|4-OMe-phenyl\":0.7,\"4-Et-phenyl|4-OMe-phenyl\":0.8}},\"reason\":\"The arene structure has a stronger influence on additive performance than the halogen type, with pyridyl substrates showing similar additive preferences but differing significantly from phenyl substrates. Halogen effects are moderate, with bromide and chloride showing more similar additive rankings than either with iodide. Electron-rich phenyl substrates (4-Et-phenyl and 4-OMe-phenyl) behave similarly, while electron-deficient 4-CF3-phenyl shows distinct additive preferences.\"}",
+    "model_reported": "glm-4.5-air"
+   },
+   "1": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.7,
+      "sim": {
+       "Br|Cl": 0.6,
+       "Br|I": 0.3,
+       "Cl|I": 0.4
+      }
+     },
+     "arene": {
+      "importance": 0.9,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.8,
+       "2-pyridyl|4-CF3-phenyl": 0.2,
+       "2-pyridyl|4-Et-phenyl": 0.3,
+       "2-pyridyl|4-OMe-phenyl": 0.3,
+       "3-pyridyl|4-CF3-phenyl": 0.2,
+       "3-pyridyl|4-Et-phenyl": 0.3,
+       "3-pyridyl|4-OMe-phenyl": 0.3,
+       "4-CF3-phenyl|4-Et-phenyl": 0.7,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.7,
+       "4-Et-phenyl|4-OMe-phenyl": 0.7
+      }
+     },
+     "reason": "The arene structure has a stronger influence on additive performance than the halogen type, with pyridyl substrates showing different optimal additives compared to phenyl derivatives. Halogen effects are more moderate, with bromide and chloride showing greater similarity than iodide. Electron-withdrawing and donating groups on the phenyl ring significantly impact additive effectiveness."
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.7,\"similarity\":{\"Br|Cl\":0.6,\"Br|I\":0.3,\"Cl|I\":0.4}},\"arene\":{\"importance\":0.9,\"similarity\":{\"2-pyridyl|3-pyridyl\":0.8,\"2-pyridyl|4-CF3-phenyl\":0.2,\"2-pyridyl|4-Et-phenyl\":0.3,\"2-pyridyl|4-OMe-phenyl\":0.3,\"3-pyridyl|4-CF3-phenyl\":0.2,\"3-pyridyl|4-Et-phenyl\":0.3,\"3-pyridyl|4-OMe-phenyl\":0.3,\"4-CF3-phenyl|4-Et-phenyl\":0.7,\"4-CF3-phenyl|4-OMe-phenyl\":0.7,\"4-Et-phenyl|4-OMe-phenyl\":0.7}},\"reason\":\"The arene structure has a stronger influence on additive performance than the halogen type, with pyridyl substrates showing different optimal additives compared to phenyl derivatives. Halogen effects are more moderate, with bromide and chloride showing greater similarity than iodide. Electron-withdrawing and donating groups on the phenyl ring significantly impact additive effectiveness.\"}",
+    "model_reported": "glm-4.5-air"
+   },
+   "2": {
+    "parsed": {
+     "halogen": {
+      "importance": 0.8,
+      "sim": {
+       "Br|Cl": 0.6,
+       "Br|I": 0.4,
+       "Cl|I": 0.3
+      }
+     },
+     "arene": {
+      "importance": 0.9,
+      "sim": {
+       "2-pyridyl|3-pyridyl": 0.7,
+       "2-pyridyl|4-CF3-phenyl": 0.2,
+       "2-pyridyl|4-Et-phenyl": 0.3,
+       "2-pyridyl|4-OMe-phenyl": 0.2,
+       "3-pyridyl|4-CF3-phenyl": 0.2,
+       "3-pyridyl|4-Et-phenyl": 0.3,
+       "3-pyridyl|4-OMe-phenyl": 0.2,
+       "4-CF3-phenyl|4-Et-phenyl": 0.6,
+       "4-CF3-phenyl|4-OMe-phenyl": 0.5,
+       "4-Et-phenyl|4-OMe-phenyl": 0.6
+      }
+     },
+     "reason": "The arene structure has a stronger impact on additive performance due to electronic and steric differences that affect the reaction mechanism. Halogen effects are more moderate but still significant, with iodine typically showing different reactivity than bromine or chlorine due to its lower bond dissociation energy."
+    },
+    "error": null,
+    "raw": "{\"halogen\":{\"importance\":0.8,\"similarity\":{\"Br|Cl\":0.6,\"Br|I\":0.4,\"Cl|I\":0.3}},\"arene\":{\"importance\":0.9,\"similarity\":{\"2-pyridyl|3-pyridyl\":0.7,\"2-pyridyl|4-CF3-phenyl\":0.2,\"2-pyridyl|4-Et-phenyl\":0.3,\"2-pyridyl|4-OMe-phenyl\":0.2,\"3-pyridyl|4-CF3-phenyl\":0.2,\"3-pyridyl|4-Et-phenyl\":0.3,\"3-pyridyl|4-OMe-phenyl\":0.2,\"4-CF3-phenyl|4-Et-phenyl\":0.6,\"4-CF3-phenyl|4-OMe-phenyl\":0.5,\"4-Et-phenyl|4-OMe-phenyl\":0.6}},\"reason\":\"The arene structure has a stronger impact on additive performance due to electronic and steric differences that affect the reaction mechanism. Halogen effects are more moderate but still significant, with iodine typically showing different reactivity than bromine or chlorine due to its lower bond dissociation energy.\"}",
+    "model_reported": "glm-4.5-air"
+   }
+  }
+ }
+}

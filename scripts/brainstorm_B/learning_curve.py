@@ -22,6 +22,12 @@ from headroom import additive_prior, uniform, oracle_axis_weights, boot  # noqa:
 K = (1, 2, 3, 5, 8, 11)
 
 
+def stable_seed(*parts) -> int:
+    """Deterministic 31-bit seed from the string form of parts (process-independent, unlike hash())."""
+    import hashlib
+    return int(hashlib.sha256("|".join(map(str, parts)).encode()).hexdigest(), 16) % (2 ** 31)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="deepseek-flash")
@@ -41,7 +47,9 @@ def main():
         for k in K:
             if k > len(others):
                 continue
-            rng = np.random.default_rng(hash((t.id, k)) % (2 ** 31))
+            # v6 fix: hash() of a str is salted per process (PYTHONHASHSEED), so source subsets differed
+            # between runs; use a deterministic seed from sha256 instead.
+            rng = np.random.default_rng(stable_seed(args.table, t.id, k))
             acc = defaultdict(list)
             for d in range(args.draws if k < len(others) else 1):
                 S = [others[i] for i in sorted(rng.choice(len(others), k, replace=False))]

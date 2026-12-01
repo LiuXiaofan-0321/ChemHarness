@@ -28,3 +28,4 @@ runs/results/fable/frame.pkl
 *.pkl
 runs/brainstorm_*/
 runs/results/fable/b_where.json
+runs/results/brainstorm_B/few_source_v6.json

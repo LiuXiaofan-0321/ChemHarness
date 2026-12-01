@@ -1,0 +1,276 @@
+{
+ "model": "glm-4.7",
+ "variant": "named",
+ "table": "SUZUKI",
+ "attrs": [
+  "leaving_group",
+  "boron_species"
+ ],
+ "values": {
+  "leaving_group": [
+   "Br",
+   "Cl",
+   "I",
+   "OTf"
+  ],
+  "boron_species": [
+   "B(OH)2",
+   "BF3K",
+   "Bpin"
+  ]
+ },
+ "n_calls": 9,
+ "n_parsed": 9,
+ "new_cost_usd": 0.0,
+ "samples": {
+  "ligand": {
+   "0": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.35,
+      "sim": {
+       "Br|Cl": 0.85,
+       "Br|I": 0.8,
+       "Br|OTf": 0.55,
+       "Cl|I": 0.8,
+       "Cl|OTf": 0.55,
+       "I|OTf": 0.55
+      }
+     },
+     "boron_species": {
+      "importance": 0.45,
+      "sim": {
+       "B(OH)2|BF3K": 0.55,
+       "B(OH)2|Bpin": 0.75,
+       "BF3K|Bpin": 0.55
+      }
+     },
+     "reason": "The halide leaving groups (Br, Cl, I) undergo the same oxidative addition manifold and thus share very similar ligand rankings, whereas OTf proceeds through a distinct pathway leading to moderate divergence. Among boron species, B(OH)2 and Bpin both transmetallate via neutral tetracoordinate boronate intermediates giving similar rankings, while BF3K requires slow fluoride-mediated activation, altering the rate-determining step and reducing similarity. Ligand choice is more sensitive to boron-species-dependent transmetallation kinetics than to the leaving group in this Pd(0)/Pd(II) Suzuki cycle"
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.35,\"similarity\":{\"Br|Cl\":0.85,\"Br|I\":0.80,\"Br|OTf\":0.55,\"Cl|I\":0.80,\"Cl|OTf\":0.55,\"I|OTf\":0.55}},\"boron_species\":{\"importance\":0.45,\"similarity\":{\"B(OH)2|BF3K\":0.55,\"B(OH)2|Bpin\":0.75,\"BF3K|Bpin\":0.55}},\"reason\":\"The halide leaving groups (Br, Cl, I) undergo the same oxidative addition manifold and thus share very similar ligand rankings, whereas OTf proceeds through a distinct pathway leading to moderate divergence. Among boron species, B(OH)2 and Bpin both transmetallate via neutral tetracoordinate boronate intermediates giving similar rankings, while BF3K requires slow fluoride-mediated activation, altering the rate-determining step and reducing similarity. Ligand choice is more sensitive to boron-species-dependent transmetallation kinetics than to the leaving group in this Pd(0)/Pd(II) Suzuki cycle.\"}",
+    "model_reported": "glm-4.7"
+   },
+   "1": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.3,
+      "sim": {
+       "Br|Cl": 0.8,
+       "Br|I": 0.85,
+       "Br|OTf": 0.55,
+       "Cl|I": 0.75,
+       "Cl|OTf": 0.5,
+       "I|OTf": 0.5
+      }
+     },
+     "boron_species": {
+      "importance": 0.55,
+      "sim": {
+       "B(OH)2|BF3K": 0.4,
+       "B(OH)2|Bpin": 0.7,
+       "BF3K|Bpin": 0.4
+      }
+     },
+     "reason": "The leaving group has a modest effect on ligand ranking because oxidative addition rates differ (Cl and OTf are harder, Br and I are easier), but the same electron-rich bulky phosphines (e.g., P(tBu)3, XPhos, SPhos) generally perform well across halides, so rankings are broadly similar except when comparing OTf to halides. The boron species is more impactful because transmetalation kinetics and competing protodeboronation differ substantially: B(OH)2 and Bpin behave more similarly to each other, while BF3K requires slow-release conditions and often shifts the optimal ligand toward more reactiv"
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.3,\"similarity\":{\"Br|Cl\":0.8,\"Br|I\":0.85,\"Br|OTf\":0.55,\"Cl|I\":0.75,\"Cl|OTf\":0.5,\"I|OTf\":0.5}},\"boron_species\":{\"importance\":0.55,\"similarity\":{\"B(OH)2|BF3K\":0.4,\"B(OH)2|Bpin\":0.7,\"BF3K|Bpin\":0.4}},\"reason\":\"The leaving group has a modest effect on ligand ranking because oxidative addition rates differ (Cl and OTf are harder, Br and I are easier), but the same electron-rich bulky phosphines (e.g., P(tBu)3, XPhos, SPhos) generally perform well across halides, so rankings are broadly similar except when comparing OTf to halides. The boron species is more impactful because transmetalation kinetics and competing protodeboronation differ substantially: B(OH)2 and Bpin behave more similarly to each other, while BF3K requires slow-release conditions and often shifts the optimal ligand toward more reactive systems.\"}",
+    "model_reported": "glm-4.7"
+   },
+   "2": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.35,
+      "sim": {
+       "Br|Cl": 0.85,
+       "Br|I": 0.75,
+       "Br|OTf": 0.55,
+       "Cl|I": 0.75,
+       "Cl|OTf": 0.55,
+       "I|OTf": 0.5
+      }
+     },
+     "boron_species": {
+      "importance": 0.5,
+      "sim": {
+       "B(OH)2|BF3K": 0.45,
+       "B(OH)2|Bpin": 0.7,
+       "BF3K|Bpin": 0.45
+      }
+     },
+     "reason": "The halide leaving groups (Br, Cl, I) undergo the same Pd(0)/Pd(II) oxidative addition manifold and therefore share similar ligand preferences, with Br/Cl most alike because they have comparable steric/electronic profiles; OTf is mechanistically distinct (often proceeding via cationic pathways or transmetalation-first sequences), lowering its similarity to the halides. Among boron species, B(OH)2 and Bpin both transmetalate via neutral tetracoordinate boronate intermediates, giving reasonably concordant ligand rankings, whereas BF3K requires slow fluoride-mediated activation that can rate-limi"
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.35,\"similarity\":{\"Br|Cl\":0.85,\"Br|I\":0.75,\"Br|OTf\":0.55,\"Cl|I\":0.75,\"Cl|OTf\":0.55,\"I|OTf\":0.5}},\"boron_species\":{\"importance\":0.5,\"similarity\":{\"B(OH)2|BF3K\":0.45,\"B(OH)2|Bpin\":0.7,\"BF3K|Bpin\":0.45}},\"reason\":\"The halide leaving groups (Br, Cl, I) undergo the same Pd(0)/Pd(II) oxidative addition manifold and therefore share similar ligand preferences, with Br/Cl most alike because they have comparable steric/electronic profiles; OTf is mechanistically distinct (often proceeding via cationic pathways or transmetalation-first sequences), lowering its similarity to the halides. Among boron species, B(OH)2 and Bpin both transmetalate via neutral tetracoordinate boronate intermediates, giving reasonably concordant ligand rankings, whereas BF3K requires slow fluoride-mediated activation that can rate-limit and shift the optimal ligand toward more electron-rich/donating phosphines, reducing its similarity to the other two.\"}",
+    "model_reported": "glm-4.7"
+   }
+  },
+  "base": {
+   "0": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.3,
+      "sim": {
+       "Br|Cl": 0.85,
+       "Br|I": 0.8,
+       "Br|OTf": 0.55,
+       "Cl|I": 0.8,
+       "Cl|OTf": 0.55,
+       "I|OTf": 0.5
+      }
+     },
+     "boron_species": {
+      "importance": 0.6,
+      "sim": {
+       "B(OH)2|BF3K": 0.4,
+       "B(OH)2|Bpin": 0.7,
+       "BF3K|Bpin": 0.4
+      }
+     },
+     "reason": "The boron species strongly dictates base ranking because BF3K requires hydrolytic/fluoride-compatible bases (e.g., CsF, KOH) whereas B(OH)2 and Bpin are more tolerant, though Bpin's slower transmetalation slightly disfavours weak bases. The leaving group has a milder effect—halides (Br, Cl, I) behave similarly in oxidative addition and thus similarly in base tolerance—while triflates are more base-sensitive (prone to hydrolysis/protodecomposition), reducing their similarity to halides."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.3,\"similarity\":{\"Br|Cl\":0.85,\"Br|I\":0.8,\"Br|OTf\":0.55,\"Cl|I\":0.8,\"Cl|OTf\":0.55,\"I|OTf\":0.5}},\"boron_species\":{\"importance\":0.6,\"similarity\":{\"B(OH)2|BF3K\":0.4,\"B(OH)2|Bpin\":0.7,\"BF3K|Bpin\":0.4}},\"reason\":\"The boron species strongly dictates base ranking because BF3K requires hydrolytic/fluoride-compatible bases (e.g., CsF, KOH) whereas B(OH)2 and Bpin are more tolerant, though Bpin's slower transmetalation slightly disfavours weak bases. The leaving group has a milder effect—halides (Br, Cl, I) behave similarly in oxidative addition and thus similarly in base tolerance—while triflates are more base-sensitive (prone to hydrolysis/protodecomposition), reducing their similarity to halides.\"}",
+    "model_reported": "glm-4.7"
+   },
+   "1": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.3,
+      "sim": {
+       "Br|Cl": 0.85,
+       "Br|I": 0.8,
+       "Br|OTf": 0.5,
+       "Cl|I": 0.8,
+       "Cl|OTf": 0.5,
+       "I|OTf": 0.5
+      }
+     },
+     "boron_species": {
+      "importance": 0.6,
+      "sim": {
+       "B(OH)2|BF3K": 0.3,
+       "B(OH)2|Bpin": 0.5,
+       "BF3K|Bpin": 0.3
+      }
+     },
+     "reason": "The boron species strongly dictates base choice because BF3K requires fluoride-activating or strongly dissociating bases, Bpin needs hydrolytic/alkoxide conditions, and B(OH)2 is more tolerant, making these rankings diverge. The leaving group has a milder effect: Br, Cl, and I (aryl halides) share similar oxidative-addition kinetics and thus similar base rankings, whereas OTf (pseudohalide) can shift base compatibility, especially with strong bases or nucleophilic conditions."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.3,\"similarity\":{\"Br|Cl\":0.85,\"Br|I\":0.8,\"Br|OTf\":0.5,\"Cl|I\":0.8,\"Cl|OTf\":0.5,\"I|OTf\":0.5}},\"boron_species\":{\"importance\":0.6,\"similarity\":{\"B(OH)2|BF3K\":0.3,\"B(OH)2|Bpin\":0.5,\"BF3K|Bpin\":0.3}},\"reason\":\"The boron species strongly dictates base choice because BF3K requires fluoride-activating or strongly dissociating bases, Bpin needs hydrolytic/alkoxide conditions, and B(OH)2 is more tolerant, making these rankings diverge. The leaving group has a milder effect: Br, Cl, and I (aryl halides) share similar oxidative-addition kinetics and thus similar base rankings, whereas OTf (pseudohalide) can shift base compatibility, especially with strong bases or nucleophilic conditions.\"}",
+    "model_reported": "glm-4.7"
+   },
+   "2": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.3,
+      "sim": {
+       "Br|Cl": 0.85,
+       "Br|I": 0.9,
+       "Br|OTf": 0.6,
+       "Cl|I": 0.85,
+       "Cl|OTf": 0.6,
+       "I|OTf": 0.6
+      }
+     },
+     "boron_species": {
+      "importance": 0.5,
+      "sim": {
+       "B(OH)2|BF3K": 0.65,
+       "B(OH)2|Bpin": 0.8,
+       "BF3K|Bpin": 0.6
+      }
+     },
+     "reason": "The halide leaving groups (Br, Cl, I) undergo the same oxidative addition mechanism and thus show similar base rankings, while OTf is mechanistically distinct, leading to lower similarity. Boron species importance is higher because the base must generate the active Pd-transmetalating species differently: boronic acids and boronate esters require hydrolysis/coordination whereas trifluoroborates require fluoride-mediated activation, making BF3K rankings diverge most from the other two."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.3,\"similarity\":{\"Br|Cl\":0.85,\"Br|I\":0.9,\"Br|OTf\":0.6,\"Cl|I\":0.85,\"Cl|OTf\":0.6,\"I|OTf\":0.6}},\"boron_species\":{\"importance\":0.5,\"similarity\":{\"B(OH)2|BF3K\":0.65,\"B(OH)2|Bpin\":0.8,\"BF3K|Bpin\":0.6}},\"reason\":\"The halide leaving groups (Br, Cl, I) undergo the same oxidative addition mechanism and thus show similar base rankings, while OTf is mechanistically distinct, leading to lower similarity. Boron species importance is higher because the base must generate the active Pd-transmetalating species differently: boronic acids and boronate esters require hydrolysis/coordination whereas trifluoroborates require fluoride-mediated activation, making BF3K rankings diverge most from the other two.\"}",
+    "model_reported": "glm-4.7"
+   }
+  },
+  "solvent": {
+   "0": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.35,
+      "sim": {
+       "Br|Cl": 0.85,
+       "Br|I": 0.8,
+       "Br|OTf": 0.55,
+       "Cl|I": 0.8,
+       "Cl|OTf": 0.55,
+       "I|OTf": 0.55
+      }
+     },
+     "boron_species": {
+      "importance": 0.45,
+      "sim": {
+       "B(OH)2|BF3K": 0.5,
+       "B(OH)2|Bpin": 0.75,
+       "BF3K|Bpin": 0.5
+      }
+     },
+     "reason": "The halide leaving groups (Br, Cl, I) share similar oxidative-addition mechanisms and thus similar solvent compatibilities, while OTf is a distinct pseudohalide with different solubility and Pd-catalyst activation behaviour, lowering its similarity to the halides. Among boron species, B(OH)2 and Bpin both couple via neutral boronate pathways and show comparable solvent trends, whereas BF3K requires fluoride-mediated liberation, which strongly couples solvent choice to fluoride solubility and thus diverges from the other two."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.35,\"similarity\":{\"Br|Cl\":0.85,\"Br|I\":0.80,\"Br|OTf\":0.55,\"Cl|I\":0.80,\"Cl|OTf\":0.55,\"I|OTf\":0.55}},\"boron_species\":{\"importance\":0.45,\"similarity\":{\"B(OH)2|BF3K\":0.50,\"B(OH)2|Bpin\":0.75,\"BF3K|Bpin\":0.50}},\"reason\":\"The halide leaving groups (Br, Cl, I) share similar oxidative-addition mechanisms and thus similar solvent compatibilities, while OTf is a distinct pseudohalide with different solubility and Pd-catalyst activation behaviour, lowering its similarity to the halides. Among boron species, B(OH)2 and Bpin both couple via neutral boronate pathways and show comparable solvent trends, whereas BF3K requires fluoride-mediated liberation, which strongly couples solvent choice to fluoride solubility and thus diverges from the other two.\"}",
+    "model_reported": "glm-4.7"
+   },
+   "1": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.2,
+      "sim": {
+       "Br|Cl": 0.8,
+       "Br|I": 0.9,
+       "Br|OTf": 0.5,
+       "Cl|I": 0.8,
+       "Cl|OTf": 0.5,
+       "I|OTf": 0.5
+      }
+     },
+     "boron_species": {
+      "importance": 0.4,
+      "sim": {
+       "B(OH)2|BF3K": 0.3,
+       "B(OH)2|Bpin": 0.5,
+       "BF3K|Bpin": 0.3
+      }
+     },
+     "reason": "The leaving group has low importance for solvent ranking because oxidative addition rates differ across halides/triflates but do not strongly reorder solvent performance in Suzuki-Miyaura couplings; Br, Cl, and I behave similarly, while OTf is somewhat distinct due to its different activation pathway. The boron species has moderate importance: B(OH)2 and Bpin behave somewhat alike as neutral boron species, whereas BF3K is more dissimilar because its slow-release hydrolysis mechanism introduces a distinct solvent-dependence (e.g., favoring protic solvents like MeOH)."
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.2,\"similarity\":{\"Br|Cl\":0.8,\"Br|I\":0.9,\"Br|OTf\":0.5,\"Cl|I\":0.8,\"Cl|OTf\":0.5,\"I|OTf\":0.5}},\"boron_species\":{\"importance\":0.4,\"similarity\":{\"B(OH)2|BF3K\":0.3,\"B(OH)2|Bpin\":0.5,\"BF3K|Bpin\":0.3}},\"reason\":\"The leaving group has low importance for solvent ranking because oxidative addition rates differ across halides/triflates but do not strongly reorder solvent performance in Suzuki-Miyaura couplings; Br, Cl, and I behave similarly, while OTf is somewhat distinct due to its different activation pathway. The boron species has moderate importance: B(OH)2 and Bpin behave somewhat alike as neutral boron species, whereas BF3K is more dissimilar because its slow-release hydrolysis mechanism introduces a distinct solvent-dependence (e.g., favoring protic solvents like MeOH).\"}",
+    "model_reported": "glm-4.7"
+   },
+   "2": {
+    "parsed": {
+     "leaving_group": {
+      "importance": 0.2,
+      "sim": {
+       "Br|Cl": 0.8,
+       "Br|I": 0.9,
+       "Br|OTf": 0.5,
+       "Cl|I": 0.8,
+       "Cl|OTf": 0.5,
+       "I|OTf": 0.5
+      }
+     },
+     "boron_species": {
+      "importance": 0.3,
+      "sim": {
+       "B(OH)2|BF3K": 0.4,
+       "B(OH)2|Bpin": 0.6,
+       "BF3K|Bpin": 0.4
+      }
+     },
+     "reason": "The leaving group is expected to have a low influence on solvent ranking because oxidative addition kinetics, while varying in absolute rate across halides/triflates, do not fundamentally change the relative suitability of solvents for the catalytic cycle; Br, Cl, and I should behave similarly, while OTf may diverge slightly due to its different activation pathway and base sensitivity. The boron species has a moderate importance because transmetallation is directly influenced by solvent polarity and proticity—boronic acids and boronic esters share related activation mechanisms (though Bpin is "
+    },
+    "error": null,
+    "raw": "{\"leaving_group\":{\"importance\":0.2,\"similarity\":{\"Br|Cl\":0.8,\"Br|I\":0.9,\"Br|OTf\":0.5,\"Cl|I\":0.8,\"Cl|OTf\":0.5,\"I|OTf\":0.5}},\"boron_species\":{\"importance\":0.3,\"similarity\":{\"B(OH)2|BF3K\":0.4,\"B(OH)2|Bpin\":0.6,\"BF3K|Bpin\":0.4}},\"reason\":\"The leaving group is expected to have a low influence on solvent ranking because oxidative addition kinetics, while varying in absolute rate across halides/triflates, do not fundamentally change the relative suitability of solvents for the catalytic cycle; Br, Cl, and I should behave similarly, while OTf may diverge slightly due to its different activation pathway and base sensitivity. The boron species has a moderate importance because transmetallation is directly influenced by solvent polarity and proticity—boronic acids and boronic esters share related activation mechanisms (though Bpin is less solvent-sensitive due to slower hydrolysis), while trifluoroborates require distinct fluoride-abstraction/protodeboronation conditions, leading to lower similarity with the other two.\"}",
+    "model_reported": "glm-4.7"
+   }
+  }
+ }
+}
