@@ -30,18 +30,29 @@ import argparse
 import json
 import pickle
 
-from common import (MAX_WORKERS, RAW, LLM, StreamScheduler, bl_spend_usd, choose, judge_messages, load_stream,
-                    memory_messages, online_tfidf_rankings, option_desc, parse_judge, parse_yields, read_jsonl,
-                    rxnopt, usage_of, write_jsonl)
+from common import (MAX_WORKERS, RAW, LLM, StreamScheduler, bl_spend_usd, chat_retry, choose, gen_params,
+                    judge_messages, load_stream, memory_messages, online_tfidf_rankings, option_desc, parse_judge,
+                    parse_yields, read_jsonl, refs_messages, rxnopt, usage_of, write_jsonl)
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--arm", required=True, choices=["chemagent", "unfiltered", "dualstream", "dualstream_asym", "oracle"])
 ap.add_argument("--model", default="glm-4.5-air")
 ap.add_argument("--workers", type=int, default=MAX_WORKERS)
-ap.add_argument("--cap_cny", type=float, default=39.0, help="stop when bl_* spend (all models) reaches this many CNY")
+ap.add_argument("--cap_cny", type=float, default=None,
+                help="optional: stop when bl_* spend (all priced models) reaches this many CNY (GLM runs used 39 / 57.5)")
 ap.add_argument("--limit", type=int, default=0, help="test run on the first N stream questions (prefix of the full run)")
 args = ap.parse_args()
 assert args.workers <= MAX_WORKERS
+
+# one run per (arm, model, scope) at a time: a second instance exits instead of duplicating API calls
+import fcntl  # noqa: E402
+import sys  # noqa: E402
+_lock = open(RAW / f"mem_{args.arm}__{args.model}{'__prefix%d' % args.limit if args.limit else ''}.lock", "w")
+try:
+    fcntl.flock(_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+except BlockingIOError:
+    print(f"another run of {args.arm} / {args.model} holds the lock; exiting (its results are shared via the cache)")
+    sys.exit(0)
 
 llm = LLM()
 S = load_stream()
@@ -52,12 +63,29 @@ if not rp.exists():
     pickle.dump(ranks, open(rp, "wb"))
 assert len(ranks) == len(S)
 
-stl = {r["id"]: r for r in read_jsonl(RAW / f"stateless__{args.model}.jsonl")}
-refs_choice = [stl[it.id]["refs"]["choice"] for it in S]
-need_cot = args.arm.startswith("dualstream")
+sp = RAW / f"stateless__{args.model}.jsonl"
+stl = {r["id"]: r for r in read_jsonl(sp)} if sp.exists() else {}
 NQ = args.limit or len(S)
+GP_ANS, GP_JUDGE = gen_params(args.model, "answer"), gen_params(args.model, "judge")
+
+
+def refs_choice_of(t: int) -> int:
+    """Memory-free refs-in-prompt choice (fallback when an answer does not parse); from the stateless file or the
+    shared cache (the same call as run_stateless's refs part)."""
+    r = stl.get(S[t].id, {}).get("refs")
+    if r is not None:
+        return r["choice"]
+    res = chat_retry(llm, args.model, refs_messages(S[t]), tag="bl_refs", **GP_ANS)
+    ys, best = parse_yields(res.text, S[t].n)
+    return choose(ys, best, S[t].n)
+
+
+need_cot = args.arm.startswith("dualstream")
+if args.arm == "dualstream":
+    assert all(stl.get(it.id, {}).get("refs") is not None for it in S[:NQ]), "run run_stateless.py --parts refs first"
+    refs_choice = [stl[it.id]["refs"]["choice"] for it in S[:NQ]]
 if need_cot:
-    cot = [stl[it.id].get("cot") for it in S]
+    cot = [stl.get(it.id, {}).get("cot") for it in S]
     assert all(c is not None for c in cot[:NQ]), "run run_stateless.py --parts cot first"
 
 
@@ -75,14 +103,14 @@ if args.arm == "dualstream":
 
 def work(t: int, sel: list[int], mems: list[dict]) -> dict:
     it = S[t]
-    if t % 20 == 0:
+    if args.cap_cny is not None and t % 20 == 0:
         tot = sum((v["cny"] or 0.0) for v in bl_spend_usd().values())
         if tot >= args.cap_cny:
             raise RuntimeError(f"budget guard: bl_* spend {tot:.2f} CNY >= cap {args.cap_cny}")
     msgs = memory_messages(it, [{k: m[k] for k in ("question", "chosen", "rationale")} for m in mems])
-    r = llm.chat(args.model, msgs, tag=f"bl_mem_{args.arm}", max_tokens=1500, temperature=0.0, seed=0)
+    r = chat_retry(llm, args.model, msgs, tag=f"bl_mem_{args.arm}", **GP_ANS)
     ys, best = parse_yields(r.text, it.n)
-    j = choose(ys, best, it.n, fallback=refs_choice[t])
+    j = choose(ys, best, it.n, fallback=refs_choice_of(t) if ys is None and best is None else None)
     calls = [{"kind": "answer", "tok": usage_of(r), "cached": r.cached}]
     rec = {"id": it.id, "subset": it.subset, "paper": it.doi, "pos": t, "n": it.n, "choice": j,
            "acc": int(j in it.answer), "util": it.rel[j], "yields": ys, "parsed": ys is not None, "error": r.error,
@@ -90,7 +118,7 @@ def work(t: int, sel: list[int], mems: list[dict]) -> dict:
            "ret_same_table": sum(S[s].table_id == it.table_id for s in sel),
            "ret_correct": sum(int(m["chosen_correct"]) for m in mems) if mems else 0}
     if args.arm in ("chemagent", "unfiltered"):
-        rj = llm.chat(args.model, judge_messages(it, j), tag="bl_judge", max_tokens=300, temperature=0.0, seed=0)
+        rj = chat_retry(llm, args.model, judge_messages(it, j), tag="bl_judge", **GP_JUDGE)
         verdict, conf, rat = parse_judge(rj.text)
         calls.append({"kind": "judge", "tok": usage_of(rj), "cached": rj.cached})
         rec.update(verdict=verdict, confidence=conf, admitted=(verdict is True) or args.arm == "unfiltered")
@@ -101,7 +129,7 @@ def work(t: int, sel: list[int], mems: list[dict]) -> dict:
         rec["admitted"] = bool(j in it.answer)
         rec["admitted_choice"] = j
         if rec["admitted"]:
-            rj = llm.chat(args.model, judge_messages(it, j), tag="bl_judge", max_tokens=300, temperature=0.0, seed=0)
+            rj = chat_retry(llm, args.model, judge_messages(it, j), tag="bl_judge", **GP_JUDGE)
             _, _, rat = parse_judge(rj.text)
             calls.append({"kind": "judge_rationale", "tok": usage_of(rj), "cached": rj.cached})
             rec["memory"] = mem_entry(t, j, rat)

@@ -40,6 +40,38 @@ def _import_load_refctl_prior():
 
 load_refctl_prior = _import_load_refctl_prior()
 
+
+def local_refctl_prior(path):
+    """Same remapping as brainstorm_A/s4 load_refctl_prior, for control-twin priors written by run_stateless --parts ctl.
+
+    The control twin lists the same candidates in a different order; options are matched by content."""
+    from collections import defaultdict
+    from common import rxnopt
+    raw = {}
+    for line in open(path):
+        r = json.loads(line)
+        raw[r["id"]] = r["yields"]
+    ctl = {it.id: it for it in rxnopt.load(("single_refctl", "all_refctl"))}
+    out = {}
+    for it in rxnopt.load(("single_ref", "all_ref")):
+        cid = it.id.replace("_ref", "_ref_control")
+        c, ys = ctl.get(cid), raw.get(cid)
+        if c is None or ys is None or len(ys) != c.n:
+            continue
+        key = lambda o: json.dumps(o, sort_keys=True, ensure_ascii=False)
+        pos = defaultdict(list)
+        for k, o in enumerate(c.options):
+            pos[key(o)].append(k)
+        mapped = []
+        for o in it.options:
+            lst = pos.get(key(o))
+            if not lst:
+                mapped = None
+                break
+            mapped.append(ys[lst.pop(0)])
+        out[it.id] = mapped
+    return out
+
 MEM_ARMS = ["chemagent_mem", "unfiltered_mem", "dualstream_mem", "dualstream_asym", "oracle_mem"]
 FILE_OF = {"chemagent_mem": "chemagent", "unfiltered_mem": "unfiltered", "dualstream_mem": "dualstream", "dualstream_asym": "dualstream_asym",
            "oracle_mem": "oracle"}
@@ -89,9 +121,14 @@ def build(model: str, prefix: int = 0):
                 if all(it.id in recs for it in S):
                     mem[arm] = recs
                     break
-    prior = load_refctl_prior(model)
+    prior_path = BSA / f"prior_refctl__{model}.jsonl"
+    if prior_path.exists():
+        prior = load_refctl_prior(model)
+    else:  # control-twin prior produced by run_stateless.py --parts ctl
+        prior_path = RAW / f"prior_refctl__{model}.jsonl"
+        prior = local_refctl_prior(prior_path)
     prior_usage = {}
-    for line in open(BSA / f"prior_refctl__{model}.jsonl"):
+    for line in open(prior_path):
         r = json.loads(line)
         u = r.get("usage") or {}
         prior_usage[r["id"].replace("_ref_control", "_ref")] = (u.get("prompt_tokens", 0), u.get("completion_tokens", 0))
@@ -386,7 +423,8 @@ def main():
     allS["spend_bl"] = sp
     md += ["## Spend on bl_* calls", "", "| model | calls | prompt tok | completion tok | ¥ |", "|---|---|---|---|---|"]
     for k, v in sp.items():
-        md.append(f"| {k} | {v['calls']} | {v['prompt_tokens']} | {v['completion_tokens']} | {v['cny']:.2f} |")
+        cny = f"{v['cny']:.2f}" if v["cny"] is not None else "— (no price in chemharness.llm.PRICES)"
+        md.append(f"| {k} | {v['calls']} | {v['prompt_tokens']} | {v['completion_tokens']} | {cny} |")
     json.dump(allS, open(OUT / "summary.json", "w"), indent=1)
     (OUT / "summary.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))

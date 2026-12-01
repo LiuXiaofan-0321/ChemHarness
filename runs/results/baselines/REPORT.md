@@ -142,3 +142,64 @@ bl_* 标签共 ¥35.74，未超 ¥40 上限：
 - **代码**：`scripts/baselines/common.py`、`run_stateless.py`、`run_memory.py`、`analyze.py`。协调者提交之后，这几个文件我又改过（加了 unfiltered 臂、前缀运行、配对对照、预算闸门），尚未提交；我没有做任何 git 操作。
 - **汇总**（本文所有数字都出自这两个文件）：`runs/results/baselines/summary.json`、`runs/results/baselines/summary.md`。
 - **逐题记录**：在 `runs/baselines/` 下，包括 `stateless__{glm-4.5-air,glm-4.7}.jsonl`、`mem_{chemagent,unfiltered,dualstream,dualstream_asym,oracle}__glm-4.5-air.jsonl`、`mem_{chemagent,dualstream,oracle}__glm-4.7__prefix464.jsonl`、`scored__*.jsonl`、`tfidf_ranks.pkl` 和 `logs/`。这些文件含题目 id。该目录原本没有被 git 忽略，我在里面加了 `runs/baselines/.gitignore`（内容为 `*`）。
+
+
+## 附录：gpt-6-luna，按日期排序的前 464 题（single 339 / all 125）
+
+## 设置
+- 模型：gpt-6-luna，max_tokens 8000（隐藏推理计入），温度 0，每个进程 2 个 worker。
+- 提示词、TF-IDF top-3 检索、收录规则全部与 GLM 版相同。
+- DSD 的先验：在 *_reference_control 孪生题上新跑的无先例先验。
+- 结果：0 次解析失败，0 个 API 错误记录。接口报错由外层重试，不会被当作模型答案计分。
+
+## 两个子集合计（Δ 为配对、按论文聚类 bootstrap 95% CI）
+
+| 臂 | acc | util | Δacc vs refs | Δacc vs DSD | Δutil vs refs | Δutil vs DSD | 调用/题 | tok 入/出 |
+|---|---|---|---|---|---|---|---|---|
+| refs_prompt | 0.502 | 0.797 | — | −0.114 [−0.182,−0.051] | — | −0.041 [−0.079,−0.009] | 1 | 713/447 |
+| CoT（无记忆） | 0.537 | 0.815 | +0.034 [−0.011,+0.084] | −0.080 [−0.126,−0.035] | +0.018 | −0.023 | 1 | 701/499 |
+| chemagent_mem | 0.476 | 0.824 | −0.026 [−0.066,+0.017] | −0.140 [−0.202,−0.078] | +0.027 [+0.005,+0.049] | −0.015 [−0.051,+0.019] | 2 | 3310/656 |
+| dualstream_mem | 0.517 | 0.827 | +0.015 [−0.029,+0.061] | −0.099 [−0.165,−0.037] | +0.030 [+0.006,+0.057] | −0.012 [−0.042,+0.018] | 3 | 3962/1326 |
+| oracle_mem | 0.481 | 0.823 | −0.022 [−0.066,+0.027] | −0.136 [−0.197,−0.080] | +0.025 [+0.003,+0.050] | −0.016 [−0.046,+0.013] | 1.48 | 2861/540 |
+| **dsd** | **0.616** | **0.838** | +0.114 [+0.051,+0.182] | — | +0.041 [+0.009,+0.079] | — | 2 | 1239/957 |
+
+分子集准确率（refs / ChemAgent / 双路 / oracle / DSD）：
+- single：0.572 / 0.569 / 0.584 / 0.543 / 0.670。三个记忆臂相对 DSD 为 −0.100、−0.086、−0.127，CI 均不含 0。
+- all：0.312 / 0.224 / 0.336 / 0.312 / 0.472。三个记忆臂相对 DSD 为 −0.248、−0.136、−0.160，CI 均不含 0。
+
+## 关键对照（合计）
+- **记忆 vs CoT**：ChemAgent − CoT = −0.060 [−0.106,−0.013]；oracle − CoT = −0.056 [−0.096,−0.019]。在 gpt-6-luna 上，解法记忆比一次不带记忆的 CoT 还差。
+- **oracle vs ChemAgent**：+0.004 [−0.027,+0.033]。收录内容对不对仍然无关。
+- **门 vs 全收录**：gpt-6-luna 没有跑 unfiltered 臂（它要再串行跑约 6 小时）。oracle − ChemAgent 约等于 0，这已经是任何收录门所能带来增益的上限。
+
+## 收录诊断
+- **ChemAgent**：自判"对"的比例 74.8%，收录 347 条，精度 0.536（基础准确率 0.502）。
+- **双路**：收录 345 条，精度 0.565。按构造，收录的全部是 refs 已经给对的答案。
+- **学习曲线**：记忆臂在前 1/3 显著低于 refs（ChemAgent −0.084，oracle −0.084），后两段与 refs 持平。
+
+## 结论
+第三个底座、第二个厂商上，DSD 对三种解法记忆的准确率优势是 10–14 分，CI 全部不含 0；效用上的差别（−1.2 到 −1.6）不显著。在这个模型上，记忆本身也不再比 refs_prompt 好。
+
+结合 GLM-4.5-Air 和 GLM-4.7 的前缀结果：解法记忆带来的增益，随底座变化在 +6 到 −3 分之间，并且始终不超过一次不带记忆的 CoT。
+
+## 花费
+gpt-6-luna 共 2,981 次 bl_* 调用：输入 4.60M token，输出 1.22M token（含隐藏推理）。chemharness.llm.PRICES 里没有它的单价，所以没有金额。没有新的 GLM 调用。
+
+GLM-4.7 全流扩展仍处于暂停状态（余额不足）：chemagent 已缓存 1,050/1,160 题，CoT 约 950/1,160 题。
+
+## 代码改动
+- common.py：新增 gen_params、chat_retry、run_pool。
+- run_stateless.py：改用带重试的调用；同一模型多进程并行时，存盘在文件锁下合并；新增 ctl 部分。
+- run_memory.py：
+  - 生成参数按模型区分；
+  - refs 兜底改为按需调用；
+  - 预算闸门改为默认关闭；它原来把 GLM 的花费也算进去，第一次启动时误拦了 GPT 的 ChemAgent 和 oracle，已修复并重启；
+  - 新增按臂的运行锁，重复启动的 oracle 实例会自动退出。
+- analyze.py：从 runs/baselines 读取 ctl 先验；没有单价时花费一栏显示"—"。
+
+已核对：重跑后 GLM 的 summary.json 与修改前逐项相同（花费一项除外）。没有做任何 git 操作。
+
+## 文件
+- 汇总：runs/results/baselines/summary.{json,md}，新增"## gpt-6-luna@464"一节。
+- 逐题记录：runs/baselines/ 下的 stateless__gpt-6-luna.jsonl、prior_refctl__gpt-6-luna.jsonl、mem_{chemagent,dualstream,oracle}__gpt-6-luna__prefix464.jsonl、scored__gpt-6-luna@464.jsonl，日志在 logs/gpt_*。该目录已被 git 忽略。
+- 未删除的旧日志：runs/baselines/logs/gpt_C_oracle.log 里原来那条预算闸门报错已被新内容覆盖，现在只有"another run of oracle / gpt-6-luna holds the lock; exiting"——这是运行锁让重复启动的 oracle 实例退出时打印的，属正常。真正的 oracle 结果在 gpt_D_oracle.log。我原本想删掉这个旧日志，但删除命令被安全检查拦下；如需清理，请手动删除。

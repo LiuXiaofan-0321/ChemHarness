@@ -226,6 +226,52 @@ def parse_judge(text: str):
     return verdict, conf, str(d.get("rationale", ""))[:400]
 
 
+# ----------------------------------------------------------------------------- generation parameters / retries
+FRONTIER_PREFIXES = ("gpt", "o1", "o3", "o4", "o5", "claude", "gemini")
+
+
+def gen_params(model: str, kind: str) -> dict:
+    """max_tokens / temperature per call kind. GLM values are the ones used for the cached GLM runs.
+
+    Frontier reasoning models count hidden reasoning in max_tokens, so they get 8000 (as in brainstorm_A/s6).
+    """
+    if model.startswith(FRONTIER_PREFIXES):
+        return {"max_tokens": 8000, "temperature": 0.0}
+    return {"max_tokens": 300 if kind == "judge" else 1500, "temperature": 0.0}
+
+
+def chat_retry(llm, model: str, messages: list, *, tag: str, seed: int = 0, max_wait_s: float = 3600, **kw):
+    """llm.chat, re-tried while it returns an error (e.g. a relay concurrency 429 that outlasts the client's own
+    retries). Raises instead of returning an error result, so an API failure is never scored as a model answer."""
+    t0 = time.time()
+    delay = 20.0
+    while True:
+        r = llm.chat(model, messages, tag=tag, seed=seed, **kw)
+        if not r.error:
+            return r
+        if any(c in r.error for c in ("Error code: 400", "Error code: 401", "Error code: 403", "Error code: 404")):
+            raise RuntimeError(f"fatal API error for {model}: {r.error[:300]}")
+        if time.time() - t0 > max_wait_s:
+            raise RuntimeError(f"API still failing after {max_wait_s:.0f}s for {model}: {r.error[:300]}")
+        time.sleep(delay)
+        delay = min(delay * 1.5, 120.0)
+
+
+def run_pool(fn, args_list, workers: int, label: str = "", log_every: int = 25):
+    """Map fn over args_list with a thread pool, logging progress; keeps input order."""
+    out = [None] * len(args_list)
+    t0 = time.time()
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = {ex.submit(fn, *a): i for i, a in enumerate(args_list)}
+        done = 0
+        for f in __import__("concurrent.futures").futures.as_completed(futs):
+            out[futs[f]] = f.result()
+            done += 1
+            if done % log_every == 0 or done == len(args_list):
+                print(f"  [{label}] {done}/{len(args_list)} ({time.time() - t0:.0f}s)", flush=True)
+    return out
+
+
 def usage_of(res) -> tuple[int, int]:
     u = res.usage or {}
     return int(u.get("prompt_tokens") or 0), int(u.get("completion_tokens") or 0)
