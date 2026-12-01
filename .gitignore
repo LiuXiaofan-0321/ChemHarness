@@ -24,3 +24,6 @@ runs/logs/
 runs/stream/
 runs/e1_raw/
 runs/e6_raw/
+runs/results/fable/frame.pkl
+*.pkl
+runs/brainstorm_*/
