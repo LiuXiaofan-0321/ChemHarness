@@ -72,7 +72,7 @@ def main():
     llm = LLM()
     thinking = ":" in args.model and not args.model.endswith(":nothink")
     jobs = [dict(messages=rxnopt.prior_messages(sh, with_refs=args.refs), tag="prior",
-                 max_tokens=(16000 if thinking else 1500), temperature=(None if thinking else 0.0),
+                 max_tokens=(16000 if thinking else (8000 if args.model.startswith(("gpt", "o1", "o3", "o4", "claude", "gemini")) else 1500)), temperature=(None if thinking else 0.0),
                  seed=args.seed) for sh in shown]
     t0 = time.time()
     res = llm.batch(args.model, jobs, workers=args.workers or None,

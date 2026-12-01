@@ -135,8 +135,10 @@ class LLM:
         for p, cfg in PROVIDERS.items():
             key = secrets.get(cfg["key"]) or os.environ.get(cfg["key"])
             base = secrets.get(f"{p.upper()}_BASE_URL") or os.environ.get(f"{p.upper()}_BASE_URL") or cfg["base_url"]
+            hdr = secrets.get(f"{p.upper()}_EXTRA_HEADERS") or os.environ.get(f"{p.upper()}_EXTRA_HEADERS")
             if key:
-                self._clients[p] = OpenAI(api_key=key, base_url=base, timeout=600, max_retries=0)
+                self._clients[p] = OpenAI(api_key=key, base_url=base, timeout=600, max_retries=0,
+                                          default_headers=json.loads(hdr) if hdr else None)
 
     @staticmethod
     def key_for(provider: str, model: str, messages: list, params: dict) -> str:

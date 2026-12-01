@@ -16,6 +16,8 @@ args = ap.parse_args()
 cl = Client()
 think = ":" in args.model and not args.model.endswith(":nothink")
 mt, temp = (16000, None) if think else (1500, 0.0)
+if args.model.startswith(("gpt", "o1", "o3", "o4", "claude", "gemini")):
+    mt, temp = 8000, 0.0          # frontier reasoning models count hidden reasoning in max_tokens
 tag = args.model.replace(":", "_")
 ref = [it for it in rxnopt.load(tuple(args.subsets))]
 ref = pick_subset(ref, args.frac, salt="bsA6") if args.frac < 1 else ref

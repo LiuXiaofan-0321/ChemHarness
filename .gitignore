@@ -30,3 +30,5 @@ runs/brainstorm_*/
 runs/results/fable/b_where.json
 runs/results/brainstorm_B/few_source_v6.json
 runs/results/hte3/few__*.json
+runs/rx_structure/
+runs/raw/
