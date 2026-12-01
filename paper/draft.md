@@ -184,7 +184,28 @@ Papers are streamed in publication order; memory is written after each question 
 
 **Stronger backbone.** On GLM-4.7 (first 464 questions by date), DSD leads the memory arms by 2.6–5.2 points, which is not yet significant [full stream TBD].
 
-### 5.4 Structure elucidation
+### 5.4 ChemAgent's benchmark: a reasoning-bound control
+
+SciBench-chem has 229 items (paper version; the 223-item release is also scored). We use GLM-4.7 with thinking off and 3 runs, and report paired item-level CIs against direct CoT. Full report: `runs/results/scibench_harness/REPORT.md`.
+
+The harness applies our principle here as follows: the LLM writes a typed solution structure (quantities with units, equations, sign convention) after a short derivation; CODATA constants, IUPAC masses, unit conversion and sandboxed arithmetic supply the values; exact checks verify dimensions, sign convention and order of magnitude.
+
+| Method | Accuracy (229) | Calls / item |
+|---|---|---|
+| direct CoT | 75.0 | 1 |
+| program-of-thought | 70.0 (−4.9 [−8.9, −1.2]) | 1 |
+| self-consistency @3 | 76.4 (+1.5 [−2.0, +5.0]) | 3 |
+| dual-stream memory (ICLR'27 re-implementation, 174 items) | 76.4 vs 76.6 direct on the same items | 2 |
+| harness: structure + checks + repair | 69.7 (−5.2 [−9.5, −1.0]) | 1.14 |
+| harness + CoT cross-check + fallback | 76.6 (+1.6 [−1.5, +4.7]) | 1.28 |
+
+**The LLM is indispensable here.** Removing its structure leaves 1.7%, and deriving before writing the structure is worth +6.5 points.
+
+**Trusted values add nothing.** Constants taken from the model instead of CODATA give 69.4 vs 69.7. The errors are wrong physics (36 per run) and recalled table data (12 per run), which no exact check can repair.
+
+Every method, including the competitor's memory, lands within compute of direct CoT. This is what Prop. 1 predicts for a reasoning-bound benchmark: there is little outcome information to store, so the self-improving memories that ChemAgent and the concurrent submission evaluate here mostly amortise compute. We therefore treat this benchmark as a boundary result.
+
+### 5.5 Structure elucidation
 
 On MolQuest (70 real-data items, DeepSeek-V4.1-Flash), exact verification is sound on 95.7% of real gold structures. Of wrong answers, 62% violate an exact constraint (100% for GLM-4.5-Air). An LLM asked to check the same constraints rejects the true structure 44% of the time.
 

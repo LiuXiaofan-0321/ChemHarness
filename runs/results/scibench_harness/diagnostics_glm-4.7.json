@@ -1,0 +1,86 @@
+{
+ "per_subset_v229_pct": {
+  "atkins": {
+   "n_items": 106,
+   "direct": 77.67295597484276,
+   "H1": 73.58490566037736,
+   "H2_fallback": 77.35849056603773
+  },
+  "chemmc": {
+   "n_items": 38,
+   "direct": 81.57894736842105,
+   "H1": 75.43859649122807,
+   "H2_fallback": 85.96491228070175
+  },
+  "quan": {
+   "n_items": 33,
+   "direct": 75.75757575757575,
+   "H1": 53.535353535353536,
+   "H2_fallback": 72.72727272727273
+  },
+  "matter": {
+   "n_items": 47,
+   "direct": 67.37588652482269,
+   "H1": 70.92198581560284,
+   "H2_fallback": 73.75886524822695
+  }
+ },
+ "flips_item_runs": {
+  "direct_1_H2fb_1": 483,
+  "direct_0_H2fb_0": 125,
+  "direct_0_H2fb_1": 37,
+  "direct_1_H2fb_0": 27
+ },
+ "H1_no_value_causes": {
+  "dimension_mismatch": 20,
+  "dimension_in_step": 7,
+  "eval_error": 6,
+  "undefined_symbol": 2
+ },
+ "cost_glm47": {
+  "e6_direct": {
+   "calls": 726,
+   "tokens_in": 143838,
+   "tokens_out": 498502,
+   "cny": 7.410542
+  },
+  "e6_pot": {
+   "calls": 735,
+   "tokens_in": 173889,
+   "tokens_out": 201333,
+   "cny": 3.340329
+  },
+  "sb_dual_nl": {
+   "calls": 171,
+   "tokens_in": 420212,
+   "tokens_out": 111109,
+   "cny": 2.816162
+  },
+  "sb_dual_pot": {
+   "calls": 168,
+   "tokens_in": 419113,
+   "tokens_out": 39591,
+   "cny": 1.811613
+  },
+  "sb_repair": {
+   "calls": 379,
+   "tokens_in": 883245,
+   "tokens_out": 157329,
+   "cny": 4.852341
+  },
+  "sb_sc": {
+   "calls": 726,
+   "tokens_in": 143838,
+   "tokens_out": 496134,
+   "cny": 7.37739
+  },
+  "sb_struct": {
+   "calls": 1087,
+   "tokens_in": 1429183,
+   "tokens_out": 448479,
+   "cny": 10.566255
+  },
+  "_total_cny": 38.174632,
+  "_note": "Zhipu list price glm-4.7 ¥3/M in, ¥14/M out; e6_direct includes 291 calls cached before this workstream"
+ }
+}
