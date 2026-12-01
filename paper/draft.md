@@ -122,22 +122,31 @@ Cells give single-varying / all-varying accuracy. Random: 0.366 / 0.172.
 Each campaign is one substrate (pair) screened on a shared condition grid:
 - Suzuki: 12 campaigns × 308 conditions;
 - Buchwald–Hartwig: 15 × 264;
-- a third table [TBD].
+- amide coupling (Wang et al., Nature 2024): 10 × 96.
 
 The budget is 20 experiments; the metric is the number of steps to reach 95% of the campaign maximum. Evaluation is leave-one-campaign-out with campaign-clustered CIs; every method shares one acquisition loop.
 
-| Suzuki, leave-one-campaign-out | Steps to 95% |
+Tables: Suzuki (12 campaigns), Buchwald–Hartwig (15), amide coupling (Wang et al., Nature 2024; 10 anilines × 96 conditions). Leave-one-campaign-out, 10 seeds, steps to 95% of the campaign maximum (packaged harness, `runs/results/hte3/forms.md`).
+
+| Arm | Suzuki | Buchwald–Hartwig | Amide |
+|---|---|---|---|
+| random | 15.3 | 16.4 | 16.7 |
+| naive transfer (main effects, uniform) | 10.5 | 6.7 | 14.4 |
+| **flat attributes + hybrid transfer (no LLM, no chemist)** | **5.9** (−4.6 [−8.3, −1.6]) | **4.8** (−1.9 [−3.7, −0.3]) | **9.1** (−5.3 [−12.3, +2.2]) |
+| data-learned routing + transfer-form gate | 3.4 | 7.3 | 8.4 |
+| chemist routing (main effects) | 3.5 | 4.9 | 14.7 (pre-registered) |
+
+On Suzuki (brainstorm B protocol):
+
+| Suzuki arm | Steps to 95% |
 |---|---|
-| random | 15.3 |
-| no transfer | 14.3 |
 | single-task GP-BO (DFT descriptors) | 13.3 |
-| uniform transfer | 10.5 |
-| DFT similarity | 10.2 |
-| **routed DFT similarity** | **4.0** |
-| **chemist routing** (ligand ← leaving group; base, solvent ← nucleophile) | **3.5** |
-| **data-learned routing** | **4.3** |
+| DFT similarity (one weight per source) | 10.2 |
+| the same similarity routed per factor | 4.0 |
 | LLM-declared routing (DeepSeek-V4-Pro / Flash / GLM-4.7) | 4.4 / 4.8 / 5.8 |
 | LLM per-condition scores (values) | 17.5–20.5 |
+
+On the amide table the transferable information sits in activator × base interactions, which a main-effects prior cannot carry. There, the pre-registered chemist rule and the GLM-declared routings fail, and the structure gate rejects them (activator routing rejected for 10/10 targets).
 
 On Buchwald–Hartwig, transfer of main effects reaches 95% in 6–8 experiments versus 16.6 for random. The LLM's own priors are near random (Spearman −0.15 to 0.23), and structure adds at most 0.8 experiments.
 

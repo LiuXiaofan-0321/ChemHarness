@@ -102,9 +102,16 @@ class FactorRoutedTransfer:
 
 
 class OnlineCorrector:
-    """Ridge regression of (outcome - prior) on one-hot factor levels, refit after each measurement."""
+    """Centred kernel-ridge correction of the prior from the campaign's own measurements.
 
-    def __init__(self, candidates: list[Condition], alpha: float = 10.0, start_after: int = 3):
+    Features: one-hot factor levels, the prior itself and an intercept. Features and residuals are
+    centred on the measured rows before solving, so the correction is invariant to adding a constant
+    to every measurement (an uncentred, intercept-penalised ridge is not — it changed Suzuki results
+    from 3.5 to 6.25 experiments when measurements were shifted; fixed 2026-12-01).
+    Identical to scripts/brainstorm_B/headroom.campaign_ridge_pred.
+    """
+
+    def __init__(self, candidates: list[Condition], alpha: float = 10.0, start_after: int = 2):
         self.cands = candidates
         self.alpha = alpha
         self.start_after = start_after
@@ -112,18 +119,56 @@ class OnlineCorrector:
         for c in candidates:
             for f, lv in c.levels:
                 cols.setdefault((f, lv), len(cols))
-        self.X = np.zeros((len(candidates), len(cols) + 1))
+        self.Phi = np.zeros((len(candidates), len(cols)))
         for i, c in enumerate(candidates):
             for f, lv in c.levels:
-                self.X[i, cols[(f, lv)]] = 1.0
-        self.X[:, -1] = 1.0
+                self.Phi[i, cols[(f, lv)]] = 1.0
 
     def correct(self, prior: np.ndarray, measured: dict[int, float]) -> np.ndarray:
         if len(measured) < self.start_after:
             return prior.copy()
-        idx = np.array(list(measured))
-        r = np.array([measured[i] for i in idx]) - prior[idx]
-        Xs = np.column_stack([self.X[idx], prior[idx]])
-        A = Xs.T @ Xs + self.alpha * np.eye(Xs.shape[1])
-        theta = np.linalg.solve(A, Xs.T @ r)
-        return prior + np.column_stack([self.X, prior]) @ theta
+        idx = list(measured)
+        X = np.hstack([self.Phi, prior[:, None], np.ones((len(prior), 1))])
+        Xo = X[idx]
+        eo = np.array([measured[i] for i in idx]) - prior[idx]
+        Xc, ec = Xo - Xo.mean(0), eo - eo.mean()
+        a = np.linalg.solve(Xc @ Xc.T + self.alpha * np.eye(len(idx)), ec)
+        return prior + X @ (Xc.T @ a)
+
+
+@dataclass
+class ConditionTransfer:
+    """Transfer of whole conditions (captures interactions such as activator x base): the prior for a
+    candidate is the weighted mean of the sources' centred relative outcomes at the identical condition.
+    `hybrid` adds the sources' interaction residuals (outcome minus main-effects fit) on top of a
+    factor-routed main-effects prior. On a table where interactions dominate (amide coupling, 10 anilines
+    x 96 conditions), whole-condition transfer needs 9.0 experiments vs 15.2 for main effects."""
+
+    tables: dict[str, dict[Condition, float]]       # source -> condition -> centred relative outcome
+    residuals: dict[str, dict[Condition, float]]    # source -> condition -> interaction residual
+
+    @classmethod
+    def from_campaigns(cls, sources, factors) -> "ConditionTransfer":
+        tables, residuals = {}, {}
+        for s in sources:
+            obs = list(s.observations)
+            y = np.array([o.value for o in obs], float)
+            if y.max() > 0:
+                y = y / y.max()
+            mu = y.mean()
+            eff = main_effects(obs, factors)
+            tables[s.name] = {o.condition: float(v - mu) for o, v in zip(obs, y)}
+            residuals[s.name] = {o.condition: float(v - mu - sum(eff[f].get(o.condition[f], 0.0) for f in factors))
+                                 for o, v in zip(obs, y)}
+        return cls(tables, residuals)
+
+    def prior(self, candidates: list[Condition], source_weights: dict[str, float], what: str = "full") -> np.ndarray:
+        src = self.tables if what == "full" else self.residuals
+        tot = sum(w for s, w in source_weights.items() if s in src and w > 0)
+        out = np.zeros(len(candidates))
+        if tot <= 0:
+            return out
+        for s, w in source_weights.items():
+            if s in src and w > 0:
+                out += (w / tot) * np.array([src[s].get(c, 0.0) for c in candidates])
+        return out

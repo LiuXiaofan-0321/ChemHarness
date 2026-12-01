@@ -1,0 +1,6 @@
+SUZUKI: llm routes {'glm-4.7/named+glm-4.7/masked+deepseek-flash/named+deepseek-flash/masked': {'base': 'boron_species', 'ligand': 'boron_species', 'solvent': 'boron_species'}, 'deepseek-v4-pro/named': {'base': 'leaving_group', 'ligand': 'leaving_group', 'solvent': 'boron_species'}, 'deepseek-v4-pro/masked': {'base': 'boron_species', 'ligand': 'leaving_group', 'solvent': 'boron_species'}}
+wrote /home/dev/workspace/ChemHarness/runs/results/hte3/main__SUZUKI.json (3s)
+wrote /home/dev/workspace/ChemHarness/runs/results/hte3/few__SUZUKI.json (16s)
+BH: llm routes {'glm-4.7/named+glm-4.7/masked': {'additive': 'ring', 'base': 'ring', 'ligand': 'halogen'}, 'deepseek-v4-pro/named+deepseek-flash/masked': {'additive': 'arene', 'base': 'halogen', 'ligand': 'halogen'}, 'deepseek-v4-pro/masked': {'additive': 'arene', 'base': 'halogen', 'ligand': 'arene'}, 'deepseek-flash/named': {'additive': 'arene', 'base': 'arene', 'ligand': 'halogen'}}
+wrote /home/dev/workspace/ChemHarness/runs/results/hte3/main__BH.json (6s)
+wrote /home/dev/workspace/ChemHarness/runs/results/hte3/few__BH.json (23s)

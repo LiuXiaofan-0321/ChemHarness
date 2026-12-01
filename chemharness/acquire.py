@@ -32,7 +32,7 @@ class Trace:
 
 
 class SequentialPlanner:
-    def __init__(self, candidates: list[Condition], alpha: float = 10.0, start_after: int = 3, seed: int = 0,
+    def __init__(self, candidates: list[Condition], alpha: float = 10.0, start_after: int = 2, seed: int = 0,
                  jitter: float = 1e-9):
         self.cands = candidates
         self.corr = OnlineCorrector(candidates, alpha=alpha, start_after=start_after)
@@ -43,9 +43,9 @@ class SequentialPlanner:
         prior = np.asarray(prior, float)
         measured: dict[int, float] = {}
         tr = Trace()
+        jit = self.rng.random(len(self.cands)) * self.jitter      # fixed per-run tie-breaking
         for _ in range(min(budget, len(self.cands))):
-            score = self.corr.correct(prior, measured)
-            score = score + self.jitter * self.rng.standard_normal(len(score))
+            score = np.round(self.corr.correct(prior, measured), 12) + jit
             score[list(measured)] = -np.inf
             j = int(np.argmax(score))
             y = run_experiment(j)

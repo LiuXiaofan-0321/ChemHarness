@@ -1,0 +1,26 @@
+{
+ "calls": [
+  {
+   "tag": "hte3_route_AMIDE",
+   "provider": "zhipu",
+   "model": "glm-4.5-air",
+   "n": 1,
+   "prompt_tokens": 841,
+   "completion_tokens": 107,
+   "cost_usd": 0.00018261111111111115
+  },
+  {
+   "tag": "hte3_route_AMIDE",
+   "provider": "zhipu",
+   "model": "glm-4.7",
+   "n": 1,
+   "prompt_tokens": 837,
+   "completion_tokens": 112,
+   "cost_usd": 0.0005665277777777778
+  }
+ ],
+ "total_usd": 0.0007491388888888889,
+ "total_cny_at_7.2": 0.005393800000000001,
+ "deepseek_calls": 0,
+ "note": "cost estimated by chemharness.llm.PRICES (Zhipu list price, CNY/7.2); SUZUKI/BH LLM routings reuse cached brainstorm-B struct files (no new calls)"
+}

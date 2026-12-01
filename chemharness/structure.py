@@ -50,7 +50,7 @@ class AttributeRouting:
     """factor -> attribute that must match for that factor's effects to transfer."""
 
     route: dict[str, str]
-    eps: float = 0.02                            # weight of a non-matching source
+    eps: float = 0.0                             # weight of a non-matching source (0 = mask, as in brainstorm B)
 
     def weights(self, target, sources, factors):
         out = {}
@@ -62,7 +62,7 @@ class AttributeRouting:
                     ws[s.name] = 1.0
                 else:
                     ws[s.name] = 1.0 if s.attributes.get(attr) == target.attributes.get(attr) else self.eps
-            if attr is not None and all(w == self.eps for w in ws.values()):
+            if attr is not None and all(w <= self.eps for w in ws.values()):
                 ws = {k: 1.0 for k in ws}            # no source shares the attribute: fall back to uniform
             out[f] = ws
         return out
@@ -138,7 +138,8 @@ class DataLearnedStructure:
                         r = np.corrcoef([e1[x] for x in lv], [e2[x] for x in lv])[0, 1]
                         if np.isfinite(r):
                             (same if s1.attributes.get(a) == s2.attributes.get(a) else diff).append(r)
-                gain[a] = (np.mean(same) if same else 0.0) - (np.mean(diff) if diff else 0.0)
+                if same and diff:                    # an attribute that never differs carries no evidence
+                    gain[a] = float(np.mean(same) - np.mean(diff))
             best_attr = max(gain, key=gain.get) if gain else None
             route = {f: best_attr} if best_attr is not None and gain[best_attr] > 0 else {}
             out[f] = AttributeRouting(route).weights(target, sources, [f])[f]
@@ -189,7 +190,7 @@ class GatedStructure:
     """Structure gate: accept a proposed routing (e.g. LLM-declared) for a factor only if, on the
     completed campaigns, it predicts held-out main effects at least as well as the fallback routing
     (leave-one-source-out). With fewer than `min_sources` completed campaigns there is no evidence
-    either way and the proposal is used as a prior. Records the per-factor verdicts for audit."""
+    either way and the proposal is used as a prior. Records verdicts per target and factor for audit."""
 
     proposal: StructureOracle
     fallback: StructureOracle
@@ -203,10 +204,11 @@ class GatedStructure:
         wf = self.fallback.weights(target, sources, factors)
         for f in factors:
             if len(sources) < self.min_sources:
-                out[f], self.verdicts[f] = wp[f], ("prior: too few sources", None, None)
+                out[f] = wp[f]
+                self.verdicts.setdefault(target.name, {})[f] = ("prior: too few sources", None, None)
                 continue
             ap, af = _loo_agreement(self.proposal, sources, f), _loo_agreement(self.fallback, sources, f)
             accept = not np.isfinite(af) or (np.isfinite(ap) and ap >= af - self.tolerance)
             out[f] = wp[f] if accept else wf[f]
-            self.verdicts[f] = ("accept" if accept else "reject", ap, af)
+            self.verdicts.setdefault(target.name, {})[f] = ("accept" if accept else "reject", ap, af)
         return out

@@ -1,0 +1,452 @@
+{
+ "rule|eps=0.02|planner_start3": {
+  "per_campaign": {
+   "Cl|B(OH)2": 3.0,
+   "Br|B(OH)2": 4.0,
+   "OTf|B(OH)2": 1.0,
+   "I|B(OH)2": 1.0,
+   "OTf|Bpin": 1.0,
+   "I|Bpin": 11.0,
+   "Br|Bpin": 21.0,
+   "Cl|Bpin": 15.0,
+   "OTf|BF3K": 1.0,
+   "I|BF3K": 5.0,
+   "Br|BF3K": 2.0,
+   "Cl|BF3K": 10.0
+  },
+  "steps": {
+   "mean": 6.25,
+   "lo": 3.0,
+   "hi": 10.166666666666666,
+   "n": 12
+  }
+ },
+ "rule|eps=0.02|planner_start2": {
+  "per_campaign": {
+   "Cl|B(OH)2": 3.0,
+   "Br|B(OH)2": 4.0,
+   "OTf|B(OH)2": 1.0,
+   "I|B(OH)2": 1.0,
+   "OTf|Bpin": 1.0,
+   "I|Bpin": 11.0,
+   "Br|Bpin": 21.0,
+   "Cl|Bpin": 15.0,
+   "OTf|BF3K": 1.0,
+   "I|BF3K": 5.0,
+   "Br|BF3K": 2.0,
+   "Cl|BF3K": 10.0
+  },
+  "steps": {
+   "mean": 6.25,
+   "lo": 3.0,
+   "hi": 10.166666666666666,
+   "n": 12
+  }
+ },
+ "rule|eps=0.02|bB_search": {
+  "per_campaign": {
+   "Cl|B(OH)2": 3.0,
+   "Br|B(OH)2": 5.0,
+   "OTf|B(OH)2": 1.0,
+   "I|B(OH)2": 1.0,
+   "OTf|Bpin": 1.0,
+   "I|Bpin": 4.0,
+   "Br|Bpin": 6.0,
+   "Cl|Bpin": 6.0,
+   "OTf|BF3K": 1.0,
+   "I|BF3K": 3.0,
+   "Br|BF3K": 2.0,
+   "Cl|BF3K": 10.0
+  },
+  "steps": {
+   "mean": 3.5833333333333335,
+   "lo": 2.1666666666666665,
+   "hi": 5.166666666666667,
+   "n": 12
+  }
+ },
+ "rule|eps=0.0|planner_start3": {
+  "per_campaign": {
+   "Cl|B(OH)2": 3.0,
+   "Br|B(OH)2": 4.0,
+   "OTf|B(OH)2": 1.0,
+   "I|B(OH)2": 1.0,
+   "OTf|Bpin": 1.0,
+   "I|Bpin": 3.0,
+   "Br|Bpin": 21.0,
+   "Cl|Bpin": 12.0,
+   "OTf|BF3K": 1.0,
+   "I|BF3K": 5.0,
+   "Br|BF3K": 2.0,
+   "Cl|BF3K": 10.0
+  },
+  "steps": {
+   "mean": 5.333333333333333,
+   "lo": 2.4166666666666665,
+   "hi": 9.0,
+   "n": 12
+  }
+ },
+ "rule|eps=0.0|planner_start2": {
+  "per_campaign": {
+   "Cl|B(OH)2": 3.0,
+   "Br|B(OH)2": 4.0,
+   "OTf|B(OH)2": 1.0,
+   "I|B(OH)2": 1.0,
+   "OTf|Bpin": 1.0,
+   "I|Bpin": 3.0,
+   "Br|Bpin": 21.0,
+   "Cl|Bpin": 12.0,
+   "OTf|BF3K": 1.0,
+   "I|BF3K": 5.0,
+   "Br|BF3K": 2.0,
+   "Cl|BF3K": 10.0
+  },
+  "steps": {
+   "mean": 5.333333333333333,
+   "lo": 2.4166666666666665,
+   "hi": 9.0,
+   "n": 12
+  }
+ },
+ "rule|eps=0.0|bB_search": {
+  "per_campaign": {
+   "Cl|B(OH)2": 3.0,
+   "Br|B(OH)2": 5.0,
+   "OTf|B(OH)2": 1.0,
+   "I|B(OH)2": 1.0,
+   "OTf|Bpin": 1.0,
+   "I|Bpin": 3.0,
+   "Br|Bpin": 5.0,
+   "Cl|Bpin": 6.0,
+   "OTf|BF3K": 1.0,
+   "I|BF3K": 4.0,
+   "Br|BF3K": 2.0,
+   "Cl|BF3K": 10.0
+  },
+  "steps": {
+   "mean": 3.5,
+   "lo": 2.1666666666666665,
+   "hi": 5.083333333333333,
+   "n": 12
+  }
+ },
+ "uniform|eps=None|planner_start3": {
+  "per_campaign": {
+   "Cl|B(OH)2": 21.0,
+   "Br|B(OH)2": 10.0,
+   "OTf|B(OH)2": 1.0,
+   "I|B(OH)2": 2.0,
+   "OTf|Bpin": 2.0,
+   "I|Bpin": 9.0,
+   "Br|Bpin": 21.0,
+   "Cl|Bpin": 21.0,
+   "OTf|BF3K": 6.0,
+   "I|BF3K": 5.0,
+   "Br|BF3K": 2.0,
+   "Cl|BF3K": 17.0
+  },
+  "steps": {
+   "mean": 9.75,
+   "lo": 5.583333333333333,
+   "hi": 14.25,
+   "n": 12
+  }
+ },
+ "uniform|eps=None|planner_start2": {
+  "per_campaign": {
+   "Cl|B(OH)2": 21.0,
+   "Br|B(OH)2": 7.0,
+   "OTf|B(OH)2": 1.0,
+   "I|B(OH)2": 2.0,
+   "OTf|Bpin": 2.0,
+   "I|Bpin": 9.0,
+   "Br|Bpin": 21.0,
+   "Cl|Bpin": 21.0,
+   "OTf|BF3K": 5.0,
+   "I|BF3K": 5.0,
+   "Br|BF3K": 2.0,
+   "Cl|BF3K": 17.0
+  },
+  "steps": {
+   "mean": 9.416666666666666,
+   "lo": 5.25,
+   "hi": 13.916666666666666,
+   "n": 12
+  }
+ },
+ "uniform|eps=None|bB_search": {
+  "per_campaign": {
+   "Cl|B(OH)2": 21.0,
+   "Br|B(OH)2": 21.0,
+   "OTf|B(OH)2": 1.0,
+   "I|B(OH)2": 2.0,
+   "OTf|Bpin": 2.0,
+   "I|Bpin": 6.0,
+   "Br|Bpin": 21.0,
+   "Cl|Bpin": 21.0,
+   "OTf|BF3K": 6.0,
+   "I|BF3K": 9.0,
+   "Br|BF3K": 2.0,
+   "Cl|BF3K": 14.0
+  },
+  "steps": {
+   "mean": 10.5,
+   "lo": 6.0,
+   "hi": 15.25,
+   "n": 12
+  }
+ },
+ "shift|SUZUKI|rule|measured=rel-0.0": {
+  "per_campaign": {
+   "Cl|B(OH)2": 3.0,
+   "Br|B(OH)2": 4.0,
+   "OTf|B(OH)2": 1.0,
+   "I|B(OH)2": 1.0,
+   "OTf|Bpin": 1.0,
+   "I|Bpin": 11.0,
+   "Br|Bpin": 21.0,
+   "Cl|Bpin": 15.0,
+   "OTf|BF3K": 1.0,
+   "I|BF3K": 5.0,
+   "Br|BF3K": 2.0,
+   "Cl|BF3K": 10.0
+  },
+  "steps": {
+   "mean": 6.25,
+   "lo": 3.0,
+   "hi": 10.166666666666666,
+   "n": 12
+  }
+ },
+ "shift|SUZUKI|rule|measured=rel-0.5": {
+  "per_campaign": {
+   "Cl|B(OH)2": 3.0,
+   "Br|B(OH)2": 4.0,
+   "OTf|B(OH)2": 1.0,
+   "I|B(OH)2": 1.0,
+   "OTf|Bpin": 1.0,
+   "I|Bpin": 7.0,
+   "Br|Bpin": 6.0,
+   "Cl|Bpin": 6.0,
+   "OTf|BF3K": 1.0,
+   "I|BF3K": 4.0,
+   "Br|BF3K": 2.0,
+   "Cl|BF3K": 9.0
+  },
+  "steps": {
+   "mean": 3.75,
+   "lo": 2.3333333333333335,
+   "hi": 5.25,
+   "n": 12
+  }
+ },
+ "shift|SUZUKI|rule|measured=rel-1.0": {
+  "per_campaign": {
+   "Cl|B(OH)2": 3.0,
+   "Br|B(OH)2": 5.0,
+   "OTf|B(OH)2": 1.0,
+   "I|B(OH)2": 1.0,
+   "OTf|Bpin": 1.0,
+   "I|Bpin": 5.0,
+   "Br|Bpin": 4.0,
+   "Cl|Bpin": 4.0,
+   "OTf|BF3K": 1.0,
+   "I|BF3K": 4.0,
+   "Br|BF3K": 2.0,
+   "Cl|BF3K": 11.0
+  },
+  "steps": {
+   "mean": 3.5,
+   "lo": 2.1666666666666665,
+   "hi": 5.166666666666667,
+   "n": 12
+  }
+ },
+ "shift|SUZUKI|uniform|measured=rel-0.0": {
+  "per_campaign": {
+   "Cl|B(OH)2": 21.0,
+   "Br|B(OH)2": 10.0,
+   "OTf|B(OH)2": 1.0,
+   "I|B(OH)2": 2.0,
+   "OTf|Bpin": 2.0,
+   "I|Bpin": 9.0,
+   "Br|Bpin": 21.0,
+   "Cl|Bpin": 21.0,
+   "OTf|BF3K": 6.0,
+   "I|BF3K": 5.0,
+   "Br|BF3K": 2.0,
+   "Cl|BF3K": 17.0
+  },
+  "steps": {
+   "mean": 9.75,
+   "lo": 5.583333333333333,
+   "hi": 14.25,
+   "n": 12
+  }
+ },
+ "shift|SUZUKI|uniform|measured=rel-0.5": {
+  "per_campaign": {
+   "Cl|B(OH)2": 21.0,
+   "Br|B(OH)2": 16.0,
+   "OTf|B(OH)2": 1.0,
+   "I|B(OH)2": 2.0,
+   "OTf|Bpin": 2.0,
+   "I|Bpin": 8.0,
+   "Br|Bpin": 21.0,
+   "Cl|Bpin": 21.0,
+   "OTf|BF3K": 6.0,
+   "I|BF3K": 5.0,
+   "Br|BF3K": 2.0,
+   "Cl|BF3K": 10.0
+  },
+  "steps": {
+   "mean": 9.583333333333334,
+   "lo": 5.416666666666667,
+   "hi": 14.083333333333334,
+   "n": 12
+  }
+ },
+ "shift|SUZUKI|uniform|measured=rel-1.0": {
+  "per_campaign": {
+   "Cl|B(OH)2": 21.0,
+   "Br|B(OH)2": 21.0,
+   "OTf|B(OH)2": 1.0,
+   "I|B(OH)2": 2.0,
+   "OTf|Bpin": 2.0,
+   "I|Bpin": 7.0,
+   "Br|Bpin": 21.0,
+   "Cl|Bpin": 11.0,
+   "OTf|BF3K": 9.0,
+   "I|BF3K": 10.0,
+   "Br|BF3K": 2.0,
+   "Cl|BF3K": 21.0
+  },
+  "steps": {
+   "mean": 10.666666666666666,
+   "lo": 6.25,
+   "hi": 15.168750000000006,
+   "n": 12
+  }
+ },
+ "shift|AMIDE|rule|measured=rel-0.0": {
+  "per_campaign": {
+   "n1": 5.0,
+   "n2": 19.0,
+   "n3": 1.0,
+   "n4": 21.0,
+   "n5": 21.0,
+   "n6": 21.0,
+   "n7": 21.0,
+   "n8": 21.0,
+   "n9": 1.0,
+   "n10": 19.0
+  },
+  "steps": {
+   "mean": 15.0,
+   "lo": 9.4,
+   "hi": 20.2,
+   "n": 10
+  }
+ },
+ "shift|AMIDE|rule|measured=rel-0.5": {
+  "per_campaign": {
+   "n1": 6.0,
+   "n2": 16.0,
+   "n3": 1.0,
+   "n4": 21.0,
+   "n5": 21.0,
+   "n6": 21.0,
+   "n7": 6.0,
+   "n8": 21.0,
+   "n9": 1.0,
+   "n10": 8.0
+  },
+  "steps": {
+   "mean": 12.2,
+   "lo": 7.2,
+   "hi": 17.2,
+   "n": 10
+  }
+ },
+ "shift|AMIDE|rule|measured=rel-1.0": {
+  "per_campaign": {
+   "n1": 9.0,
+   "n2": 14.0,
+   "n3": 1.0,
+   "n4": 21.0,
+   "n5": 21.0,
+   "n6": 9.0,
+   "n7": 7.0,
+   "n8": 21.0,
+   "n9": 1.0,
+   "n10": 8.0
+  },
+  "steps": {
+   "mean": 11.2,
+   "lo": 6.7,
+   "hi": 15.8,
+   "n": 10
+  }
+ },
+ "shift|AMIDE|uniform|measured=rel-0.0": {
+  "per_campaign": {
+   "n1": 9.0,
+   "n2": 20.0,
+   "n3": 2.0,
+   "n4": 17.0,
+   "n5": 21.0,
+   "n6": 21.0,
+   "n7": 17.0,
+   "n8": 21.0,
+   "n9": 3.0,
+   "n10": 21.0
+  },
+  "steps": {
+   "mean": 15.2,
+   "lo": 10.4,
+   "hi": 19.3,
+   "n": 10
+  }
+ },
+ "shift|AMIDE|uniform|measured=rel-0.5": {
+  "per_campaign": {
+   "n1": 9.0,
+   "n2": 20.0,
+   "n3": 2.0,
+   "n4": 6.0,
+   "n5": 21.0,
+   "n6": 21.0,
+   "n7": 14.0,
+   "n8": 21.0,
+   "n9": 3.0,
+   "n10": 21.0
+  },
+  "steps": {
+   "mean": 13.8,
+   "lo": 9.0,
+   "hi": 18.3,
+   "n": 10
+  }
+ },
+ "shift|AMIDE|uniform|measured=rel-1.0": {
+  "per_campaign": {
+   "n1": 4.0,
+   "n2": 14.0,
+   "n3": 2.0,
+   "n4": 5.0,
+   "n5": 21.0,
+   "n6": 21.0,
+   "n7": 20.0,
+   "n8": 21.0,
+   "n9": 3.0,
+   "n10": 4.0
+  },
+  "steps": {
+   "mean": 11.5,
+   "lo": 6.5975,
+   "hi": 16.6,
+   "n": 10
+  }
+ }
+}

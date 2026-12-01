@@ -27,7 +27,7 @@ from .acquire import SequentialPlanner, Trace
 from .decode import DesignStructuredDecoder, DSDConfig, argmax_tb
 from .design import DesignCompiler
 from .ledger import prior_relative
-from .memory import ExperimentLedger, FactorRoutedTransfer, main_effects
+from .memory import ConditionTransfer, ExperimentLedger, FactorRoutedTransfer, main_effects
 from .structure import Campaign, StructureOracle, UniformStructure
 from .types import Condition, Decision, Observation
 
@@ -56,11 +56,52 @@ class ChemHarness:
         return d
 
     # ------------------------------------------------------------------ sequential campaigns
-    def optimise(self, target: Campaign, candidates: list[Condition], run_experiment: Callable[[int], float],
-                 sources: list[Campaign], factors: list[str], budget: int = 20, seed: int = 0) -> Trace:
+    FORMS = ("main", "full", "hybrid")
+
+    def transfer_prior(self, target: Campaign, candidates: list[Condition], sources: list[Campaign],
+                       factors: list[str], form: str) -> np.ndarray:
+        """Prior over `candidates` from completed `sources`.
+        main   factor-routed main effects (weights per factor from the structure oracle)
+        full   whole-condition transfer (captures interactions), one weight per source
+        hybrid main effects + sources' interaction residuals"""
         weights = self.structure.weights(target, sources, factors)
-        transfer = FactorRoutedTransfer({s.name: main_effects(s.observations, factors) for s in sources})
-        prior = transfer.prior(candidates, weights)
+        if form == "main" or form == "hybrid":
+            p = FactorRoutedTransfer({s.name: main_effects(s.observations, factors) for s in sources}).prior(candidates, weights)
+            if form == "main":
+                return p
+        per_source = {s.name: float(np.mean([weights[f].get(s.name, 0.0) for f in factors])) for s in sources}
+        ct = ConditionTransfer.from_campaigns(sources, factors)
+        if form == "full":
+            return ct.prior(candidates, per_source, "full")
+        return p + ct.prior(candidates, per_source, "residual")
+
+    def select_form(self, sources: list[Campaign], factors: list[str], top: int = 5) -> tuple[str, dict]:
+        """Transfer-form gate: on completed campaigns (leave one out), how good are the top-`top`
+        candidates of each form's prior (mean relative outcome)? This matches the optimisation
+        objective (find a near-best condition fast) better than a whole-grid rank correlation."""
+        if len(sources) < 3:
+            return "main", {}
+        score = {}
+        for form in self.FORMS:
+            rs = []
+            for t in sources:
+                rest = [s for s in sources if s.name != t.name]
+                cands = [o.condition for o in t.observations]
+                y = np.array([o.value for o in t.observations], float)
+                p = self.transfer_prior(Campaign(t.name, t.attributes), cands, rest, factors, form)
+                if y.max() > 0:
+                    rs.append(float(np.mean(y[np.argsort(-p)[:top]]) / y.max()))
+            score[form] = float(np.mean(rs)) if rs else float("-inf")
+        return max(score, key=score.get), score
+
+    def optimise(self, target: Campaign, candidates: list[Condition], run_experiment: Callable[[int], float],
+                 sources: list[Campaign], factors: list[str], budget: int = 20, seed: int = 0,
+                 form: str = "main") -> Trace:
+        """form: "main" | "full" | "hybrid" | "auto" (chosen by the transfer-form gate on completed campaigns)."""
+        scores = {}
+        if form == "auto":
+            form, scores = self.select_form(sources, factors)
+        prior = self.transfer_prior(target, candidates, sources, factors, form)
 
         def act(j: int) -> float:
             y = run_experiment(j)
@@ -68,8 +109,8 @@ class ChemHarness:
             return y
 
         tr = SequentialPlanner(candidates, alpha=self.alpha, seed=seed).run(prior, act, budget=budget)
-        self.log.append({"task": target.name, "kind": "campaign", "n_sources": len(sources),
-                         "source": "structure+data", "picks": tr.picks})
+        self.log.append({"task": target.name, "kind": "campaign", "n_sources": len(sources), "form": form,
+                         "form_scores": scores, "source": "structure+data", "picks": tr.picks})
         return tr
 
     # ------------------------------------------------------------------ verification tool

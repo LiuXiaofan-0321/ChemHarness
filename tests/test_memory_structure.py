@@ -88,7 +88,18 @@ def test_structure_gate_rejects_wrong_routing_and_keeps_right_one():
     flat = FlatAttributeStructure(["lg", "nu"])
     g_wrong = GatedStructure(wrong, fallback=flat)
     g_wrong.weights(target, sources, FACTORS)
-    assert all(v[0] == "reject" for v in g_wrong.verdicts.values())
+    assert all(v[0] == "reject" for v in g_wrong.verdicts[target.name].values())
     g_right = GatedStructure(right, fallback=flat)
     g_right.weights(target, sources, FACTORS)
-    assert all(v[0] == "accept" for v in g_right.verdicts.values())
+    assert all(v[0] == "accept" for v in g_right.verdicts[target.name].values())
+
+
+def test_corrector_is_shift_invariant():
+    from chemharness.memory import OnlineCorrector
+    rng = np.random.default_rng(0)
+    prior = rng.normal(size=len(GRID))
+    meas = {i: float(v) for i, v in zip(range(0, 12, 2), rng.normal(size=6))}
+    c = OnlineCorrector(GRID)
+    a = c.correct(prior, meas)
+    b = c.correct(prior, {k: v - 0.7 for k, v in meas.items()})
+    assert np.allclose(np.argsort(a), np.argsort(b)) and np.allclose(a - a.mean(), b - b.mean(), atol=1e-9)
