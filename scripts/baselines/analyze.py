@@ -46,6 +46,10 @@ FILE_OF = {"chemagent_mem": "chemagent", "unfiltered_mem": "unfiltered", "dualst
 MAIN_ARMS = ["refs_prompt", "refs_2order", "sc2", "sc3", "chemagent_mem", "unfiltered_mem", "dualstream_mem", "dualstream_asym",
              "oracle_mem", "dsd"]
 EXTRA_ARMS = ["prior_norefs", "streamB_cot", "sc3_vote"]
+CONTRASTS = [("chemagent_mem", "unfiltered_mem"), ("dualstream_mem", "unfiltered_mem"), ("oracle_mem", "unfiltered_mem"),
+             ("oracle_mem", "chemagent_mem"), ("oracle_mem", "dualstream_mem"), ("dualstream_asym", "dualstream_mem"),
+             ("chemagent_mem", "streamB_cot"), ("unfiltered_mem", "streamB_cot"), ("oracle_mem", "streamB_cot"),
+             ("chemagent_mem", "sc2"), ("dualstream_mem", "sc3"), ("chemagent_mem", "refs_2order")]
 
 
 def argmax_ties(v, tiebreak=None):
@@ -66,15 +70,25 @@ def tok(t):
     return (t[0], t[1]) if t else (0, 0)
 
 
-def build(model: str):
+def build(model: str, prefix: int = 0):
+    """Per-question rows for `model`; with `prefix`, only the first `prefix` stream questions.
+
+    A prefix run (run_memory.py --limit N) is by construction identical to the first N records of a full run,
+    so for a prefix the full-run file is used when no prefix file exists.
+    """
     S = load_stream()
-    pos = {it.id: t for t, it in enumerate(S)}
+    if prefix:
+        S = S[:prefix]
     stl = {r["id"]: r for r in read_jsonl(RAW / f"stateless__{model}.jsonl")}
     mem = {}
     for arm, f in FILE_OF.items():
-        p = RAW / f"mem_{f}__{model}.jsonl"
-        if p.exists():
-            mem[arm] = {r["id"]: r for r in read_jsonl(p)}
+        cands = ([RAW / f"mem_{f}__{model}__prefix{prefix}.jsonl"] if prefix else []) + [RAW / f"mem_{f}__{model}.jsonl"]
+        for p in cands:
+            if p.exists():
+                recs = {r["id"]: r for r in read_jsonl(p) if r is not None}
+                if all(it.id in recs for it in S):
+                    mem[arm] = recs
+                    break
     prior = load_refctl_prior(model)
     prior_usage = {}
     for line in open(BSA / f"prior_refctl__{model}.jsonl"):
@@ -238,6 +252,18 @@ def summarise(rows, model):
             if rs:
                 D[nm] = {"n": len(rs), "acc": float(np.mean([r[f"acc_{a}"] for r in rs])),
                          "acc_refs_prompt": float(np.mean([r["acc_refs_prompt"] for r in rs]))}
+        # retrieved items from the same screening table carry that table's other measured precedent rows
+        # (inside the stored question text): split the gain by whether any retrieved item is same-table
+        for nm, cond in (("ret_same_table", lambda r: r[f"retst_{a}"] > 0), ("ret_no_same_table", lambda r: r[f"retst_{a}"] == 0)):
+            rs = [r for r in rows if cond(r)]
+            if rs:
+                e = {"n": len(rs), "acc": float(np.mean([r[f"acc_{a}"] for r in rs])),
+                     "acc_refs_prompt": float(np.mean([r["acc_refs_prompt"] for r in rs])),
+                     "d_vs_refs_prompt": ci(rs, f"acc_{a}", "acc_refs_prompt")}
+                if all("acc_streamB_cot" in r for r in rs):
+                    e["acc_streamB_cot"] = float(np.mean([r["acc_streamB_cot"] for r in rs]))
+                    e["d_vs_streamB_cot"] = ci(rs, f"acc_{a}", "acc_streamB_cot")
+                D[nm] = e
         # memory size over the stream
         D["memory_size_at_thirds"] = [int(sum(r[f"adm_{a}"] for r in rows if r["pos"] < q)) for q in
                                       (len(rows) // 3, 2 * len(rows) // 3, len(rows))]
@@ -268,6 +294,12 @@ def summarise(rows, model):
             cur.append(e)
         out["curve"][a] = cur
     out["dsd_rules"] = dict(Counter(r["dsd_rule"] for r in rows))
+    # paired contrasts that isolate the gate and the memory itself
+    out["contrasts"] = {}
+    for a, b in CONTRASTS:
+        if a in arms and b in arms:
+            out["contrasts"][f"{a} - {b}"] = {sub: ci(rows if sub == "both" else [r for r in rows if r["subset"] == sub],
+                                                     f"acc_{a}", f"acc_{b}") for sub in ("single_ref", "all_ref", "both")}
     # does an arm behave like the design rule? agreement with the DSD choice, and accuracy by DSD provenance
     out["vs_dsd_rule"] = {}
     for a in arms:
@@ -317,6 +349,11 @@ def md_for(s):
         L.append(f"| {a} | " + " | ".join(f"{e['acc']:.3f}" for e in cur) + " | " + " | ".join(ds) + " |")
     n1 = s["curve"]["refs_prompt"]
     L += ["", "Thirds: n = " + ", ".join(f"{e['n']} ({e['n_single']} single)" for e in n1)]
+    if s["contrasts"]:
+        L += ["", "### Paired accuracy contrasts (gate value, memory vs memory-free reasoning)", "",
+              "| contrast | single_ref | all_ref | both |", "|---|---|---|---|"]
+        for k, v in s["contrasts"].items():
+            L.append(f"| {k} | {fci(v['single_ref'])} | {fci(v['all_ref'])} | {fci(v['both'])} |")
     L += ["", "### Agreement with the DSD choice, and accuracy by DSD provenance", "",
           "| arm | agree with DSD | " + " | ".join(f"acc on {k} (n={v})" for k, v in sorted(s["dsd_rules"].items())) + " |",
           "|---|---|" + "---|" * len(s["dsd_rules"])]
@@ -329,19 +366,21 @@ def md_for(s):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--models", nargs="+", default=["glm-4.5-air"])
+    ap.add_argument("--models", nargs="+", default=["glm-4.5-air"],
+                    help="model or model@N (first N questions of the date-ordered stream)")
     args = ap.parse_args()
     allS = {}
     md = ["# Competitor solution-memory baselines on the RxnOptBench precedent stream", "",
           "Generated by scripts/baselines/analyze.py from runs/baselines/*.jsonl. CIs: paired, paper-clustered "
           "bootstrap (chemharness.stream.paired_ci, 2000 resamples).", ""]
-    for m in args.models:
-        rows = build(m)
-        with open(RAW / f"scored__{m}.jsonl", "w") as f:
+    for spec in args.models:
+        m, _, pre = spec.partition("@")
+        rows = build(m, int(pre) if pre else 0)
+        with open(RAW / f"scored__{spec}.jsonl", "w") as f:
             for r in rows:
                 f.write(json.dumps(r) + "\n")
-        s = summarise(rows, m)
-        allS[m] = s
+        s = summarise(rows, spec)
+        allS[spec] = s
         md.append(md_for(s))
     sp = bl_spend_usd()
     allS["spend_bl"] = sp

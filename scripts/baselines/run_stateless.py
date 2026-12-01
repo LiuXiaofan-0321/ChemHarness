@@ -23,6 +23,7 @@ ap.add_argument("--model", default="glm-4.5-air")
 ap.add_argument("--parts", nargs="+", default=["refs", "rev", "sc", "cot"])
 ap.add_argument("--n_sc", type=int, default=3)
 ap.add_argument("--workers", type=int, default=MAX_WORKERS)
+ap.add_argument("--limit", type=int, default=0, help="rev/sc/cot only for the first N stream questions (refs always all)")
 args = ap.parse_args()
 assert args.workers <= MAX_WORKERS
 
@@ -30,6 +31,7 @@ llm = LLM()
 S = load_stream()
 print(f"{len(S)} questions in the stream")
 out_path = RAW / f"stateless__{args.model}.jsonl"
+SP = S[: args.limit] if args.limit else S  # prefix for the paid parts
 recs = {it.id: {"id": it.id, "subset": it.subset, "paper": it.doi, "pos": t, "n": it.n} for t, it in enumerate(S)}
 if out_path.exists():
     for line in open(out_path):
@@ -58,9 +60,9 @@ def part_refs():
                                "cached": r.cached, "error": r.error}
 
 def part_rev():
-    RV = [reversed_item(it) for it in S]
+    RV = [reversed_item(it) for it in SP]
     res = run("rev", [dict(messages=refs_messages(it), max_tokens=1500, temperature=0.0, seed=0) for it in RV], "bl_rev")
-    for it, r in zip(S, res):
+    for it, r in zip(SP, res):
         ys, best = parse_yields(r.text, it.n)
         # map back to the original option order
         ys_o = list(reversed(ys)) if ys is not None else None
@@ -70,12 +72,12 @@ def part_rev():
 
 def part_sc():
     jobs, idx = [], []
-    for it in S:
+    for it in SP:
         for s in range(1, args.n_sc + 1):
             jobs.append(dict(messages=refs_messages(it), max_tokens=1500, temperature=0.7, seed=s))
             idx.append((it, s))
     res = run("sc", jobs, "bl_sc")
-    for it in S:
+    for it in SP:
         recs[it.id]["sc"] = []
     for (it, s), r in zip(idx, res):
         ys, best = parse_yields(r.text, it.n)
@@ -83,8 +85,8 @@ def part_sc():
                                   "tok": usage_of(r), "cached": r.cached, "error": r.error})
 
 def part_cot():
-    res = run("cot", [dict(messages=cot_messages(it), max_tokens=1500, temperature=0.0, seed=0) for it in S], "bl_cot")
-    for it, r in zip(S, res):
+    res = run("cot", [dict(messages=cot_messages(it), max_tokens=1500, temperature=0.0, seed=0) for it in SP], "bl_cot")
+    for it, r in zip(SP, res):
         b, rat = parse_cot(r.text, it.n)
         recs[it.id]["cot"] = {"best": b, "rationale": rat, "tok": usage_of(r), "cached": r.cached, "error": r.error,
                               "len": len(r.text or "")}

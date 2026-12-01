@@ -157,17 +157,32 @@ On Buchwald–Hartwig, transfer of main effects reaches 95% in 6–8 experiments
 
 ### 5.3 Competing memories on our tasks
 
-Papers are streamed in publication order; memory is written after each question and retrieved by TF-IDF top-3 over question text (`runs/results/baselines/summary.md`). GLM-4.5-Air, accuracy on single / all-varying precedent questions:
+Papers are streamed in publication order; memory is written after each question and retrieved by TF-IDF top-3 over question text (`runs/results/baselines/REPORT.md`). GLM-4.5-Air, accuracy on the 850 single / 310 all-varying precedent questions:
 
-| Arm | Single (850) | All (310) | Calls / q |
+| Arm | Single | All | Calls / q |
 |---|---|---|---|
 | precedents in prompt | 0.434 | 0.255 | 1 |
-| ChemAgent-style self-judged memory | 0.514 | 0.271 | 2 |
-| *oracle* solution memory (admits only correct answers) | 0.532 | 0.316 | 1.5 |
-| dual-stream agreement memory | [TBD] | [TBD] | 2 |
+| self-consistency @3 | 0.444 | 0.252 | 3 |
+| one CoT stream, no memory | 0.516 | 0.274 | 1 |
+| ChemAgent-style memory (self-judged admission) | 0.514 | 0.271 | 2 |
+| same pipeline, admit everything | 0.514 | 0.261 | 2 |
+| dual-stream agreement memory | 0.509 | 0.242 | 3 |
+| oracle solution memory (admits only correct answers) | 0.532 | 0.316 | 1.5 |
 | **DSD (ours)** | **0.633** | **0.394** | 2 |
 
-DSD beats even the oracle solution memory: +10.1 [+5.5, +14.7] points on single-varying and +7.7 [−0.6, +16.4] on all-varying questions. Solution memory helps, mostly through retrieving answers from the same paper (58% of retrievals). But it cannot recover what the measured precedents and the design structure provide. The self-judged memory admits 82% of answers at 48% precision.
+**DSD versus memory.** Pooled over both subsets, DSD beats ChemAgent-style memory by +12.0 [+7.1, +17.0] points, dual-stream memory by +13.1 [+8.5, +17.6] and oracle memory by +9.5 [+4.9, +14.0], using half to a third of their tokens.
+
+**Where the memory gains come from.** The memory arms gain 5–6 points over the prompt baseline, but none of that comes from what they store:
+- self-judged admission equals admitting everything (+0.3 [−1.7, +2.3]);
+- a single CoT call without memory reproduces the gain (ChemAgent − CoT: −0.3 [−4.2, +3.7]);
+- even gold-verified admission adds only +2.8 [+0.3, +5.2] over admitting everything;
+- the learning curve is flat while the memory triples in size.
+
+**Admission quality.** More than half of the admitted solutions are wrong (precision 0.48–0.49). The dual-stream gate, by construction, admits only answers the stateless model already gave.
+
+**Equal-call comparison.** At equal call counts, memory beats self-consistency by about +5 points; we report this.
+
+**Stronger backbone.** On GLM-4.7 (first 464 questions by date), DSD leads the memory arms by 2.6–5.2 points, which is not yet significant [full stream TBD].
 
 ### 5.4 Structure elucidation
 

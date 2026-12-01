@@ -38,6 +38,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--arm", required=True, choices=["chemagent", "unfiltered", "dualstream", "dualstream_asym", "oracle"])
 ap.add_argument("--model", default="glm-4.5-air")
 ap.add_argument("--workers", type=int, default=MAX_WORKERS)
+ap.add_argument("--cap_cny", type=float, default=39.0, help="stop when bl_* spend (all models) reaches this many CNY")
 ap.add_argument("--limit", type=int, default=0, help="test run on the first N stream questions (prefix of the full run)")
 args = ap.parse_args()
 assert args.workers <= MAX_WORKERS
@@ -54,9 +55,10 @@ assert len(ranks) == len(S)
 stl = {r["id"]: r for r in read_jsonl(RAW / f"stateless__{args.model}.jsonl")}
 refs_choice = [stl[it.id]["refs"]["choice"] for it in S]
 need_cot = args.arm.startswith("dualstream")
+NQ = args.limit or len(S)
 if need_cot:
     cot = [stl[it.id].get("cot") for it in S]
-    assert all(c is not None for c in cot), "run run_stateless.py --parts cot first"
+    assert all(c is not None for c in cot[:NQ]), "run run_stateless.py --parts cot first"
 
 
 def mem_entry(t: int, j: int, rationale: str) -> dict:
@@ -66,13 +68,17 @@ def mem_entry(t: int, j: int, rationale: str) -> dict:
 known = None
 if args.arm == "dualstream":
     known = {}
-    for t, it in enumerate(S):
+    for t, it in enumerate(S[:NQ]):
         a = cot[t]["best"] is not None and cot[t]["best"] == refs_choice[t]
         known[t] = (a, mem_entry(t, refs_choice[t], cot[t]["rationale"]) if a else None)
 
 
 def work(t: int, sel: list[int], mems: list[dict]) -> dict:
     it = S[t]
+    if t % 20 == 0:
+        tot = sum((v["cny"] or 0.0) for v in bl_spend_usd().values())
+        if tot >= args.cap_cny:
+            raise RuntimeError(f"budget guard: bl_* spend {tot:.2f} CNY >= cap {args.cap_cny}")
     msgs = memory_messages(it, [{k: m[k] for k in ("question", "chosen", "rationale")} for m in mems])
     r = llm.chat(args.model, msgs, tag=f"bl_mem_{args.arm}", max_tokens=1500, temperature=0.0, seed=0)
     ys, best = parse_yields(r.text, it.n)
@@ -131,7 +137,7 @@ recs = sch.run(label=f"{args.arm} {args.model}")
 for r in recs:
     if r.get("memory"):
         r["memory"] = {k: v for k, v in r["memory"].items() if k != "question"}  # keep the file small
-out = RAW / (f"mem_{args.arm}__{args.model}.jsonl" if not args.limit else f"test_mem_{args.arm}__{args.model}.jsonl")
+out = RAW / (f"mem_{args.arm}__{args.model}.jsonl" if not args.limit else f"mem_{args.arm}__{args.model}__prefix{args.limit}.jsonl")
 write_jsonl(out, recs)
 acc = sum(r["acc"] for r in recs) / len(recs)
 print(f"wrote {out}; acc {acc:.3f}; admitted {sum(r['admitted'] for r in recs)}; "
