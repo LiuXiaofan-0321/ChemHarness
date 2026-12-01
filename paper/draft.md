@@ -1,6 +1,6 @@
 # Information, Not Reasoning: What a Self-Improving Chemistry Harness Should Remember
 
-*Draft v1 — 2026-12-01. Numbers marked [TBD] are being computed. Code: `chemharness/`; results: `runs/results/`.*
+*Draft v1.1 — 2026-12-01. Code: `chemharness/`; results: `runs/results/`. Pending: SciBench second backbone (GPT-6-Luna).*
 
 ## Abstract
 
@@ -15,10 +15,10 @@ We test both sides.
 
 **Reasoning-bound side.** On SciBench-chem, the benchmark used by ChemAgent and a concurrent ICLR 2027 submission, every self-improving mechanism we reproduce lands within compute of direct chain-of-thought, including a typed, unit-checked harness of our own. The dual-stream agreement gate admits items that the stateless model already solves 83% of the time, and 17% of the admitted items are wrong.
 
-**Information-bound side.** On RxnOptBench, seven distinct LLMs from two vendors, released over 15 months, select the best reaction conditions at 0.39–0.43 accuracy (random 0.30). They also fail together: 26.5% of questions defeat all seven (2.6% if errors were independent). Their successes come mostly from *reading the table*: accuracy tracks recovery of the design centre of the authors' one-factor-at-a-time screen.
+**Information-bound side.** On RxnOptBench, eleven distinct LLMs from three vendors select the best reaction conditions at 0.39–0.47 accuracy (random 0.30). They also fail together: 22.6% of questions defeat all eleven (0.3% if errors were independent). Their successes come mostly from *reading the table*: accuracy tracks recovery of the design centre of the authors' one-factor-at-a-time screen.
 
 **Our harness.** We propose ChemHarness, a harness whose memory admits only measurements and is organised by the experimental design (factors × levels, routed per factor). The LLM supplies identity and structure, and both are tested against data. Results:
-- On the precedent subsets, it beats the benchmark's precedents-in-prompt setting by +5.6 to +19.4 points across three LLMs.
+- On the precedent subsets, it beats the benchmark's precedents-in-prompt setting by +5.6 to +19.4 points across four LLMs. The margin shrinks to +2.5 / +5.3 points on a frontier model.
 - It also beats ChemAgent-style, dual-stream and even gold-verified solution memories, by 9.5–13 points.
 - On three public high-throughput datasets, it halves the experiments needed to reach 95% of the best yield.
 
@@ -31,7 +31,7 @@ We test both sides.
 **Two kinds of chemistry problems.** A textbook calculation is *reasoning-bound*: everything needed is in the problem and in the model. Choosing conditions for a newly published reaction is *information-bound*: whether it gives 80% or 8% is decided by the flask. We make the consequence precise (Prop. 1). A memory whose contents are functions of the model's own samples carries zero mutual information about outcomes, given the questions. Self-verified memory can therefore only amortise computation, and its gain must be compared with more sampling at equal compute. Measurements are different: they carry information whenever outcomes are correlated with ones the model will face.
 
 **Contributions.**
-1. *Measurement of the information bottleneck* (§3). Seven distinct LLMs over 15 months give flat accuracy and shared failures. A dissection shows that LLM accuracy on condition selection is explained by recovery of the design centre, not by chemistry.
+1. *Measurement of the information bottleneck* (§3). Eleven distinct LLMs from three vendors give nearly flat accuracy and shared failures. A dissection shows that LLM accuracy on condition selection is explained by recovery of the design centre, not by chemistry.
 2. *A harness built on the distinction* (§4). Six principles, each backed by an experiment:
    - values from experiments, structure from models;
    - memory admits measurements only;
@@ -40,7 +40,7 @@ We test both sides.
    - a structure gate;
    - a no-harm gate with provenance for every decision.
 3. *Head-to-head on both kinds of task* (§5).
-   - On information-bound tasks, +5.6 to +19.4 points across three LLMs.
+   - On information-bound tasks, +5.6 to +19.4 points across four LLMs, shrinking to +2.5 / +5.3 on a frontier model.
    - It beats ChemAgent-style, dual-stream and gold-verified solution memories by 9.5–13 points at a half to a third of their tokens.
    - On three HTE datasets it halves the experiments needed.
    - On the competitors' own reasoning-bound benchmark, every mechanism — theirs and ours — is within compute of direct CoT.
@@ -63,10 +63,11 @@ We differ in *what* memory stores (measurements only), *how* it is keyed (experi
 ### 3.1 Accuracy does not move with model generation
 
 RxnOptBench v0.2.6 (NeurIPS 2026): 1,587 multiple-choice questions from 235 papers published 2025-01 to 2026-03; choose the highest-yield condition set. Accuracy on a fixed subset of 499 questions is shown in Fig. 1 (`runs/results/gen/fig_gen_axis.png`):
-- GLM-4.5-Air 0.385, GLM-4.5 0.409, GLM-4.7 0.405, DeepSeek-V4-Pro 0.399, GLM-5.3 (thinking) 0.401, GLM-5.3-Flash (thinking) 0.433, DeepSeek-V4.1-Flash 0.417; random 0.303. All 95% CIs overlap.
+- GLM-4.5-Air 0.385, GLM-4.5 0.409, GLM-4.7 0.405, DeepSeek-V4-Pro 0.399, GLM-5.3 (thinking) 0.401, GLM-5.3-Flash (thinking) 0.433, DeepSeek-V4.1-Flash 0.417; random 0.303.
+- Four GPT models: GPT-5.6-Luna 0.437, GPT-6-Luna 0.431, GPT-6.1-Sol 0.470, GPT-6.2-Sol 0.442. They are 3–5 points above the others, but the newest is not better than its predecessor.
 - Release dates span 2025-07 to 2026-10.
-- 26.5% of questions are wrong for all seven models (2.6% expected under independence).
-- When two models are both wrong, they choose the same wrong option 61% of the time (chance 41%).
+- Across eleven distinct models from three vendors, 22.6% of questions are wrong for all of them (0.3% expected under independence).
+- When two models are both wrong, they choose the same wrong option 63% of the time (chance 41%).
 
 *Note on model identity.* Several GLM model names on our provider (4.6, 5, 5.1, 5.2, 5-Turbo) return byte-identical text to GLM-4.5 for fixed prompts. We therefore report only models verified to be distinct — a check we recommend for any "generation" study run through an API.
 
@@ -116,12 +117,15 @@ There are 850 single-varying and 310 all-varying questions; each shows 2–5 mea
 | DeepSeek-V4.1-Flash | 0.455 / 0.403 | 0.592 / 0.371 | 0.631 / 0.423 | **0.649 / 0.426** | +5.8 [3.2, 8.2] / +5.5 [0.3, 10.4] |
 | GLM-4.7 | 0.434 / 0.323 | 0.573 / 0.316 | 0.613 / 0.416 | **0.629 / 0.397** | +5.6 [2.8, 8.6] / +8.1 [1.8, 14.5] |
 | GLM-4.5-Air | 0.446 / 0.310 | 0.439 / 0.248 | 0.625 / 0.394 | **0.633 / 0.394** | +19.4 [14.6, 24.6] / +14.5 [8.1, 21.3] |
+| GPT-6-Luna | 0.480 / 0.396 | 0.538 / 0.307 | 0.627 / 0.399 | **0.647 / 0.413** | +11.0 [7.2, 14.6] / +10.6 [4.5, 16.7] |
+| GPT-6.2-Sol (frontier) | 0.521 / 0.403 | 0.643 / 0.386 | 0.635 / 0.422 | **0.668 / 0.439** | +2.5 [−0.2, 5.2] / +5.3 [0.0, 10.1] |
 
 Cells give single-varying / all-varying accuracy. Random: 0.366 / 0.172.
 
-**Two observations.**
+**Three observations.**
 - The rule lands at the same level for every backbone because it does not use the model where it applies.
 - Precedents in the prompt help only the stronger models, and they *hurt* GLM-4.5-Air. LLMs anchor on the option nearest the best precedent, a heuristic with 0.216 accuracy.
+- The frontier model uses precedents about as well as the rule on single-varying questions (0.643 vs 0.635). DSD's margin shrinks there to +2.5 points (n.s.), while it remains +5.3 on all-varying questions. DSD never falls below the prompt setting on any of the five backbones. Its gain is largest where the backbone is weakest, which is what a measurement-grounded component should do.
 
 **Leakage control.** 112 questions contain a precedent row identical to a candidate. Excluding them leaves every gain unchanged: Flash +4.7 / +7.3, GLM-4.5-Air +19.6 / +16.1.
 
@@ -166,7 +170,10 @@ On Buchwald–Hartwig, transfer of main effects reaches 95% in 6–8 experiments
 **Few sources and unseen attribute values (P6).**
 - With 3–4 source campaigns, LLM-declared structure beats data-learned routing by 1.0–1.7 experiments. However, a flat-attribute prior that uses no LLM recovers 0.9–1.1 of that. Only DeepSeek-V4-Pro is significantly better than the flat prior, and its structure matches the chemist rule.
 - For unseen attribute values, LLM value-similarity helps in one of four holdouts (unseen boron reagents, −4.0 to −4.5 experiments). That is exactly where its similarity correlates with the data (r = 0.70); elsewhere r is between −0.27 and +0.27.
-- The structure gate turns this into a rule: accept model structure for a factor only if it predicts held-out completed campaigns at least as well as the fallback. Its result on real data is [TBD].
+- The structure gate turns this into a rule: accept model structure for a factor only if it predicts held-out completed campaigns at least as well as the fallback. On real data the gate behaves as a safety device rather than a source of gain:
+- it rejects the wrong activator routing on amide coupling for 10/10 targets;
+- it brings a wrong GLM-4.7 routing on Suzuki back to the flat-attribute level (8.3 vs 10.0 experiments);
+- when the proposed routing is already right, it costs about one experiment (6.25 → 7.33).
 
 ### 5.3 Competing memories on our tasks
 
@@ -264,7 +271,7 @@ We tested every structural role we could think of in which the LLM never states 
 
 - The design centre is a property of how screening tables are published. The static gains that count as method are the main-effect transfer part.
 - The HTE evidence covers 12–15 campaigns per table.
-- Frontier proprietary models are not yet evaluated [TBD].
+- The frontier model was reached through a third-party relay; GPT release dates are not verified, so GPT models are left off the date axis.
 - RxnOptBench's licence allows releasing code only.
 
 ## Appendix pointers
