@@ -65,6 +65,7 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--workers", type=int, default=0)
     ap.add_argument("--sc-samples", type=int, default=15)
+    ap.add_argument("--cache-only", action="store_true")
     args = ap.parse_args()
 
     prompts = prompt_units()
@@ -72,6 +73,8 @@ def main():
     if args.limit:
         keys = keys[: args.limit]
     llm = LLM()
+    if args.cache_only:  # rebuild records from cached calls only; uncached jobs come back as errors
+        llm._clients = {}
     outdir = RAW / args.model.replace(":", "_")
     outdir.mkdir(parents=True, exist_ok=True)
 

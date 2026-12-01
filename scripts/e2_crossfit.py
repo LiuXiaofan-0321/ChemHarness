@@ -29,17 +29,17 @@ OUT = ROOT / "runs" / "results"
 
 
 def get_feature_sets():
-    from chemharness import features as F  # built by features.py
-    fb = F.FeatureBuilder() if hasattr(F, "FeatureBuilder") else F
+    from chemharness import features as F
+    noid = tuple(g for g in F.GROUPS if g != "id")
     sets = {
-        "chem": lambda it, j: fb.chem_features(it, j),
-        "text": lambda it, j: fb.text_features(it, j),
-        "random": lambda it, j: fb.random_features(it, j),
-        "identity": lambda it, j: fb.identity_only_features(it, j),
+        "chem": lambda it, j: F.chem_features(it, j),
+        "chem_noid": lambda it, j: F.chem_features(it, j, groups=noid),
+        "text": lambda it, j: F.text_features(it, j),
+        "random": lambda it, j: F.random_features(it, j, 256),
+        "identity": lambda it, j: F.identity_only_features(it, j),
         "none": lambda it, j: {},
     }
-    ctx = fb.context_features
-    return sets, ctx
+    return sets, F.context_features
 
 
 def cache_features(items, fn):
@@ -108,40 +108,52 @@ def summarize(recs, kappas):
     return out
 
 
+_G = {}
+
+
+def _init(featsets):
+    items = rxnopt.load(("single", "all"))
+    sets, ctx_fn = get_feature_sets()
+    _G["items"], _G["ctx"] = items, ctx_fn
+    _G["fc"] = {fs: cache_features(items, sets[fs]) for fs in featsets}
+    _G["folds"] = {m: make_folds(items, m) for m in ("near", "far")}
+
+
+def _job(arg):
+    mode, m, fs = arg
+    kappas = (0.5, 1.0)
+    items = _G["items"]
+    if m == "no_llm":
+        recs, rho = crossfit(items, {}, _G["fc"][fs], _G["ctx"], _G["folds"][mode], kappas, use_prior=False)
+    else:
+        recs, rho = crossfit(items, stream.load_prior(m), _G["fc"][fs], _G["ctx"], _G["folds"][mode], kappas)
+    s = summarize(recs, kappas)
+    s["rho"] = rho
+    return f"{mode}|{m}|{fs}", s
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+", default=None)
-    ap.add_argument("--featsets", nargs="+", default=["chem", "text", "random", "identity", "none"])
+    ap.add_argument("--featsets", nargs="+", default=["chem", "chem_noid", "text", "random", "identity", "none"])
     ap.add_argument("--modes", nargs="+", default=["near", "far"])
     ap.add_argument("--out", default="e2_crossfit")
+    ap.add_argument("--procs", type=int, default=7)
     args = ap.parse_args()
-
-    items = rxnopt.load(("single", "all"))
-    sets, ctx_fn = get_feature_sets()
-    models = args.models or sorted(p.stem for p in stream.PRIORS.glob("*__s0.jsonl") if "__refs" not in p.stem)
-    kappas = (0.5, 1.0)
-    fcache = {name: cache_features(items, sets[name]) for name in args.featsets}
+    models = args.models or sorted(p.stem for p in stream.PRIORS.glob("*__s0.jsonl") if "__refs" not in p.stem
+                                   and "__shuf" not in p.stem)
+    jobs = [(mode, m, fs) for mode in args.modes for m in models for fs in args.featsets]
+    if "chem" in args.featsets:
+        jobs += [(mode, "no_llm", "chem") for mode in args.modes]
     results = {}
-    for mode in args.modes:
-        folds = make_folds(items, mode)
-        for m in models:
-            prior = stream.load_prior(m)
-            for fs in args.featsets:
-                recs, rho = crossfit(items, prior, fcache[fs], ctx_fn, folds, kappas)
-                s = summarize(recs, kappas)
-                s["rho"] = rho
-                results[f"{mode}|{m}|{fs}"] = s
-                print(f"{mode:4s} {m:28s} {fs:8s} rho={rho:+.3f} acc0={s['acc@0']:.3f} "
-                      f"dacc@1={s['dacc@1.0']:+.3f} [{s['dacc_ci@1.0'][0]:+.3f},{s['dacc_ci@1.0'][1]:+.3f}] "
-                      f"dutil@1={s['dutil@1.0']:+.3f}", flush=True)
-        # no-LLM floor: constant prior + chem features
-        if "chem" in args.featsets:
-            recs, rho = crossfit(items, {}, fcache["chem"], ctx_fn, folds, kappas, use_prior=False)
-            s = summarize(recs, kappas)
-            s["rho"] = rho
-            results[f"{mode}|no_llm|chem"] = s
-            print(f"{mode:4s} {'NO-LLM floor':28s} chem     acc={s['acc@1.0'] if 'acc@1.0' in s else ''}"
-                  f" acc0={s['acc@0']:.3f} dacc@1={s['dacc@1.0']:+.3f}", flush=True)
+    from multiprocessing import Pool
+    with Pool(args.procs, initializer=_init, initargs=(args.featsets,)) as pool:
+        for key, s in pool.imap_unordered(_job, jobs):
+            results[key] = s
+            mode, m, fs = key.split("|")
+            print(f"{mode:4s} {m:28s} {fs:9s} rho={s['rho']:+.3f} acc0={s['acc@0']:.3f} "
+                  f"dacc@.5={s['dacc@0.5']:+.3f} dacc@1={s['dacc@1.0']:+.3f} "
+                  f"[{s['dacc_ci@1.0'][0]:+.3f},{s['dacc_ci@1.0'][1]:+.3f}] dutil@1={s['dutil@1.0']:+.3f}", flush=True)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{args.out}.json").write_text(json.dumps(results, indent=1))
 

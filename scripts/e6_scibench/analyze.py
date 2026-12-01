@@ -251,6 +251,21 @@ def analyze_model(model: str, version: str) -> dict:
     return res
 
 
+def partial_direct(model: str, ref: str, version: str) -> dict | None:
+    """Direct T=0 accuracy of `model` on the items whose 3 runs all completed, paired with `ref`."""
+    items = load_version(version)
+    P, Q = load_preds(model), load_preds(ref)
+    ok = [it for it in items if all((it.key, r) in P["direct"] and not P["direct"][(it.key, r)]["error"] for r in T0_SEEDS)]
+    if not ok:
+        return None
+    out = {"model": model, "ref": ref, "version": version, "n_items": len(ok),
+           "subset_counts": {s: sum(1 for it in ok if it.subset == s) for s in SUBSETS}}
+    for name, PP in ((model, P), (ref, Q)):
+        accs = [sum(score(PP["direct"].get((it.key, r), {}).get("pred"), it) for it in ok) / len(ok) for r in T0_SEEDS]
+        out[name] = dict(zip(("mean", "std"), mstd(accs)))
+    return out
+
+
 # ---------------------------------------------------------------- cost
 def _peak(ts: float) -> bool:
     t = dt.datetime.fromtimestamp(ts, dt.timezone.utc)
@@ -366,6 +381,8 @@ def tables(all_res: dict, cost: dict) -> str:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+", default=["deepseek-flash", "glm-4.7"])
+    ap.add_argument("--partial", nargs="*", default=["glm-4.7"],
+                    help="models with only a partial direct-T=0 run (paired with the first --models entry)")
     args = ap.parse_args()
     all_res = {}
     for m in args.models:
@@ -375,13 +392,25 @@ def main():
         for v in ("v229", "v223"):
             all_res[f"{m}|{v}"] = analyze_model(m, v)
     cost = costs()
+    partial = {}
+    for m in args.partial:
+        for v in ("v229", "v223"):
+            p = partial_direct(m, args.models[0], v)
+            if p:
+                partial[f"{m}|{v}"] = p
     RES.mkdir(parents=True, exist_ok=True)
     slim = {k: {kk: vv for kk, vv in v.items() if kk != "_items"} for k, v in all_res.items()}
-    (RES / "results.json").write_text(json.dumps({"results": slim, "cost": cost,
-                                                  "generated": dt.datetime.utcnow().isoformat() + "Z"}, indent=1))
+    (RES / "results.json").write_text(json.dumps({"results": slim, "partial_direct_only": partial, "cost": cost,
+                                                  "generated": dt.datetime.now(dt.timezone.utc).isoformat()}, indent=1))
     items_out = {k: v["_items"] for k, v in all_res.items()}
     (RAW / "per_item_flags.json").write_text(json.dumps(items_out))
     t = tables(all_res, cost)
+    if partial:
+        t += "\n\n### Partial second backbone (direct CoT T=0 only, items where all 3 runs completed)\n\n"
+        t += "| Model | version | n items | model acc % | " + args.models[0] + " acc % (same items) |\n|---|---|---|---|---|\n"
+        for k, p in partial.items():
+            t += (f"| {p['model']} | {p['version']} | {p['n_items']} | {fmt(p[p['model']]['mean'], p[p['model']]['std'])}"
+                  f" | {fmt(p[p['ref']]['mean'], p[p['ref']]['std'])} |\n")
     (RES / "tables.md").write_text(t)
     print(t)
 
