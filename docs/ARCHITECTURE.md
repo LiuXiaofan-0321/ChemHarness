@@ -29,6 +29,8 @@ ChemHarness 反过来设计：**唯一能写进记忆的是实测结果；模型
 
 ## 3. 分层架构
 
+论文用的架构图：`paper/fig_architecture.png`（矢量版 `.pdf`，脚本 `scripts/make_arch_figure.py`）。
+
 ```mermaid
 flowchart LR
     subgraph IN[任务]

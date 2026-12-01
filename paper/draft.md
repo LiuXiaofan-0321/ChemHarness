@@ -83,7 +83,7 @@ Presentation order is the largest shared non-chemical error. Shuffling options c
 
 ### 4.2 Layers
 
-The harness is a pipeline of layers (`docs/ARCHITECTURE.md`); Fig. 2 [TBD] shows the flow.
+The harness is a pipeline of layers (`docs/ARCHITECTURE.md`); Fig. 2 (`paper/fig_architecture.pdf`) shows the flow.
 
 - **L1 Design compiler.** Identity resolution maps names and SMILES to InChIKey blocks, parses temperature, time, wavelength and pressure, and marks absences. The resulting design graph uses Hamming distance over factors and defines the design centre.
 - **L2 Experimental memory.** An append-only ledger refuses non-measurements. Within a campaign it stores main effects. Across campaigns it performs factor-routed transfer, with per-factor source weights supplied by a structure oracle. Six oracles share one interface: uniform, flat-attribute, attribute routing (chemist- or LLM-declared), elicited pairwise relevance, data-learned routing, and the structure gate.
