@@ -51,6 +51,11 @@ MODELS = {
     "deepseek-flash": ("DeepSeek-V4.1-Flash", "DeepSeek", "2026-10-17", "off"),
     "deepseek-flash_high": ("DeepSeek-V4.1-Flash (think high)", "DeepSeek", "2026-10-17", "high"),
     "deepseek-flash__avg2": ("DeepSeek-V4.1-Flash, 2 orders", "DeepSeek", "2026-10-17", "off"),
+    # OpenAI models via a relay; release dates not verified, so they are left out of the date axis.
+    "gpt-5.6-luna": ("GPT-5.6-Luna", "OpenAI", None, "default"),
+    "gpt-6-luna": ("GPT-6-Luna", "OpenAI", None, "default"),
+    "gpt-6.1-sol": ("GPT-6.1-Sol", "OpenAI", None, "default"),
+    "gpt-6.2-sol": ("GPT-6.2-Sol", "OpenAI", None, "default"),
 }
 
 
@@ -201,11 +206,11 @@ def write_md(res):
          f"Questions in subset: {res['n_subset']}; answered by every model: {res['n_common']}.", "",
          "| model | vendor | release | thinking | acc [95% CI] | utility | within-q R² (one global slope) | picks option 1 | design-centre recovery | acc if centre / not | acc on all-varying |",
          "|---|---|---|---|---|---|---|---|---|---|---|"]
-    ms = sorted(res["models"].values(), key=lambda m: (m["release"], m["label"]))
+    ms = sorted(res["models"].values(), key=lambda m: (m["release"] or "9999", m["label"]))
     for m in ms:
         a, u = m["acc"], m["util"]
         av = m.get("acc_all_varying")
-        L.append(f"| {m['label']}{' (= GLM-4.5 backend)' if m.get('alias_of_glm45') else ''} | {m['vendor']} | {m['release']} | {m['thinking']} | {a[0]:.3f} [{a[1]:.3f}, {a[2]:.3f}] | "
+        L.append(f"| {m['label']}{' (= GLM-4.5 backend)' if m.get('alias_of_glm45') else ''} | {m['vendor']} | {m['release'] or '—'} | {m['thinking']} | {a[0]:.3f} [{a[1]:.3f}, {a[2]:.3f}] | "
                  f"{u[0]:.3f} | {m['r2_within']:.3f} | {m['pos1_rate']:.2f} | "
                  f"{(m['medoid_recovery'] or 0):.2f} | {(m['acc_when_medoid'] or 0):.2f} / {(m['acc_when_not_medoid'] or 0):.2f} | "
                  f"{av[0]:.3f} |" if av else "— |")
@@ -238,20 +243,22 @@ def plot(res):
     ms = [m for m in res["models"].values() if "2 orders" not in m["label"] and not m.get("alias_of_glm45")]
     if not ms:
         return
-    col = {"GLM": "#3b6fb6", "DeepSeek": "#c0504d"}
+    col = {"GLM": "#3b6fb6", "DeepSeek": "#c0504d", "OpenAI": "#2e7d4f"}
     fig, ax = plt.subplots(1, 3, figsize=(13, 3.8))
     for m in ms:
-        x = date.fromisoformat(m["release"])
-        mk = "s" if m["thinking"] != "off" else "o"
+        mk = "s" if m["thinking"] not in ("off", "default") else "o"
         a = m["acc"]
-        ax[0].errorbar([x], [a[0]], yerr=[[a[0] - a[1]], [a[2] - a[0]]], fmt=mk, color=col[m["vendor"]], capsize=2)
-        ax[0].annotate(m["label"].replace(" (think low)", "*").replace(" (think high)", "*"), (x, a[0]),
-                       fontsize=6, xytext=(3, 3), textcoords="offset points")
-        ax[1].plot([x], [m["pos1_rate"]], mk, color=col[m["vendor"]])
         if m["medoid_recovery"] is not None:
             ax[2].plot([m["medoid_recovery"]], [m["acc_all_varying"][0]], mk, color=col[m["vendor"]])
             ax[2].annotate(m["label"].split(" ")[0], (m["medoid_recovery"], m["acc_all_varying"][0]), fontsize=6,
                            xytext=(3, 3), textcoords="offset points")
+        if not m["release"]:
+            continue
+        x = date.fromisoformat(m["release"])
+        ax[0].errorbar([x], [a[0]], yerr=[[a[0] - a[1]], [a[2] - a[0]]], fmt=mk, color=col[m["vendor"]], capsize=2)
+        ax[0].annotate(m["label"].replace(" (think low)", "*").replace(" (think high)", "*"), (x, a[0]),
+                       fontsize=6, xytext=(3, 3), textcoords="offset points")
+        ax[1].plot([x], [m["pos1_rate"]], mk, color=col[m["vendor"]])
     b = res["baselines"]
     ax[0].axhline(b["random"][0], ls=":", color="grey", lw=1, label="random")
     ax[0].set_title("Accuracy by release date")
