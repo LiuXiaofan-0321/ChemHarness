@@ -1,0 +1,17 @@
+# E7 (OC20-Dense) environment. Simplest: reuse the E5/MADE environment (it already has torch 2.9.1,
+# orb-models 0.5.5, mace-torch 0.3.14, ase 3.27.0, lmdb, numpy), i.e. nothing to install.
+#
+# Standalone (Python 3.12, fresh venv; versions = those tested with MADE's lock):
+#   pip install -r gpu_tasks/oc20dense/requirements.txt
+torch==2.9.1
+orb-models==0.5.5
+mace-torch==0.3.14
+ase==3.27.0
+numpy==2.3.5
+lmdb==1.7.5
+pytest>=8
+#
+# Optional UMA prior (weights are gated on Hugging Face: accept the licence at
+# https://huggingface.co/facebook/UMA, then `huggingface-cli login`). Use a SEPARATE venv because
+# fairchem-core pins its own torch:
+#   pip install fairchem-core ase lmdb numpy

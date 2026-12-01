@@ -1,0 +1,10 @@
+# E5 (MADE) environment.
+# Preferred route (see gpu_tasks/README.md): clone MADE at the pinned commit and run `uv sync` inside it;
+# that installs exactly the versions in requirements-made-lock.txt. Then nothing else is needed:
+# openai (for chemharness/llm.py -> DeepSeek / Zhipu) and lmdb are already in MADE's lock.
+#
+# pip fallback (Python 3.12, fresh venv):
+#   pip install -r gpu_tasks/made/requirements.txt
+#   pip install --no-deps -e /path/to/MADE
+-r requirements-made-lock.txt
+pytest>=8

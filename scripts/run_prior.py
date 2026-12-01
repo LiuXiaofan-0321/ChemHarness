@@ -45,11 +45,15 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--workers", type=int, default=0)
     ap.add_argument("--shuffle", action="store_true", help="present options in a seed-specific random order")
+    ap.add_argument("--subset_frac", type=float, default=1.0, help="deterministic hash-based subset of questions")
     args = ap.parse_args()
 
     items = rxnopt.load(tuple(args.subsets))
     if args.limit:
         items = items[: args.limit]
+    if args.subset_frac < 1.0:
+        import hashlib as _h
+        items = [it for it in items if int(_h.sha256(f"subset|{it.id}".encode()).hexdigest()[:8], 16) / 0xFFFFFFFF < args.subset_frac]
     import copy
     import numpy as np
     perms = {}
@@ -58,7 +62,7 @@ def main():
         for it in items:
             import hashlib
             rng = np.random.default_rng(int(hashlib.sha256(f"{it.id}|{args.seed}".encode()).hexdigest()[:8], 16))
-            perm = list(rng.permutation(it.n))
+            perm = [int(x) for x in rng.permutation(it.n)]
             perms[it.id] = perm
             it2 = copy.copy(it)
             it2.options = [it.options[k] for k in perm]
@@ -74,7 +78,8 @@ def main():
     res = llm.batch(args.model, jobs, workers=args.workers or None,
                     progress=lambda d, n: print(f"  {d}/{n} ({time.time()-t0:.0f}s)", flush=True))
     OUT.mkdir(parents=True, exist_ok=True)
-    tag = args.model.replace(":", "_") + ("__refs" if args.refs else "") + ("__shuf" if args.shuffle else "") + f"__s{args.seed}"
+    tag = (args.model.replace(":", "_") + ("__refs" if args.refs else "") + ("__shuf" if args.shuffle else "")
+           + (f"__sub{int(100 * args.subset_frac)}" if args.subset_frac < 1.0 else "") + f"__s{args.seed}")
     nbad = nerr = 0
     cost = 0.0
     with open(OUT / f"{tag}.jsonl", "w") as f:
@@ -86,7 +91,7 @@ def main():
                 for i, k in enumerate(perm):
                     orig[k] = ys[i]
                 ys = orig
-                best = perm[best] if best is not None else None
+                best = int(perm[best]) if best is not None else None
             nbad += ys is None
             nerr += bool(r.error)
             cost += r.cost_usd or 0.0

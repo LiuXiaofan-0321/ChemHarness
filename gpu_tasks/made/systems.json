@@ -1,0 +1,21 @@
+{
+  "_provenance": {
+    "intermetallics": "Verbatim from the MADE repository data/systems_10_mp_20/systems_{ternary,quaternary,quinary}_n10_maxatoms20_intermetallic_smact.json (commit bffda0c9a1fa1904b35c0ef67b455881c975df86, 2026-05-08). These equal the Intermetallics columns of Table 3 in arXiv 2601.20996v2.",
+    "far_classes_full": "Transcribed from Table 3 of arXiv 2601.20996v2 (Chalcogenides, Halides, Oxides columns, in printed order). These lists are not in the repository data directory.",
+    "far_transfer_default": "EXPERIMENT_PLAN E5 asks for 5 per class. We take rows 1,3,5,7,9 of each Table 3 column (0-based indices 0,2,4,6,8) so that each class keeps the paper's spread from 3 to 5 elements. Use --far-per-class 10 to run all 10.",
+    "stream": "write = 10 ternary + 10 quaternary intermetallics; near-transfer test = 10 quinary intermetallics; far-transfer test = chalcogenides/halides/oxides."
+  },
+  "write": {
+    "ternary": [["Mg","Sn","Sr"],["Au","K","Tb"],["Co","Mg","Na"],["Hf","Ni","Zr"],["Co","Dy","W"],["Ga","Pt","Tm"],["Ga","Ho","Lu"],["Al","Li","V"],["Al","V","Zn"],["Co","Pd","Tl"]],
+    "quaternary": [["Ba","Nd","Ni","W"],["Eu","Nb","Sn","Tl"],["Ce","Er","Pb","Rh"],["Dy","K","Pd","Sm"],["Co","Dy","Ta","Y"],["Au","Cr","Cs","Dy"],["Ca","Pd","Sn","W"],["Au","Tb","V","Y"],["Ce","Ir","Pt","Sn"],["Ba","Be","Hf","Li"]]
+  },
+  "near": {
+    "quinary": [["Cd","Li","Nd","Ti","W"],["Cd","Gd","Mn","Na","Ta"],["Co","Hg","Mg","Sr","W"],["Ca","Fe","Gd","Pb","Tb"],["Al","Hg","K","Mg","W"],["Ag","Nd","Pd","Pt","Tb"],["Al","Lu","Pt","Rb","Sm"],["Co","Hf","In","Ru","Tm"],["Ho","In","Mg","Pd","Zr"],["Cr","Fe","Lu","Pt","Sc"]]
+  },
+  "far_full": {
+    "chalcogenide": [["Cu","In","Se"],["Zn","In","S"],["Ge","Sb","Te"],["Bi","Sb","Te"],["Cu","Zn","Sn","S"],["Cu","Zn","Sn","Se"],["Li","Ge","P","S"],["Cu","In","Ga","Se","S"],["Ag","Bi","Sb","Te","Se"],["Mg","Sb","Bi","Te","Se"]],
+    "halide": [["Li","In","Cl"],["Li","Er","Cl"],["Li","Lu","Cl"],["Li","Y","Cl"],["Cs","Ag","Bi","Br"],["Cs","Na","Bi","Cl"],["Cs","Ag","Bi","Cl"],["Rb","Cs","Ag","Bi","Br"],["Cs","Na","Sc","Br","Cl"],["Cs","Na","Ce","Br","Cl"]],
+    "oxide": [["Bi","Fe","O"],["Cu","Fe","O"],["Li","Co","O"],["Li","Mn","O"],["Li","La","Zr","O"],["Ba","Sr","Ti","O"],["Bi","Fe","Ti","O"],["Li","Ni","Mn","Co","O"],["Ba","Zr","Ce","Y","O"],["Na","Fe","Mn","Ni","O"]]
+  },
+  "far_default_indices": [0, 2, 4, 6, 8]
+}

@@ -294,7 +294,9 @@ def costs(rmb_per_usd: float = 7.1) -> dict:
                 d["peak_calls"] += 1
             d["usd"] += c
         else:
-            if model == "glm-4.7":
+            if model.endswith("-flash"):  # free Zhipu models
+                rin, rout = (0.0, 0.0)
+            elif model == "glm-4.7":
                 rin, rout = (2.0, 8.0) if o < 200 else (3.0, 14.0)
             elif model == "glm-4.5-air":
                 rin, rout = (0.8, 2.0) if o < 200 else (0.8, 6.0)

@@ -33,7 +33,12 @@ def load_prior(tag: str) -> dict[str, list[float] | None]:
     out = {}
     for line in open(PRIORS / f"{tag}.jsonl"):
         r = json.loads(line)
-        out[r["id"]] = r["yields"]
+        ys = r["yields"]
+        b = r.get("best")
+        if ys and b is not None and 0 <= b < len(ys) and ys[b] == max(ys):
+            ys = list(ys)
+            ys[b] += 1e-6  # break ties at the top with the model's own stated choice
+        out[r["id"]] = ys
     return out
 
 
