@@ -4,7 +4,7 @@
 
 ## Abstract
 
-Self-improving chemistry agents store what they solved and retrieve it later. We argue that for the problems chemists actually face — choosing conditions for a new reaction — the bottleneck is not reasoning but information: the outcome of an experiment that has not been run is not in any model's weights. We first measure this. On RxnOptBench, six distinct LLMs from two vendors, released over 15 months, select the best reaction conditions at 0.39–0.42 accuracy (random 0.30). They also fail together: 30.9% of questions defeat all six (4.5% if errors were independent). Dissecting their successes shows they mostly *read the table*: accuracy tracks how often a model picks the design centre of the authors' one-factor-at-a-time screen, and a model-free design-centre rule matches the best model.
+Self-improving chemistry agents store what they solved and retrieve it later. We argue that for the problems chemists actually face — choosing conditions for a new reaction — the bottleneck is not reasoning but information: the outcome of an experiment that has not been run is not in any model's weights. We first measure this. On RxnOptBench, seven distinct LLMs from two vendors, released over 15 months, select the best reaction conditions at 0.39–0.43 accuracy (random 0.30), with overlapping confidence intervals. They also fail together: 26.5% of questions defeat all seven (2.6% if errors were independent). Dissecting their successes shows they mostly *read the table*: accuracy tracks how often a model picks the design centre of the authors' one-factor-at-a-time screen, and a model-free design-centre rule matches the best model.
 
 We then show that memories built from the model's own verified outputs cannot close this gap. Formally, they carry no information about outcomes beyond the questions themselves. Empirically, a dual-stream agreement gate on SciBench-chem admits items that are 83% already solvable by the stateless model, and about 17% of admitted items are wrong.
 
@@ -17,7 +17,7 @@ We propose **ChemHarness**, a harness whose memory admits only measurements and 
 **Chemistry breaks this assumption.** Whether a reaction gives 80% or 8% under a set of conditions is decided by the flask, not by any computation the model can run. We make this precise (Prop. 1): a memory whose contents are functions of the model's own samples carries zero mutual information about outcomes, given the questions. Self-verified memory can therefore only amortise computation, and its gain must be compared with more sampling at equal compute. Under that comparison the concurrent submission reports +0.3–1.7 points.
 
 **Contributions.**
-1. *Measurement.* An information bottleneck that does not shrink with scale: six distinct LLMs over 15 months, flat accuracy, shared failures (§3). A dissection showing that LLM accuracy on condition selection is explained by recovery of the design centre, not by chemistry (§3.2).
+1. *Measurement.* An information bottleneck that does not shrink with scale: seven distinct LLMs over 15 months, flat accuracy, shared failures (§3). A dissection showing that LLM accuracy on condition selection is explained by recovery of the design centre, not by chemistry (§3.2).
 2. *Principles and harness.* Six design principles, each backed by an experiment, and a layered harness implementing them (§4):
    - values from experiments, structure from models;
    - memory admits measurements only;
@@ -50,10 +50,10 @@ We differ in *what* memory stores (measurements only), *how* it is keyed (experi
 ### 3.1 Accuracy does not move with model generation
 
 RxnOptBench v0.2.6 (NeurIPS 2026): 1,587 multiple-choice questions from 235 papers published 2025-01 to 2026-03; choose the highest-yield condition set. Accuracy on a fixed subset of 499 questions is shown in Fig. 1 (`runs/results/gen/fig_gen_axis.png`):
-- GLM-4.5-Air 0.385, GLM-4.5 0.409, GLM-4.7 0.405, DeepSeek-V4-Pro 0.399, GLM-5.3 (thinking) 0.401, DeepSeek-V4.1-Flash 0.417; random 0.303.
+- GLM-4.5-Air 0.385, GLM-4.5 0.409, GLM-4.7 0.405, DeepSeek-V4-Pro 0.399, GLM-5.3 (thinking) 0.401, GLM-5.3-Flash (thinking) 0.433, DeepSeek-V4.1-Flash 0.417; random 0.303. All 95% CIs overlap.
 - Release dates span 2025-07 to 2026-10.
-- 30.9% of questions are wrong for all six models (4.5% expected under independence).
-- When two models are both wrong, they choose the same wrong option 62% of the time (chance 41%).
+- 26.5% of questions are wrong for all seven models (2.6% expected under independence).
+- When two models are both wrong, they choose the same wrong option 61% of the time (chance 41%).
 
 *Note on model identity.* Several GLM model names on our provider (4.6, 5, 5.1, 5.2, 5-Turbo) return byte-identical text to GLM-4.5 for fixed prompts. We therefore report only models verified to be distinct — a check we recommend for any "generation" study run through an API.
 

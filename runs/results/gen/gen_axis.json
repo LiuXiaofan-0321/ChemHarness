@@ -10,6 +10,7 @@
   "glm-5.1": 1.0,
   "glm-5.2": 1.0,
   "glm-5.3_low": 1.0,
+  "glm-5.3-flash_low": 1.0,
   "deepseek-v4-pro": 1.0,
   "deepseek-flash": 1.0,
   "deepseek-flash_high": 0.017892644135188866,
@@ -240,6 +241,34 @@
     0.4074133050247699
    ]
   },
+  "glm-5.3-flash_low": {
+   "label": "GLM-5.3-Flash (think low)",
+   "vendor": "GLM",
+   "release": "2026-08-26",
+   "thinking": "low",
+   "acc": [
+    0.43286573146292584,
+    0.3882346963175514,
+    0.47868990619503615
+   ],
+   "util": [
+    0.7484252945891784,
+    0.7119480637308762,
+    0.7849423742680096
+   ],
+   "r2_within": 0.12846573376193401,
+   "pos1_rate": 0.3106212424849699,
+   "medoid_recovery": 0.5694444444444444,
+   "acc_when_medoid": 0.5365853658536586,
+   "acc_when_not_medoid": 0.3548387096774194,
+   "n_unique_medoid_q": 72,
+   "alias_of_glm45": false,
+   "acc_all_varying": [
+    0.3765432098765432,
+    0.30261016817190906,
+    0.4578371550719004
+   ]
+  },
   "deepseek-v4-pro": {
    "label": "DeepSeek-V4-Pro",
    "vendor": "DeepSeek",
@@ -351,12 +380,13 @@
   "glm-4.5",
   "glm-4.7",
   "glm-5.3_low",
+  "glm-5.3-flash_low",
   "deepseek-v4-pro",
   "deepseek-flash"
  ],
  "shared": {
-  "all_wrong_rate": 0.30861723446893785,
-  "all_wrong_if_independent": 0.045477753049651404,
+  "all_wrong_rate": 0.26452905811623245,
+  "all_wrong_if_independent": 0.025791992210523744,
   "pairs": {
    "glm-4.5-air|glm-4.5": {
     "n_both_wrong": 228,
@@ -372,6 +402,11 @@
     "n_both_wrong": 239,
     "same_wrong": 0.5146443514644351,
     "chance": 0.4058181867828597
+   },
+   "glm-4.5-air|glm-5.3-flash_low": {
+    "n_both_wrong": 216,
+    "same_wrong": 0.5277777777777778,
+    "chance": 0.3930200393289961
    },
    "glm-4.5-air|deepseek-v4-pro": {
     "n_both_wrong": 236,
@@ -393,6 +428,11 @@
     "same_wrong": 0.634453781512605,
     "chance": 0.4048904547913745
    },
+   "glm-4.5|glm-5.3-flash_low": {
+    "n_both_wrong": 211,
+    "same_wrong": 0.5781990521327014,
+    "chance": 0.4005488874039532
+   },
    "glm-4.5|deepseek-v4-pro": {
     "n_both_wrong": 248,
     "same_wrong": 0.6733870967741935,
@@ -408,6 +448,11 @@
     "same_wrong": 0.6875,
     "chance": 0.41339632798557335
    },
+   "glm-4.7|glm-5.3-flash_low": {
+    "n_both_wrong": 212,
+    "same_wrong": 0.589622641509434,
+    "chance": 0.39650878708151766
+   },
    "glm-4.7|deepseek-v4-pro": {
     "n_both_wrong": 243,
     "same_wrong": 0.6707818930041153,
@@ -417,6 +462,11 @@
     "n_both_wrong": 234,
     "same_wrong": 0.6367521367521367,
     "chance": 0.4092299734510618
+   },
+   "glm-5.3_low|glm-5.3-flash_low": {
+    "n_both_wrong": 222,
+    "same_wrong": 0.5900900900900901,
+    "chance": 0.3995659768246204
    },
    "glm-5.3_low|deepseek-v4-pro": {
     "n_both_wrong": 236,
@@ -428,12 +478,22 @@
     "same_wrong": 0.6026200873362445,
     "chance": 0.39243465390373194
    },
+   "glm-5.3-flash_low|deepseek-v4-pro": {
+    "n_both_wrong": 217,
+    "same_wrong": 0.5529953917050692,
+    "chance": 0.40841694614783597
+   },
+   "glm-5.3-flash_low|deepseek-flash": {
+    "n_both_wrong": 217,
+    "same_wrong": 0.6359447004608295,
+    "chance": 0.3969115265263601
+   },
    "deepseek-v4-pro|deepseek-flash": {
     "n_both_wrong": 230,
     "same_wrong": 0.6521739130434783,
     "chance": 0.41711362749451053
    }
   },
-  "glm_all_wrong_rate": 0.3807615230460922
+  "glm_all_wrong_rate": 0.3046092184368738
  }
 }
