@@ -29,7 +29,31 @@ SECRETS = Path.home() / ".config" / "chemharness" / "secrets.env"
 PROVIDERS = {
     "deepseek": {"base_url": "https://api.deepseek.com", "key": "DEEPSEEK_API_KEY", "max_workers": 64},
     "zhipu": {"base_url": "https://open.bigmodel.cn/api/paas/v4/", "key": "ZHIPU_API_KEY", "max_workers": 16},
+    # Frontier models through their OpenAI-compatible endpoints. Add the key to
+    # ~/.config/chemharness/secrets.env; a *_BASE_URL entry overrides the default endpoint.
+    "openai": {"base_url": "https://api.openai.com/v1", "key": "OPENAI_API_KEY", "max_workers": 16},
+    "anthropic": {"base_url": "https://api.anthropic.com/v1/", "key": "ANTHROPIC_API_KEY", "max_workers": 8},
+    "gemini": {"base_url": "https://generativelanguage.googleapis.com/v1beta/openai/", "key": "GEMINI_API_KEY", "max_workers": 8},
+    "openrouter": {"base_url": "https://openrouter.ai/api/v1", "key": "OPENROUTER_API_KEY", "max_workers": 16},
 }
+NATIVE_THINKING = ("deepseek", "zhipu")      # providers that take the thinking={type:...} extra body
+
+
+def provider_of(name: str) -> str:
+    """Route a model name to its provider. 'openrouter/<vendor>/<model>' forces OpenRouter."""
+    if name.startswith("openrouter/"):
+        return "openrouter"
+    if name.startswith("deepseek"):
+        return "deepseek"
+    if name.startswith("glm"):
+        return "zhipu"
+    if name.startswith(("gpt-", "o1", "o3", "o4", "o5", "chatgpt")):
+        return "openai"
+    if name.startswith("claude"):
+        return "anthropic"
+    if name.startswith("gemini"):
+        return "gemini"
+    return "zhipu"
 
 # USD per 1M tokens (input cache-miss, output). DeepSeek: off-peak prices from
 # api-docs.deepseek.com (2026-12-01); peak is 2x. Zhipu prices are filled in
@@ -68,14 +92,19 @@ def model_spec(name: str) -> tuple[str, str, dict]:
     if ":" in name:
         name, mode = name.split(":", 1)
         think = mode
-    provider = "deepseek" if name.startswith("deepseek") else "zhipu"
+    provider = provider_of(name)
+    if provider == "openrouter":
+        name = name.split("/", 1)[1]
     extra: dict[str, Any] = {}
-    if think in (None, "nothink"):
-        extra["thinking"] = {"type": "disabled"}
-    else:
-        extra["thinking"] = {"type": "enabled"}
-        if think in ("low", "high", "max"):
-            extra["reasoning_effort"] = think
+    if provider in NATIVE_THINKING:
+        if think in (None, "nothink"):
+            extra["thinking"] = {"type": "disabled"}
+        else:
+            extra["thinking"] = {"type": "enabled"}
+            if think in ("low", "high", "max"):
+                extra["reasoning_effort"] = think
+    elif think in ("low", "medium", "high"):
+        extra["reasoning_effort"] = think          # OpenAI-style reasoning models
     return provider, name, extra
 
 
@@ -105,8 +134,9 @@ class LLM:
         self._clients = {}
         for p, cfg in PROVIDERS.items():
             key = secrets.get(cfg["key"]) or os.environ.get(cfg["key"])
+            base = secrets.get(f"{p.upper()}_BASE_URL") or os.environ.get(f"{p.upper()}_BASE_URL") or cfg["base_url"]
             if key:
-                self._clients[p] = OpenAI(api_key=key, base_url=cfg["base_url"], timeout=600, max_retries=0)
+                self._clients[p] = OpenAI(api_key=key, base_url=base, timeout=600, max_retries=0)
 
     @staticmethod
     def key_for(provider: str, model: str, messages: list, params: dict) -> str:
@@ -151,8 +181,12 @@ class LLM:
         client = self._clients.get(provider)
         if client is None:
             return Result("", None, None, {}, None, False, error=f"no key for {provider}")
-        body = {k: v for k, v in params.items() if k not in ("thinking", "reasoning_effort")}
-        extra_body = {k: v for k, v in params.items() if k in ("thinking", "reasoning_effort")}
+        if provider in NATIVE_THINKING:
+            body = {k: v for k, v in params.items() if k not in ("thinking", "reasoning_effort")}
+            extra_body = {k: v for k, v in params.items() if k in ("thinking", "reasoning_effort")}
+        else:
+            body = dict(params)
+            extra_body = {}
         delay = 2.0
         last_err = None
         for attempt in range(retries):
