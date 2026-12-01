@@ -155,14 +155,19 @@ On Buchwald–Hartwig, transfer of main effects reaches 95% in 6–8 experiments
 - For unseen attribute values, LLM value-similarity helps in one of four holdouts (unseen boron reagents, −4.0 to −4.5 experiments). That is exactly where its similarity correlates with the data (r = 0.70); elsewhere r is between −0.27 and +0.27.
 - The structure gate turns this into a rule: accept model structure for a factor only if it predicts held-out completed campaigns at least as well as the fallback. Its result on real data is [TBD].
 
-### 5.3 Competing memories on our tasks [TBD]
+### 5.3 Competing memories on our tasks
 
-Arms, all on the precedent subsets with GLM-4.5-Air / GLM-4.7 and papers streamed in date order:
-- ChemAgent-style self-judged solution memory;
-- dual-stream agreement memory;
-- an *oracle* solution memory that admits only correct answers;
-- compute-matched self-consistency;
-- DSD.
+Papers are streamed in publication order; memory is written after each question and retrieved by TF-IDF top-3 over question text (`runs/results/baselines/summary.md`). GLM-4.5-Air, accuracy on single / all-varying precedent questions:
+
+| Arm | Single (850) | All (310) | Calls / q |
+|---|---|---|---|
+| precedents in prompt | 0.434 | 0.255 | 1 |
+| ChemAgent-style self-judged memory | 0.514 | 0.271 | 2 |
+| *oracle* solution memory (admits only correct answers) | 0.532 | 0.316 | 1.5 |
+| dual-stream agreement memory | [TBD] | [TBD] | 2 |
+| **DSD (ours)** | **0.633** | **0.394** | 2 |
+
+DSD beats even the oracle solution memory: +10.1 [+5.5, +14.7] points on single-varying and +7.7 [−0.6, +16.4] on all-varying questions. Solution memory helps, mostly through retrieving answers from the same paper (58% of retrievals). But it cannot recover what the measured precedents and the design structure provide. The self-judged memory admits 82% of answers at 48% precision.
 
 ### 5.4 Structure elucidation
 
