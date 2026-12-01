@@ -1,0 +1,20 @@
+# secrets never live in the repo; they are read from ~/.config/chemharness/secrets.env
+*.env
+.env*
+secrets*
+# python
+.venv/
+__pycache__/
+*.pyc
+# licensed / large data: RxnOptBench forbids unrestricted mirrors
+data/
+cache/
+runs/raw/
+*.sqlite
+*.sqlite3
+# research working material that is large or not ours to publish
+research/00_prev_session/
+research/01_raw/
+research/01_raw_nobio/
+research/02_digest/*.rows.json
+research/03_synthesis/*.json
