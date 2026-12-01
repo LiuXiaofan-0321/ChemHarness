@@ -18,3 +18,9 @@ research/01_raw/
 research/01_raw_nobio/
 research/02_digest/*.rows.json
 research/03_synthesis/*.json
+runs/priors/
+runs/e3/
+runs/logs/
+runs/stream/
+runs/e1_raw/
+runs/e6_raw/

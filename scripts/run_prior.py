@@ -44,26 +44,49 @@ def main():
     ap.add_argument("--refs", action="store_true", help="show same-table reference entries in the prompt")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--workers", type=int, default=0)
+    ap.add_argument("--shuffle", action="store_true", help="present options in a seed-specific random order")
     args = ap.parse_args()
 
     items = rxnopt.load(tuple(args.subsets))
     if args.limit:
         items = items[: args.limit]
+    import copy
+    import numpy as np
+    perms = {}
+    if args.shuffle:
+        shown = []
+        for it in items:
+            import hashlib
+            rng = np.random.default_rng(int(hashlib.sha256(f"{it.id}|{args.seed}".encode()).hexdigest()[:8], 16))
+            perm = list(rng.permutation(it.n))
+            perms[it.id] = perm
+            it2 = copy.copy(it)
+            it2.options = [it.options[k] for k in perm]
+            shown.append(it2)
+    else:
+        shown = items
     llm = LLM()
     thinking = ":" in args.model and not args.model.endswith(":nothink")
-    jobs = [dict(messages=rxnopt.prior_messages(it, with_refs=args.refs), tag="prior",
+    jobs = [dict(messages=rxnopt.prior_messages(sh, with_refs=args.refs), tag="prior",
                  max_tokens=(16000 if thinking else 1500), temperature=(None if thinking else 0.0),
-                 seed=args.seed) for it in items]
+                 seed=args.seed) for sh in shown]
     t0 = time.time()
     res = llm.batch(args.model, jobs, workers=args.workers or None,
                     progress=lambda d, n: print(f"  {d}/{n} ({time.time()-t0:.0f}s)", flush=True))
     OUT.mkdir(parents=True, exist_ok=True)
-    tag = args.model.replace(":", "_") + ("__refs" if args.refs else "") + f"__s{args.seed}"
+    tag = args.model.replace(":", "_") + ("__refs" if args.refs else "") + ("__shuf" if args.shuffle else "") + f"__s{args.seed}"
     nbad = nerr = 0
     cost = 0.0
     with open(OUT / f"{tag}.jsonl", "w") as f:
         for it, r in zip(items, res):
             ys, best = parse(r.text, it.n)
+            if args.shuffle and ys is not None:
+                perm = perms[it.id]  # shown position i holds original option perm[i]
+                orig = [0.0] * it.n
+                for i, k in enumerate(perm):
+                    orig[k] = ys[i]
+                ys = orig
+                best = perm[best] if best is not None else None
             nbad += ys is None
             nerr += bool(r.error)
             cost += r.cost_usd or 0.0
