@@ -224,19 +224,37 @@ On MolQuest (70 real-data items, DeepSeek-V4.1-Flash), exact verification is sou
 
 Filtering 8 samples with the verifier lifts accuracy from 24.3% to 38.6%. LLM self-ranking of the same 8 samples also reaches 38.6%, and a formula check alone captures the gain. The bottleneck is proposal recall: the right structure appears among 8 samples only 51% of the time. We therefore use the verifier as a sound admission and diagnosis tool rather than claim it as a gain.
 
-## 6. Negative results
+## 6. What the LLM contributes
 
-1. **Cross-paper residual memory.** 48 cross-fitted configurations (four LLMs × six feature sets × near/far transfer) give Δacc between −1.3 and +1.4 points, and every CI includes 0. The learnable cross-paper chemistry signal is ≤ 2% of the within-question variance.
-2. **Elicitation.**
-   - Pairwise comparison with HodgeRank or Bradley–Terry: no gain at 7–10× the tokens.
+### 6.1 Reasoning-bound: indispensable
+
+On SciBench-chem, removing the LLM's structure leaves 1.7%. Letting it derive before writing the structure is worth +6.5 points. Trusted constants and units add nothing (69.4 vs 69.7), because its errors are wrong physics, not wrong numbers (§5.4).
+
+### 6.2 Information-bound: structure that rules and data already supply
+
+We tested every structural role we could think of in which the LLM never states a yield. Paired paper- or campaign-clustered CIs; reports are in `runs/results/rx_structure/REPORT.md` and `runs/results/ht_structure/REPORT.md`.
+
+| Role | Setting | Finding |
+|---|---|---|
+| similarity between measured and candidate levels | 262 single-varying questions where the level rule is silent | LLM similarity correlates with fingerprints (Spearman 0.80 / 0.63). Transferring measured yields along either one *hurts* (−8.0 points vs DSD on these questions); without the LLM it is no worse |
+| which row is the standard condition / controls | 310 all-varying precedent questions | It agrees with the design centre on 75% of unique-centre questions. Inside ties it is no better than the value prior (0.25–0.28 vs an oracle 0.67) |
+| identity merging (abbreviations, synonyms) | all subsets | It proposes merges on 54% of questions. Merges that change a decision are mostly wrong (same reagent, different loading — the optimised axis) |
+| interacting factor pairs | 3 HTE tables, 1–4 source campaigns | −0.75 [−1.2, −0.3] experiments on Suzuki, but it misjudges the interaction order on amide coupling. Pooled: 0 |
+| most important factor for a first batch | cold start | Wrong on Buchwald–Hartwig (ligand vs additive). No better than a D-optimal batch |
+| per-factor routing | 3 HTE tables, few sources | Only DeepSeek-V4-Pro beats a flat-attribute prior, and its routing equals the chemist rule |
+
+**Position bias.** Asking for structure instead of values does not remove position bias. The base-row answer agrees across two option orders only 61% of the time, like value answers (63%). The bias comes from choosing an item from a list.
+
+**What does help is the gate.** Per-claim trust and the leave-one-campaign-out structure gate discard wrong claims (trust 0.04–0.13 for the wrong ones) and keep the harness within about one experiment of the better of LLM and data structure. The audit trail records which claims were accepted.
+
+### 6.3 Negative results that shaped the design
+
+1. **Cross-paper residual memory.** Δacc between −1.3 and +1.4 points across 48 configurations, and every CI includes 0.
+2. **Alternative elicitation.**
+   - Pairwise HodgeRank / Bradley–Terry: no gain at 7–10× the tokens.
    - Reference-anchored contrasts: −10.1 points.
-   - Reasoning mode: no gain, with 46% format failures.
-3. **Self-verified admission (SciBench-chem, the concurrent submission's own benchmark).**
-   - The dual-stream gate admits 83% of items with 83% precision.
-   - 83% of admitted items are already solved by the stateless model.
-   - Of the 32 admitted items the model could not solve, 1 is correct.
-   - Even with gold-verified admission and perfect transfer, the upper bound is +4.9 points.
-4. **LLM-declared structure without a gate.** In three of four unseen-value holdouts it is uncorrelated with, or inverse to, the data.
+   - Reasoning mode: no gain.
+3. **Exact-verifier filtering in structure elucidation.** It lifts 24.3% to 38.6%, but LLM self-ranking gives the same, and recall bounds both.
 
 ## 7. Limitations
 
