@@ -27,3 +27,4 @@ runs/e6_raw/
 runs/results/fable/frame.pkl
 *.pkl
 runs/brainstorm_*/
+runs/results/fable/b_where.json
