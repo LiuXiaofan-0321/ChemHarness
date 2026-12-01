@@ -235,7 +235,7 @@ def plot(res):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from datetime import date
-    ms = [m for m in res["models"].values() if "2 orders" not in m["label"]]
+    ms = [m for m in res["models"].values() if "2 orders" not in m["label"] and not m.get("alias_of_glm45")]
     if not ms:
         return
     col = {"GLM": "#3b6fb6", "DeepSeek": "#c0504d"}
