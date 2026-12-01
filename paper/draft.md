@@ -1,40 +1,53 @@
-# Ask the Model for Structure, Not Numbers: An Experiment-Grounded Harness for Chemistry Agents
+# Information, Not Reasoning: What a Self-Improving Chemistry Harness Should Remember
 
-*Draft v0 — 2026-12-01. Numbers marked [TBD] are being computed. Code: `chemharness/`; results: `runs/results/`.*
+*Draft v1 — 2026-12-01. Numbers marked [TBD] are being computed. Code: `chemharness/`; results: `runs/results/`.*
 
 ## Abstract
 
-Self-improving chemistry agents store what they solved and retrieve it later. We argue that for the problems chemists actually face — choosing conditions for a new reaction — the bottleneck is not reasoning but information: the outcome of an experiment that has not been run is not in any model's weights. We first measure this. On RxnOptBench, seven distinct LLMs from two vendors, released over 15 months, select the best reaction conditions at 0.39–0.43 accuracy (random 0.30), with overlapping confidence intervals. They also fail together: 26.5% of questions defeat all seven (2.6% if errors were independent). Dissecting their successes shows they mostly *read the table*: accuracy tracks how often a model picks the design centre of the authors' one-factor-at-a-time screen, and a model-free design-centre rule matches the best model.
+Self-improving chemistry agents grow a memory from their own verified solutions and retrieve it on new problems. We argue that whether such memory can help depends on what a task is bound by.
 
-We then show that memories built from the model's own verified outputs cannot close this gap. Formally, they carry no information about outcomes beyond the questions themselves. Empirically, a dual-stream agreement gate on SciBench-chem admits items that are 83% already solvable by the stateless model, and about 17% of admitted items are wrong.
+- **Reasoning-bound tasks**, such as textbook calculations, need only what the model already knows.
+- **Information-bound tasks**, such as choosing conditions for a reaction published last month, need outcomes that are in no model's weights.
 
-We propose **ChemHarness**, a harness whose memory admits only measurements and is organised by the experimental design — factors × levels, routed per factor — while the LLM supplies only structure (what a condition is, which past data are relevant) and a gated fallback. On the precedent subsets of RxnOptBench, ChemHarness improves over the benchmark's "precedents in the prompt" setting by +5.6 to +19.4 points across three LLMs, with all CIs excluding zero. In sequential high-throughput campaigns, per-factor routing halves the experiments needed to reach 95% of the best yield. LLM-declared structure helps only where it agrees with data, which a leave-one-campaign-out *structure gate* detects in advance.
+We formalise the distinction. A memory whose contents are functions of the model's own samples carries no information about outcomes (Prop. 1), so it can only amortise computation.
+
+We test both sides.
+
+**Reasoning-bound side.** On SciBench-chem, the benchmark used by ChemAgent and a concurrent ICLR 2027 submission, every self-improving mechanism we reproduce lands within compute of direct chain-of-thought, including a typed, unit-checked harness of our own. The dual-stream agreement gate admits items that the stateless model already solves 83% of the time, and 17% of the admitted items are wrong.
+
+**Information-bound side.** On RxnOptBench, seven distinct LLMs from two vendors, released over 15 months, select the best reaction conditions at 0.39–0.43 accuracy (random 0.30). They also fail together: 26.5% of questions defeat all seven (2.6% if errors were independent). Their successes come mostly from *reading the table*: accuracy tracks recovery of the design centre of the authors' one-factor-at-a-time screen.
+
+**Our harness.** We propose ChemHarness, a harness whose memory admits only measurements and is organised by the experimental design (factors × levels, routed per factor). The LLM supplies identity and structure, and both are tested against data. Results:
+- On the precedent subsets, it beats the benchmark's precedents-in-prompt setting by +5.6 to +19.4 points across three LLMs.
+- It also beats ChemAgent-style, dual-stream and even gold-verified solution memories, by 9.5–13 points.
+- On three public high-throughput datasets, it halves the experiments needed to reach 95% of the best yield.
+
+**The LLM's role, measured.** We also report where the LLM's structural judgements help and where they do not. It is indispensable as a reasoner on reasoning-bound tasks. On information-bound tasks its structural claims agree with rules where rules apply and add nothing where they do not, which a structure gate detects from completed campaigns.
 
 ## 1. Introduction
 
-**Self-improving agents and their memories.** Recent chemistry agents improve themselves by writing experience to memory: ChemAgent (ICLR 2025) stores self-judged solutions, and a concurrent ICLR 2027 submission stores solutions on which a natural-language stream and a program stream agree. These designs inherit an assumption from mathematics and coding — that correctness can be verified by the model, so memory can be grown from the model's own outputs.
+**Self-improving agents and their memories.** Recent chemistry agents improve themselves by writing experience to memory. ChemAgent (ICLR 2025) stores self-judged solutions. A concurrent ICLR 2027 submission stores solutions on which a natural-language stream and a program stream agree. Both inherit an assumption from mathematics and coding: correctness can be verified by the model, so memory can be grown from the model's own outputs. Both are evaluated on SciBench-chem, a set of textbook calculations.
 
-**Chemistry breaks this assumption.** Whether a reaction gives 80% or 8% under a set of conditions is decided by the flask, not by any computation the model can run. We make this precise (Prop. 1): a memory whose contents are functions of the model's own samples carries zero mutual information about outcomes, given the questions. Self-verified memory can therefore only amortise computation, and its gain must be compared with more sampling at equal compute. Under that comparison the concurrent submission reports +0.3–1.7 points.
+**Two kinds of chemistry problems.** A textbook calculation is *reasoning-bound*: everything needed is in the problem and in the model. Choosing conditions for a newly published reaction is *information-bound*: whether it gives 80% or 8% is decided by the flask. We make the consequence precise (Prop. 1). A memory whose contents are functions of the model's own samples carries zero mutual information about outcomes, given the questions. Self-verified memory can therefore only amortise computation, and its gain must be compared with more sampling at equal compute. Measurements are different: they carry information whenever outcomes are correlated with ones the model will face.
 
 **Contributions.**
-1. *Measurement.* An information bottleneck that does not shrink with scale: seven distinct LLMs over 15 months, flat accuracy, shared failures (§3). A dissection showing that LLM accuracy on condition selection is explained by recovery of the design centre, not by chemistry (§3.2).
-2. *Principles and harness.* Six design principles, each backed by an experiment, and a layered harness implementing them (§4):
+1. *Measurement of the information bottleneck* (§3). Seven distinct LLMs over 15 months give flat accuracy and shared failures. A dissection shows that LLM accuracy on condition selection is explained by recovery of the design centre, not by chemistry.
+2. *A harness built on the distinction* (§4). Six principles, each backed by an experiment:
    - values from experiments, structure from models;
    - memory admits measurements only;
    - keys are factors × levels, not text;
    - routing per factor;
    - a structure gate;
    - a no-harm gate with provenance for every decision.
-3. *Results.*
-   - +5.6 to +19.4 points on RxnOptBench precedent subsets across three LLMs (§5.1).
-   - Per-factor routing halves the experiments needed in sequential HTE campaigns (§5.2).
-   - Competing memory mechanisms reproduced on the same tasks at matched compute (§5.3) [TBD].
-4. *Negative results* that delimit the role of the LLM (§6):
-   - alternative elicitation (pairwise, anchored, reasoning mode);
-   - cross-paper residual memory;
-   - self-verified admission;
-   - exact-verifier filtering in structure elucidation;
-   - LLM-declared structure without a gate.
+3. *Head-to-head on both kinds of task* (§5).
+   - On information-bound tasks, +5.6 to +19.4 points across three LLMs.
+   - It beats ChemAgent-style, dual-stream and gold-verified solution memories by 9.5–13 points at a half to a third of their tokens.
+   - On three HTE datasets it halves the experiments needed.
+   - On the competitors' own reasoning-bound benchmark, every mechanism — theirs and ours — is within compute of direct CoT.
+4. *What the LLM contributes* (§6). It is indispensable as a reasoner: removing it leaves 1.7% on SciBench. On information-bound tasks we tested four structural roles on the static benchmark and three on HTE campaigns:
+   - its claims match parsers and rules where those apply, and match chance where they do not;
+   - position bias comes from the act of choosing from a list, whether the question asks for a value or for structure;
+   - gating structural claims on completed campaigns makes them harmless.
 
 ## 2. Related work
 
