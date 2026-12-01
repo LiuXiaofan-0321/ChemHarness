@@ -68,10 +68,35 @@ def data_block(item: dict) -> str:
     return "\n".join(parts)
 
 
-def prompt_direct(item: dict) -> list[dict]:
+
+def exact_facts(item: dict) -> str:
+    """Program-derived exact facts from the data (no interpretation): DBE, 13C peak count, 1H integration groups."""
+    tf = sv.parse_formula(item["formula"])
+    lines = [f"- Degree of unsaturation (DBE) from the formula: {sv.dbe_of(tf):g}."]
+    c13 = sv.parse_c13(item.get("c13") or "")
+    if c13:
+        if item["simulated"] and all(n is not None for _, n in c13):
+            lines.append(f"- 13C: {len(c13)} lines with carbon counts {sorted([n for _, n in c13], reverse=True)} (total {sum(n for _, n in c13)} C). "
+                         f"Symmetry-equivalent carbons give one line, so the structure has exactly these equivalence classes.")
+        else:
+            n = len(set(round(v, 2) for v, _ in c13))
+            lines.append(f"- 13C: {n} distinct lines for {tf.get('C', 0)} carbons => at least {tf.get('C', 0) - n} pairs of symmetry-equivalent carbons "
+                         f"(or overlapping/missing lines); the structure cannot have fewer than {n} inequivalent carbons.")
+    groups = sv.parse_h1(item.get("h1") or "")
+    ints = [g["nH"] for g in groups if g["nH"] is not None]
+    if ints:
+        tot = sum(ints)
+        lines.append(f"- 1H: integration groups {sorted(ints, reverse=True)} (sum {tot} H of {tf.get('H', 0)} in the formula"
+                     + (f"; {tf.get('H', 0) - tot} H not integrated, e.g. exchangeable OH/NH)" if tf.get('H', 0) > tot else ")")
+                     + ". Each group is one or more sets of equivalent protons; a 9H singlet means a tert-butyl, a 6H singlet two equivalent methyls, etc.")
+    return "\n".join(lines)
+
+
+def prompt_direct(item: dict, pre: bool = False) -> list[dict]:
+    pre_block = ("\n\nExact facts computed by a program from the data (use them as hard constraints):\n" + exact_facts(item)) if pre else ""
     return [{"role": "system", "content": SYSTEM},
             {"role": "user", "content":
-             "Determine the structure of the unknown compound from the data below.\n\n" + data_block(item) +
+             "Determine the structure of the unknown compound from the data below.\n\n" + data_block(item) + pre_block +
              "\n\nThink step by step but concisely (degree of unsaturation, fragments from shifts/multiplicities, "
              "symmetry implied by the number of 13C signals, assembly); keep the reasoning under 300 words. "
              'Then give the final answer on the last line as JSON: {"smiles": "<SMILES>"}'}]
@@ -156,7 +181,7 @@ class Runner:
         return res
 
     def verify(self, item, smi, mode="full") -> sv.Report:
-        rep = sv.verify(smi, item["formula"], item.get("c13"), item.get("h1"), simulated=item["simulated"])
+        rep = sv.verify(smi, item["formula"], item.get("c13"), item.get("h1"), simulated=item["simulated"], use_shift=(mode == "shift"))
         if mode == "formula":
             ok = rep.formula_ok
             text = rep.text.split("\n")[0] + "\n" + next((l for l in rep.text.split("\n") if "[F]" in l), "") + \
@@ -246,15 +271,25 @@ class Runner:
                 "pin": pin_t, "pout": pout_t}
 
 
-    def run_iso(self, item, sample_smiles: list[str | None], R: int) -> dict:
+    def self_check(self, item, cands: list[str]) -> tuple[list[str], int, int]:
+        """Ablation: the LLM itself judges consistency in text (no tools)."""
+        if not cands:
+            return [], 0, 0
+        res = self.chat(prompt_selfcheck(item, cands), seed=0, temperature=0.0)
+        pin, pout = usage_of(res)
+        js = extract_json(res.text) or {}
+        idx = set(int(i) for i in (js.get("consistent") or []) if str(i).isdigit())
+        return [c for i, c in enumerate(cands, 1) if i in idx], pin, pout
+
+    def run_iso(self, item, sample_smiles: list[str | None], R: int, mode: str = "full") -> dict:
         """ISOCHRON v2: independent samples -> exact filter -> refine with reports only if nothing survives -> pick."""
         pin_t = pout_t = 0
         pool: list[str] = []
         for s in sample_smiles:
             if s and s not in pool:
                 pool.append(s)
-        status = {c: self.verify(item, c).ok for c in pool}
-        reports = [self.verify(item, c).text for c in pool]
+        status = {c: self.verify(item, c, mode).ok for c in pool}
+        reports = [self.verify(item, c, mode).text for c in pool]
         consistent = [c for c in pool if status[c]]
         rounds_used = 0
         K = max(len(sample_smiles), 2)
@@ -271,7 +306,7 @@ class Runner:
                 rounds_used += 1
                 reports = []
                 for c in new:
-                    rep = self.verify(item, c)
+                    rep = self.verify(item, c, mode)
                     status[c] = rep.ok
                     reports.append(rep.text)
                 pool += new
@@ -350,7 +385,8 @@ def main():
     runner = Runner(args.model, args.dataset, args.tag, args.K, args.R, args.temp, args.max_tokens)
     workers = args.workers or (24 if args.model.startswith("deepseek") else 3)
     N = max([int(m[2:]) for m in methods if m.startswith("sc")] + [int(m[3:]) for m in methods if m.startswith("bon")] +
-            [int(m[7:]) for m in methods if m.startswith("vfilter")] + [int(m[3:]) for m in methods if m.startswith("iso")] + [0])
+            [int(m[7:]) for m in methods if m.startswith("vfilter")] + [int(m[3:]) for m in methods if m.startswith("iso") and m[3:].isdigit()]
+            + [int(m[3:]) for m in methods if m[:3] in ("vfF", "vfS", "vfX")] + [int(m[4:]) for m in methods if m.startswith("isoX")] + [0])
 
     def work(item):
         rec = {"id": item["id"], "gold": item["smiles"], "formula": item["formula"], "n_heavy": sv.graph_facts(item["smiles"]).n_heavy,
@@ -360,6 +396,30 @@ def main():
             pin, pout = usage_of(res)
             smi = parse_single(res.text)
             rec["methods"]["direct"] = {"final": smi, "pin": pin, "pout": pout, "fail": failure_class(item, smi), **score(item, smi)}
+        if "pre" in methods:
+            res = runner.chat(prompt_direct(item, pre=True), seed=0, temperature=0.0)
+            pin, pout = usage_of(res)
+            smi = parse_single(res.text)
+            rec["methods"]["pre"] = {"final": smi, "pin": pin, "pout": pout, "fail": failure_class(item, smi), **score(item, smi)}
+        if "prevf4" in methods:
+            samp_p = []
+            for s_ in range(4):
+                res = runner.chat(prompt_direct(item, pre=True), seed=s_ + 1, temperature=runner.temp)
+                pin, pout = usage_of(res)
+                samp_p.append({"smiles": parse_single(res.text), "pin": pin, "pout": pout})
+            v = []
+            for s_ in samp_p:
+                if s_["smiles"] and s_["smiles"] not in v:
+                    v.append(s_["smiles"])
+            cons = [c for c in v if runner.verify(item, c).ok]
+            gk = sv.inchikey14(item["smiles"])
+            if cons:
+                final, qi, qo = runner.pick(item, cons, "All candidates below satisfy the exact formula/symmetry/integration constraints.\n"); fb = False
+            else:
+                final, qi, qo = runner.pick(item, v, "No candidate satisfied every exact constraint; choose the least wrong.\n"); fb = True
+            rec["methods"]["prevf4"] = {"final": final, "pin": sum(x["pin"] for x in samp_p) + qi, "pout": sum(x["pout"] for x in samp_p) + qo,
+                                        "n_consistent": len(cons), "fallback": fb, "pool_recall": any(sv.inchikey14(c) == gk for c in v),
+                                        "truth_in_consistent": any(sv.inchikey14(c) == gk for c in cons), **score(item, final)}
         if N:
             samp = runner.samples(item, N)
             pin = sum(s["pin"] for s in samp); pout = sum(s["pout"] for s in samp)
@@ -404,9 +464,41 @@ def main():
                     p_in = sum(s["pin"] for s in samp[:n]) + qi; p_out = sum(s["pout"] for s in samp[:n]) + qo
                     rec["methods"][m] = {"final": final, "pin": p_in, "pout": p_out, "n_consistent": len(cons), "fallback": fb,
                                          "truth_in_consistent": any(sv.inchikey14(c) == sv.inchikey14(item["smiles"]) for c in cons), **score(item, final)}
-                if m.startswith("iso"):
+                if m.startswith("iso") and m[3:].isdigit():
                     n = int(m[3:])
                     out = runner.run_iso(item, smis[:n], runner.R)
+                    gk = sv.inchikey14(item["smiles"])
+                    out["pool_recall"] = any(sv.inchikey14(c) == gk for c in out["pool"])
+                    out["truth_in_consistent"] = any(sv.inchikey14(c) == gk for c in out["consistent"])
+                    out["n_consistent"] = len(out["consistent"]); out["pool_size"] = len(out["pool"])
+                    out["pin"] += sum(s["pin"] for s in samp[:n]); out["pout"] += sum(s["pout"] for s in samp[:n])
+                    out.update(score(item, out["final"]))
+                    out["fail"] = failure_class(item, out["final"]) if not out["constitution"] else "correct"
+                    rec["methods"][m] = out
+                if m[:3] in ("vfF", "vfS", "vfX"):
+                    n = int(m[3:])
+                    v = []
+                    for s in smis[:n]:
+                        if s and s not in v:
+                            v.append(s)
+                    qi0 = qo0 = 0
+                    if m[:3] == "vfS":
+                        cons, qi0, qo0 = runner.self_check(item, v)
+                    else:
+                        mode = {"vfF": "formula", "vfX": "shift"}[m[:3]]
+                        cons = [s for s in v if runner.verify(item, s, mode).ok]
+                    if cons:
+                        final, qi, qo = runner.pick(item, cons, "All candidates below satisfy the exact formula/symmetry/integration constraints.\n")
+                        fb = False
+                    else:
+                        final, qi, qo = runner.pick(item, v, "No candidate satisfied every exact constraint; choose the least wrong.\n")
+                        fb = True
+                    p_in = sum(s["pin"] for s in samp[:n]) + qi + qi0; p_out = sum(s["pout"] for s in samp[:n]) + qo + qo0
+                    rec["methods"][m] = {"final": final, "pin": p_in, "pout": p_out, "n_consistent": len(cons), "fallback": fb,
+                                         "truth_in_consistent": any(sv.inchikey14(c) == sv.inchikey14(item["smiles"]) for c in cons), **score(item, final)}
+                if m.startswith("isoX"):
+                    n = int(m[4:])
+                    out = runner.run_iso(item, smis[:n], runner.R, mode="shift")
                     gk = sv.inchikey14(item["smiles"])
                     out["pool_recall"] = any(sv.inchikey14(c) == gk for c in out["pool"])
                     out["truth_in_consistent"] = any(sv.inchikey14(c) == gk for c in out["consistent"])

@@ -43,7 +43,7 @@ Return exactly this JSON object and nothing else:
 {{{keys}, "reason": "<one sentence>"}}"""
 
 
-def memory_block(t: H.Campaign, sources: list, k: int = 8) -> str:
+def memory_block(t: H.Campaign, sources: list, k: int = 5) -> str:
     lines = ["\nCompleted campaigns on OTHER substrates (same reaction type, same grid); best conditions with relative yield:"]
     for s in sources:
         order = np.argsort(-s.rel)[:k]
@@ -65,33 +65,40 @@ def run_campaign(t: H.Campaign, llm: LLM, model: str, seed: int, memory: str, ta
         user = TEMPLATE.format(budget=BUDGET, reaction=REACTION[t.table], sub=substrates(t, "named"),
                                grid=axis_lists(t, "named"), memory=memory, n_done=len(picked), history=hist, keys=keys)
         msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
-        choice = None
-        for attempt in range(2):
-            r = llm.chat(model, msgs, tag=tag, max_tokens=300, temperature=0.7 if attempt == 0 else 1.0,
-                         seed=seed * 1000 + step * 10 + attempt, json_mode=True)
+        choice, last = None, None
+        for attempt in range(3):
+            r = llm.chat(model, msgs, tag=tag, max_tokens=300, temperature=0.7, seed=seed * 1000 + step * 10 + attempt,
+                         json_mode=True)
             n_calls += 1
             cost += (r.cost_usd or 0.0) if not r.cached else 0.0
             d = extract_json(r.text) or {}
-            try:
-                cand = tuple(str(d[a]).strip() for a in t.axes)
-            except KeyError:
-                continue
-            # tolerant matching of option names
-            fixed = []
+            fixed, problems = [], []
             for i, a in enumerate(t.axes):
                 lv = t.levels(a)
-                m = [v for v in lv if v.lower() == cand[i].lower()] or [v for v in lv if v.lower() in cand[i].lower() or cand[i].lower() in v.lower()]
-                fixed.append(m[0] if len(m) >= 1 else None)
-            if None in fixed:
-                continue
+                v = str(d.get(a, "")).strip()
+                m = [x for x in lv if x.lower() == v.lower()] or [x for x in lv if v and (x.lower() in v.lower() or v.lower() in x.lower())]
+                fixed.append(m[0] if m else None)
+                if not m:
+                    problems.append(f"'{v}' is not one of the {a} options")
             cand = tuple(fixed)
-            if cand in idx and cand not in tested:
-                choice = cand
-                break
+            if None not in fixed:
+                last = cand
+                if cand in idx and cand not in tested:
+                    choice = cand
+                    break
+                problems.append(f"the combination {' / '.join(cand)} was already tested")
+            msgs = msgs + [{"role": "assistant", "content": r.text[:400]},
+                           {"role": "user", "content": "Invalid proposal: " + "; ".join(problems) +
+                            ". Propose a DIFFERENT untested combination from the grid. Same JSON format."}]
         if choice is None:
             n_fallback += 1
             untested = [x for x in t.cands if x not in tested]
-            choice = untested[rng.integers(len(untested))]
+            if last is not None:
+                # nearest untested: keep as many of the proposed axis values as possible
+                untested.sort(key=lambda x: -sum(a == b for a, b in zip(x, last)))
+                choice = untested[0]
+            else:
+                choice = untested[rng.integers(len(untested))]
         tested[choice] = True
         picked.append(choice)
     tr = np.array([t.rel[idx[x]] for x in picked])

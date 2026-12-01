@@ -1,0 +1,59 @@
+{
+ "dataset": "molquest",
+ "model": "deepseek-flash",
+ "n": 40,
+ "K": 4,
+ "R": 2,
+ "temp": 0.8,
+ "methods": {
+  "direct": {
+   "exact": 0.175,
+   "exact_ci": [
+    0.075,
+    0.3
+   ],
+   "constitution": 0.175,
+   "constitution_ci": [
+    0.075,
+    0.3
+   ],
+   "tokens_in_per_item": 456.725,
+   "tokens_out_per_item": 1066.225,
+   "cost_rmb_total": 0.20397420000000002,
+   "failure_classes_of_wrong": {
+    "F+H": 5,
+    "C": 1,
+    "none": 13,
+    "F": 7,
+    "invalid": 4,
+    "F+C": 1,
+    "F+C+H": 2
+   }
+  },
+  "pre": {
+   "exact": 0.0,
+   "exact_ci": [
+    0.0,
+    0.0
+   ],
+   "constitution": 0.0,
+   "constitution_ci": [
+    0.0,
+    0.0
+   ],
+   "tokens_in_per_item": 0.0,
+   "tokens_out_per_item": 0.0,
+   "cost_rmb_total": 0.0,
+   "delta_constitution_vs_direct": -0.175,
+   "delta_constitution_ci": [
+    -0.3,
+    -0.075
+   ],
+   "delta_exact_vs_direct": -0.175,
+   "delta_exact_ci": [
+    -0.3,
+    -0.075
+   ]
+  }
+ }
+}

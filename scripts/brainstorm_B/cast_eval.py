@@ -323,8 +323,126 @@ def hybrid_prior(t, sources, W: dict) -> np.ndarray:
     return p
 
 
+def load_struct(model, variant, table):
+    fp = OUT / "struct" / f"{model}__{variant}__{table}.json"
+    if not fp.exists():
+        return None
+    d = json.loads(fp.read_text())
+    ok = [v["weights"] for v in d["samples"].values() if v["weights"]]
+    if not ok:
+        return None
+    return {a: {k: float(np.mean([w[a][k] for w in ok])) for k in d["attrs"]} for a in d["axes"]}, d["attrs"]
+
+
+def struct_scores(struct, t, sources) -> dict:
+    """axis -> score over sources = attribute-weighted agreement of substrate attributes (LLM-elicited weights)."""
+    W, attrs = struct
+    out = {}
+    for a in t.axes:
+        w = np.array([W[a][k] for k in attrs])
+        if w.sum() <= 0:
+            out[a] = np.ones(len(sources))
+            continue
+        sc = []
+        for s in sources:
+            agree = np.array([1.0 if t.context[k] == s.context[k] else 0.0 for k in attrs])
+            sc.append(float((w * agree).sum() / w.sum()))
+        out[a] = np.array(sc)
+    return out
+
+
+ATTRS = {"SUZUKI": ["leaving_group", "boron_species"], "BH": ["halogen", "arene", "ring"]}
+
+
+def data_struct_scores(t, sources) -> dict:
+    """Data-only learned task similarity (no LLM, no hand rule): regress the empirical axis-wise
+    transferability between completed campaigns (Spearman of their axis profiles) on substrate-attribute
+    agreement indicators, then predict the target-source similarity from the attributes alone."""
+    attrs = ATTRS[t.table]
+    k = len(sources)
+    profs = [axis_profile(s) for s in sources]
+    out = {}
+    for a in t.axes:
+        if k < 3:
+            out[a] = np.ones(k)
+            continue
+        X, y = [], []
+        for i in range(k):
+            for j in range(i + 1, k):
+                lv = sorted(set(profs[i][a]) & set(profs[j][a]))
+                if len(lv) < 3:
+                    continue
+                r = spearmanr([profs[i][a][v] for v in lv], [profs[j][a][v] for v in lv]).statistic
+                X.append([1.0] + [1.0 if sources[i].context[q] == sources[j].context[q] else 0.0 for q in attrs])
+                y.append(0.0 if np.isnan(r) else r)
+        X, y = np.array(X), np.array(y)
+        beta = np.linalg.solve(X.T @ X + 0.1 * np.eye(X.shape[1]), X.T @ y)
+        f = np.array([[1.0] + [1.0 if t.context[q] == s.context[q] else 0.0 for q in attrs] for s in sources])
+        out[a] = np.clip(f @ beta, 0.0, 1.0)
+    return out
+
+
+def empirical_pairs(sources, axis):
+    """Empirical axis-wise transferability between completed campaigns: Spearman of their axis profiles."""
+    profs = [axis_profile(s) for s in sources]
+    out = {}
+    for i in range(len(sources)):
+        for j in range(len(sources)):
+            if i == j:
+                continue
+            lv = sorted(set(profs[i][axis]) & set(profs[j][axis]))
+            r = spearmanr([profs[i][axis][v] for v in lv], [profs[j][axis][v] for v in lv]).statistic if len(lv) >= 3 else 0.0
+            out[(i, j)] = 0.0 if np.isnan(r) else float(r)
+    return out
+
+
+def llm_cal_scores(sim, t, sources, use_attrs: bool = False) -> dict:
+    """Experience-calibrated LLM structure: per axis, regress the empirical source-source transferability on the
+    LLM's pairwise score (optionally plus substrate-attribute agreement), then predict the target-source
+    transferability from the LLM score of the (target, source) pair. Uses completed campaigns only."""
+    attrs = ATTRS[t.table] if use_attrs else []
+    k = len(sources)
+    out = {}
+    for a in t.axes:
+        if k < 3:
+            out[a] = llm_scores(sim, t, sources)[a]
+            continue
+        emp = empirical_pairs(sources, a)
+        X, y = [], []
+        for (i, j), e in emp.items():
+            sc = sim.get(sources[i].id, {}).get(sources[j].id, {}).get("scores")
+            X.append([1.0, sc[a] if sc else 0.5] + [1.0 if sources[i].context[q] == sources[j].context[q] else 0.0 for q in attrs])
+            y.append(e)
+        X, y = np.array(X), np.array(y)
+        beta = np.linalg.solve(X.T @ X + 0.1 * np.eye(X.shape[1]), X.T @ y)
+        f = []
+        for s in sources:
+            sc = sim.get(t.id, {}).get(s.id, {}).get("scores")
+            f.append([1.0, sc[a] if sc else 0.5] + [1.0 if t.context[q] == s.context[q] else 0.0 for q in attrs])
+        out[a] = np.clip(np.array(f) @ beta, 0.0, 1.0)
+    return out
+
+
+def auto_form(t, sources, score_fn, gamma: float, seeds: int = 1) -> str:
+    """Choose additive vs hybrid prior by leave-one-source-out simulated search among the sources."""
+    steps = {"add": [], "hyb": []}
+    for i, tt in enumerate(sources):
+        SS = [s for j, s in enumerate(sources) if j != i]
+        if len(SS) < 2:
+            continue
+        sc = score_fn(tt, SS)
+        W = {a: power_weights(sc[a], gamma) for a in tt.axes}
+        Phi, _ = H.onehot(tt)
+        for form, pr in (("add", additive_prior(tt, SS, W)), ("hyb", hybrid_prior(tt, SS, W))):
+            steps[form].append(np.mean([search_static(tt.rel, pr, Phi, sd)["steps"] for sd in range(seeds)]))
+    if not steps["add"]:
+        return "add"
+    return "hyb" if np.mean(steps["hyb"]) < np.mean(steps["add"]) - 1e-9 else "add"
+
+
 def evaluate_table(table, cs, model, variant, holdouts, seeds, with_gp):
     sim = load_llm_sim(model, variant, table)
+    struct = load_struct(model, variant, table)
     byid = {c.id: c for c in cs}
     static = {}   # split-independent per-campaign results
     for t in cs:
@@ -362,6 +480,25 @@ def evaluate_table(table, cs, model, variant, holdouts, seeds, with_gp):
                 W["llm"] = {a: power_weights(sc[a], g) for a in t.axes}
                 m = np.mean([sc[a] for a in t.axes], axis=0)
                 W["llm_noaxis"] = {a: power_weights(m, g) for a in t.axes}
+            # data-only learned attribute similarity
+            g = calibrate_gamma(data_struct_scores, S)
+            gammas["data_struct"].append(g)
+            W["data_struct"] = {a: power_weights(v, g) for a, v in data_struct_scores(t, S).items()}
+            forms = {}
+            forms["uniform"] = auto_form(t, S, lambda tt, SS: {a: np.ones(len(SS)) for a in tt.axes}, 1.0)
+            forms["data_struct"] = auto_form(t, S, data_struct_scores, g)
+            if sim is not None:
+                forms["llm"] = auto_form(t, S, lambda tt, SS: llm_scores(sim, tt, SS), gammas["llm"][-1])
+            if sim is not None:
+                for nm, ua in (("llm_cal", False), ("llm_cal_attr", True)):
+                    fn = lambda tt, SS, ua=ua: llm_cal_scores(sim, tt, SS, ua)
+                    g = calibrate_gamma(fn, S)
+                    gammas[nm].append(g)
+                    W[nm] = {a: power_weights(v, g) for a, v in fn(t, S).items()}
+            if struct is not None:
+                g = calibrate_gamma(lambda tt, SS: struct_scores(struct, tt, SS), S)
+                gammas["llm_struct"].append(g)
+                W["llm_struct"] = {a: power_weights(v, g) for a, v in struct_scores(struct, t, S).items()}
             # fingerprint and DFT similarities
             g = calibrate_gamma(lambda tt, SS: {a: fingerprint_sim(tt, SS) for a in tt.axes}, S)
             gammas["tanimoto"].append(g)
@@ -388,6 +525,9 @@ def evaluate_table(table, cs, model, variant, holdouts, seeds, with_gp):
             priors = {k: additive_prior(t, S, w) for k, w in W.items()}
             priors["uniform_full"] = full_prior(t, S, uniform(n))
             priors["uniform_hybrid"] = hybrid_prior(t, S, W["uniform"])
+            for name, form in forms.items():
+                priors[f"{name}_auto"] = priors[name] if form == "add" else hybrid_prior(t, S, W[name])
+                gammas[f"form_{name}"].append(1.0 if form == "hyb" else 0.0)
             priors["rule_hybrid"] = hybrid_prior(t, S, W["rule"])
             priors["dft_rule_hybrid"] = hybrid_prior(t, S, W["dft_rule"])
             if "llm" in W:
@@ -425,8 +565,8 @@ def evaluate_table(table, cs, model, variant, holdouts, seeds, with_gp):
     return results
 
 
-ORDER = ["random", "cold", "gp_bo_dft", "llm_axis_prior", "uniform_full", "uniform", "uniform_hybrid", "data_mtbo", "tanimoto",
-         "dft", "dft_rule", "dft_rule_hybrid", "llm_noaxis", "llm_noaxis_hybrid", "llm_full", "llm", "llm_hybrid", "llm_x_data",
+ORDER = ["random", "cold", "gp_bo_dft", "llm_axis_prior", "uniform_full", "uniform", "uniform_hybrid", "uniform_auto", "data_mtbo", "data_struct", "data_struct_auto", "tanimoto",
+         "dft", "dft_rule", "dft_rule_hybrid", "llm_noaxis", "llm_noaxis_hybrid", "llm_full", "llm_struct", "llm", "llm_cal", "llm_cal_attr", "llm_hybrid", "llm_auto", "llm_x_data",
          "rule", "rule_hybrid", "oracle"]
 
 

@@ -18,9 +18,13 @@ import specverify as sv  # noqa: E402
 PRICE_RMB = {"deepseek-flash": (0.15 * 7.2, 0.60 * 7.2), "deepseek-v4-pro": (0.66 * 7.2, 1.98 * 7.2),
              "glm-4.5-air": (0.8, 2.0), "glm-4.5": (2.0, 8.0), "glm-4.7": (2.0, 8.0), "glm-5": (4.0, 18.0),
              "glm-5.1": (4.0, 18.0), "glm-5.2": (4.0, 18.0), "glm-5.3": (4.0, 18.0)}
-ORDER = ["direct", "sc4", "bon4", "vfilter4", "iso4", "pvr", "pvrF", "pvrS"]
+ORDER = ["direct", "pre", "prevf4", "sc4", "sc8", "bon4", "bon8", "vfilter4", "vfilter8", "vfF4", "vfS4", "vfX4", "iso4", "isoX4", "pvr", "pvrF", "pvrS"]
 LABEL = {"direct": "direct (1 greedy)", "sc4": "self-consistency@4", "bon4": "best-of-4 + LLM self-rank",
-         "vfilter4": "4 samples + exact filter + LLM pick", "iso4": "ISOCHRON v2 (4 samples → filter → refine if none survive → pick)", "pvr": "ISOCHRON PVR (K=4,R=2)",
+         "vfilter4": "4 samples + exact filter (F,C,H) + LLM pick", "sc8": "self-consistency@8", "bon8": "best-of-8 + LLM self-rank",
+         "vfilter8": "8 samples + exact filter (F,C,H) + LLM pick", "vfF4": "ablation: 4 samples + formula-only filter + pick",
+         "vfS4": "ablation: 4 samples + LLM self-check filter + pick", "vfX4": "4 samples + exact filter (F,C,H + 13C shift windows) + pick",
+         "isoX4": "ISOCHRON v2 with shift windows", "pre": "direct + program-derived exact facts in prompt",
+         "prevf4": "4 samples with exact facts + exact filter + pick", "iso4": "ISOCHRON v2 (4 samples → filter → refine if none survive → pick)", "pvr": "ISOCHRON PVR (K=4,R=2)",
          "pvrF": "ablation: formula-only verifier", "pvrS": "ablation: LLM self-check as verifier"}
 
 
@@ -41,6 +45,13 @@ def load(path):
 def table(ds, model, recs):
     price = PRICE_RMB.get(model.split(":")[0], (0, 0))
     methods = [m for m in ORDER if all(m in r["methods"] for r in recs)]
+    # drop items where any arm hit an API error (no tokens and no answer) so that all arms are compared on the same clean subset
+    def errored(r):
+        return any((r["methods"][m].get("final") is None and r["methods"][m].get("pin", 1) == 0) for m in methods)
+    n_err = sum(1 for r in recs if errored(r))
+    if n_err:
+        recs = [r for r in recs if not errored(r)]
+        print(f"(dropped {n_err} items with failed API calls in at least one arm; stats on the remaining {len(recs)})")
     base = np.array([r["methods"]["direct"]["constitution"] for r in recs], float) if "direct" in methods else None
     base_ex = np.array([r["methods"]["direct"]["exact"] for r in recs], float) if "direct" in methods else None
     lines = [f"### {ds} · {model} · n={len(recs)}", "",
@@ -59,12 +70,12 @@ def table(ds, model, recs):
         lines.append(f"| {LABEL.get(m, m)} | {co.mean()*100:.1f} [{lo*100:.1f}, {hi*100:.1f}] | {ex.mean()*100:.1f} | {d} | {pin:.0f} / {pout:.0f} | {cost:.3f} |")
     lines.append("")
     # failure classes
-    for m in ("direct", "pvr"):
+    for m in ("direct", "pre", "pvr"):
         if m in methods:
             wrong = [r for r in recs if not r["methods"][m]["constitution"]]
             fc = Counter(r["methods"][m].get("fail", "?") for r in wrong)
             # recompute for pvr (fail field is 'correct' when right)
-            if m == "pvr":
+            if m in ("pvr",):
                 fc = Counter()
                 for r in wrong:
                     smi = r["methods"][m]["final"]
@@ -97,14 +108,14 @@ def table(ds, model, recs):
         cons_n = sum(1 for r in recs if r["methods"]["pvr"]["n_consistent"] > 0)
         lines.append(f"- accuracy when ≥1 consistent candidate exists: {cons_right}/{cons_n} = {(cons_right/cons_n*100 if cons_n else 0):.1f}%; "
                      f"when none: {sum(1 for r in recs if r['methods']['pvr']['n_consistent']==0 and r['methods']['pvr']['constitution'])}/{len(recs)-cons_n}.")
-    for m in ("vfilter4", "iso4"):
-        if m in methods:
+    for m in ("vfilter4", "vfilter8", "vfF4", "vfS4", "vfX4", "iso4", "isoX4", "prevf4"):
+        if m in methods and "truth_in_consistent" in recs[0]["methods"][m]:
             tic = [r for r in recs if r["methods"][m].get("truth_in_consistent")]
             right = sum(1 for r in tic if r["methods"][m]["constitution"])
             fb = np.mean([r["methods"][m]["fallback"] for r in recs])
             nc = np.mean([r["methods"][m]["n_consistent"] for r in recs])
             extra = ""
-            if m == "iso4":
+            if m.startswith("iso"):
                 extra = f"; refinement triggered on {sum(1 for r in recs if r['methods'][m]['rounds_used']>0)} items, pool recall {np.mean([r['methods'][m]['pool_recall'] for r in recs])*100:.1f}%"
             lines.append(f"- **{LABEL[m]}**: truth among consistent candidates in {len(tic)}/{len(recs)} items (oracle ceiling {len(tic)/len(recs)*100:.1f}%); "
                          f"LLM pick correct in {right}/{len(tic)} of those; mean #consistent {nc:.1f}; fallback {fb*100:.1f}%{extra}.")

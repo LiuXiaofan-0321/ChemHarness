@@ -336,7 +336,9 @@ def c13_window(atom) -> tuple[float, float]:
             return (105.0, 130.0)            # nitrile / isonitrile
         return (55.0, 110.0)                 # alkyne carbons (incl. ynones, alkynyl sulfonates)
     if n_double == 2:
-        return (185.0, 220.0)                # allene central carbon, ketene, CO2-like
+        if any(x in sym for x in ("N", "O", "S")):
+            return (110.0, 160.0)            # isocyanate, isothiocyanate, carbodiimide, CO2-like
+        return (190.0, 220.0)                # allene central carbon, ketene
     if n_double == 1:
         dbl = next(b for b in bonds if b.GetBondType() == Chem.BondType.DOUBLE)
         other = dbl.GetOtherAtom(atom)
@@ -356,7 +358,7 @@ def c13_window(atom) -> tuple[float, float]:
         # C=C
         if het_nbrs:
             return (85.0, 175.0)             # enol ether / enamine / vinyl halide / ketene acetal / enol ester
-        return (95.0, 160.0)                 # ordinary alkene carbon
+        return (95.0, 172.0)                 # alkene carbon (enone beta-carbons reach ~170)
     # sp3
     if "F" in sym:
         nF = sym.count("F")
@@ -374,7 +376,7 @@ def c13_window(atom) -> tuple[float, float]:
         return (-20.0, 55.0)
     if any(x in sym for x in ("S", "P", "Si", "B", "Se")):
         return (-15.0, 75.0)
-    return (-15.0, 70.0)                     # plain sp3 carbon (cyclopropane down to ~-5, quaternary up to ~60)
+    return (-15.0, 80.0)                     # plain sp3 carbon (cyclopropane ~-5; quaternary between carbonyls ~75)
 
 
 def _max_matching(adj: list[list[int]], n_right: int) -> int:
@@ -393,7 +395,7 @@ def _max_matching(adj: list[list[int]], n_right: int) -> int:
     return sum(1 for i in range(len(adj)) if try_left(i, [False] * n_right))
 
 
-def shift_feasible(smiles: str, peaks: list[float]) -> tuple[bool, str]:
+def shift_feasible(smiles: str, peaks: list[float], tolerance: int = 0) -> tuple[bool, str]:
     """Every observed 13C peak must be assignable to a distinct carbon environment whose textbook window
     contains it (environments that may split through chirality/sp2-geminal effects provide extra slots).
     Returns (feasible, explanation)."""
@@ -423,7 +425,7 @@ def shift_feasible(smiles: str, peaks: list[float]) -> tuple[bool, str]:
         return False, (f"peaks at {', '.join(f'{p:.1f}' for p in unassignable)} ppm cannot be assigned to any carbon type present in the "
                        f"candidate (candidate carbon windows: {sorted(set((int(lo), int(hi)) for lo, hi, _ in slots))})")
     m = _max_matching(adj, len(slots))
-    if m < len(peaks):
+    if m < len(peaks) - tolerance:
         return False, f"only {m} of {len(peaks)} peaks can be assigned to distinct carbons with compatible shift windows"
     return True, "every 13C peak is assignable to a distinct carbon with a compatible textbook shift window"
 
@@ -539,7 +541,8 @@ def verify(smiles: str, target_formula: str, c13_text: str | None, h1_text: str 
     s_ok = True
     if use_shift and c13:
         shifts = sorted(set(round(v, 2) for v, _ in c13))
-        s_ok, why = shift_feasible(smiles, shifts)
+        tol = 0 if simulated else (2 + (2 if (tf.get("F", 0) or tf.get("P", 0)) else 0))
+        s_ok, why = shift_feasible(smiles, shifts, tolerance=tol)
         details["s_ok"] = s_ok
         lines.append(("  [S] 13C shift windows: " + why + ". OK.") if s_ok else ("  [S] 13C SHIFT MISMATCH: " + why + "."))
     ok = formula_ok and c_ok and h_ok and s_ok

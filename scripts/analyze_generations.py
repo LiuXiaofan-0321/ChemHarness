@@ -54,6 +54,12 @@ MODELS = {
 }
 
 
+# On this Zhipu account these names return byte-identical text to glm-4.5 for the same prompt
+# (checked 2026-12-01 with fixed prompts; 93-97% identical yield vectors on RxnOptBench), so they are
+# not distinct generations. They stay in the table, flagged, and are left out of the shared-error stats.
+ALIASES_OF_GLM45 = {"glm-4.6", "glm-5", "glm-5-turbo", "glm-5.1", "glm-5.2"}
+
+
 def in_subset(qid: str) -> bool:
     return int(hashlib.sha256(f"subset|{qid}".encode()).hexdigest()[:8], 16) / 0xFFFFFFFF < FRAC
 
@@ -140,6 +146,7 @@ def main(min_cov: float = 0.8):
             "acc_when_medoid": float(np.mean(acc_med)) if acc_med else None,
             "acc_when_not_medoid": float(np.mean(acc_nomed)) if acc_nomed else None,
             "n_unique_medoid_q": len(medrec),
+            "alias_of_glm45": base in ALIASES_OF_GLM45,
         }
 
     # baselines on the same questions
@@ -163,8 +170,9 @@ def main(min_cov: float = 0.8):
                 d[byid[q].doi].append(float(choices[base][q] in byid[q].answer))
             res["models"][base]["acc_all_varying"] = cluster_ci(d)
 
-    # shared errors
-    bases = list(priors)
+    # shared errors, distinct models only (no aliases, no order-averaged duplicate)
+    bases = [b for b in priors if b not in ALIASES_OF_GLM45 and not b.endswith("__avg2")]
+    res["shared_models"] = bases
     wrong = {b: {q: choices[b][q] not in byid[q].answer for q in common} for b in bases}
     all_wrong = [q for q in common if all(wrong[b][q] for b in bases)]
     pair = {}
@@ -197,7 +205,7 @@ def write_md(res):
     for m in ms:
         a, u = m["acc"], m["util"]
         av = m.get("acc_all_varying")
-        L.append(f"| {m['label']} | {m['vendor']} | {m['release']} | {m['thinking']} | {a[0]:.3f} [{a[1]:.3f}, {a[2]:.3f}] | "
+        L.append(f"| {m['label']}{' (= GLM-4.5 backend)' if m.get('alias_of_glm45') else ''} | {m['vendor']} | {m['release']} | {m['thinking']} | {a[0]:.3f} [{a[1]:.3f}, {a[2]:.3f}] | "
                  f"{u[0]:.3f} | {m['r2_within']:.3f} | {m['pos1_rate']:.2f} | "
                  f"{(m['medoid_recovery'] or 0):.2f} | {(m['acc_when_medoid'] or 0):.2f} / {(m['acc_when_not_medoid'] or 0):.2f} | "
                  f"{av[0]:.3f} |" if av else "— |")
@@ -209,7 +217,8 @@ def write_md(res):
         L.append(f"No-LLM design-centre rule on the {res['all_varying']['n']} all-varying questions: "
                  f"{mr[0]:.3f} [{mr[1]:.3f}, {mr[2]:.3f}].")
     s = res["shared"]
-    L += ["", f"Wrong for every model: {s['all_wrong_rate']:.1%} (if errors were independent: {s['all_wrong_if_independent']:.1%})."]
+    L += ["", "Shared-error statistics use distinct models only: " + ", ".join(res["shared_models"]) + "."]
+    L += [f"Wrong for every model: {s['all_wrong_rate']:.1%} (if errors were independent: {s['all_wrong_if_independent']:.1%})."]
     if "glm_all_wrong_rate" in s:
         L.append(f"Wrong for every GLM generation: {s['glm_all_wrong_rate']:.1%}.")
     sw = [v["same_wrong"] for v in s["pairs"].values()]
