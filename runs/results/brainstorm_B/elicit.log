@@ -1,0 +1,20 @@
+deepseek-flash   named   SUZUKI  sim: parsed 132/132  new spend $0.0311
+deepseek-flash   named   SUZUKI  axis: parsed 12/12  new spend $0.0033
+deepseek-flash   masked  SUZUKI  sim: parsed 132/132  new spend $0.0294
+deepseek-flash   masked  SUZUKI  axis: parsed 12/12  new spend $0.0030
+deepseek-flash   named   BH      sim: parsed 210/210  new spend $0.0573
+deepseek-flash   named   BH      axis: parsed 15/15  new spend $0.0072
+deepseek-flash   masked  BH      sim: parsed 210/210  new spend $0.0491
+deepseek-flash   masked  BH      axis: parsed 15/15  new spend $0.0045
+spend ('deepseek', 'deepseek-flash', 17717, 2.8407144, 11679300, 1814699)
+spend ('deepseek', 'deepseek-v4-pro', 1626, 0.7115499599999999, 918647, 53153)
+deepseek-v4-pro  named   SUZUKI  sim: parsed 132/132  new spend $0.1164
+deepseek-v4-pro  named   SUZUKI  axis: parsed 12/12  new spend $0.0137
+deepseek-v4-pro  masked  SUZUKI  sim: parsed 132/132  new spend $0.1073
+deepseek-v4-pro  masked  SUZUKI  axis: parsed 12/12  new spend $0.0126
+deepseek-v4-pro  named   BH      sim: parsed 210/210  new spend $0.2180
+deepseek-v4-pro  named   BH      axis: parsed 15/15  new spend $0.0290
+deepseek-v4-pro  masked  BH      sim: parsed 210/210  new spend $0.1852
+deepseek-v4-pro  masked  BH      axis: parsed 15/15  new spend $0.0190
+spend ('deepseek', 'deepseek-flash', 18353, 3.81892125, 12182907, 3319142)
+spend ('deepseek', 'deepseek-v4-pro', 2364, 1.4127564, 1724530, 138670)

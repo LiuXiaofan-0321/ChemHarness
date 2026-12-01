@@ -1,0 +1,23 @@
+priors: ['deepseek-flash|named', 'deepseek-flash|masked', 'deepseek-v4-pro|named', 'deepseek-v4-pro|masked', 'glm-4.7-flash|named', 'glm-4.7-flash|masked', 'glm-4.5-flash|named', 'glm-4.5-flash|masked', 'const|floor']
+campaign ridge vs chemharness Ledger max |diff| = 4.74e-05
+1638 ledger fits
+  100/1638 fits (23s)
+  200/1638 fits (42s)
+  300/1638 fits (61s)
+  400/1638 fits (81s)
+  500/1638 fits (108s)
+  600/1638 fits (142s)
+  700/1638 fits (183s)
+  800/1638 fits (215s)
+  900/1638 fits (242s)
+  1000/1638 fits (270s)
+  1100/1638 fits (302s)
+  1200/1638 fits (333s)
+  1300/1638 fits (356s)
+  1400/1638 fits (360s)
+  1500/1638 fits (365s)
+  1600/1638 fits (390s)
+metrics done (439s)
+675 search runs
+search done (440s)
+wrote /home/dev/workspace/ChemHarness/runs/results/e1/e1_results.json (441s)

@@ -1,0 +1,9 @@
+deepseek-flash   named   parsed 15/15  cost(all calls) $0.0053  new spend $0.0000  reported={'deepseek-flash'}  errors=[]
+deepseek-flash   masked  parsed 15/15  cost(all calls) $0.0046  new spend $0.0000  reported={'deepseek-flash'}  errors=[]
+deepseek-v4-pro  named   parsed 15/15  cost(all calls) $0.0223  new spend $0.0223  reported={'deepseek-v4-pro'}  errors=[]
+deepseek-v4-pro  masked  parsed 15/15  cost(all calls) $0.0192  new spend $0.0192  reported={'deepseek-v4-pro'}  errors=[]
+glm-4.7-flash    named   parsed 2/15  cost(all calls) $nan  new spend $nan  reported={None, 'glm-4.7-flash'}  errors=['RateLimitError: Error code: 429 - 该模型当前访问量过大，请您稍后再试', 'RateLimitError: Error code: 429 - 该模型当前访问量过大，请您稍后再试']
+glm-4.7-flash    masked  parsed 3/15  cost(all calls) $nan  new spend $nan  reported={None, 'glm-4.7-flash'}  errors=['RateLimitError: Error code: 429 - 该模型当前访问量过大，请您稍后再试', 'RateLimitError: Error code: 429 - 该模型当前访问量过大，请您稍后再试']
+glm-4.5-flash    named   parsed 10/15  cost(all calls) $nan  new spend $nan  reported={None, 'glm-4.5-flash'}  errors=['RateLimitError: Error code: 429 - 您的账户已达到速率限制，请您控制请求频率', 'RateLimitError: Error code: 429 - 您的账户已达到速率限制，请您控制请求频率']
+glm-4.5-flash    masked  parsed 10/15  cost(all calls) $nan  new spend $nan  reported={None, 'glm-4.5-flash'}  errors=['RateLimitError: Error code: 429 - 您的账户已达到速率限制，请您控制请求频率', 'RateLimitError: Error code: 429 - 您的账户已达到速率限制，请您控制请求频率']
+TOTAL estimated cost of all E1 prior calls: $nan

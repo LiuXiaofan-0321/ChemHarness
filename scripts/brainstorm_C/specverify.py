@@ -159,6 +159,7 @@ class GraphFacts:
     dbe: float
     n_heavy: int
     smiles_canon: str
+    c_split_sizes: list[int] = field(default_factory=list)   # sizes of classes that may split into singletons
 
     @property
     def n_h(self) -> int:
@@ -187,21 +188,26 @@ def graph_facts(smiles: str) -> GraphFacts | None:
     for a in molH.GetAtoms():
         if a.GetAtomicNum() == 6:
             c_members.setdefault(ranks[a.GetIdx()], []).append(a.GetIdx())
-    c_sizes = sorted((len(v) for v in c_members.values()), reverse=True)
+    c_sizes_raw = [len(v) for v in c_members.values()]
+    c_sizes = sorted(c_sizes_raw, reverse=True)
     lower = len(c_members)
     upper = lower
-    if chiral:
-        for r, idxs in c_members.items():
-            if len(idxs) >= 2:
-                # geminal: members share a common heavy neighbour -> diastereotopic in a chiral molecule
+    c_splittable: list[bool] = []   # per class (same order as c_members): may split into singletons
+    for r, idxs in c_members.items():
+        split = False
+        if len(idxs) >= 2:
+            if chiral:
+                split = True   # diastereotopic in a chiral molecule (geminal or mirror-related)
+            else:
                 nbrs = [set(n.GetIdx() for n in molH.GetAtomWithIdx(i).GetNeighbors() if n.GetAtomicNum() > 1) for i in idxs]
                 common = set.intersection(*nbrs) if nbrs else set()
-                if common:
-                    upper += len(idxs) - 1
-                else:
-                    # non-geminal equivalent carbons in a chiral molecule: may still be diastereotopic
-                    # (e.g. two ring CH2 related only by a mirror in the achiral parent). Allow split.
-                    upper += len(idxs) - 1
+                for cidx in common:
+                    ca = molH.GetAtomWithIdx(cidx)
+                    if any(b.GetBondType() == Chem.BondType.DOUBLE for b in ca.GetBonds()) and not ca.GetIsAromatic():
+                        split = True   # geminal substituents on C=X: cis/trans-inequivalent
+        if split:
+            upper += len(idxs) - 1
+        c_splittable.append(split)
     # hydrogen classes
     h_members: dict[int, list[int]] = {}
     for a in molH.GetAtoms():
@@ -219,8 +225,10 @@ def graph_facts(smiles: str) -> GraphFacts | None:
             gem = bool(n1 & n2)
         h_classes.append(HClass(len(idxs), len(heavy_idx), kind, gem))
     h_classes.sort(key=lambda h: -h.size)
-    return GraphFacts(formula, lower, upper, c_sizes, h_classes, chiral, dbe_of(formula),
-                      mol.GetNumHeavyAtoms(), Chem.MolToSmiles(mol, isomericSmiles=True))
+    gfacts = GraphFacts(formula, lower, upper, c_sizes, h_classes, chiral, dbe_of(formula),
+                        mol.GetNumHeavyAtoms(), Chem.MolToSmiles(mol, isomericSmiles=True))
+    gfacts.c_split_sizes = [sz for sz, sp in zip(c_sizes_raw, c_splittable) if sp]
+    return gfacts
 
 
 # ----------------------------------------------------------------------------- packing check
@@ -268,8 +276,8 @@ def h_item_options(h_classes: list[HClass], chiral: bool, simulated: bool) -> li
                 alts.append([k, k])                     # diastereotopic CH2 / =CH2 protons
                 if k >= 2:
                     alts.append([2] * k)                # several equivalent CH2 that split individually
-            if n == 3 and k == 2 and (chiral or not simulated):
-                alts.append([3, 3])                     # diastereotopic gem-dimethyl / isopropyl methyls
+            if n == 3 and k == 2 and (chiral or not simulated or h.geminal_pair):
+                alts.append([3, 3])                     # diastereotopic gem-dimethyl / isopropyl methyls / cis-trans on C=C
             if n == 1 and k >= 2 and chiral:
                 alts.append([1] * k)
         else:
@@ -307,6 +315,119 @@ def pack_feasible(h_classes: list[HClass], bins: list[int], chiral: bool, simula
     return False
 
 
+
+
+# ----------------------------------------------------------------------------- 13C shift windows (textbook, generous)
+def c13_window(atom) -> tuple[float, float]:
+    """Generous textbook 13C chemical-shift window (ppm) for a carbon atom, from its bonding environment only.
+    Windows are deliberately wide so that the true structure is never rejected; they still exclude gross
+    mismatches (e.g. a 170 ppm peak with no carbonyl/C=N/heteroaromatic carbon, or a 205 ppm peak for an ester)."""
+    nbrs = list(atom.GetNeighbors())
+    sym = [n.GetSymbol() for n in nbrs]
+    bonds = list(atom.GetBonds())
+    n_double = sum(1 for b in bonds if b.GetBondType() == Chem.BondType.DOUBLE)
+    n_triple = sum(1 for b in bonds if b.GetBondType() == Chem.BondType.TRIPLE)
+    het_nbrs = [n for n in nbrs if n.GetAtomicNum() not in (1, 6)]
+    if atom.GetIsAromatic():
+        # heteroaromatic carbons between two N (pyrimidine C2, triazine) reach ~170; C-F/C-O aromatic up to ~165
+        return (95.0, 172.0)
+    if n_triple:
+        if any(n.GetSymbol() == "N" and atom.GetBonds()[0] for n in nbrs) and any(b.GetBondType() == Chem.BondType.TRIPLE and b.GetOtherAtom(atom).GetSymbol() == "N" for b in bonds):
+            return (105.0, 130.0)            # nitrile / isonitrile
+        return (55.0, 110.0)                 # alkyne carbons (incl. ynones, alkynyl sulfonates)
+    if n_double == 2:
+        return (185.0, 220.0)                # allene central carbon, ketene, CO2-like
+    if n_double == 1:
+        dbl = next(b for b in bonds if b.GetBondType() == Chem.BondType.DOUBLE)
+        other = dbl.GetOtherAtom(atom)
+        if other.GetSymbol() == "O":
+            # carbonyl: classify by the other neighbours
+            others = [n for n in nbrs if n.GetIdx() != other.GetIdx()]
+            osym = [n.GetSymbol() for n in others]
+            if "S" in osym:
+                return (160.0, 210.0)        # thioester / thiocarbonate / dithio-
+            if any(x in osym for x in ("O", "N", "Cl", "Br", "F", "I")):
+                return (145.0, 190.0)        # acid, ester, amide, carbamate, urea, carbonate, acyl halide, anhydride
+            return (175.0, 230.0)            # ketone / aldehyde / quinone / enone
+        if other.GetSymbol() == "S":
+            return (150.0, 230.0)            # thioketone / thioamide / thiourea
+        if other.GetSymbol() == "N":
+            return (125.0, 185.0)            # imine, oxime, hydrazone, amidine, guanidine, isocyanate region
+        # C=C
+        if het_nbrs:
+            return (85.0, 175.0)             # enol ether / enamine / vinyl halide / ketene acetal / enol ester
+        return (95.0, 160.0)                 # ordinary alkene carbon
+    # sp3
+    if "F" in sym:
+        nF = sym.count("F")
+        return (70.0, 135.0) if nF >= 2 else (60.0, 110.0)
+    if "O" in sym:
+        nO = sym.count("O")
+        return (85.0, 125.0) if nO >= 2 else (40.0, 100.0)   # acetal/orthoester vs ether/alcohol/ester carbon
+    if "N" in sym:
+        return (20.0, 85.0)
+    if "Cl" in sym:
+        return (20.0, 100.0)
+    if "Br" in sym:
+        return (5.0, 80.0)
+    if "I" in sym:
+        return (-20.0, 55.0)
+    if any(x in sym for x in ("S", "P", "Si", "B", "Se")):
+        return (-15.0, 75.0)
+    return (-15.0, 70.0)                     # plain sp3 carbon (cyclopropane down to ~-5, quaternary up to ~60)
+
+
+def _max_matching(adj: list[list[int]], n_right: int) -> int:
+    """Size of a maximum bipartite matching (left i -> adj[i] subset of right). Simple augmenting paths."""
+    match_r = [-1] * n_right
+
+    def try_left(i, seen):
+        for j in adj[i]:
+            if not seen[j]:
+                seen[j] = True
+                if match_r[j] == -1 or try_left(match_r[j], seen):
+                    match_r[j] = i
+                    return True
+        return False
+
+    return sum(1 for i in range(len(adj)) if try_left(i, [False] * n_right))
+
+
+def shift_feasible(smiles: str, peaks: list[float]) -> tuple[bool, str]:
+    """Every observed 13C peak must be assignable to a distinct carbon environment whose textbook window
+    contains it (environments that may split through chirality/sp2-geminal effects provide extra slots).
+    Returns (feasible, explanation)."""
+    mol = Chem.MolFromSmiles(smiles)
+    if mol is None:
+        return False, "invalid"
+    molH = Chem.AddHs(mol)
+    ranks = list(Chem.CanonicalRankAtoms(molH, breakTies=False, includeChirality=True))
+    gf = graph_facts(smiles)
+    classes: dict[int, list] = {}
+    for a in molH.GetAtoms():
+        if a.GetAtomicNum() == 6:
+            classes.setdefault(ranks[a.GetIdx()], []).append(a)
+    split_sizes = Counter(gf.c_split_sizes) if gf else Counter()
+    slots: list[tuple[float, float, str]] = []
+    for r, atoms in classes.items():
+        lo, hi = c13_window(atoms[0])
+        n_slots = 1
+        if len(atoms) >= 2 and split_sizes.get(len(atoms), 0) > 0:
+            split_sizes[len(atoms)] -= 1
+            n_slots = len(atoms)
+        for _ in range(n_slots):
+            slots.append((lo, hi, atoms[0].GetSymbol()))
+    adj = [[j for j, (lo, hi, _) in enumerate(slots) if lo <= p <= hi] for p in peaks]
+    unassignable = [p for p, a in zip(peaks, adj) if not a]
+    if unassignable:
+        return False, (f"peaks at {', '.join(f'{p:.1f}' for p in unassignable)} ppm cannot be assigned to any carbon type present in the "
+                       f"candidate (candidate carbon windows: {sorted(set((int(lo), int(hi)) for lo, hi, _ in slots))})")
+    m = _max_matching(adj, len(slots))
+    if m < len(peaks):
+        return False, f"only {m} of {len(peaks)} peaks can be assigned to distinct carbons with compatible shift windows"
+    return True, "every 13C peak is assignable to a distinct carbon with a compatible textbook shift window"
+
+
 # ----------------------------------------------------------------------------- verification
 @dataclass
 class Report:
@@ -315,12 +436,13 @@ class Report:
     c_ok: bool
     h_ok: bool
     text: str
+    s_ok: bool = True
     facts: GraphFacts | None = None
     details: dict = field(default_factory=dict)
 
 
 def verify(smiles: str, target_formula: str, c13_text: str | None, h1_text: str | None,
-           simulated: bool = False, c_slack: int = 3) -> Report:
+           simulated: bool = False, c_slack: int = 3, use_shift: bool = False) -> Report:
     gf = graph_facts(smiles)
     if gf is None:
         return Report(False, False, False, False, f"Candidate `{smiles}`: INVALID SMILES (RDKit cannot parse/sanitize).")
@@ -348,6 +470,11 @@ def verify(smiles: str, target_formula: str, c13_text: str | None, h1_text: str 
             # into one multi-C line, so the observed counts must be a COARSENING of the candidate classes.
             obs_sizes = sorted((n or 1) for _, n in c13)
             feasible = sum(obs_sizes) == sum(gf.c_env_sizes) and _pack(list(gf.c_env_sizes), obs_sizes, 0)
+            if not feasible and gf.c_split_sizes:
+                items = list(gf.c_env_sizes)
+                for sz in gf.c_split_sizes:
+                    items.remove(sz); items += [1] * sz
+                feasible = sum(obs_sizes) == sum(items) and _pack(items, obs_sizes, 0)
             if feasible:
                 lines.append(f"  [C] 13C: candidate has {gf.c_env_lower} distinct carbon environments with equivalence "
                              f"counts {sizes_desc}; the spectrum shows {n_peaks} lines with counts {sorted(obs_sizes, reverse=True)}. OK.")
@@ -409,9 +536,17 @@ def verify(smiles: str, target_formula: str, c13_text: str | None, h1_text: str 
             hint = (f" The spectrum has large groups {sorted(big, reverse=True)} (e.g. 9H = tert-butyl, 6H = two equivalent "
                     f"methyls / isopropyl); make sure the candidate has matching equivalent groups." if big else "")
             lines.append("  [H] 1H MISMATCH: " + "; ".join(why) + "." + hint)
-    ok = formula_ok and c_ok and h_ok
+    s_ok = True
+    if use_shift and c13:
+        shifts = sorted(set(round(v, 2) for v, _ in c13))
+        s_ok, why = shift_feasible(smiles, shifts)
+        details["s_ok"] = s_ok
+        lines.append(("  [S] 13C shift windows: " + why + ". OK.") if s_ok else ("  [S] 13C SHIFT MISMATCH: " + why + "."))
+    ok = formula_ok and c_ok and h_ok and s_ok
     lines.append("  => " + ("CONSISTENT with all exact constraints." if ok else "INCONSISTENT: fix the flagged items."))
-    return Report(ok, formula_ok, c_ok, h_ok, "\n".join(lines), gf, details)
+    rep = Report(ok, formula_ok, c_ok, h_ok, "\n".join(lines), gf, details)
+    rep.s_ok = s_ok
+    return rep
 
 
 def canon(smiles: str, isomeric: bool = True) -> str | None:
@@ -472,10 +607,11 @@ if __name__ == "__main__":
                         ("MolQuest", load_molquest(root / "data/raw/molquest/molecules_260201.json"))):
         stats = Counter(); bad = []
         for d in items:
-            rep = verify(d["smiles"], d["formula"], d.get("c13"), d.get("h1"), simulated=d["simulated"])
-            stats["n"] += 1; stats["ok"] += rep.ok; stats["F"] += rep.formula_ok; stats["C"] += rep.c_ok; stats["H"] += rep.h_ok
-            if not rep.ok and len(bad) < 6:
-                bad.append((d["smiles"], rep.text, d.get("c13"), d.get("h1")))
+            rep = verify(d["smiles"], d["formula"], d.get("c13"), d.get("h1"), simulated=d["simulated"], use_shift=True)
+            stats["n"] += 1; stats["ok_FCH"] += (rep.formula_ok and rep.c_ok and rep.h_ok); stats["ok_FCHS"] += rep.ok
+            stats["F"] += rep.formula_ok; stats["C"] += rep.c_ok; stats["H"] += rep.h_ok; stats["S"] += rep.s_ok
+            if not rep.s_ok and len(bad) < 8:
+                bad.append((d["smiles"], [l for l in rep.text.split("\n") if "[S]" in l][0], d.get("c13"), d.get("h1")))
         print(f"{name} gold passes verifier:", dict(stats))
         for b in bad:
             print("---", b[0]); print(b[1]); print("   C13:", (b[2] or "")[:300]); print("   H1:", (b[3] or "")[:400])

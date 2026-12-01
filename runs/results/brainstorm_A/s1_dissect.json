@@ -1,0 +1,83 @@
+{
+ "D1_table_archaeology": {
+  "deepseek-flash__s0": {
+   "n_unique_medoid": 270,
+   "acc_unique": 0.43333333333333335,
+   "frac_choice_is_medoid": 0.562962962962963,
+   "random_rate_of_hitting_medoid": 0.1403724316969071,
+   "acc_when_choice_is_medoid": 0.5592105263157895,
+   "acc_when_choice_is_not_medoid": 0.2711864406779661,
+   "n_non_unique": 279,
+   "acc_non_unique": 0.27598566308243727
+  },
+  "deepseek-v4-pro__s0": {
+   "n_unique_medoid": 270,
+   "acc_unique": 0.34814814814814815,
+   "frac_choice_is_medoid": 0.362962962962963,
+   "random_rate_of_hitting_medoid": 0.1403724316969071,
+   "acc_when_choice_is_medoid": 0.5918367346938775,
+   "acc_when_choice_is_not_medoid": 0.20930232558139536,
+   "n_non_unique": 279,
+   "acc_non_unique": 0.2724014336917563
+  },
+  "glm-4.5__s0": {
+   "n_unique_medoid": 270,
+   "acc_unique": 0.4,
+   "frac_choice_is_medoid": 0.4777777777777778,
+   "random_rate_of_hitting_medoid": 0.1403724316969071,
+   "acc_when_choice_is_medoid": 0.5891472868217055,
+   "acc_when_choice_is_not_medoid": 0.22695035460992907,
+   "n_non_unique": 279,
+   "acc_non_unique": 0.26881720430107525
+  },
+  "glm-4.5-air__s0": {
+   "n_unique_medoid": 270,
+   "acc_unique": 0.23333333333333334,
+   "frac_choice_is_medoid": 0.23703703703703705,
+   "random_rate_of_hitting_medoid": 0.1403724316969071,
+   "acc_when_choice_is_medoid": 0.5,
+   "acc_when_choice_is_not_medoid": 0.15048543689320387,
+   "n_non_unique": 279,
+   "acc_non_unique": 0.24731182795698925
+  }
+ },
+ "cache_misses": 0,
+ "D2D3_single_ref": {
+  "n": 850,
+  "acc_stateless(comb)": 0.5964705882352941,
+  "acc_refs_prompt": 0.5847058823529412,
+  "acc_nearest_to_best_ref": 0.62,
+  "ans_is_nearest_rate": 0.7729411764705882,
+  "oracle_union_stateless_or_nearest": 0.7623529411764706,
+  "choice_is_nearest: stateless": 0.7811764705882352,
+  "choice_is_nearest: refs_prompt": 0.8305882352941176,
+  "mean_dist_to_best_ref: stateless": 0.4576470588235294,
+  "mean_dist_to_best_ref: refs_prompt": 0.4082352941176471,
+  "mean_pred_yield: stateless": 47.624260068363014,
+  "mean_pred_yield: refs_prompt": 41.87506830587713,
+  "mean_best_ref_yield": 44.546776470588235,
+  "d_refs_prompt_vs_stateless": "-0.012 [-0.047,+0.022] (n=850)",
+  "d_nearest_vs_stateless": "+0.024 [-0.019,+0.064] (n=850)"
+ },
+ "D2D3_all_ref": {
+  "n": 310,
+  "acc_stateless(comb)": 0.4161290322580645,
+  "acc_refs_prompt": 0.36129032258064514,
+  "acc_nearest_to_best_ref": 0.2161290322580645,
+  "ans_is_nearest_rate": 0.6129032258064516,
+  "oracle_union_stateless_or_nearest": 0.5258064516129032,
+  "choice_is_nearest: stateless": 0.6741935483870968,
+  "choice_is_nearest: refs_prompt": 0.7548387096774194,
+  "mean_dist_to_best_ref: stateless": 1.5806451612903225,
+  "mean_dist_to_best_ref: refs_prompt": 1.4709677419354839,
+  "mean_pred_yield: stateless": 40.78617251903657,
+  "mean_pred_yield: refs_prompt": 32.671103735880024,
+  "mean_best_ref_yield": 47.888467741935486,
+  "d_refs_prompt_vs_stateless": "-0.055 [-0.105,-0.003] (n=310)",
+  "d_nearest_vs_stateless": "-0.200 [-0.277,-0.123] (n=310)",
+  "choice_is_medoid: stateless": 0.3967741935483871,
+  "choice_is_medoid: refs_prompt": 0.3225806451612903,
+  "medoid_unique_frac": 0.5548387096774193,
+  "acc_medoid(unique only)": 0.5232558139534884
+ }
+}

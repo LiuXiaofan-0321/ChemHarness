@@ -1,0 +1,134 @@
+{
+ "dataset": "molpuzzle",
+ "model": "deepseek-flash",
+ "n": 5,
+ "K": 4,
+ "R": 2,
+ "temp": 0.8,
+ "methods": {
+  "direct": {
+   "exact": 0.6,
+   "exact_ci": [
+    0.2,
+    1.0
+   ],
+   "constitution": 0.6,
+   "constitution_ci": [
+    0.2,
+    1.0
+   ],
+   "tokens_in_per_item": 322.2,
+   "tokens_out_per_item": 699.2,
+   "cost_rmb_total": 0.016842600000000003,
+   "failure_classes_of_wrong": {
+    "F+C+H": 1,
+    "invalid": 1
+   }
+  },
+  "sc4": {
+   "exact": 0.8,
+   "exact_ci": [
+    0.4,
+    1.0
+   ],
+   "constitution": 0.8,
+   "constitution_ci": [
+    0.4,
+    1.0
+   ],
+   "tokens_in_per_item": 1288.8,
+   "tokens_out_per_item": 2351.6,
+   "cost_rmb_total": 0.05775408,
+   "pool_recall": 1.0,
+   "delta_constitution_vs_direct": 0.20000000000000007,
+   "delta_constitution_ci": [
+    0.0,
+    0.6
+   ],
+   "delta_exact_vs_direct": 0.20000000000000007,
+   "delta_exact_ci": [
+    0.0,
+    0.6
+   ]
+  },
+  "bon4": {
+   "exact": 1.0,
+   "exact_ci": [
+    1.0,
+    1.0
+   ],
+   "constitution": 1.0,
+   "constitution_ci": [
+    1.0,
+    1.0
+   ],
+   "tokens_in_per_item": 1454.0,
+   "tokens_out_per_item": 2661.4,
+   "cost_rmb_total": 0.06533784000000001,
+   "delta_constitution_vs_direct": 0.4,
+   "delta_constitution_ci": [
+    0.0,
+    0.8
+   ],
+   "delta_exact_vs_direct": 0.4,
+   "delta_exact_ci": [
+    0.0,
+    0.8
+   ]
+  },
+  "vfilter4": {
+   "exact": 1.0,
+   "exact_ci": [
+    1.0,
+    1.0
+   ],
+   "constitution": 1.0,
+   "constitution_ci": [
+    1.0,
+    1.0
+   ],
+   "tokens_in_per_item": 1387.0,
+   "tokens_out_per_item": 2529.4,
+   "cost_rmb_total": 0.06212484,
+   "fallback": 0.0,
+   "delta_constitution_vs_direct": 0.4,
+   "delta_constitution_ci": [
+    0.0,
+    0.8
+   ],
+   "delta_exact_vs_direct": 0.4,
+   "delta_exact_ci": [
+    0.0,
+    0.8
+   ]
+  },
+  "pvr": {
+   "exact": 1.0,
+   "exact_ci": [
+    1.0,
+    1.0
+   ],
+   "constitution": 1.0,
+   "constitution_ci": [
+    1.0,
+    1.0
+   ],
+   "tokens_in_per_item": 3592.4,
+   "tokens_out_per_item": 2019.6,
+   "cost_rmb_total": 0.06302232,
+   "pool_recall": 1.0,
+   "fallback": 0.0,
+   "failure_classes_of_wrong": {},
+   "delta_constitution_vs_direct": 0.4,
+   "delta_constitution_ci": [
+    0.0,
+    0.8
+   ],
+   "delta_exact_vs_direct": 0.4,
+   "delta_exact_ci": [
+    0.0,
+    0.8
+   ]
+  }
+ }
+}

@@ -1,0 +1,1359 @@
+{
+ "model": "deepseek-v4-pro",
+ "variant": "named",
+ "table": "SUZUKI",
+ "axes": [
+  "ligand",
+  "base",
+  "solvent"
+ ],
+ "n_pairs": 132,
+ "n_parsed": 132,
+ "new_cost_usd": 0.11638902000000002,
+ "sim": {
+  "Cl|B(OH)2": {
+   "Br|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The change from bromide to chloride mainly affects oxidative addition, which is ligand-dependent, so ligand ranking transfers strongly but not perfectly; base and solvent effects are largely substrate-independent, though minor differences in solubility or nucleophile stability may slightly alter rankings."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The change from bromide to chloride mainly affects oxidative addition, which is ligand-dependent, so ligand ranking transfers strongly but not perfectly; base and solvent effects are largely substrate-independent, though minor differences in solubility or nucleophile stability may slightly alter rankings.\"\n}"
+   },
+   "OTf|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.6,
+     "solvent": 0.8,
+     "reason": "The electrophile change from triflate to chloride mainly affects oxidative addition and halide-related base effects, so ligand and base rankings partially transfer, while solvent effects are largely substrate-independent for Suzuki couplings."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.6,\n  \"solvent\": 0.8,\n  \"reason\": \"The electrophile change from triflate to chloride mainly affects oxidative addition and halide-related base effects, so ligand and base rankings partially transfer, while solvent effects are largely substrate-independent for Suzuki couplings.\"\n}"
+   },
+   "I|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The electrophile change from iodide to chloride mainly affects oxidative addition, making ligand choice somewhat less transferable, while base and solvent effects on transmetalation and solubility remain largely similar."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The electrophile change from iodide to chloride mainly affects oxidative addition, making ligand choice somewhat less transferable, while base and solvent effects on transmetalation and solubility remain largely similar.\"\n}"
+   },
+   "OTf|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "Ligand effects are moderately transferable because the electrophile changes from triflate to chloride, altering oxidative addition and halide-related steps, but the nucleophile and general coupling mechanism remain similar. Base and solvent rankings transfer more strongly since they mainly affect transmetalation and solubility, which are less sensitive to the electrophile change."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"Ligand effects are moderately transferable because the electrophile changes from triflate to chloride, altering oxidative addition and halide-related steps, but the nucleophile and general coupling mechanism remain similar. Base and solvent rankings transfer more strongly since they mainly affect transmetalation and solubility, which are less sensitive to the electrophile change.\"\n}"
+   },
+   "I|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "Ligand effects are moderately transferable because the electrophile changes from iodide to chloride, altering oxidative addition and potentially favoring different ligands; base and solvent rankings are more transferable since they mainly affect transmetalation and solubility, which are less sensitive to the halide change."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"Ligand effects are moderately transferable because the electrophile changes from iodide to chloride, altering oxidative addition and potentially favoring different ligands; base and solvent rankings are more transferable since they mainly affect transmetalation and solubility, which are less sensitive to the halide change.\"\n}"
+   },
+   "Br|Bpin": {
+    "scores": {
+     "ligand": 0.8,
+     "base": 0.6,
+     "solvent": 0.9,
+     "reason": "Ligand and solvent rankings transfer well because the electrophile change (Cl vs Br) mainly affects oxidative addition rates, not the optimal ligand/solvent properties; base ranking transfers less because the nucleophile's boronic acid vs pinacol ester form alters transmetalation and base compatibility."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.8,\n  \"base\": 0.6,\n  \"solvent\": 0.9,\n  \"reason\": \"Ligand and solvent rankings transfer well because the electrophile change (Cl vs Br) mainly affects oxidative addition rates, not the optimal ligand/solvent properties; base ranking transfers less because the nucleophile's boronic acid vs pinacol ester form alters transmetalation and base compatibility.\"\n}"
+   },
+   "Cl|Bpin": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The only difference is the boronate ester (pinacol vs free boronic acid), which mainly affects nucleophile stability and transmetallation rate; ligand and solvent preferences are largely transferable, while base ranking may shift slightly due to different activation requirements of the boron species."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The only difference is the boronate ester (pinacol vs free boronic acid), which mainly affects nucleophile stability and transmetallation rate; ligand and solvent preferences are largely transferable, while base ranking may shift slightly due to different activation requirements of the boron species.\"\n}"
+   },
+   "OTf|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.6,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the triflate vs chloride leaving group can alter oxidative addition rates and thus optimal ligand sterics/electronics. Base ranking transfers moderately: the triflate substrate may require milder bases to avoid protodeboronation, while chloride benefits from stronger"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.6,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the triflate vs chloride leaving group can alter oxidative addition rates and thus optimal ligand sterics/electronics. Base ranking transfers moderately: the triflate substrate may require milder bases to avoid protodeboronation, while chloride benefits from stronger bases, but the nucleophile's boronic acid vs trifluoroborate also shifts base preferences. Solvent ranking transfers well since solubi"
+   },
+   "I|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.5,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the change from iodide to chloride and boronic acid to trifluoroborate alters the rate-determining step and may shift optimal ligand sterics/electronics. Base ranking is less transferable due to different nucleophile stability and halide leaving group, which affect t"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.5,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the change from iodide to chloride and boronic acid to trifluoroborate alters the rate-determining step and may shift optimal ligand sterics/electronics. Base ranking is less transferable due to different nucleophile stability and halide leaving group, which affect transmetalation and activation barriers. Solvent ranking transfers well because solubility and polarity effects on Pd intermediates are "
+   },
+   "Br|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.5,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because the same Pd/ligand combinations control oxidative addition and transmetallation for both chloro- and bromoquinolines, though the harder C–Cl bond may shift the optimal ligand toward more electron-rich/sterically demanding systems. Base ranking is less transferable because the nucleophile differs (boronic acid vs trifluoroborate) and base strength/sol"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.5,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because the same Pd/ligand combinations control oxidative addition and transmetallation for both chloro- and bromoquinolines, though the harder C–Cl bond may shift the optimal ligand toward more electron-rich/sterically demanding systems. Base ranking is less transferable because the nucleophile differs (boronic acid vs trifluoroborate) and base strength/solubility requirements change, especially for activation of the boronic acid. Solvent ranking transfers well since solvent polarity/coord"
+   },
+   "Cl|BF3K": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "The electrophile is identical and the nucleophile differs only in boron form (boronic acid vs trifluoroborate), which mainly affects base activation and transmetalation kinetics; ligand and solvent preferences are largely transferable, while base ranking is somewhat less transferable due to different boron speciation."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.7,\n  \"solvent\": 0.8,\n  \"reason\": \"The electrophile is identical and the nucleophile differs only in boron form (boronic acid vs trifluoroborate), which mainly affects base activation and transmetalation kinetics; ligand and solvent preferences are largely transferable, while base ranking is somewhat less transferable due to different boron speciation.\"\n}"
+   }
+  },
+  "Br|B(OH)2": {
+   "Cl|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The only difference is Br vs Cl on the electrophile, which mainly affects oxidative addition rates; ligand and solvent preferences for Suzuki coupling are largely transferable, while base effects are slightly less transferable due to halide-specific side reactions."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The only difference is Br vs Cl on the electrophile, which mainly affects oxidative addition rates; ligand and solvent preferences for Suzuki coupling are largely transferable, while base effects are slightly less transferable due to halide-specific side reactions.\"\n}"
+   },
+   "OTf|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The electrophile change from triflate to bromide mainly affects oxidative addition and halide-related base effects, so ligand and base rankings transfer moderately well, while solvent effects are largely substrate-independent for Suzuki couplings."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The electrophile change from triflate to bromide mainly affects oxidative addition and halide-related base effects, so ligand and base rankings transfer moderately well, while solvent effects are largely substrate-independent for Suzuki couplings.\"\n}"
+   },
+   "I|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The change from iodide to bromide affects oxidative addition rates and may slightly shift optimal ligand/base, but the same electron-rich and bulky ligands, bases, and polar aprotic solvents generally remain preferred for Suzuki coupling of 6-haloquinolines."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The change from iodide to bromide affects oxidative addition rates and may slightly shift optimal ligand/base, but the same electron-rich and bulky ligands, bases, and polar aprotic solvents generally remain preferred for Suzuki coupling of 6-haloquinolines.\"\n}"
+   },
+   "OTf|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "Ligand effects are moderately transferable because the electrophile changes from triflate to bromide, altering oxidative addition and halide-related steps, but the nucleophile and general coupling mechanism remain similar. Base and solvent rankings should transfer well since they mainly affect transmetalation and solubility, which are less sensitive to the electrophile change."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"Ligand effects are moderately transferable because the electrophile changes from triflate to bromide, altering oxidative addition and halide-related steps, but the nucleophile and general coupling mechanism remain similar. Base and solvent rankings should transfer well since they mainly affect transmetalation and solubility, which are less sensitive to the electrophile change.\"\n}"
+   },
+   "I|Bpin": {
+    "scores": {
+     "ligand": 0.8,
+     "base": 0.6,
+     "solvent": 0.9,
+     "reason": "Ligand and solvent rankings transfer well because the coupling mechanism and solvation requirements are similar for aryl bromides and iodides, while base ranking transfers less due to differences in halide reactivity and nucleophile boronate form affecting transmetallation and base sensitivity."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.8,\n  \"base\": 0.6,\n  \"solvent\": 0.9,\n  \"reason\": \"Ligand and solvent rankings transfer well because the coupling mechanism and solvation requirements are similar for aryl bromides and iodides, while base ranking transfers less due to differences in halide reactivity and nucleophile boronate form affecting transmetallation and base sensitivity.\"\n}"
+   },
+   "Br|Bpin": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.8,
+     "solvent": 0.7,
+     "reason": "The only difference is the boronate ester (pinacol vs free boronic acid), which mainly affects nucleophile solubility/stability and transmetalation rate; ligand and base rankings should largely transfer, while solvent effects may shift slightly due to differing boronate speciation."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.8,\n  \"solvent\": 0.7,\n  \"reason\": \"The only difference is the boronate ester (pinacol vs free boronic acid), which mainly affects nucleophile solubility/stability and transmetalation rate; ligand and base rankings should largely transfer, while solvent effects may shift slightly due to differing boronate speciation.\"\n}"
+   },
+   "Cl|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "Ligand ranking transfers moderately because the electrophile change from Cl to Br alters oxidative addition rates and may shift optimal steric/electronic demands, while base and solvent rankings transfer more strongly since they mainly affect transmetalation and solubility, which are less sensitive to the halide change."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"Ligand ranking transfers moderately because the electrophile change from Cl to Br alters oxidative addition rates and may shift optimal steric/electronic demands, while base and solvent rankings transfer more strongly since they mainly affect transmetalation and solubility, which are less sensitive to the halide change.\"\n}"
+   },
+   "OTf|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.5,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the triflate vs bromide leaving group can alter oxidative addition rates and thus optimal ligand sterics/electronics. Base ranking transfers moderately: triflate coupling often benefits from milder bases to avoid hydrolysis, while bromide may require stronger bases f"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.5,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the triflate vs bromide leaving group can alter oxidative addition rates and thus optimal ligand sterics/electronics. Base ranking transfers moderately: triflate coupling often benefits from milder bases to avoid hydrolysis, while bromide may require stronger bases for transmetalation, so relative base performance shifts. Solvent ranking transfers well since solubility and polarity effects on the nu"
+   },
+   "I|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.5,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-haloquinolines and the nucleophile differs only in boron form (boronic acid vs trifluoroborate), but the halide change (Br vs I) can shift optimal ligand sterics/electronics. Base ranking is less transferable because trifluoroborate vs boronic acid and Br vs I alter transmetalation/hydroxide requirements. Solvent ranking tran"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.5,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-haloquinolines and the nucleophile differs only in boron form (boronic acid vs trifluoroborate), but the halide change (Br vs I) can shift optimal ligand sterics/electronics. Base ranking is less transferable because trifluoroborate vs boronic acid and Br vs I alter transmetalation/hydroxide requirements. Solvent ranking transfers well since solubility and polarity effects are similar for both substrate pairs.\"\n}"
+   },
+   "Br|BF3K": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "The electrophile is identical, so ligand and solvent rankings should transfer strongly; the nucleophile changes from boronic acid to trifluoroborate, which mainly affects base selection (e.g., need for fluoride or stronger base to activate the trifluoroborate), making base transfer less reliable."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.7,\n  \"solvent\": 0.8,\n  \"reason\": \"The electrophile is identical, so ligand and solvent rankings should transfer strongly; the nucleophile changes from boronic acid to trifluoroborate, which mainly affects base selection (e.g., need for fluoride or stronger base to activate the trifluoroborate), making base transfer less reliable.\"\n}"
+   },
+   "Cl|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.5,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-haloquinolines with similar electronic/steric profiles, but the Br vs Cl leaving group and boronic acid vs trifluoroborate nucleophile can slightly alter optimal ligand choice. Base ranking is less transferable due to different nucleophile stability and halide leaving group requirements (e.g., trifluoroborate may need stronge"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.5,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-haloquinolines with similar electronic/steric profiles, but the Br vs Cl leaving group and boronic acid vs trifluoroborate nucleophile can slightly alter optimal ligand choice. Base ranking is less transferable due to different nucleophile stability and halide leaving group requirements (e.g., trifluoroborate may need stronger base for hydrolysis, while boronic acid is more sensitive to base strength). Solvent ranking transfers well because solubility and po"
+   }
+  },
+  "OTf|B(OH)2": {
+   "Cl|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.6,
+     "solvent": 0.8,
+     "reason": "The electrophile change from Cl to OTf alters oxidative addition and halide effects, but ligand and solvent preferences for Suzuki coupling of similar quinoline/boronic acid pairs are largely transferable; base ranking is less transferable due to different counterion/solubility effects with triflate."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.6,\n  \"solvent\": 0.8,\n  \"reason\": \"The electrophile change from Cl to OTf alters oxidative addition and halide effects, but ligand and solvent preferences for Suzuki coupling of similar quinoline/boronic acid pairs are largely transferable; base ranking is less transferable due to different counterion/solubility effects with triflate.\"\n}"
+   },
+   "Br|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The electrophile change from bromide to triflate mainly affects oxidative addition and halide-related base effects, so ligand and base rankings transfer moderately well, while solvent effects are largely substrate-independent for Suzuki couplings."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The electrophile change from bromide to triflate mainly affects oxidative addition and halide-related base effects, so ligand and base rankings transfer moderately well, while solvent effects are largely substrate-independent for Suzuki couplings.\"\n}"
+   },
+   "I|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The electrophile change from iodide to triflate alters oxidative addition and halide-related base effects, but ligand and solvent preferences for Suzuki coupling of similar quinoline/indazole substrates are largely transferable; base ranking is slightly less transferable due to triflate-specific activation and solubility differences."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The electrophile change from iodide to triflate alters oxidative addition and halide-related base effects, but ligand and solvent preferences for Suzuki coupling of similar quinoline/indazole substrates are largely transferable; base ranking is slightly less transferable due to triflate-specific activation and solubility differences.\"\n}"
+   },
+   "OTf|Bpin": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The only difference is the boronic acid vs pinacol ester, which mainly affects nucleophile stability and transmetalation rate; ligand and solvent preferences are largely transferable, while base effects are slightly less transferable due to differing hydrolysis/activation requirements."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The only difference is the boronic acid vs pinacol ester, which mainly affects nucleophile stability and transmetalation rate; ligand and solvent preferences are largely transferable, while base effects are slightly less transferable due to differing hydrolysis/activation requirements.\"\n}"
+   },
+   "I|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.6,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable but can be modulated by electrophile reactivity (OTf vs I) and nucleophile boronate form; base ranking is partially transferable because triflate hydrolysis and boronic acid protodeboronation alter base sensitivity; solvent ranking transfers well since solubility and polarity effects are similar for both substrate pairs."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.6,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable but can be modulated by electrophile reactivity (OTf vs I) and nucleophile boronate form; base ranking is partially transferable because triflate hydrolysis and boronic acid protodeboronation alter base sensitivity; solvent ranking transfers well since solubility and polarity effects are similar for both substrate pairs.\"\n}"
+   },
+   "Br|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.6,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are similar quinoline substrates, but triflate vs bromide can alter oxidative addition rates and catalyst resting states, slightly shifting optimal ligand. Base ranking transfers moderately since triflate hydrolysis competes with coupling, favoring milder/less nucleophilic bases than bromide. Solvent ranking transfers well because "
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.6,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are similar quinoline substrates, but triflate vs bromide can alter oxidative addition rates and catalyst resting states, slightly shifting optimal ligand. Base ranking transfers moderately since triflate hydrolysis competes with coupling, favoring milder/less nucleophilic bases than bromide. Solvent ranking transfers well because solubility and polarity effects on Suzuki coupling are similar for both electrophiles, though triflate's higher reactivity may slightly"
+   },
+   "Cl|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.5,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the triflate's higher reactivity may shift the optimal ligand toward less bulky or more electron-rich options. Base ranking transfers moderately: triflate is more prone to base-mediated hydrolysis, so bases that are milder or less nucleophilic may rank differently. S"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.5,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the triflate's higher reactivity may shift the optimal ligand toward less bulky or more electron-rich options. Base ranking transfers moderately: triflate is more prone to base-mediated hydrolysis, so bases that are milder or less nucleophilic may rank differently. Solvent ranking transfers well since solubility and polarity effects are similar for both quinoline electrophiles, though triflate may f"
+   },
+   "OTf|BF3K": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "The electrophile is identical, and the nucleophile differs only in boron form (boronic acid vs trifluoroborate), which mainly affects transmetalation rate and base sensitivity; ligand and solvent rankings should transfer strongly, while base ranking transfers moderately because trifluoroborates often require different base strengths or fluoride sources."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.7,\n  \"solvent\": 0.8,\n  \"reason\": \"The electrophile is identical, and the nucleophile differs only in boron form (boronic acid vs trifluoroborate), which mainly affects transmetalation rate and base sensitivity; ligand and solvent rankings should transfer strongly, while base ranking transfers moderately because trifluoroborates often require different base strengths or fluoride sources.\"\n}"
+   },
+   "I|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the triflate may favor different oxidative addition kinetics; base ranking is less transferable due to different boron nucleophile (boronic acid vs trifluoroborate) and leaving group (OTf vs I) altering transmetalation and base compatibility; solvent ranking transfer"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the triflate may favor different oxidative addition kinetics; base ranking is less transferable due to different boron nucleophile (boronic acid vs trifluoroborate) and leaving group (OTf vs I) altering transmetalation and base compatibility; solvent ranking transfers well as solubility and polarity effects are similar for both quinoline electrophiles.\"\n}"
+   },
+   "Br|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are electronically similar 6-substituted quinolines, though triflate vs bromide can alter oxidative addition rates and thus optimal ligand sterics/electronics. Base ranking transfers poorly because triflate electrophiles generate different anionic intermediates and require different base strengths/solubilities than bromide, and the"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are electronically similar 6-substituted quinolines, though triflate vs bromide can alter oxidative addition rates and thus optimal ligand sterics/electronics. Base ranking transfers poorly because triflate electrophiles generate different anionic intermediates and require different base strengths/solubilities than bromide, and the nucleophile counterion (boronic acid vs trifluoroborate) changes base role. Solvent ranking transfers well since solubility and polari"
+   },
+   "Cl|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are similar 6-substituted quinolines, but the triflate is more reactive and may shift optimal ligand sterics/electronics. Base ranking transfers poorly because the nucleophile changes from trifluoroborate to boronic acid, altering base requirements for transmetalation and protodeboronation. Solvent ranking transfers well since solu"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are similar 6-substituted quinolines, but the triflate is more reactive and may shift optimal ligand sterics/electronics. Base ranking transfers poorly because the nucleophile changes from trifluoroborate to boronic acid, altering base requirements for transmetalation and protodeboronation. Solvent ranking transfers well since solubility and polarity effects are similar for both substrate pairs.\"\n}"
+   }
+  },
+  "I|B(OH)2": {
+   "Cl|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The change from chloride to iodide mainly affects oxidative addition, which is faster for iodide and less ligand-dependent, but the same electron-rich and bulky ligands that promote oxidative addition and stabilize Pd(0) remain generally preferred. Base and solvent rankings are largely transferable because they influence transmetallation and boronate stability similarly for both electrophiles, tho"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The change from chloride to iodide mainly affects oxidative addition, which is faster for iodide and less ligand-dependent, but the same electron-rich and bulky ligands that promote oxidative addition and stabilize Pd(0) remain generally preferred. Base and solvent rankings are largely transferable because they influence transmetallation and boronate stability similarly for both electrophiles, though iodide's greater reactivity may slightly reduce sensitivity to base strength.\"\n}"
+   },
+   "Br|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The change from bromide to iodide mainly affects oxidative addition kinetics, which can slightly shift optimal ligand/base combinations, but the overall ranking of ligands, bases, and solvents should transfer strongly because the nucleophile and quinoline core are identical."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The change from bromide to iodide mainly affects oxidative addition kinetics, which can slightly shift optimal ligand/base combinations, but the overall ranking of ligands, bases, and solvents should transfer strongly because the nucleophile and quinoline core are identical.\"\n}"
+   },
+   "OTf|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand and solvent rankings transfer moderately well because the coupling mechanism and solubility requirements are similar, but the electrophile change from triflate to iodide alters oxidative addition and halide-related base effects, making base ranking less transferable."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand and solvent rankings transfer moderately well because the coupling mechanism and solubility requirements are similar, but the electrophile change from triflate to iodide alters oxidative addition and halide-related base effects, making base ranking less transferable.\"\n}"
+   },
+   "OTf|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.5,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are similar 6-substituted quinolines, but the iodide vs triflate difference can alter oxidative addition rates and halide-related interactions. Base rankings are less transferable due to different boron nucleophiles (boronic acid vs pinacol ester) and leaving groups affecting transmetallation and base sensitivity. Solvent rankings "
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.5,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are similar 6-substituted quinolines, but the iodide vs triflate difference can alter oxidative addition rates and halide-related interactions. Base rankings are less transferable due to different boron nucleophiles (boronic acid vs pinacol ester) and leaving groups affecting transmetallation and base sensitivity. Solvent rankings transfer well as solvent polarity/coordination effects on Pd catalysts are relatively substrate-independent.\"\n}"
+   },
+   "I|Bpin": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.8,
+     "solvent": 0.7,
+     "reason": "The electrophile is identical and the nucleophile differs only in boronate form (boronic acid vs pinacol ester), which mainly affects hydrolysis/transmetalation rates; ligand and base rankings should largely transfer, while solvent effects are slightly more sensitive to boronate solubility and hydrolysis."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.8,\n  \"solvent\": 0.7,\n  \"reason\": \"The electrophile is identical and the nucleophile differs only in boronate form (boronic acid vs pinacol ester), which mainly affects hydrolysis/transmetalation rates; ligand and base rankings should largely transfer, while solvent effects are slightly more sensitive to boronate solubility and hydrolysis.\"\n}"
+   },
+   "Br|Bpin": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.8,
+     "solvent": 0.7,
+     "reason": "The electrophile change from bromide to iodide mainly affects oxidative addition rates, which can slightly alter optimal ligand/base/solvent preferences, but the overall ranking should largely transfer; the nucleophile change from pinacol ester to boronic acid may shift base/solvent needs more than ligand choice."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.8,\n  \"solvent\": 0.7,\n  \"reason\": \"The electrophile change from bromide to iodide mainly affects oxidative addition rates, which can slightly alter optimal ligand/base/solvent preferences, but the overall ranking should largely transfer; the nucleophile change from pinacol ester to boronic acid may shift base/solvent needs more than ligand choice.\"\n}"
+   },
+   "Cl|Bpin": {
+    "scores": {
+     "ligand": 0.8,
+     "base": 0.6,
+     "solvent": 0.9,
+     "reason": "Ligand and solvent rankings transfer well because the electrophile change (I vs Cl) mainly affects oxidative addition rates, not ligand/solvent preferences. Base ranking transfers less because the nucleophile's boronic acid vs pinacol ester and halide counterion can alter base compatibility and transmetalation."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.8,\n  \"base\": 0.6,\n  \"solvent\": 0.9,\n  \"reason\": \"Ligand and solvent rankings transfer well because the electrophile change (I vs Cl) mainly affects oxidative addition rates, not ligand/solvent preferences. Base ranking transfers less because the nucleophile's boronic acid vs pinacol ester and halide counterion can alter base compatibility and transmetalation.\"\n}"
+   },
+   "OTf|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.5,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the iodide vs triflate leaving group can alter oxidative addition rates and halide effects, slightly reducing transferability. Base ranking is less transferable due to different boron nucleophiles (boronic acid vs trifluoroborate) and leaving groups, which affect tra"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.5,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the iodide vs triflate leaving group can alter oxidative addition rates and halide effects, slightly reducing transferability. Base ranking is less transferable due to different boron nucleophiles (boronic acid vs trifluoroborate) and leaving groups, which affect transmetalation and base compatibility. Solvent ranking transfers well because solvent effects on Pd coupling are generally substrate-inde"
+   },
+   "I|BF3K": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "The electrophile is identical, so ligand and solvent rankings should transfer strongly; the nucleophile differs only in boronate form (boronic acid vs trifluoroborate), which mainly affects base activation and transmetalation, making base ranking less transferable."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.7,\n  \"solvent\": 0.8,\n  \"reason\": \"The electrophile is identical, so ligand and solvent rankings should transfer strongly; the nucleophile differs only in boronate form (boronic acid vs trifluoroborate), which mainly affects base activation and transmetalation, making base ranking less transferable.\"\n}"
+   },
+   "Br|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand and solvent rankings transfer moderately well because the electrophile change (I vs Br) affects oxidative addition rates but not the fundamental ligand/solvent preferences, while base ranking transfers less because the nucleophile change (boronic acid vs trifluoroborate) alters transmetalation and base compatibility."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand and solvent rankings transfer moderately well because the electrophile change (I vs Br) affects oxidative addition rates but not the fundamental ligand/solvent preferences, while base ranking transfers less because the nucleophile change (boronic acid vs trifluoroborate) alters transmetalation and base compatibility.\"\n}"
+   },
+   "Cl|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines and the nucleophile differs only in boron form, but the change from chloride to iodide alters oxidative addition rates and may shift optimal ligand sterics/electronics. Base ranking transfers poorly because the trifluoroborate vs boronic acid and Cl vs I change the transmetalation/hydroxide requirements"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines and the nucleophile differs only in boron form, but the change from chloride to iodide alters oxidative addition rates and may shift optimal ligand sterics/electronics. Base ranking transfers poorly because the trifluoroborate vs boronic acid and Cl vs I change the transmetalation/hydroxide requirements significantly. Solvent ranking transfers well since solubility and polarity effects on Suzuki coupling are similar for both substrate "
+   }
+  },
+  "OTf|Bpin": {
+   "Cl|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.6,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, though triflate vs chloride can alter oxidative addition rates and catalyst resting states. Base and solvent rankings are moderately transferable: triflate hydrolysis and boronic ester vs acid differences shift optimal base strength and solvent polarity, but general tren"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.6,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, though triflate vs chloride can alter oxidative addition rates and catalyst resting states. Base and solvent rankings are moderately transferable: triflate hydrolysis and boronic ester vs acid differences shift optimal base strength and solvent polarity, but general trends (e.g., carbonate/phosphate bases, polar aprotic solvents) remain similar.\"\n}"
+   },
+   "Br|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.6,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but triflate vs bromide can alter oxidative addition rates and catalyst resting states. Base ranking transfers moderately: triflate generates a more reactive Pd(II) intermediate and can be more sensitive to hydroxide/alkoxide vs carbonate/phosphate, while solvent ranking"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.6,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but triflate vs bromide can alter oxidative addition rates and catalyst resting states. Base ranking transfers moderately: triflate generates a more reactive Pd(II) intermediate and can be more sensitive to hydroxide/alkoxide vs carbonate/phosphate, while solvent ranking transfers well since solubility and polarity effects on the boronate/boronic acid are similar.\"\n}"
+   },
+   "OTf|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The electrophile is identical and the nucleophile differs only in boronate ester vs boronic acid, which minimally affects transmetallation; ligand and solvent rankings should transfer strongly, while base effects may shift slightly due to different boron speciation."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The electrophile is identical and the nucleophile differs only in boronate ester vs boronic acid, which minimally affects transmetallation; ligand and solvent rankings should transfer strongly, while base effects may shift slightly due to different boron speciation.\"\n}"
+   },
+   "I|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.6,
+     "solvent": 0.8,
+     "reason": "The electrophile change from iodide to triflate alters oxidative addition and halide effects, but the nucleophile and general Pd cycle remain similar, so ligand and base rankings transfer moderately; solvent effects are largely substrate-independent for solubility and catalyst stability, giving higher transfer."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.6,\n  \"solvent\": 0.8,\n  \"reason\": \"The electrophile change from iodide to triflate alters oxidative addition and halide effects, but the nucleophile and general Pd cycle remain similar, so ligand and base rankings transfer moderately; solvent effects are largely substrate-independent for solubility and catalyst stability, giving higher transfer.\"\n}"
+   },
+   "I|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The electrophile change from iodide to triflate mainly affects oxidative addition and halide-related base effects, so ligand and base rankings transfer moderately well, while solvent effects are largely substrate-independent for Suzuki couplings."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The electrophile change from iodide to triflate mainly affects oxidative addition and halide-related base effects, so ligand and base rankings transfer moderately well, while solvent effects are largely substrate-independent for Suzuki couplings.\"\n}"
+   },
+   "Br|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand and solvent rankings transfer moderately well because the electrophile change (OTf vs Br) affects oxidative addition but not the fundamental ligand/solvent preferences for Suzuki coupling; base ranking transfers less because triflate electrophiles are more prone to base-mediated side reactions and require different base strength/solubility balance."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand and solvent rankings transfer moderately well because the electrophile change (OTf vs Br) affects oxidative addition but not the fundamental ligand/solvent preferences for Suzuki coupling; base ranking transfers less because triflate electrophiles are more prone to base-mediated side reactions and require different base strength/solubility balance.\"\n}"
+   },
+   "Cl|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand and solvent rankings transfer moderately well because the electrophile change (Cl to OTf) mainly affects oxidative addition rates, not the optimal ligand geometry or solvent polarity. Base ranking transfers less because triflate electrophiles generate different acid byproducts and require different base strength/solubility profiles than chloride electrophiles."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand and solvent rankings transfer moderately well because the electrophile change (Cl to OTf) mainly affects oxidative addition rates, not the optimal ligand geometry or solvent polarity. Base ranking transfers less because triflate electrophiles generate different acid byproducts and require different base strength/solubility profiles than chloride electrophiles.\"\n}"
+   },
+   "OTf|BF3K": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The electrophile is identical and the nucleophile differs only in the boron form (BPin vs BF3K), which mainly affects transmetalation kinetics and base compatibility; ligand and solvent preferences are largely transferable, while base ranking may shift slightly due to different activation requirements of the boronates."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The electrophile is identical and the nucleophile differs only in the boron form (BPin vs BF3K), which mainly affects transmetalation kinetics and base compatibility; ligand and solvent preferences are largely transferable, while base ranking may shift slightly due to different activation requirements of the boronates.\"\n}"
+   },
+   "I|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, though triflate vs iodide can alter oxidative addition rates and halide effects. Base ranking transfers poorly because triflate electrophiles generate different byproducts and require different base strengths/solubility than iodide, while solvent ranking transfers well s"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, though triflate vs iodide can alter oxidative addition rates and halide effects. Base ranking transfers poorly because triflate electrophiles generate different byproducts and require different base strengths/solubility than iodide, while solvent ranking transfers well since solubility and polarity effects are similar for both quinoline electrophiles.\"\n}"
+   },
+   "Br|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, though triflate vs bromide can alter oxidative addition rates and catalyst resting states. Base ranking transfers poorly because triflate electrophiles generate different byproducts and require different base strengths/solubility than bromide, while solvent ranking trans"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, though triflate vs bromide can alter oxidative addition rates and catalyst resting states. Base ranking transfers poorly because triflate electrophiles generate different byproducts and require different base strengths/solubility than bromide, while solvent ranking transfers well since solubility and polarity effects are similar for both substrate pairs.\"\n}"
+   },
+   "Cl|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand and solvent rankings transfer moderately well because the electrophile change (Cl to OTf) mainly affects oxidative addition rates, not the optimal ligand geometry or solvent polarity. Base ranking transfers poorly because the triflate electrophile is more sensitive to base strength and fluoride sources, and the nucleophile change (BF3K to boronic ester) alters transmetalation requirements."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand and solvent rankings transfer moderately well because the electrophile change (Cl to OTf) mainly affects oxidative addition rates, not the optimal ligand geometry or solvent polarity. Base ranking transfers poorly because the triflate electrophile is more sensitive to base strength and fluoride sources, and the nucleophile change (BF3K to boronic ester) alters transmetalation requirements.\"\n}"
+   }
+  },
+  "I|Bpin": {
+   "Cl|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand and solvent rankings transfer moderately well because the electrophile change (I vs Cl) mainly affects oxidative addition rates, not the optimal ligand/solvent preferences, while base rankings transfer less because the boronic acid vs pinacol ester and halide differences alter transmetalation and base compatibility."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand and solvent rankings transfer moderately well because the electrophile change (I vs Cl) mainly affects oxidative addition rates, not the optimal ligand/solvent preferences, while base rankings transfer less because the boronic acid vs pinacol ester and halide differences alter transmetalation and base compatibility.\"\n}"
+   },
+   "Br|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely substrate-independent for Suzuki couplings of similar aryl halides, so rankings transfer strongly; base and solvent rankings transfer moderately because iodide vs bromide and boronic acid vs pinacol ester can shift optimal basicity/solvation, but general trends persist."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.7,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely substrate-independent for Suzuki couplings of similar aryl halides, so rankings transfer strongly; base and solvent rankings transfer moderately because iodide vs bromide and boronic acid vs pinacol ester can shift optimal basicity/solvation, but general trends persist.\"\n}"
+   },
+   "OTf|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the triflate vs iodide leaving group can alter oxidative addition rates and halide effects. Base ranking transfers poorly because triflate generates a non-coordinating triflate anion while iodide releases iodide, which can poison Pd and change base requirements. Solv"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the triflate vs iodide leaving group can alter oxidative addition rates and halide effects. Base ranking transfers poorly because triflate generates a non-coordinating triflate anion while iodide releases iodide, which can poison Pd and change base requirements. Solvent ranking transfers well since solubility and polarity effects on the coupling are similar for both substrate pairs.\"\n}"
+   },
+   "I|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The only difference is the boron nucleophile (pinacol ester vs free boronic acid), which mainly affects hydrolysis/transmetalation rates but not the electronic/steric preferences of the ligand or solvent; base ranking may shift slightly due to different boronate activation requirements."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The only difference is the boron nucleophile (pinacol ester vs free boronic acid), which mainly affects hydrolysis/transmetalation rates but not the electronic/steric preferences of the ligand or solvent; base ranking may shift slightly due to different boronate activation requirements.\"\n}"
+   },
+   "OTf|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The electrophile change from triflate to iodide mainly affects oxidative addition and halide-related steps, so ligand/base rankings transfer moderately well, while solvent effects are largely substrate-independent for solubility and catalyst stability."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The electrophile change from triflate to iodide mainly affects oxidative addition and halide-related steps, so ligand/base rankings transfer moderately well, while solvent effects are largely substrate-independent for solubility and catalyst stability.\"\n}"
+   },
+   "Br|Bpin": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The change from bromide to iodide mainly affects oxidative addition, which is generally faster for iodide and can slightly alter the optimal ligand/base balance, but the overall ranking of ligands, bases, and solvents should transfer strongly because the nucleophile and reaction type are identical."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The change from bromide to iodide mainly affects oxidative addition, which is generally faster for iodide and can slightly alter the optimal ligand/base balance, but the overall ranking of ligands, bases, and solvents should transfer strongly because the nucleophile and reaction type are identical.\"\n}"
+   },
+   "Cl|Bpin": {
+    "scores": {
+     "ligand": 0.8,
+     "base": 0.7,
+     "solvent": 0.9,
+     "reason": "The electrophile change from Cl to I mainly affects oxidative addition, which is ligand-dependent but often similar for both halides; base and solvent rankings are largely transferable because they influence transmetalation and solubility similarly for the same nucleophile."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.8,\n  \"base\": 0.7,\n  \"solvent\": 0.9,\n  \"reason\": \"The electrophile change from Cl to I mainly affects oxidative addition, which is ligand-dependent but often similar for both halides; base and solvent rankings are largely transferable because they influence transmetalation and solubility similarly for the same nucleophile.\"\n}"
+   },
+   "OTf|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.6,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the triflate vs iodide leaving group can alter oxidative addition rates and halide effects, slightly reducing transferability. Base ranking transfers moderately since triflate generates different counterions and may require different base strengths than iodide, while"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.6,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the triflate vs iodide leaving group can alter oxidative addition rates and halide effects, slightly reducing transferability. Base ranking transfers moderately since triflate generates different counterions and may require different base strengths than iodide, while solvent ranking transfers well because solubility and polarity preferences for the common quinoline/indazole scaffold remain similar.\""
+   },
+   "I|BF3K": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely substrate-independent for Suzuki couplings of similar aryl electrophiles, so rankings transfer strongly. Base and solvent rankings transfer moderately because the nucleophile's counterion (boronate ester vs trifluoroborate) alters activation and solubility, but the quinoline electrophile and general reaction requirements remain similar."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.7,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely substrate-independent for Suzuki couplings of similar aryl electrophiles, so rankings transfer strongly. Base and solvent rankings transfer moderately because the nucleophile's counterion (boronate ester vs trifluoroborate) alters activation and solubility, but the quinoline electrophile and general reaction requirements remain similar.\"\n}"
+   },
+   "Br|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.5,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-haloquinolines with similar electronic/steric demands, though iodide vs bromide can slightly alter oxidative addition rates and thus optimal ligand. Base ranking is less transferable because the nucleophile changes from trifluoroborate to boronic ester, which have different activation requirements (e.g., fluoride vs hydroxide"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.5,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-haloquinolines with similar electronic/steric demands, though iodide vs bromide can slightly alter oxidative addition rates and thus optimal ligand. Base ranking is less transferable because the nucleophile changes from trifluoroborate to boronic ester, which have different activation requirements (e.g., fluoride vs hydroxide). Solvent ranking transfers well since solubility and polarity effects on Suzuki coupling are similar for both substrate pairs.\"\n}"
+   },
+   "Cl|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "Ligand effects are moderately transferable because the electrophile changes from chloride to iodide, altering oxidative addition rates and potentially optimal ligand sterics/electronics; base and solvent rankings should transfer well since the nucleophile class and coupling mechanism remain similar, though trifluoroborate vs boronic ester can slightly affect base/solvent preferences."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"Ligand effects are moderately transferable because the electrophile changes from chloride to iodide, altering oxidative addition rates and potentially optimal ligand sterics/electronics; base and solvent rankings should transfer well since the nucleophile class and coupling mechanism remain similar, though trifluoroborate vs boronic ester can slightly affect base/solvent preferences.\"\n}"
+   }
+  },
+  "Br|Bpin": {
+   "Cl|B(OH)2": {
+    "scores": {
+     "ligand": 0.8,
+     "base": 0.6,
+     "solvent": 0.9,
+     "reason": "Ligand and solvent rankings transfer well because the electrophile change (Br vs Cl) mainly affects oxidative addition rates, not the optimal ligand/solvent preferences. Base ranking transfers less because the nucleophile differs (boronic acid vs pinacol ester), altering the need for base strength and water content."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.8,\n  \"base\": 0.6,\n  \"solvent\": 0.9,\n  \"reason\": \"Ligand and solvent rankings transfer well because the electrophile change (Br vs Cl) mainly affects oxidative addition rates, not the optimal ligand/solvent preferences. Base ranking transfers less because the nucleophile differs (boronic acid vs pinacol ester), altering the need for base strength and water content.\"\n}"
+   },
+   "Br|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The only difference is the boron nucleophile (pinacol ester vs free boronic acid), which mainly affects hydrolysis/transmetalation rates but not the relative ligand or solvent preferences; base ranking may shift slightly due to different boronate activation requirements."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The only difference is the boron nucleophile (pinacol ester vs free boronic acid), which mainly affects hydrolysis/transmetalation rates but not the relative ligand or solvent preferences; base ranking may shift slightly due to different boronate activation requirements.\"\n}"
+   },
+   "OTf|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.6,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the triflate vs bromide leaving group can alter oxidative addition rates and thus optimal ligand sterics/electronics. Base ranking transfers moderately: the triflate generates a neutral leaving group and may require different base strength/solubility than bromide, th"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.6,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the triflate vs bromide leaving group can alter oxidative addition rates and thus optimal ligand sterics/electronics. Base ranking transfers moderately: the triflate generates a neutral leaving group and may require different base strength/solubility than bromide, though the nucleophile's boronic acid vs pinacol ester also affects transmetalation. Solvent ranking transfers best because solubility an"
+   },
+   "I|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.8,
+     "solvent": 0.7,
+     "reason": "The electrophile change from iodide to bromide mainly affects oxidative addition rates, which can slightly shift ligand preferences but most ligands retain relative activity; base and solvent rankings are largely transferable because the nucleophile and coupling mechanism are similar, though solubility and halide-specific base effects cause minor differences."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.8,\n  \"solvent\": 0.7,\n  \"reason\": \"The electrophile change from iodide to bromide mainly affects oxidative addition rates, which can slightly shift ligand preferences but most ligands retain relative activity; base and solvent rankings are largely transferable because the nucleophile and coupling mechanism are similar, though solubility and halide-specific base effects cause minor differences.\"\n}"
+   },
+   "OTf|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand and solvent rankings transfer moderately well because the coupling mechanism and solvation needs are similar, but the electrophile change from triflate to bromide alters oxidative addition and halide-related base effects, making base ranking less transferable."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand and solvent rankings transfer moderately well because the coupling mechanism and solvation needs are similar, but the electrophile change from triflate to bromide alters oxidative addition and halide-related base effects, making base ranking less transferable.\"\n}"
+   },
+   "I|Bpin": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The only difference is Br vs I on the electrophile, which mainly affects oxidative addition rates; ligand and solvent preferences for Suzuki coupling of similar quinoline substrates are largely transferable, while base effects are slightly less transferable due to halide-specific side reactions."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The only difference is Br vs I on the electrophile, which mainly affects oxidative addition rates; ligand and solvent preferences for Suzuki coupling of similar quinoline substrates are largely transferable, while base effects are slightly less transferable due to halide-specific side reactions.\"\n}"
+   },
+   "Cl|Bpin": {
+    "scores": {
+     "ligand": 0.8,
+     "base": 0.6,
+     "solvent": 0.9,
+     "reason": "Ligand and solvent rankings transfer well because the electronic/steric demands of the quinoline electrophile are similar for Br vs Cl, but base ranking is less transferable due to differences in halide-specific oxidative addition and transmetallation rates."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.8,\n  \"base\": 0.6,\n  \"solvent\": 0.9,\n  \"reason\": \"Ligand and solvent rankings transfer well because the electronic/steric demands of the quinoline electrophile are similar for Br vs Cl, but base ranking is less transferable due to differences in halide-specific oxidative addition and transmetallation rates.\"\n}"
+   },
+   "OTf|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the triflate vs bromide leaving group can alter oxidative addition rates and thus optimal ligand sterics/electronics. Base ranking transfers poorly because the trifluoroborate nucleophile in B requires different activation (e.g., fluoride or strong base) than the bor"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the triflate vs bromide leaving group can alter oxidative addition rates and thus optimal ligand sterics/electronics. Base ranking transfers poorly because the trifluoroborate nucleophile in B requires different activation (e.g., fluoride or strong base) than the boronic ester in A, and base compatibility with the triflate electrophile differs from bromide. Solvent ranking transfers well since solub"
+   },
+   "I|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.5,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are similar 6-haloquinolines, but the change from iodide to bromide and boronate to trifluoroborate can alter oxidative addition and transmetallation rates, slightly shifting optimal ligand. Base ranking is less transferable due to different nucleophile stability and halide leaving group, which affect base strength and solubility r"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.5,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are similar 6-haloquinolines, but the change from iodide to bromide and boronate to trifluoroborate can alter oxidative addition and transmetallation rates, slightly shifting optimal ligand. Base ranking is less transferable due to different nucleophile stability and halide leaving group, which affect base strength and solubility requirements. Solvent ranking transfers well since solvent effects on Pd catalyst solubility and reaction medium are similar for both sy"
+   },
+   "Br|BF3K": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "The electrophile is identical, so ligand and solvent preferences should largely transfer; the nucleophile differs only in boron form (BPin vs BF3K), which mainly affects base activation and transmetalation, making base ranking less transferable."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.7,\n  \"solvent\": 0.8,\n  \"reason\": \"The electrophile is identical, so ligand and solvent preferences should largely transfer; the nucleophile differs only in boron form (BPin vs BF3K), which mainly affects base activation and transmetalation, making base ranking less transferable.\"\n}"
+   },
+   "Cl|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "Ligand effects are partially transferable because the electrophile changes from Cl to Br, altering oxidative addition rates and optimal steric/electronic demands; base and solvent rankings are more transferable since they mainly affect transmetalation and solubility, which are less sensitive to the halide change."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"Ligand effects are partially transferable because the electrophile changes from Cl to Br, altering oxidative addition rates and optimal steric/electronic demands; base and solvent rankings are more transferable since they mainly affect transmetalation and solubility, which are less sensitive to the halide change.\"\n}"
+   }
+  },
+  "Cl|Bpin": {
+   "Cl|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The only difference is the boron nucleophile (pinacol ester vs free boronic acid), which mainly affects hydrolysis/transmetalation rates but not the relative ligand or solvent preferences; base ranking may shift slightly due to different boronate activation requirements."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The only difference is the boron nucleophile (pinacol ester vs free boronic acid), which mainly affects hydrolysis/transmetalation rates but not the relative ligand or solvent preferences; base ranking may shift slightly due to different boronate activation requirements.\"\n}"
+   },
+   "Br|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely substrate-independent for aryl halide Suzuki couplings, so rankings transfer strongly; base and solvent rankings transfer moderately because the change from bromide to chloride and boronic acid to pinacol ester alters activation barriers and solubility, but the underlying preferences remain similar."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.7,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely substrate-independent for aryl halide Suzuki couplings, so rankings transfer strongly; base and solvent rankings transfer moderately because the change from bromide to chloride and boronic acid to pinacol ester alters activation barriers and solubility, but the underlying preferences remain similar.\"\n}"
+   },
+   "OTf|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.6,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the triflate is more reactive and may shift optimal ligand sterics/electronics slightly. Base ranking transfers moderately: triflate hydrolysis and boronic acid vs pinacol ester deprotection differ, but base strength/solubility trends remain similar. Solvent ranking "
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.6,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the triflate is more reactive and may shift optimal ligand sterics/electronics slightly. Base ranking transfers moderately: triflate hydrolysis and boronic acid vs pinacol ester deprotection differ, but base strength/solubility trends remain similar. Solvent ranking transfers best because solubility and polarity effects on Suzuki coupling are similar for both substrate pairs, though triflate may fav"
+   },
+   "I|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "Ligand effects are moderately transferable because the electrophile changes from iodide to chloride, altering oxidative addition and potentially favoring different ligands; base and solvent rankings are more transferable since they mainly affect transmetalation and solubility, which are less sensitive to the halide change."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"Ligand effects are moderately transferable because the electrophile changes from iodide to chloride, altering oxidative addition and potentially favoring different ligands; base and solvent rankings are more transferable since they mainly affect transmetalation and solubility, which are less sensitive to the halide change.\"\n}"
+   },
+   "OTf|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand and solvent rankings transfer moderately well because the electrophile change (Cl vs OTf) affects oxidative addition and halide-related steps but not the fundamental ligand/solvent preferences; base ranking transfers less because the leaving group strongly influences the optimal base strength and halide scavenging requirements."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand and solvent rankings transfer moderately well because the electrophile change (Cl vs OTf) affects oxidative addition and halide-related steps but not the fundamental ligand/solvent preferences; base ranking transfers less because the leaving group strongly influences the optimal base strength and halide scavenging requirements.\"\n}"
+   },
+   "I|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The electrophile change from iodide to chloride mainly affects oxidative addition, making ligand choice somewhat less transferable, while base and solvent effects on transmetalation and solubility remain largely similar."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The electrophile change from iodide to chloride mainly affects oxidative addition, making ligand choice somewhat less transferable, while base and solvent effects on transmetalation and solubility remain largely similar.\"\n}"
+   },
+   "Br|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The change from bromide to chloride mainly affects oxidative addition, making ligand choice somewhat less transferable, while base and solvent effects are largely substrate-independent for this coupling."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The change from bromide to chloride mainly affects oxidative addition, making ligand choice somewhat less transferable, while base and solvent effects are largely substrate-independent for this coupling.\"\n}"
+   },
+   "OTf|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, though the triflate's higher reactivity may shift optimal ligand basicity slightly. Base ranking transfers poorly because the triflate electrophile is much more sensitive to hydroxide/alkoxide bases (promoting hydrolysis) than the chloride, while solvent ranking transfer"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, though the triflate's higher reactivity may shift optimal ligand basicity slightly. Base ranking transfers poorly because the triflate electrophile is much more sensitive to hydroxide/alkoxide bases (promoting hydrolysis) than the chloride, while solvent ranking transfers well since solubility and polarity effects on the catalytic cycle are similar for both substrates.\"\n}"
+   },
+   "I|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.5,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines and the nucleophile differs only in boron form, but the change from iodide to chloride alters oxidative addition rates and may shift optimal ligand sterics/electronics. Base ranking is less transferable due to the different boron reagents (pinacol ester vs trifluoroborate) and halide leaving group, whic"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.5,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines and the nucleophile differs only in boron form, but the change from iodide to chloride alters oxidative addition rates and may shift optimal ligand sterics/electronics. Base ranking is less transferable due to the different boron reagents (pinacol ester vs trifluoroborate) and halide leaving group, which affect transmetalation and base compatibility. Solvent ranking transfers well since solvent effects on solubility and catalyst stabil"
+   },
+   "Br|BF3K": {
+    "scores": {
+     "ligand": 0.8,
+     "base": 0.6,
+     "solvent": 0.9,
+     "reason": "Ligand and solvent rankings transfer well because the electrophile only differs in halide (Cl vs Br), which affects oxidative addition rates but not the optimal ligand/solvent preferences; base ranking transfers less because the nucleophile changes from boronic ester to trifluoroborate, altering base sensitivity and transmetalation requirements."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.8,\n  \"base\": 0.6,\n  \"solvent\": 0.9,\n  \"reason\": \"Ligand and solvent rankings transfer well because the electrophile only differs in halide (Cl vs Br), which affects oxidative addition rates but not the optimal ligand/solvent preferences; base ranking transfers less because the nucleophile changes from boronic ester to trifluoroborate, altering base sensitivity and transmetalation requirements.\"\n}"
+   },
+   "Cl|BF3K": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "The electrophile is identical, so ligand and solvent rankings should transfer strongly; the nucleophile differs only in boron form (BPin vs BF3K), which mainly affects base activation and transmetalation, so base ranking transfers moderately."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.7,\n  \"solvent\": 0.8,\n  \"reason\": \"The electrophile is identical, so ligand and solvent rankings should transfer strongly; the nucleophile differs only in boron form (BPin vs BF3K), which mainly affects base activation and transmetalation, so base ranking transfers moderately.\"\n}"
+   }
+  },
+  "OTf|BF3K": {
+   "Cl|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.6,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the triflate is more reactive and may shift optimal ligand sterics/electronics. Base ranking transfers moderately: triflate is more prone to base-mediated side reactions, so base strength/solubility effects differ somewhat. Solvent ranking transfers well since solubi"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.6,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the triflate is more reactive and may shift optimal ligand sterics/electronics. Base ranking transfers moderately: triflate is more prone to base-mediated side reactions, so base strength/solubility effects differ somewhat. Solvent ranking transfers well since solubility and polarity preferences for quinoline/indazole substrates are similar, though triflate hydrolysis sensitivity slightly alters opt"
+   },
+   "Br|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.6,
+     "solvent": 0.8,
+     "reason": "The electrophile change from bromide to triflate alters oxidative addition and halide effects, but ligand electronic/steric preferences for Suzuki coupling remain largely transferable; base and solvent rankings are moderately transferable due to differences in nucleophile stability and triflate sensitivity, though solvent polarity/coordination effects are similar."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.6,\n  \"solvent\": 0.8,\n  \"reason\": \"The electrophile change from bromide to triflate alters oxidative addition and halide effects, but ligand electronic/steric preferences for Suzuki coupling remain largely transferable; base and solvent rankings are moderately transferable due to differences in nucleophile stability and triflate sensitivity, though solvent polarity/coordination effects are similar.\"\n}"
+   },
+   "OTf|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "The electrophile is identical, so ligand and solvent rankings should transfer strongly; the nucleophile differs only in boron form (trifluoroborate vs boronic acid), which mainly affects base activation and transmetalation, making base ranking less transferable."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.7,\n  \"solvent\": 0.8,\n  \"reason\": \"The electrophile is identical, so ligand and solvent rankings should transfer strongly; the nucleophile differs only in boron form (trifluoroborate vs boronic acid), which mainly affects base activation and transmetalation, making base ranking less transferable.\"\n}"
+   },
+   "I|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the triflate's faster oxidative addition and different halide/triflate effects slightly alter optimal ligand sterics/electronics. Base ranking transfers poorly because triflate electrophiles generate different anionic intermediates and the trifluoroborate nucleophile"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the triflate's faster oxidative addition and different halide/triflate effects slightly alter optimal ligand sterics/electronics. Base ranking transfers poorly because triflate electrophiles generate different anionic intermediates and the trifluoroborate nucleophile requires different base strength/solubility than boronic acid, while solvent ranking transfers well since solubility and polarity effe"
+   },
+   "OTf|Bpin": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.8,
+     "solvent": 0.7,
+     "reason": "The electrophile is identical, so ligand and base rankings should transfer well; the nucleophile changes from boronic ester to trifluoroborate, which mainly affects activation/transmetalation kinetics and can slightly alter optimal base/solvent, but ligand effects remain largely conserved."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.8,\n  \"solvent\": 0.7,\n  \"reason\": \"The electrophile is identical, so ligand and base rankings should transfer well; the nucleophile changes from boronic ester to trifluoroborate, which mainly affects activation/transmetalation kinetics and can slightly alter optimal base/solvent, but ligand effects remain largely conserved.\"\n}"
+   },
+   "I|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.5,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but triflate vs iodide can alter oxidative addition rates and halide-related off-cycle steps. Base ranking transfers moderately: triflate generates different byproducts and may require milder/fluoride bases, while iodide benefits from stronger bases for transmetalation. "
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.5,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but triflate vs iodide can alter oxidative addition rates and halide-related off-cycle steps. Base ranking transfers moderately: triflate generates different byproducts and may require milder/fluoride bases, while iodide benefits from stronger bases for transmetalation. Solvent ranking transfers well since solubility and polarity effects on the same coupling partners are similar, though triflate hydroly"
+   },
+   "Br|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand and solvent rankings transfer moderately well because the electrophile change (OTf vs Br) mainly affects oxidative addition and halide-related steps, but ligand electronic/steric preferences and solvent polarity effects remain similar. Base ranking transfers less because the triflate electrophile and trifluoroborate nucleophile alter transmetalation/hydroxide equilibria and base-sensitive s"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand and solvent rankings transfer moderately well because the electrophile change (OTf vs Br) mainly affects oxidative addition and halide-related steps, but ligand electronic/steric preferences and solvent polarity effects remain similar. Base ranking transfers less because the triflate electrophile and trifluoroborate nucleophile alter transmetalation/hydroxide equilibria and base-sensitive side reactions, making base choice more substrate-dependent.\"\n}"
+   },
+   "Cl|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand and solvent rankings transfer moderately well because the electrophile change (Cl to OTf) mainly affects oxidative addition rates, not the optimal ligand geometry or solvent polarity. Base ranking transfers poorly because the nucleophile change (BPin to BF3K) alters transmetalation and base sensitivity, making base effects substrate-specific."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand and solvent rankings transfer moderately well because the electrophile change (Cl to OTf) mainly affects oxidative addition rates, not the optimal ligand geometry or solvent polarity. Base ranking transfers poorly because the nucleophile change (BPin to BF3K) alters transmetalation and base sensitivity, making base effects substrate-specific.\"\n}"
+   },
+   "I|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The electrophile change from iodide to triflate mainly affects oxidative addition and halide-related base/solvent interactions, but the nucleophile and general Pd/ligand requirements remain similar; ligand effects are somewhat transferable but less so than base and solvent, which are largely governed by solubility and boronate activation."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The electrophile change from iodide to triflate mainly affects oxidative addition and halide-related base/solvent interactions, but the nucleophile and general Pd/ligand requirements remain similar; ligand effects are somewhat transferable but less so than base and solvent, which are largely governed by solubility and boronate activation.\"\n}"
+   },
+   "Br|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand and solvent rankings transfer moderately well because the electrophile change (Br→OTf) mainly affects oxidative addition and counterion, but steric/electronic ligand preferences and solvent polarity effects remain similar. Base ranking transfers poorly because triflate electrophiles generate different acids/byproducts and are more sensitive to base strength/solubility, altering the optimal "
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand and solvent rankings transfer moderately well because the electrophile change (Br→OTf) mainly affects oxidative addition and counterion, but steric/electronic ligand preferences and solvent polarity effects remain similar. Base ranking transfers poorly because triflate electrophiles generate different acids/byproducts and are more sensitive to base strength/solubility, altering the optimal base.\"\n}"
+   },
+   "Cl|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, though triflate vs chloride can alter oxidative addition rates and catalyst resting states. Base ranking transfers poorly because triflate generates different byproducts and requires milder bases to avoid decomposition, while solvent ranking transfers well since solubili"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, though triflate vs chloride can alter oxidative addition rates and catalyst resting states. Base ranking transfers poorly because triflate generates different byproducts and requires milder bases to avoid decomposition, while solvent ranking transfers well since solubility and polarity effects are similar for both electrophiles.\"\n}"
+   }
+  },
+  "I|BF3K": {
+   "Cl|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines and the nucleophile differs only in boron form, but the change from chloride to iodide alters oxidative addition rates and may shift optimal ligand sterics/electronics. Base ranking transfers poorly because the nucleophile's trifluoroborate vs boronic acid changes the required base strength and fluoride"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines and the nucleophile differs only in boron form, but the change from chloride to iodide alters oxidative addition rates and may shift optimal ligand sterics/electronics. Base ranking transfers poorly because the nucleophile's trifluoroborate vs boronic acid changes the required base strength and fluoride role. Solvent ranking transfers well since solubility and polarity preferences are dominated by the common quinoline/THP-indazole scaf"
+   },
+   "Br|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-haloquinolines and the nucleophile differs only in boron form (BF3K vs boronic acid), but iodide vs bromide can shift optimal ligand sterics/electronics slightly. Base ranking transfers poorly because BF3K salts often require different activation (e.g., fluoride or stronger base) than boronic acids, and iodide vs bromide chan"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-haloquinolines and the nucleophile differs only in boron form (BF3K vs boronic acid), but iodide vs bromide can shift optimal ligand sterics/electronics slightly. Base ranking transfers poorly because BF3K salts often require different activation (e.g., fluoride or stronger base) than boronic acids, and iodide vs bromide changes transmetallation rates. Solvent ranking transfers well since solubility and polarity effects are similar for both quinoline electro"
+   },
+   "OTf|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are quinolin-6-yl, but the change from triflate to iodide alters oxidative addition rates and halide effects, slightly reducing transferability. Base ranking is less transferable due to different transmetalation pathways for trifluoroborate vs boronic acid and sensitivity to halide/triflate counterions. Solvent ranking transfers we"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are quinolin-6-yl, but the change from triflate to iodide alters oxidative addition rates and halide effects, slightly reducing transferability. Base ranking is less transferable due to different transmetalation pathways for trifluoroborate vs boronic acid and sensitivity to halide/triflate counterions. Solvent ranking transfers well because solubility and polarity effects on the catalytic cycle are similar for both substrate pairs.\"\n}"
+   },
+   "I|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "The electrophile is identical, so ligand and solvent effects on oxidative addition/transmetalation should transfer strongly; the nucleophile differs only in trifluoroborate vs boronic acid, which mainly affects base activation and transmetalation kinetics, so base ranking transfers moderately."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.7,\n  \"solvent\": 0.8,\n  \"reason\": \"The electrophile is identical, so ligand and solvent effects on oxidative addition/transmetalation should transfer strongly; the nucleophile differs only in trifluoroborate vs boronic acid, which mainly affects base activation and transmetalation kinetics, so base ranking transfers moderately.\"\n}"
+   },
+   "OTf|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.6,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are similar 6-substituted quinolines, but the change from triflate to iodide can alter oxidative addition rates and halide effects, slightly reducing transferability. Base and solvent rankings are moderately transferable, with solvent being more robust due to similar solubility and polarity requirements, while base effects may shif"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.6,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are similar 6-substituted quinolines, but the change from triflate to iodide can alter oxidative addition rates and halide effects, slightly reducing transferability. Base and solvent rankings are moderately transferable, with solvent being more robust due to similar solubility and polarity requirements, while base effects may shift because triflate vs iodide and boronate vs trifluoroborate can change transmetallation and activation pathways.\"\n}"
+   },
+   "I|Bpin": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely substrate-independent for this coupling, so rankings transfer strongly; base and solvent rankings transfer moderately because the trifluoroborate vs boronic ester changes activation/base requirements and solubility, but general trends (e.g., strong bases, polar aprotic solvents) remain similar."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.7,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely substrate-independent for this coupling, so rankings transfer strongly; base and solvent rankings transfer moderately because the trifluoroborate vs boronic ester changes activation/base requirements and solubility, but general trends (e.g., strong bases, polar aprotic solvents) remain similar.\"\n}"
+   },
+   "Br|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.5,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-haloquinolines with similar electronic/steric demands, though iodide vs bromide can slightly alter oxidative addition rates and thus optimal ligand. Base ranking is less transferable due to different boron nucleophiles (trifluoroborate vs pinacol ester) which have distinct hydrolysis/transmetalation requirements. Solvent rank"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.5,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-haloquinolines with similar electronic/steric demands, though iodide vs bromide can slightly alter oxidative addition rates and thus optimal ligand. Base ranking is less transferable due to different boron nucleophiles (trifluoroborate vs pinacol ester) which have distinct hydrolysis/transmetalation requirements. Solvent ranking transfers well because solubility and catalyst stability trends are similar for both substrate pairs.\"\n}"
+   },
+   "Cl|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "Ligand effects are moderately transferable because the electrophile changes from Cl to I, altering oxidative addition and potentially favoring different ligands; base and solvent rankings are more transferable since they mainly affect transmetalation and solubility, which are less sensitive to the halide change."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"Ligand effects are moderately transferable because the electrophile changes from Cl to I, altering oxidative addition and potentially favoring different ligands; base and solvent rankings are more transferable since they mainly affect transmetalation and solubility, which are less sensitive to the halide change.\"\n}"
+   },
+   "OTf|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The electrophile change from triflate to iodide mainly affects oxidative addition and halide-related steps, so ligand/base rankings transfer moderately well, while solvent effects are largely substrate-independent for this coupling."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The electrophile change from triflate to iodide mainly affects oxidative addition and halide-related steps, so ligand/base rankings transfer moderately well, while solvent effects are largely substrate-independent for this coupling.\"\n}"
+   },
+   "Br|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The change from bromide to iodide mainly affects oxidative addition and halide-related steps, so ligand ranking transfers moderately well; base and solvent rankings are largely determined by nucleophile/protecting group stability and solubility, which are unchanged, so they transfer strongly."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The change from bromide to iodide mainly affects oxidative addition and halide-related steps, so ligand ranking transfers moderately well; base and solvent rankings are largely determined by nucleophile/protecting group stability and solubility, which are unchanged, so they transfer strongly.\"\n}"
+   },
+   "Cl|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The electrophile change from Cl to I mainly affects oxidative addition, making it faster and less ligand-sensitive, so ligand ranking transfers moderately; base and solvent effects are largely substrate-independent for Suzuki coupling, so their rankings transfer strongly."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The electrophile change from Cl to I mainly affects oxidative addition, making it faster and less ligand-sensitive, so ligand ranking transfers moderately; base and solvent effects are largely substrate-independent for Suzuki coupling, so their rankings transfer strongly.\"\n}"
+   }
+  },
+  "Br|BF3K": {
+   "Cl|B(OH)2": {
+    "scores": {
+     "ligand": 0.8,
+     "base": 0.6,
+     "solvent": 0.9,
+     "reason": "Ligand effects are largely transferable because both electrophiles are similar 6-haloquinolines, though Br vs Cl changes oxidative addition rates and may slightly shift optimal ligand sterics/electronics. Base ranking is less transferable due to different nucleophile boron species (trifluoroborate vs boronic acid) altering transmetalation and base sensitivity. Solvent ranking transfers well becaus"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.8,\n  \"base\": 0.6,\n  \"solvent\": 0.9,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are similar 6-haloquinolines, though Br vs Cl changes oxidative addition rates and may slightly shift optimal ligand sterics/electronics. Base ranking is less transferable due to different nucleophile boron species (trifluoroborate vs boronic acid) altering transmetalation and base sensitivity. Solvent ranking transfers well because solubility and polarity effects on Suzuki coupling are similar for both substrate pairs.\"\n}"
+   },
+   "Br|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "The electrophile is identical, so ligand and solvent rankings should transfer strongly; the nucleophile differs only in boron species (trifluoroborate vs boronic acid), which mainly affects base activation and transmetalation, making base ranking less transferable."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.7,\n  \"solvent\": 0.8,\n  \"reason\": \"The electrophile is identical, so ligand and solvent rankings should transfer strongly; the nucleophile differs only in boron species (trifluoroborate vs boronic acid), which mainly affects base activation and transmetalation, making base ranking less transferable.\"\n}"
+   },
+   "OTf|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.6,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the triflate vs bromide leaving group can alter oxidative addition rates and thus optimal ligand sterics/electronics. Base ranking transfers moderately: the nucleophile changes from boronic acid to trifluoroborate, which affects transmetalation and base sensitivity, "
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.6,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, but the triflate vs bromide leaving group can alter oxidative addition rates and thus optimal ligand sterics/electronics. Base ranking transfers moderately: the nucleophile changes from boronic acid to trifluoroborate, which affects transmetalation and base sensitivity, but general base strength trends remain similar. Solvent ranking transfers well because solubility and polarity effects on Suzuki coupl"
+   },
+   "I|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely substrate-independent for Suzuki couplings, so rankings transfer strongly; base and solvent rankings transfer moderately because the change from iodide/boronic acid to bromide/trifluoroborate alters transmetalation and halide reactivity, but not enough to erase all trends."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.7,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely substrate-independent for Suzuki couplings, so rankings transfer strongly; base and solvent rankings transfer moderately because the change from iodide/boronic acid to bromide/trifluoroborate alters transmetalation and halide reactivity, but not enough to erase all trends.\"\n}"
+   },
+   "OTf|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand and solvent rankings transfer reasonably well because the coupling mechanism and polarity requirements are similar, though the electrophile change (Br vs OTf) alters oxidative addition rates and may shift ligand preferences. Base ranking transfers less because the nucleophile's boron species (trifluoroborate vs pinacol boronate) changes hydrolysis/transmetalation requirements, making base s"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand and solvent rankings transfer reasonably well because the coupling mechanism and polarity requirements are similar, though the electrophile change (Br vs OTf) alters oxidative addition rates and may shift ligand preferences. Base ranking transfers less because the nucleophile's boron species (trifluoroborate vs pinacol boronate) changes hydrolysis/transmetalation requirements, making base strength and fluoride effects more substrate-specific.\"\n}"
+   },
+   "I|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "Ligand effects are moderately transferable because the electrophile halide (Br vs I) and nucleophile boron species (BF3K vs pinacol ester) can alter oxidative addition and transmetallation rates, but steric/electronic preferences for the quinoline and indazole cores remain similar. Base and solvent rankings transfer more strongly since they mainly affect nucleophile activation and solubility, whic"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"Ligand effects are moderately transferable because the electrophile halide (Br vs I) and nucleophile boron species (BF3K vs pinacol ester) can alter oxidative addition and transmetallation rates, but steric/electronic preferences for the quinoline and indazole cores remain similar. Base and solvent rankings transfer more strongly since they mainly affect nucleophile activation and solubility, which are less sensitive to the specific halide/boron form.\"\n}"
+   },
+   "Br|Bpin": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The electrophile is identical and the nucleophile differs only in the boron leaving group (trifluoroborate vs pinacol boronate), which mainly affects transmetalation kinetics and base compatibility; ligand and solvent preferences are largely transferable, while base ranking may shift slightly due to different activation requirements of the boron species."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The electrophile is identical and the nucleophile differs only in the boron leaving group (trifluoroborate vs pinacol boronate), which mainly affects transmetalation kinetics and base compatibility; ligand and solvent preferences are largely transferable, while base ranking may shift slightly due to different activation requirements of the boron species.\"\n}"
+   },
+   "Cl|Bpin": {
+    "scores": {
+     "ligand": 0.8,
+     "base": 0.7,
+     "solvent": 0.9,
+     "reason": "Ligand and solvent rankings transfer well because the electrophile change (Br vs Cl) mainly affects oxidative addition rates, not the optimal ligand geometry or solvent polarity; base ranking transfers moderately because the nucleophile change (BF3K vs BPin) alters transmetalation and base sensitivity."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.8,\n  \"base\": 0.7,\n  \"solvent\": 0.9,\n  \"reason\": \"Ligand and solvent rankings transfer well because the electrophile change (Br vs Cl) mainly affects oxidative addition rates, not the optimal ligand geometry or solvent polarity; base ranking transfers moderately because the nucleophile change (BF3K vs BPin) alters transmetalation and base sensitivity.\"\n}"
+   },
+   "OTf|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The electrophile change from triflate to bromide mainly affects oxidative addition and halide-related base effects, so ligand and base rankings transfer moderately well, while solvent effects are largely substrate-independent for Suzuki couplings."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The electrophile change from triflate to bromide mainly affects oxidative addition and halide-related base effects, so ligand and base rankings transfer moderately well, while solvent effects are largely substrate-independent for Suzuki couplings.\"\n}"
+   },
+   "I|BF3K": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.8,
+     "solvent": 0.7,
+     "reason": "The change from iodide to bromide affects oxidative addition rates and may shift optimal ligand/base slightly, but the same ligand classes and base strengths generally apply; solvent effects are more substrate-independent but can be influenced by solubility differences."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.8,\n  \"solvent\": 0.7,\n  \"reason\": \"The change from iodide to bromide affects oxidative addition rates and may shift optimal ligand/base slightly, but the same ligand classes and base strengths generally apply; solvent effects are more substrate-independent but can be influenced by solubility differences.\"\n}"
+   },
+   "Cl|BF3K": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.8,
+     "solvent": 0.7,
+     "reason": "The change from Cl to Br mainly affects oxidative addition, which is ligand-dependent but generally faster for Br, so ligand rankings transfer well; base and solvent effects are largely substrate-independent, though solubility and nucleophile stability can shift slightly."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.8,\n  \"solvent\": 0.7,\n  \"reason\": \"The change from Cl to Br mainly affects oxidative addition, which is ligand-dependent but generally faster for Br, so ligand rankings transfer well; base and solvent effects are largely substrate-independent, though solubility and nucleophile stability can shift slightly.\"\n}"
+   }
+  },
+  "Cl|BF3K": {
+   "Cl|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "The electrophile is identical, so ligand and solvent rankings should transfer strongly; the nucleophile differs only in boron substituent (BF3K vs B(OH)2), which mainly affects base requirements and activation, making base ranking transfer moderately."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.7,\n  \"solvent\": 0.8,\n  \"reason\": \"The electrophile is identical, so ligand and solvent rankings should transfer strongly; the nucleophile differs only in boron substituent (BF3K vs B(OH)2), which mainly affects base requirements and activation, making base ranking transfer moderately.\"\n}"
+   },
+   "Br|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "Ligand effects are moderately transferable because the electrophile changes from Br to Cl, altering oxidative addition and steric/electronic demands, while base and solvent rankings should transfer well since the nucleophile and reaction type remain similar."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"Ligand effects are moderately transferable because the electrophile changes from Br to Cl, altering oxidative addition and steric/electronic demands, while base and solvent rankings should transfer well since the nucleophile and reaction type remain similar.\"\n}"
+   },
+   "OTf|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.6,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, though the triflate vs chloride leaving group can slightly alter oxidative addition rates and thus optimal ligand sterics/electronics. Base ranking transfers moderately: the nucleophile differs (trifluoroborate vs boronic acid), which changes the role of base in transmet"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.6,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, though the triflate vs chloride leaving group can slightly alter oxidative addition rates and thus optimal ligand sterics/electronics. Base ranking transfers moderately: the nucleophile differs (trifluoroborate vs boronic acid), which changes the role of base in transmetalation and can shift preferences among fluoride, hydroxide, and carbonate bases. Solvent ranking transfers well because solubility and"
+   },
+   "I|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "Ligand effects are moderately transferable because the electrophile changes from iodide to chloride, altering oxidative addition and potentially favoring different ligands; base and solvent rankings are more transferable since they mainly affect transmetalation and solubility, which are less sensitive to the halide change."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"Ligand effects are moderately transferable because the electrophile changes from iodide to chloride, altering oxidative addition and potentially favoring different ligands; base and solvent rankings are more transferable since they mainly affect transmetalation and solubility, which are less sensitive to the halide change.\"\n}"
+   },
+   "OTf|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, though the triflate vs chloride leaving group can alter oxidative addition rates and thus optimal ligand sterics/electronics. Base ranking transfers poorly because the triflate electrophile in B is much more reactive and may require milder bases to avoid protodeboronatio"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.4,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are 6-substituted quinolines with similar electronic demands, though the triflate vs chloride leaving group can alter oxidative addition rates and thus optimal ligand sterics/electronics. Base ranking transfers poorly because the triflate electrophile in B is much more reactive and may require milder bases to avoid protodeboronation or side reactions, while the chloride in A often benefits from stronger or more specific bases. Solvent ranking transfers well since "
+   },
+   "I|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.5,
+     "solvent": 0.8,
+     "reason": "Ligand effects are largely transferable because both electrophiles are quinoline-based and the nucleophile differs only in boron group, but the change from iodide to chloride alters oxidative addition rates, which can shift optimal ligand sterics/electronics. Base ranking is less transferable because the nucleophile's boron group (trifluoroborate vs pinacol ester) changes hydrolysis/transmetalatio"
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.5,\n  \"solvent\": 0.8,\n  \"reason\": \"Ligand effects are largely transferable because both electrophiles are quinoline-based and the nucleophile differs only in boron group, but the change from iodide to chloride alters oxidative addition rates, which can shift optimal ligand sterics/electronics. Base ranking is less transferable because the nucleophile's boron group (trifluoroborate vs pinacol ester) changes hydrolysis/transmetalation requirements and base compatibility. Solvent ranking transfers well since solubility and polarity effects are similar for both substr"
+   },
+   "Br|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "Ligand effects are moderately transferable because the electrophile changes from bromide to chloride, altering oxidative addition rates and optimal steric/electronic properties; base and solvent rankings are more transferable since they mainly affect transmetalation and solubility, which are less sensitive to the halide change."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"Ligand effects are moderately transferable because the electrophile changes from bromide to chloride, altering oxidative addition rates and optimal steric/electronic properties; base and solvent rankings are more transferable since they mainly affect transmetalation and solubility, which are less sensitive to the halide change.\"\n}"
+   },
+   "Cl|Bpin": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.8,
+     "solvent": 0.7,
+     "reason": "The electrophile is identical, so ligand and base rankings should transfer strongly; the nucleophile differs only in the boron leaving group (trifluoroborate vs pinacol boronate), which mainly affects activation/transmetalation kinetics and can slightly alter optimal base/solvent, but not the overall ligand preference."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.9,\n  \"base\": 0.8,\n  \"solvent\": 0.7,\n  \"reason\": \"The electrophile is identical, so ligand and base rankings should transfer strongly; the nucleophile differs only in the boron leaving group (trifluoroborate vs pinacol boronate), which mainly affects activation/transmetalation kinetics and can slightly alter optimal base/solvent, but not the overall ligand preference.\"\n}"
+   },
+   "OTf|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The electrophile change from triflate to chloride mainly affects oxidative addition and halide-related base effects, so ligand and base rankings transfer moderately well, while solvent effects are largely substrate-independent for this coupling."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The electrophile change from triflate to chloride mainly affects oxidative addition and halide-related base effects, so ligand and base rankings transfer moderately well, while solvent effects are largely substrate-independent for this coupling.\"\n}"
+   },
+   "I|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The change from iodide to chloride affects oxidative addition, making electron-rich ligands and stronger bases more important, but the overall ligand/base/solvent preferences are largely transferable; solvent effects are least affected by the electrophile change."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The change from iodide to chloride affects oxidative addition, making electron-rich ligands and stronger bases more important, but the overall ligand/base/solvent preferences are largely transferable; solvent effects are least affected by the electrophile change.\"\n}"
+   },
+   "Br|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.8,
+     "solvent": 0.9,
+     "reason": "The change from bromide to chloride mainly affects oxidative addition, making ligand choice somewhat less transferable, while base and solvent effects are largely substrate-independent for this coupling."
+    },
+    "error": null,
+    "raw": "{\n  \"ligand\": 0.7,\n  \"base\": 0.8,\n  \"solvent\": 0.9,\n  \"reason\": \"The change from bromide to chloride mainly affects oxidative addition, making ligand choice somewhat less transferable, while base and solvent effects are largely substrate-independent for this coupling.\"\n}"
+   }
+  }
+ }
+}

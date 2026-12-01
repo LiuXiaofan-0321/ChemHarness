@@ -44,10 +44,38 @@ def var_axes(it) -> list[str]:
     return [ax for ax in it.varying_keys if any(ax in o for o in it.options)]
 
 
+def _numeric_key(axis_type: str, content: str) -> str | None:
+    """Normalised key for numeric-type cells so that '467 nm light irradiation' == '467 nm, 44 W Kessil'."""
+    try:
+        if axis_type == "temperature":
+            t = F.parse_temperature(content)
+            return None if t is None else f"T={t:.0f}"
+        if axis_type == "time":
+            h = F.parse_time_h(content)
+            return None if h is None else f"t={h:.2f}"
+        if axis_type == "light":
+            d = F.parse_light(content)
+            return f"nm={d['wavelength_nm']:.0f}" if d.get("wavelength_nm") else None
+        if axis_type == "pressure":
+            p = F.parse_pressure(content)
+            return None if p is None else f"P={p:.2f}"
+    except Exception:  # noqa: BLE001
+        return None
+    return None
+
+
 def cell_keys(vals: list[tuple[str, str]], axis: str) -> frozenset:
     if not vals:
         return frozenset({"<empty>"})
-    return frozenset(F.identity_key(axis, c, s) for c, s in vals)
+    at = F.axis_type(axis)
+    out = set()
+    for c, s in vals:
+        if F.is_absent_text(c):
+            out.add("<absent>")
+            continue
+        nk = _numeric_key(at, c) if at in ("temperature", "time", "light", "pressure") else None
+        out.add(nk if nk else F.identity_key(axis, c, s))
+    return frozenset(out)
 
 
 def option_cells(it, j, axes) -> dict[str, frozenset]:

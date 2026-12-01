@@ -108,7 +108,7 @@ def main():
         L.append("\nCued-recall memorisation probe (paper cited explicitly, 5 campaigns x 30 combinations, asked for the "
                  "reported yields): " + "; ".join(
                      f"{PRETTY.get(m, m)}: constant/null answers in {v['n_constant_answers']}/5 campaigns, "
-                     f"Spearman on the rest {v['mean_spearman']:.2f}, MAE {v['mean_mae']:.0f} points"
+                     f"Spearman on the rest {v['mean_spearman']:.2f} (uncued prior on the same rows {v.get('uncued_prior_spearman_same_rows', float('nan')):.2f}), MAE {v['mean_mae']:.0f} points"
                      for m, v in M.items() if isinstance(v, dict)) + ".")
 
     # ---- rho

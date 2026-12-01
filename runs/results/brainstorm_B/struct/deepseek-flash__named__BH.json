@@ -1,0 +1,80 @@
+{
+ "model": "deepseek-flash",
+ "variant": "named",
+ "table": "BH",
+ "attrs": [
+  "halogen",
+  "arene",
+  "ring"
+ ],
+ "axes": [
+  "ligand",
+  "base",
+  "additive"
+ ],
+ "samples": {
+  "0": {
+   "weights": {
+    "ligand": {
+     "halogen": 0.9,
+     "arene": 0.5,
+     "ring": 0.4
+    },
+    "base": {
+     "halogen": 0.3,
+     "arene": 0.2,
+     "ring": 0.2
+    },
+    "additive": {
+     "halogen": 0.4,
+     "arene": 0.7,
+     "ring": 0.6
+    }
+   },
+   "reason": "Ligand ranking in Buchwald-Hartwig amination is dominated by the oxidative addition step, so the halogen identity (Cl vs Br vs I) strongly controls which ligand (e.g., AdBrettPhos/t-BuBrettPhos vs XPhos) is optimal, with arene/ring electronics playing a secondary role. Base strength/identity effects are largely substrate-independent for this amine, so base rankings transfer across most substrate changes. Additive (isoxazole) effects are often substrate-specific through non-covalent interactions with the arene, so arene identity and ring type (phenyl vs pyridyl) matter more than halogen for add",
+   "error": null
+  },
+  "1": {
+   "weights": {
+    "ligand": {
+     "halogen": 0.9,
+     "arene": 0.6,
+     "ring": 0.5
+    },
+    "base": {
+     "halogen": 0.4,
+     "arene": 0.5,
+     "ring": 0.4
+    },
+    "additive": {
+     "halogen": 0.5,
+     "arene": 0.7,
+     "ring": 0.6
+    }
+   },
+   "reason": "Ligand ranking in Buchwald-Hartwig amination is governed mainly by the oxidative-addition step, so the halogen identity (Cl/Br/I) strongly changes which ligand (e.g. AdBrettPhos vs XPhos vs t-Bu variants) is optimal, with arene/ring electronics exerting a secondary but real influence through the aryl halide's electronics. Base ranking is dominated by base strength/solubility and is comparatively insensitive to substrate structure, so only modest weights apply. Additive (isoxazole) effects are largely substrate-dependent because the additive can engage the aryl halide/arene and the amine, so ma",
+   "error": null
+  },
+  "2": {
+   "weights": {
+    "ligand": {
+     "halogen": 0.9,
+     "arene": 0.3,
+     "ring": 0.4
+    },
+    "base": {
+     "halogen": 0.2,
+     "arene": 0.5,
+     "ring": 0.4
+    },
+    "additive": {
+     "halogen": 0.5,
+     "arene": 0.8,
+     "ring": 0.6
+    }
+   },
+   "reason": "Ligand ranking is dominated by the oxidative-addition step, so the halogen identity (Cl/Br/I) strongly controls which ligand (e.g. BrettPhos-type vs XPhos-type) is optimal; the arene and ring matter only weakly through electronic effects on that step. Base choice is mainly governed by the acid/base and solubility environment and by the substrate's electronic character, so arene/ring matter moderately while halogen has little influence on relative base ranking. Additive effects are the most substrate-specific because isoxazole additives interact with the Pd centre and the substrate in a structu",
+   "error": null
+  }
+ }
+}

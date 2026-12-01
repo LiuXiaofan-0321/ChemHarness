@@ -1,0 +1,144 @@
+{
+ "dataset": "molpuzzle",
+ "model": "deepseek-flash",
+ "n": 120,
+ "K": 4,
+ "R": 2,
+ "temp": 0.8,
+ "methods": {
+  "direct": {
+   "exact": 0.7666666666666667,
+   "exact_ci": [
+    0.6916666666666667,
+    0.8335416666666655
+   ],
+   "constitution": 0.8,
+   "constitution_ci": [
+    0.725,
+    0.8666666666666667
+   ],
+   "tokens_in_per_item": 308.93333333333334,
+   "tokens_out_per_item": 621.3333333333334,
+   "cost_rmb_total": 0.36213696,
+   "failure_classes_of_wrong": {
+    "F+C+H": 4,
+    "none": 8,
+    "invalid": 8,
+    "F": 2,
+    "C": 1,
+    "C+H": 1
+   }
+  },
+  "sc4": {
+   "exact": 0.825,
+   "exact_ci": [
+    0.7583333333333333,
+    0.8916666666666667
+   ],
+   "constitution": 0.85,
+   "constitution_ci": [
+    0.7833333333333333,
+    0.9166666666666666
+   ],
+   "tokens_in_per_item": 1235.7333333333333,
+   "tokens_out_per_item": 2313.758333333333,
+   "cost_rmb_total": 1.3596033600000001,
+   "pool_recall": 0.9416666666666667,
+   "delta_constitution_vs_direct": 0.04999999999999993,
+   "delta_constitution_ci": [
+    -0.016666666666666666,
+    0.11666666666666667
+   ],
+   "delta_exact_vs_direct": 0.05833333333333324,
+   "delta_exact_ci": [
+    0.0,
+    0.11666666666666667
+   ]
+  },
+  "bon4": {
+   "exact": 0.8666666666666667,
+   "exact_ci": [
+    0.8,
+    0.925
+   ],
+   "constitution": 0.8833333333333333,
+   "constitution_ci": [
+    0.825,
+    0.9416666666666667
+   ],
+   "tokens_in_per_item": 1339.05,
+   "tokens_out_per_item": 2578.8416666666667,
+   "cost_rmb_total": 1.5104123999999999,
+   "delta_constitution_vs_direct": 0.08333333333333326,
+   "delta_constitution_ci": [
+    0.016666666666666666,
+    0.15833333333333333
+   ],
+   "delta_exact_vs_direct": 0.09999999999999998,
+   "delta_exact_ci": [
+    0.041666666666666664,
+    0.175
+   ]
+  },
+  "vfilter4": {
+   "exact": 0.8916666666666667,
+   "exact_ci": [
+    0.8333333333333334,
+    0.9416666666666667
+   ],
+   "constitution": 0.9166666666666666,
+   "constitution_ci": [
+    0.8666666666666667,
+    0.9666666666666667
+   ],
+   "tokens_in_per_item": 1293.5833333333333,
+   "tokens_out_per_item": 2465.675,
+   "cost_rmb_total": 1.4458543200000002,
+   "fallback": 0.03333333333333333,
+   "delta_constitution_vs_direct": 0.11666666666666659,
+   "delta_constitution_ci": [
+    0.05,
+    0.19166666666666668
+   ],
+   "delta_exact_vs_direct": 0.125,
+   "delta_exact_ci": [
+    0.06666666666666667,
+    0.19166666666666668
+   ]
+  },
+  "pvr": {
+   "exact": 0.8416666666666667,
+   "exact_ci": [
+    0.775,
+    0.9
+   ],
+   "constitution": 0.85,
+   "constitution_ci": [
+    0.7833333333333333,
+    0.9083333333333333
+   ],
+   "tokens_in_per_item": 3595.7,
+   "tokens_out_per_item": 2367.6583333333333,
+   "cost_rmb_total": 1.6933968000000001,
+   "pool_recall": 0.9083333333333333,
+   "fallback": 0.041666666666666664,
+   "failure_classes_of_wrong": {
+    "none": 13,
+    "H": 1,
+    "F+H": 2,
+    "F+C": 1,
+    "F+C+H": 1
+   },
+   "delta_constitution_vs_direct": 0.04999999999999993,
+   "delta_constitution_ci": [
+    -0.016666666666666666,
+    0.11666666666666667
+   ],
+   "delta_exact_vs_direct": 0.07499999999999996,
+   "delta_exact_ci": [
+    0.008333333333333333,
+    0.14166666666666666
+   ]
+  }
+ }
+}

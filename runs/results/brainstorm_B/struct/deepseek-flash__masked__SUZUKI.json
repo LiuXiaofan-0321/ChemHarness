@@ -1,0 +1,70 @@
+{
+ "model": "deepseek-flash",
+ "variant": "masked",
+ "table": "SUZUKI",
+ "attrs": [
+  "leaving_group",
+  "boron_species"
+ ],
+ "axes": [
+  "ligand",
+  "base",
+  "solvent"
+ ],
+ "samples": {
+  "0": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 0.7,
+     "boron_species": 0.6
+    },
+    "base": {
+     "leaving_group": 0.5,
+     "boron_species": 0.8
+    },
+    "solvent": {
+     "leaving_group": 0.3,
+     "boron_species": 0.4
+    }
+   },
+   "reason": "Ligand ranking is governed mainly by the oxidative-addition step, so the electrophile's leaving group (Cl/Br/I/OTf) strongly reshapes which ligand sterics/electronics win, while the boron species matters moderately through transmetalation and stability. Base ranking depends most on the boron species because base must activate/transmetalate the boronic acid, pinacol ester, or trifluoroborate differently, with leaving group having a smaller effect. Solvent ranking is dominated by general solubility/polarity and is comparatively insensitive to both substrate attributes, so it transfers most broad",
+   "error": null
+  },
+  "1": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 0.7,
+     "boron_species": 0.8
+    },
+    "base": {
+     "leaving_group": 0.6,
+     "boron_species": 0.9
+    },
+    "solvent": {
+     "leaving_group": 0.4,
+     "boron_species": 0.5
+    }
+   },
+   "reason": "Ligand and base rankings in Suzuki-Miyaura HTE are strongly governed by the boron nucleophile's speciation (boronic acid vs pinacol ester vs trifluoroborate), which dictates the rate-determining transmetalation pathway and the base needed for activation; the leaving group also shifts oxidative addition energetics and thus which ligand class (bulky vs electron-rich vs phosphine) wins. Solvent rankings are dominated by solubility and polarity effects that are comparatively less sensitive to substrate identity, though the boron species still influences solvent-dependent hydrolysis/activation equi",
+   "error": null
+  },
+  "2": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 0.35,
+     "boron_species": 0.75
+    },
+    "base": {
+     "leaving_group": 0.55,
+     "boron_species": 0.65
+    },
+    "solvent": {
+     "leaving_group": 0.3,
+     "boron_species": 0.5
+    }
+   },
+   "reason": "Ligand ranking is governed mainly by the boron nucleophile's speciation/transmetalation behaviour (boronic acid vs pinacol ester vs trifluoroborate differ in hydrolysis, boronate formation, and activation), so boron_species must match most strongly; the leaving group affects oxidative addition rate but is largely orthogonal to ligand electronic/steric match, giving a moderate weight. Base ranking depends on both: base strength/type controls transmetalation of the boron species (strong dependence on boron_species) and also competes in oxidative addition/hydrolysis with the leaving group, so bot",
+   "error": null
+  }
+ }
+}

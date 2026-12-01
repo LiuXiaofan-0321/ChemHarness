@@ -1,0 +1,624 @@
+{
+ "model": "deepseek-v4-pro",
+ "variant": "masked",
+ "table": "BH",
+ "n_parsed": 15,
+ "new_cost_usd": 0.01902252,
+ "axis": {
+  "1-chloro-4-(trifluoromethyl)benzene": {
+   "scores": {
+    "ligand": {
+     "AdBrettPhos": 78.0,
+     "XPhos": 62.0,
+     "t-BuBrettPhos": 85.0,
+     "t-BuXPhos": 70.0
+    },
+    "base": {
+     "BTMG": 82.0,
+     "MTBD": 68.0,
+     "P2Et": 75.0
+    },
+    "additive": {
+     "1,2-benzisoxazole": 72.0,
+     "2,1-benzisoxazole": 65.0,
+     "3,5-dimethylisoxazole": 78.0,
+     "3-methyl-5-phenylisoxazole": 70.0,
+     "3-methylisoxazole": 74.0,
+     "3-phenylisoxazole": 68.0,
+     "4-phenylisoxazole": 66.0,
+     "5-(2,6-difluorophenyl)isoxazole": 60.0,
+     "5-methyl-3-(1H-pyrrol-1-yl)isoxazole": 76.0,
+     "5-methylisoxazole": 80.0,
+     "5-phenylisoxazole": 69.0,
+     "N,N-dibenzylisoxazol-3-amine": 58.0,
+     "N,N-dibenzylisoxazol-5-amine": 55.0,
+     "ethyl 3-methoxyisoxazole-5-carboxylate": 73.0,
+     "ethyl 3-methylisoxazole-5-carboxylate": 75.0,
+     "ethyl 5-methylisoxazole-3-carboxylate": 77.0,
+     "ethyl 5-methylisoxazole-4-carboxylate": 71.0,
+     "ethyl isoxazole-3-carboxylate": 79.0,
+     "ethyl isoxazole-4-carboxylate": 72.0,
+     "methyl 5-(furan-2-yl)isoxazole-3-carboxylate": 67.0,
+     "methyl 5-(thiophen-2-yl)isoxazole-3-carboxylate": 64.0,
+     "methyl isoxazole-5-carboxylate": 70.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"L1\": 78,\n    \"L2\": 62,\n    \"L3\": 85,\n    \"L4\": 70\n  },\n  \"base\": {\n    \"B1\": 82,\n    \"B2\": 68,\n    \"B3\": 75\n  },\n  \"additive\": {\n    \"A1\": 72,\n    \"A2\": 65,\n    \"A3\": 78,\n    \"A4\": 70,\n    \"A5\": 74,\n    \"A6\": 68,\n    \"A7\": 66,\n    \"A8\": 60,\n    \"A9\": 76,\n    \"A10\": 80,\n    \"A11\": 69,\n    \"A12\": 58,\n    \"A13\": 55,\n    \"A14\": 73,\n    \"A15\": 75,\n    \"A16\": 77,\n    \"A17\": 71,\n    \"A18\": 79,\n    \"A19\": 72,\n    \"A20\": 67,\n    \"A21\": 64,\n    \"A22\": 70\n  }\n}"
+  },
+  "1-bromo-4-(trifluoromethyl)benzene": {
+   "scores": {
+    "ligand": {
+     "AdBrettPhos": 78.0,
+     "XPhos": 62.0,
+     "t-BuBrettPhos": 85.0,
+     "t-BuXPhos": 70.0
+    },
+    "base": {
+     "BTMG": 82.0,
+     "MTBD": 68.0,
+     "P2Et": 75.0
+    },
+    "additive": {
+     "1,2-benzisoxazole": 72.0,
+     "2,1-benzisoxazole": 65.0,
+     "3,5-dimethylisoxazole": 78.0,
+     "3-methyl-5-phenylisoxazole": 70.0,
+     "3-methylisoxazole": 80.0,
+     "3-phenylisoxazole": 68.0,
+     "4-phenylisoxazole": 66.0,
+     "5-(2,6-difluorophenyl)isoxazole": 60.0,
+     "5-methyl-3-(1H-pyrrol-1-yl)isoxazole": 74.0,
+     "5-methylisoxazole": 82.0,
+     "5-phenylisoxazole": 69.0,
+     "N,N-dibenzylisoxazol-3-amine": 58.0,
+     "N,N-dibenzylisoxazol-5-amine": 61.0,
+     "ethyl 3-methoxyisoxazole-5-carboxylate": 76.0,
+     "ethyl 3-methylisoxazole-5-carboxylate": 79.0,
+     "ethyl 5-methylisoxazole-3-carboxylate": 77.0,
+     "ethyl 5-methylisoxazole-4-carboxylate": 75.0,
+     "ethyl isoxazole-3-carboxylate": 81.0,
+     "ethyl isoxazole-4-carboxylate": 73.0,
+     "methyl 5-(furan-2-yl)isoxazole-3-carboxylate": 71.0,
+     "methyl 5-(thiophen-2-yl)isoxazole-3-carboxylate": 70.0,
+     "methyl isoxazole-5-carboxylate": 74.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"L1\": 78,\n    \"L2\": 62,\n    \"L3\": 85,\n    \"L4\": 70\n  },\n  \"base\": {\n    \"B1\": 82,\n    \"B2\": 68,\n    \"B3\": 75\n  },\n  \"additive\": {\n    \"A1\": 72,\n    \"A2\": 65,\n    \"A3\": 78,\n    \"A4\": 70,\n    \"A5\": 80,\n    \"A6\": 68,\n    \"A7\": 66,\n    \"A8\": 60,\n    \"A9\": 74,\n    \"A10\": 82,\n    \"A11\": 69,\n    \"A12\": 58,\n    \"A13\": 61,\n    \"A14\": 76,\n    \"A15\": 79,\n    \"A16\": 77,\n    \"A17\": 75,\n    \"A18\": 81,\n    \"A19\": 73,\n    \"A20\": 71,\n    \"A21\": 70,\n    \"A22\": 74\n  }\n}"
+  },
+  "1-iodo-4-(trifluoromethyl)benzene": {
+   "scores": {
+    "ligand": {
+     "AdBrettPhos": 78.0,
+     "XPhos": 62.0,
+     "t-BuBrettPhos": 85.0,
+     "t-BuXPhos": 70.0
+    },
+    "base": {
+     "BTMG": 82.0,
+     "MTBD": 68.0,
+     "P2Et": 75.0
+    },
+    "additive": {
+     "1,2-benzisoxazole": 72.0,
+     "2,1-benzisoxazole": 65.0,
+     "3,5-dimethylisoxazole": 70.0,
+     "3-methyl-5-phenylisoxazole": 68.0,
+     "3-methylisoxazole": 66.0,
+     "3-phenylisoxazole": 74.0,
+     "4-phenylisoxazole": 71.0,
+     "5-(2,6-difluorophenyl)isoxazole": 60.0,
+     "5-methyl-3-(1H-pyrrol-1-yl)isoxazole": 63.0,
+     "5-methylisoxazole": 67.0,
+     "5-phenylisoxazole": 73.0,
+     "N,N-dibenzylisoxazol-3-amine": 58.0,
+     "N,N-dibenzylisoxazol-5-amine": 61.0,
+     "ethyl 3-methoxyisoxazole-5-carboxylate": 69.0,
+     "ethyl 3-methylisoxazole-5-carboxylate": 64.0,
+     "ethyl 5-methylisoxazole-3-carboxylate": 62.0,
+     "ethyl 5-methylisoxazole-4-carboxylate": 59.0,
+     "ethyl isoxazole-3-carboxylate": 66.0,
+     "ethyl isoxazole-4-carboxylate": 63.0,
+     "methyl 5-(furan-2-yl)isoxazole-3-carboxylate": 57.0,
+     "methyl 5-(thiophen-2-yl)isoxazole-3-carboxylate": 55.0,
+     "methyl isoxazole-5-carboxylate": 60.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"L1\": 78,\n    \"L2\": 62,\n    \"L3\": 85,\n    \"L4\": 70\n  },\n  \"base\": {\n    \"B1\": 82,\n    \"B2\": 68,\n    \"B3\": 75\n  },\n  \"additive\": {\n    \"A1\": 72,\n    \"A2\": 65,\n    \"A3\": 70,\n    \"A4\": 68,\n    \"A5\": 66,\n    \"A6\": 74,\n    \"A7\": 71,\n    \"A8\": 60,\n    \"A9\": 63,\n    \"A10\": 67,\n    \"A11\": 73,\n    \"A12\": 58,\n    \"A13\": 61,\n    \"A14\": 69,\n    \"A15\": 64,\n    \"A16\": 62,\n    \"A17\": 59,\n    \"A18\": 66,\n    \"A19\": 63,\n    \"A20\": 57,\n    \"A21\": 55,\n    \"A22\": 60\n  }\n}"
+  },
+  "4-chloroanisole": {
+   "scores": {
+    "ligand": {
+     "AdBrettPhos": 78.0,
+     "XPhos": 62.0,
+     "t-BuBrettPhos": 85.0,
+     "t-BuXPhos": 70.0
+    },
+    "base": {
+     "BTMG": 82.0,
+     "MTBD": 68.0,
+     "P2Et": 75.0
+    },
+    "additive": {
+     "1,2-benzisoxazole": 55.0,
+     "2,1-benzisoxazole": 50.0,
+     "3,5-dimethylisoxazole": 72.0,
+     "3-methyl-5-phenylisoxazole": 65.0,
+     "3-methylisoxazole": 70.0,
+     "3-phenylisoxazole": 58.0,
+     "4-phenylisoxazole": 52.0,
+     "5-(2,6-difluorophenyl)isoxazole": 48.0,
+     "5-methyl-3-(1H-pyrrol-1-yl)isoxazole": 60.0,
+     "5-methylisoxazole": 74.0,
+     "5-phenylisoxazole": 62.0,
+     "N,N-dibenzylisoxazol-3-amine": 45.0,
+     "N,N-dibenzylisoxazol-5-amine": 42.0,
+     "ethyl 3-methoxyisoxazole-5-carboxylate": 68.0,
+     "ethyl 3-methylisoxazole-5-carboxylate": 66.0,
+     "ethyl 5-methylisoxazole-3-carboxylate": 64.0,
+     "ethyl 5-methylisoxazole-4-carboxylate": 63.0,
+     "ethyl isoxazole-3-carboxylate": 57.0,
+     "ethyl isoxazole-4-carboxylate": 54.0,
+     "methyl 5-(furan-2-yl)isoxazole-3-carboxylate": 61.0,
+     "methyl 5-(thiophen-2-yl)isoxazole-3-carboxylate": 59.0,
+     "methyl isoxazole-5-carboxylate": 56.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"L1\": 78,\n    \"L2\": 62,\n    \"L3\": 85,\n    \"L4\": 70\n  },\n  \"base\": {\n    \"B1\": 82,\n    \"B2\": 68,\n    \"B3\": 75\n  },\n  \"additive\": {\n    \"A1\": 55,\n    \"A2\": 50,\n    \"A3\": 72,\n    \"A4\": 65,\n    \"A5\": 70,\n    \"A6\": 58,\n    \"A7\": 52,\n    \"A8\": 48,\n    \"A9\": 60,\n    \"A10\": 74,\n    \"A11\": 62,\n    \"A12\": 45,\n    \"A13\": 42,\n    \"A14\": 68,\n    \"A15\": 66,\n    \"A16\": 64,\n    \"A17\": 63,\n    \"A18\": 57,\n    \"A19\": 54,\n    \"A20\": 61,\n    \"A21\": 59,\n    \"A22\": 56\n  }\n}"
+  },
+  "4-bromoanisole": {
+   "scores": {
+    "ligand": {
+     "AdBrettPhos": 82.0,
+     "XPhos": 68.0,
+     "t-BuBrettPhos": 88.0,
+     "t-BuXPhos": 74.0
+    },
+    "base": {
+     "BTMG": 85.0,
+     "MTBD": 72.0,
+     "P2Et": 78.0
+    },
+    "additive": {
+     "1,2-benzisoxazole": 70.0,
+     "2,1-benzisoxazole": 65.0,
+     "3,5-dimethylisoxazole": 75.0,
+     "3-methyl-5-phenylisoxazole": 72.0,
+     "3-methylisoxazole": 68.0,
+     "3-phenylisoxazole": 66.0,
+     "4-phenylisoxazole": 64.0,
+     "5-(2,6-difluorophenyl)isoxazole": 60.0,
+     "5-methyl-3-(1H-pyrrol-1-yl)isoxazole": 78.0,
+     "5-methylisoxazole": 73.0,
+     "5-phenylisoxazole": 67.0,
+     "N,N-dibenzylisoxazol-3-amine": 62.0,
+     "N,N-dibenzylisoxazol-5-amine": 61.0,
+     "ethyl 3-methoxyisoxazole-5-carboxylate": 80.0,
+     "ethyl 3-methylisoxazole-5-carboxylate": 79.0,
+     "ethyl 5-methylisoxazole-3-carboxylate": 77.0,
+     "ethyl 5-methylisoxazole-4-carboxylate": 76.0,
+     "ethyl isoxazole-3-carboxylate": 81.0,
+     "ethyl isoxazole-4-carboxylate": 80.0,
+     "methyl 5-(furan-2-yl)isoxazole-3-carboxylate": 83.0,
+     "methyl 5-(thiophen-2-yl)isoxazole-3-carboxylate": 82.0,
+     "methyl isoxazole-5-carboxylate": 74.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"L1\": 82,\n    \"L2\": 68,\n    \"L3\": 88,\n    \"L4\": 74\n  },\n  \"base\": {\n    \"B1\": 85,\n    \"B2\": 72,\n    \"B3\": 78\n  },\n  \"additive\": {\n    \"A1\": 70,\n    \"A2\": 65,\n    \"A3\": 75,\n    \"A4\": 72,\n    \"A5\": 68,\n    \"A6\": 66,\n    \"A7\": 64,\n    \"A8\": 60,\n    \"A9\": 78,\n    \"A10\": 73,\n    \"A11\": 67,\n    \"A12\": 62,\n    \"A13\": 61,\n    \"A14\": 80,\n    \"A15\": 79,\n    \"A16\": 77,\n    \"A17\": 76,\n    \"A18\": 81,\n    \"A19\": 80,\n    \"A20\": 83,\n    \"A21\": 82,\n    \"A22\": 74\n  }\n}"
+  },
+  "4-iodoanisole": {
+   "scores": {
+    "ligand": {
+     "AdBrettPhos": 85.0,
+     "XPhos": 70.0,
+     "t-BuBrettPhos": 90.0,
+     "t-BuXPhos": 75.0
+    },
+    "base": {
+     "BTMG": 80.0,
+     "MTBD": 75.0,
+     "P2Et": 85.0
+    },
+    "additive": {
+     "1,2-benzisoxazole": 70.0,
+     "2,1-benzisoxazole": 65.0,
+     "3,5-dimethylisoxazole": 75.0,
+     "3-methyl-5-phenylisoxazole": 72.0,
+     "3-methylisoxazole": 68.0,
+     "3-phenylisoxazole": 70.0,
+     "4-phenylisoxazole": 66.0,
+     "5-(2,6-difluorophenyl)isoxazole": 60.0,
+     "5-methyl-3-(1H-pyrrol-1-yl)isoxazole": 78.0,
+     "5-methylisoxazole": 74.0,
+     "5-phenylisoxazole": 71.0,
+     "N,N-dibenzylisoxazol-3-amine": 62.0,
+     "N,N-dibenzylisoxazol-5-amine": 64.0,
+     "ethyl 3-methoxyisoxazole-5-carboxylate": 80.0,
+     "ethyl 3-methylisoxazole-5-carboxylate": 82.0,
+     "ethyl 5-methylisoxazole-3-carboxylate": 79.0,
+     "ethyl 5-methylisoxazole-4-carboxylate": 77.0,
+     "ethyl isoxazole-3-carboxylate": 81.0,
+     "ethyl isoxazole-4-carboxylate": 76.0,
+     "methyl 5-(furan-2-yl)isoxazole-3-carboxylate": 73.0,
+     "methyl 5-(thiophen-2-yl)isoxazole-3-carboxylate": 72.0,
+     "methyl isoxazole-5-carboxylate": 69.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"L1\": 85,\n    \"L2\": 70,\n    \"L3\": 90,\n    \"L4\": 75\n  },\n  \"base\": {\n    \"B1\": 80,\n    \"B2\": 75,\n    \"B3\": 85\n  },\n  \"additive\": {\n    \"A1\": 70,\n    \"A2\": 65,\n    \"A3\": 75,\n    \"A4\": 72,\n    \"A5\": 68,\n    \"A6\": 70,\n    \"A7\": 66,\n    \"A8\": 60,\n    \"A9\": 78,\n    \"A10\": 74,\n    \"A11\": 71,\n    \"A12\": 62,\n    \"A13\": 64,\n    \"A14\": 80,\n    \"A15\": 82,\n    \"A16\": 79,\n    \"A17\": 77,\n    \"A18\": 81,\n    \"A19\": 76,\n    \"A20\": 73,\n    \"A21\": 72,\n    \"A22\": 69\n  }\n}"
+  },
+  "1-chloro-4-ethylbenzene": {
+   "scores": {
+    "ligand": {
+     "AdBrettPhos": 78.0,
+     "XPhos": 62.0,
+     "t-BuBrettPhos": 85.0,
+     "t-BuXPhos": 70.0
+    },
+    "base": {
+     "BTMG": 82.0,
+     "MTBD": 68.0,
+     "P2Et": 75.0
+    },
+    "additive": {
+     "1,2-benzisoxazole": 55.0,
+     "2,1-benzisoxazole": 50.0,
+     "3,5-dimethylisoxazole": 72.0,
+     "3-methyl-5-phenylisoxazole": 65.0,
+     "3-methylisoxazole": 70.0,
+     "3-phenylisoxazole": 58.0,
+     "4-phenylisoxazole": 52.0,
+     "5-(2,6-difluorophenyl)isoxazole": 48.0,
+     "5-methyl-3-(1H-pyrrol-1-yl)isoxazole": 60.0,
+     "5-methylisoxazole": 74.0,
+     "5-phenylisoxazole": 56.0,
+     "N,N-dibenzylisoxazol-3-amine": 45.0,
+     "N,N-dibenzylisoxazol-5-amine": 42.0,
+     "ethyl 3-methoxyisoxazole-5-carboxylate": 66.0,
+     "ethyl 3-methylisoxazole-5-carboxylate": 68.0,
+     "ethyl 5-methylisoxazole-3-carboxylate": 64.0,
+     "ethyl 5-methylisoxazole-4-carboxylate": 62.0,
+     "ethyl isoxazole-3-carboxylate": 57.0,
+     "ethyl isoxazole-4-carboxylate": 54.0,
+     "methyl 5-(furan-2-yl)isoxazole-3-carboxylate": 60.0,
+     "methyl 5-(thiophen-2-yl)isoxazole-3-carboxylate": 59.0,
+     "methyl isoxazole-5-carboxylate": 63.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"L1\": 78,\n    \"L2\": 62,\n    \"L3\": 85,\n    \"L4\": 70\n  },\n  \"base\": {\n    \"B1\": 82,\n    \"B2\": 68,\n    \"B3\": 75\n  },\n  \"additive\": {\n    \"A1\": 55,\n    \"A2\": 50,\n    \"A3\": 72,\n    \"A4\": 65,\n    \"A5\": 70,\n    \"A6\": 58,\n    \"A7\": 52,\n    \"A8\": 48,\n    \"A9\": 60,\n    \"A10\": 74,\n    \"A11\": 56,\n    \"A12\": 45,\n    \"A13\": 42,\n    \"A14\": 66,\n    \"A15\": 68,\n    \"A16\": 64,\n    \"A17\": 62,\n    \"A18\": 57,\n    \"A19\": 54,\n    \"A20\": 60,\n    \"A21\": 59,\n    \"A22\": 63\n  }\n}"
+  },
+  "1-bromo-4-ethylbenzene": {
+   "scores": {
+    "ligand": {
+     "AdBrettPhos": 78.0,
+     "XPhos": 62.0,
+     "t-BuBrettPhos": 85.0,
+     "t-BuXPhos": 70.0
+    },
+    "base": {
+     "BTMG": 82.0,
+     "MTBD": 68.0,
+     "P2Et": 75.0
+    },
+    "additive": {
+     "1,2-benzisoxazole": 55.0,
+     "2,1-benzisoxazole": 50.0,
+     "3,5-dimethylisoxazole": 72.0,
+     "3-methyl-5-phenylisoxazole": 65.0,
+     "3-methylisoxazole": 70.0,
+     "3-phenylisoxazole": 58.0,
+     "4-phenylisoxazole": 52.0,
+     "5-(2,6-difluorophenyl)isoxazole": 48.0,
+     "5-methyl-3-(1H-pyrrol-1-yl)isoxazole": 60.0,
+     "5-methylisoxazole": 74.0,
+     "5-phenylisoxazole": 56.0,
+     "N,N-dibenzylisoxazol-3-amine": 45.0,
+     "N,N-dibenzylisoxazol-5-amine": 42.0,
+     "ethyl 3-methoxyisoxazole-5-carboxylate": 66.0,
+     "ethyl 3-methylisoxazole-5-carboxylate": 68.0,
+     "ethyl 5-methylisoxazole-3-carboxylate": 64.0,
+     "ethyl 5-methylisoxazole-4-carboxylate": 62.0,
+     "ethyl isoxazole-3-carboxylate": 57.0,
+     "ethyl isoxazole-4-carboxylate": 54.0,
+     "methyl 5-(furan-2-yl)isoxazole-3-carboxylate": 61.0,
+     "methyl 5-(thiophen-2-yl)isoxazole-3-carboxylate": 59.0,
+     "methyl isoxazole-5-carboxylate": 63.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"L1\": 78,\n    \"L2\": 62,\n    \"L3\": 85,\n    \"L4\": 70\n  },\n  \"base\": {\n    \"B1\": 82,\n    \"B2\": 68,\n    \"B3\": 75\n  },\n  \"additive\": {\n    \"A1\": 55,\n    \"A2\": 50,\n    \"A3\": 72,\n    \"A4\": 65,\n    \"A5\": 70,\n    \"A6\": 58,\n    \"A7\": 52,\n    \"A8\": 48,\n    \"A9\": 60,\n    \"A10\": 74,\n    \"A11\": 56,\n    \"A12\": 45,\n    \"A13\": 42,\n    \"A14\": 66,\n    \"A15\": 68,\n    \"A16\": 64,\n    \"A17\": 62,\n    \"A18\": 57,\n    \"A19\": 54,\n    \"A20\": 61,\n    \"A21\": 59,\n    \"A22\": 63\n  }\n}"
+  },
+  "1-ethyl-4-iodobenzene": {
+   "scores": {
+    "ligand": {
+     "AdBrettPhos": 78.0,
+     "XPhos": 62.0,
+     "t-BuBrettPhos": 85.0,
+     "t-BuXPhos": 70.0
+    },
+    "base": {
+     "BTMG": 82.0,
+     "MTBD": 68.0,
+     "P2Et": 75.0
+    },
+    "additive": {
+     "1,2-benzisoxazole": 55.0,
+     "2,1-benzisoxazole": 50.0,
+     "3,5-dimethylisoxazole": 72.0,
+     "3-methyl-5-phenylisoxazole": 65.0,
+     "3-methylisoxazole": 70.0,
+     "3-phenylisoxazole": 58.0,
+     "4-phenylisoxazole": 52.0,
+     "5-(2,6-difluorophenyl)isoxazole": 48.0,
+     "5-methyl-3-(1H-pyrrol-1-yl)isoxazole": 60.0,
+     "5-methylisoxazole": 74.0,
+     "5-phenylisoxazole": 62.0,
+     "N,N-dibenzylisoxazol-3-amine": 45.0,
+     "N,N-dibenzylisoxazol-5-amine": 42.0,
+     "ethyl 3-methoxyisoxazole-5-carboxylate": 66.0,
+     "ethyl 3-methylisoxazole-5-carboxylate": 68.0,
+     "ethyl 5-methylisoxazole-3-carboxylate": 64.0,
+     "ethyl 5-methylisoxazole-4-carboxylate": 61.0,
+     "ethyl isoxazole-3-carboxylate": 57.0,
+     "ethyl isoxazole-4-carboxylate": 54.0,
+     "methyl 5-(furan-2-yl)isoxazole-3-carboxylate": 59.0,
+     "methyl 5-(thiophen-2-yl)isoxazole-3-carboxylate": 56.0,
+     "methyl isoxazole-5-carboxylate": 63.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"L1\": 78,\n    \"L2\": 62,\n    \"L3\": 85,\n    \"L4\": 70\n  },\n  \"base\": {\n    \"B1\": 82,\n    \"B2\": 68,\n    \"B3\": 75\n  },\n  \"additive\": {\n    \"A1\": 55,\n    \"A2\": 50,\n    \"A3\": 72,\n    \"A4\": 65,\n    \"A5\": 70,\n    \"A6\": 58,\n    \"A7\": 52,\n    \"A8\": 48,\n    \"A9\": 60,\n    \"A10\": 74,\n    \"A11\": 62,\n    \"A12\": 45,\n    \"A13\": 42,\n    \"A14\": 66,\n    \"A15\": 68,\n    \"A16\": 64,\n    \"A17\": 61,\n    \"A18\": 57,\n    \"A19\": 54,\n    \"A20\": 59,\n    \"A21\": 56,\n    \"A22\": 63\n  }\n}"
+  },
+  "2-chloropyridine": {
+   "scores": {
+    "ligand": {
+     "AdBrettPhos": 78.0,
+     "XPhos": 62.0,
+     "t-BuBrettPhos": 85.0,
+     "t-BuXPhos": 70.0
+    },
+    "base": {
+     "BTMG": 82.0,
+     "MTBD": 68.0,
+     "P2Et": 75.0
+    },
+    "additive": {
+     "1,2-benzisoxazole": 55.0,
+     "2,1-benzisoxazole": 58.0,
+     "3,5-dimethylisoxazole": 72.0,
+     "3-methyl-5-phenylisoxazole": 65.0,
+     "3-methylisoxazole": 70.0,
+     "3-phenylisoxazole": 60.0,
+     "4-phenylisoxazole": 62.0,
+     "5-(2,6-difluorophenyl)isoxazole": 50.0,
+     "5-methyl-3-(1H-pyrrol-1-yl)isoxazole": 68.0,
+     "5-methylisoxazole": 74.0,
+     "5-phenylisoxazole": 57.0,
+     "N,N-dibenzylisoxazol-3-amine": 48.0,
+     "N,N-dibenzylisoxazol-5-amine": 45.0,
+     "ethyl 3-methoxyisoxazole-5-carboxylate": 66.0,
+     "ethyl 3-methylisoxazole-5-carboxylate": 69.0,
+     "ethyl 5-methylisoxazole-3-carboxylate": 71.0,
+     "ethyl 5-methylisoxazole-4-carboxylate": 67.0,
+     "ethyl isoxazole-3-carboxylate": 63.0,
+     "ethyl isoxazole-4-carboxylate": 61.0,
+     "methyl 5-(furan-2-yl)isoxazole-3-carboxylate": 52.0,
+     "methyl 5-(thiophen-2-yl)isoxazole-3-carboxylate": 54.0,
+     "methyl isoxazole-5-carboxylate": 59.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"L1\": 78,\n    \"L2\": 62,\n    \"L3\": 85,\n    \"L4\": 70\n  },\n  \"base\": {\n    \"B1\": 82,\n    \"B2\": 68,\n    \"B3\": 75\n  },\n  \"additive\": {\n    \"A1\": 55,\n    \"A2\": 58,\n    \"A3\": 72,\n    \"A4\": 65,\n    \"A5\": 70,\n    \"A6\": 60,\n    \"A7\": 62,\n    \"A8\": 50,\n    \"A9\": 68,\n    \"A10\": 74,\n    \"A11\": 57,\n    \"A12\": 48,\n    \"A13\": 45,\n    \"A14\": 66,\n    \"A15\": 69,\n    \"A16\": 71,\n    \"A17\": 67,\n    \"A18\": 63,\n    \"A19\": 61,\n    \"A20\": 52,\n    \"A21\": 54,\n    \"A22\": 59\n  }\n}"
+  },
+  "2-bromopyridine": {
+   "scores": {
+    "ligand": {
+     "AdBrettPhos": 78.0,
+     "XPhos": 62.0,
+     "t-BuBrettPhos": 85.0,
+     "t-BuXPhos": 70.0
+    },
+    "base": {
+     "BTMG": 82.0,
+     "MTBD": 68.0,
+     "P2Et": 75.0
+    },
+    "additive": {
+     "1,2-benzisoxazole": 55.0,
+     "2,1-benzisoxazole": 58.0,
+     "3,5-dimethylisoxazole": 72.0,
+     "3-methyl-5-phenylisoxazole": 65.0,
+     "3-methylisoxazole": 70.0,
+     "3-phenylisoxazole": 60.0,
+     "4-phenylisoxazole": 62.0,
+     "5-(2,6-difluorophenyl)isoxazole": 50.0,
+     "5-methyl-3-(1H-pyrrol-1-yl)isoxazole": 68.0,
+     "5-methylisoxazole": 74.0,
+     "5-phenylisoxazole": 57.0,
+     "N,N-dibenzylisoxazol-3-amine": 48.0,
+     "N,N-dibenzylisoxazol-5-amine": 52.0,
+     "ethyl 3-methoxyisoxazole-5-carboxylate": 66.0,
+     "ethyl 3-methylisoxazole-5-carboxylate": 69.0,
+     "ethyl 5-methylisoxazole-3-carboxylate": 71.0,
+     "ethyl 5-methylisoxazole-4-carboxylate": 64.0,
+     "ethyl isoxazole-3-carboxylate": 67.0,
+     "ethyl isoxazole-4-carboxylate": 63.0,
+     "methyl 5-(furan-2-yl)isoxazole-3-carboxylate": 59.0,
+     "methyl 5-(thiophen-2-yl)isoxazole-3-carboxylate": 61.0,
+     "methyl isoxazole-5-carboxylate": 73.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"L1\": 78,\n    \"L2\": 62,\n    \"L3\": 85,\n    \"L4\": 70\n  },\n  \"base\": {\n    \"B1\": 82,\n    \"B2\": 68,\n    \"B3\": 75\n  },\n  \"additive\": {\n    \"A1\": 55,\n    \"A2\": 58,\n    \"A3\": 72,\n    \"A4\": 65,\n    \"A5\": 70,\n    \"A6\": 60,\n    \"A7\": 62,\n    \"A8\": 50,\n    \"A9\": 68,\n    \"A10\": 74,\n    \"A11\": 57,\n    \"A12\": 48,\n    \"A13\": 52,\n    \"A14\": 66,\n    \"A15\": 69,\n    \"A16\": 71,\n    \"A17\": 64,\n    \"A18\": 67,\n    \"A19\": 63,\n    \"A20\": 59,\n    \"A21\": 61,\n    \"A22\": 73\n  }\n}"
+  },
+  "2-iodopyridine": {
+   "scores": {
+    "ligand": {
+     "AdBrettPhos": 78.0,
+     "XPhos": 62.0,
+     "t-BuBrettPhos": 85.0,
+     "t-BuXPhos": 70.0
+    },
+    "base": {
+     "BTMG": 82.0,
+     "MTBD": 68.0,
+     "P2Et": 75.0
+    },
+    "additive": {
+     "1,2-benzisoxazole": 55.0,
+     "2,1-benzisoxazole": 50.0,
+     "3,5-dimethylisoxazole": 72.0,
+     "3-methyl-5-phenylisoxazole": 65.0,
+     "3-methylisoxazole": 70.0,
+     "3-phenylisoxazole": 58.0,
+     "4-phenylisoxazole": 52.0,
+     "5-(2,6-difluorophenyl)isoxazole": 48.0,
+     "5-methyl-3-(1H-pyrrol-1-yl)isoxazole": 60.0,
+     "5-methylisoxazole": 74.0,
+     "5-phenylisoxazole": 56.0,
+     "N,N-dibenzylisoxazol-3-amine": 45.0,
+     "N,N-dibenzylisoxazol-5-amine": 42.0,
+     "ethyl 3-methoxyisoxazole-5-carboxylate": 66.0,
+     "ethyl 3-methylisoxazole-5-carboxylate": 68.0,
+     "ethyl 5-methylisoxazole-3-carboxylate": 63.0,
+     "ethyl 5-methylisoxazole-4-carboxylate": 61.0,
+     "ethyl isoxazole-3-carboxylate": 64.0,
+     "ethyl isoxazole-4-carboxylate": 59.0,
+     "methyl 5-(furan-2-yl)isoxazole-3-carboxylate": 57.0,
+     "methyl 5-(thiophen-2-yl)isoxazole-3-carboxylate": 54.0,
+     "methyl isoxazole-5-carboxylate": 62.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"L1\": 78,\n    \"L2\": 62,\n    \"L3\": 85,\n    \"L4\": 70\n  },\n  \"base\": {\n    \"B1\": 82,\n    \"B2\": 68,\n    \"B3\": 75\n  },\n  \"additive\": {\n    \"A1\": 55,\n    \"A2\": 50,\n    \"A3\": 72,\n    \"A4\": 65,\n    \"A5\": 70,\n    \"A6\": 58,\n    \"A7\": 52,\n    \"A8\": 48,\n    \"A9\": 60,\n    \"A10\": 74,\n    \"A11\": 56,\n    \"A12\": 45,\n    \"A13\": 42,\n    \"A14\": 66,\n    \"A15\": 68,\n    \"A16\": 63,\n    \"A17\": 61,\n    \"A18\": 64,\n    \"A19\": 59,\n    \"A20\": 57,\n    \"A21\": 54,\n    \"A22\": 62\n  }\n}"
+  },
+  "3-chloropyridine": {
+   "scores": {
+    "ligand": {
+     "AdBrettPhos": 78.0,
+     "XPhos": 62.0,
+     "t-BuBrettPhos": 85.0,
+     "t-BuXPhos": 70.0
+    },
+    "base": {
+     "BTMG": 82.0,
+     "MTBD": 68.0,
+     "P2Et": 75.0
+    },
+    "additive": {
+     "1,2-benzisoxazole": 55.0,
+     "2,1-benzisoxazole": 50.0,
+     "3,5-dimethylisoxazole": 65.0,
+     "3-methyl-5-phenylisoxazole": 60.0,
+     "3-methylisoxazole": 70.0,
+     "3-phenylisoxazole": 58.0,
+     "4-phenylisoxazole": 52.0,
+     "5-(2,6-difluorophenyl)isoxazole": 48.0,
+     "5-methyl-3-(1H-pyrrol-1-yl)isoxazole": 62.0,
+     "5-methylisoxazole": 72.0,
+     "5-phenylisoxazole": 57.0,
+     "N,N-dibenzylisoxazol-3-amine": 45.0,
+     "N,N-dibenzylisoxazol-5-amine": 42.0,
+     "ethyl 3-methoxyisoxazole-5-carboxylate": 68.0,
+     "ethyl 3-methylisoxazole-5-carboxylate": 66.0,
+     "ethyl 5-methylisoxazole-3-carboxylate": 64.0,
+     "ethyl 5-methylisoxazole-4-carboxylate": 61.0,
+     "ethyl isoxazole-3-carboxylate": 69.0,
+     "ethyl isoxazole-4-carboxylate": 67.0,
+     "methyl 5-(furan-2-yl)isoxazole-3-carboxylate": 63.0,
+     "methyl 5-(thiophen-2-yl)isoxazole-3-carboxylate": 60.0,
+     "methyl isoxazole-5-carboxylate": 59.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"L1\": 78,\n    \"L2\": 62,\n    \"L3\": 85,\n    \"L4\": 70\n  },\n  \"base\": {\n    \"B1\": 82,\n    \"B2\": 68,\n    \"B3\": 75\n  },\n  \"additive\": {\n    \"A1\": 55,\n    \"A2\": 50,\n    \"A3\": 65,\n    \"A4\": 60,\n    \"A5\": 70,\n    \"A6\": 58,\n    \"A7\": 52,\n    \"A8\": 48,\n    \"A9\": 62,\n    \"A10\": 72,\n    \"A11\": 57,\n    \"A12\": 45,\n    \"A13\": 42,\n    \"A14\": 68,\n    \"A15\": 66,\n    \"A16\": 64,\n    \"A17\": 61,\n    \"A18\": 69,\n    \"A19\": 67,\n    \"A20\": 63,\n    \"A21\": 60,\n    \"A22\": 59\n  }\n}"
+  },
+  "3-bromopyridine": {
+   "scores": {
+    "ligand": {
+     "AdBrettPhos": 85.0,
+     "XPhos": 70.0,
+     "t-BuBrettPhos": 80.0,
+     "t-BuXPhos": 65.0
+    },
+    "base": {
+     "BTMG": 75.0,
+     "MTBD": 85.0,
+     "P2Et": 70.0
+    },
+    "additive": {
+     "1,2-benzisoxazole": 60.0,
+     "2,1-benzisoxazole": 55.0,
+     "3,5-dimethylisoxazole": 65.0,
+     "3-methyl-5-phenylisoxazole": 70.0,
+     "3-methylisoxazole": 62.0,
+     "3-phenylisoxazole": 58.0,
+     "4-phenylisoxazole": 57.0,
+     "5-(2,6-difluorophenyl)isoxazole": 50.0,
+     "5-methyl-3-(1H-pyrrol-1-yl)isoxazole": 68.0,
+     "5-methylisoxazole": 63.0,
+     "5-phenylisoxazole": 59.0,
+     "N,N-dibenzylisoxazol-3-amine": 72.0,
+     "N,N-dibenzylisoxazol-5-amine": 71.0,
+     "ethyl 3-methoxyisoxazole-5-carboxylate": 66.0,
+     "ethyl 3-methylisoxazole-5-carboxylate": 64.0,
+     "ethyl 5-methylisoxazole-3-carboxylate": 67.0,
+     "ethyl 5-methylisoxazole-4-carboxylate": 69.0,
+     "ethyl isoxazole-3-carboxylate": 61.0,
+     "ethyl isoxazole-4-carboxylate": 60.0,
+     "methyl 5-(furan-2-yl)isoxazole-3-carboxylate": 73.0,
+     "methyl 5-(thiophen-2-yl)isoxazole-3-carboxylate": 74.0,
+     "methyl isoxazole-5-carboxylate": 62.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"L1\": 85,\n    \"L2\": 70,\n    \"L3\": 80,\n    \"L4\": 65\n  },\n  \"base\": {\n    \"B1\": 75,\n    \"B2\": 85,\n    \"B3\": 70\n  },\n  \"additive\": {\n    \"A1\": 60,\n    \"A2\": 55,\n    \"A3\": 65,\n    \"A4\": 70,\n    \"A5\": 62,\n    \"A6\": 58,\n    \"A7\": 57,\n    \"A8\": 50,\n    \"A9\": 68,\n    \"A10\": 63,\n    \"A11\": 59,\n    \"A12\": 72,\n    \"A13\": 71,\n    \"A14\": 66,\n    \"A15\": 64,\n    \"A16\": 67,\n    \"A17\": 69,\n    \"A18\": 61,\n    \"A19\": 60,\n    \"A20\": 73,\n    \"A21\": 74,\n    \"A22\": 62\n  }\n}"
+  },
+  "3-iodopyridine": {
+   "scores": {
+    "ligand": {
+     "AdBrettPhos": 78.0,
+     "XPhos": 62.0,
+     "t-BuBrettPhos": 85.0,
+     "t-BuXPhos": 70.0
+    },
+    "base": {
+     "BTMG": 82.0,
+     "MTBD": 68.0,
+     "P2Et": 75.0
+    },
+    "additive": {
+     "1,2-benzisoxazole": 55.0,
+     "2,1-benzisoxazole": 50.0,
+     "3,5-dimethylisoxazole": 72.0,
+     "3-methyl-5-phenylisoxazole": 65.0,
+     "3-methylisoxazole": 70.0,
+     "3-phenylisoxazole": 58.0,
+     "4-phenylisoxazole": 52.0,
+     "5-(2,6-difluorophenyl)isoxazole": 48.0,
+     "5-methyl-3-(1H-pyrrol-1-yl)isoxazole": 60.0,
+     "5-methylisoxazole": 74.0,
+     "5-phenylisoxazole": 56.0,
+     "N,N-dibenzylisoxazol-3-amine": 45.0,
+     "N,N-dibenzylisoxazol-5-amine": 42.0,
+     "ethyl 3-methoxyisoxazole-5-carboxylate": 66.0,
+     "ethyl 3-methylisoxazole-5-carboxylate": 68.0,
+     "ethyl 5-methylisoxazole-3-carboxylate": 63.0,
+     "ethyl 5-methylisoxazole-4-carboxylate": 61.0,
+     "ethyl isoxazole-3-carboxylate": 64.0,
+     "ethyl isoxazole-4-carboxylate": 59.0,
+     "methyl 5-(furan-2-yl)isoxazole-3-carboxylate": 57.0,
+     "methyl 5-(thiophen-2-yl)isoxazole-3-carboxylate": 54.0,
+     "methyl isoxazole-5-carboxylate": 62.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"L1\": 78,\n    \"L2\": 62,\n    \"L3\": 85,\n    \"L4\": 70\n  },\n  \"base\": {\n    \"B1\": 82,\n    \"B2\": 68,\n    \"B3\": 75\n  },\n  \"additive\": {\n    \"A1\": 55,\n    \"A2\": 50,\n    \"A3\": 72,\n    \"A4\": 65,\n    \"A5\": 70,\n    \"A6\": 58,\n    \"A7\": 52,\n    \"A8\": 48,\n    \"A9\": 60,\n    \"A10\": 74,\n    \"A11\": 56,\n    \"A12\": 45,\n    \"A13\": 42,\n    \"A14\": 66,\n    \"A15\": 68,\n    \"A16\": 63,\n    \"A17\": 61,\n    \"A18\": 64,\n    \"A19\": 59,\n    \"A20\": 57,\n    \"A21\": 54,\n    \"A22\": 62\n  }\n}"
+  }
+ }
+}

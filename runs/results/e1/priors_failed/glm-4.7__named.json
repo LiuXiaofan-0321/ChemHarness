@@ -1,0 +1,159 @@
+{
+ "model": "glm-4.7",
+ "variant": "named",
+ "campaigns": {
+  "1-chloro-4-(trifluoromethyl)benzene": {
+   "scores": null,
+   "model_reported": null,
+   "usage": {},
+   "cost_usd": NaN,
+   "cached": false,
+   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "retry": false,
+   "raw": ""
+  },
+  "1-bromo-4-(trifluoromethyl)benzene": {
+   "scores": null,
+   "model_reported": null,
+   "usage": {},
+   "cost_usd": NaN,
+   "cached": false,
+   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "retry": false,
+   "raw": ""
+  },
+  "1-iodo-4-(trifluoromethyl)benzene": {
+   "scores": null,
+   "model_reported": null,
+   "usage": {},
+   "cost_usd": NaN,
+   "cached": false,
+   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "retry": false,
+   "raw": ""
+  },
+  "4-chloroanisole": {
+   "scores": null,
+   "model_reported": null,
+   "usage": {},
+   "cost_usd": NaN,
+   "cached": false,
+   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "retry": false,
+   "raw": ""
+  },
+  "4-bromoanisole": {
+   "scores": null,
+   "model_reported": null,
+   "usage": {},
+   "cost_usd": NaN,
+   "cached": false,
+   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "retry": false,
+   "raw": ""
+  },
+  "4-iodoanisole": {
+   "scores": null,
+   "model_reported": null,
+   "usage": {},
+   "cost_usd": NaN,
+   "cached": false,
+   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "retry": false,
+   "raw": ""
+  },
+  "1-chloro-4-ethylbenzene": {
+   "scores": null,
+   "model_reported": null,
+   "usage": {},
+   "cost_usd": NaN,
+   "cached": false,
+   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "retry": false,
+   "raw": ""
+  },
+  "1-bromo-4-ethylbenzene": {
+   "scores": null,
+   "model_reported": null,
+   "usage": {},
+   "cost_usd": NaN,
+   "cached": false,
+   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "retry": false,
+   "raw": ""
+  },
+  "1-ethyl-4-iodobenzene": {
+   "scores": null,
+   "model_reported": null,
+   "usage": {},
+   "cost_usd": NaN,
+   "cached": false,
+   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "retry": false,
+   "raw": ""
+  },
+  "2-chloropyridine": {
+   "scores": null,
+   "model_reported": null,
+   "usage": {},
+   "cost_usd": NaN,
+   "cached": false,
+   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "retry": false,
+   "raw": ""
+  },
+  "2-bromopyridine": {
+   "scores": null,
+   "model_reported": null,
+   "usage": {},
+   "cost_usd": NaN,
+   "cached": false,
+   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "retry": false,
+   "raw": ""
+  },
+  "2-iodopyridine": {
+   "scores": null,
+   "model_reported": null,
+   "usage": {},
+   "cost_usd": NaN,
+   "cached": false,
+   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "retry": false,
+   "raw": ""
+  },
+  "3-chloropyridine": {
+   "scores": null,
+   "model_reported": null,
+   "usage": {},
+   "cost_usd": NaN,
+   "cached": false,
+   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "retry": false,
+   "raw": ""
+  },
+  "3-bromopyridine": {
+   "scores": null,
+   "model_reported": null,
+   "usage": {},
+   "cost_usd": NaN,
+   "cached": false,
+   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "retry": false,
+   "raw": ""
+  },
+  "3-iodopyridine": {
+   "scores": null,
+   "model_reported": null,
+   "usage": {},
+   "cost_usd": NaN,
+   "cached": false,
+   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "retry": false,
+   "raw": ""
+  }
+ },
+ "n_parsed": 0,
+ "cost_usd_this_run": NaN,
+ "cost_usd_all_calls": NaN
+}

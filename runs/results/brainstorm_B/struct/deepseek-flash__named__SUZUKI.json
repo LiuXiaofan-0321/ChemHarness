@@ -1,0 +1,70 @@
+{
+ "model": "deepseek-flash",
+ "variant": "named",
+ "table": "SUZUKI",
+ "attrs": [
+  "leaving_group",
+  "boron_species"
+ ],
+ "axes": [
+  "ligand",
+  "base",
+  "solvent"
+ ],
+ "samples": {
+  "0": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 0.8,
+     "boron_species": 0.7
+    },
+    "base": {
+     "leaving_group": 0.5,
+     "boron_species": 0.8
+    },
+    "solvent": {
+     "leaving_group": 0.3,
+     "boron_species": 0.4
+    }
+   },
+   "reason": "Ligand ranking is governed by the oxidative-addition/metalation steps, so both the electrophile leaving group (Cl/Br/I/OTf changes the rate-determining OA and thus which ligand electronics/sterics win) and the boron species (boronic acid vs pinacol ester vs trifluoroborate changes the transmetalation requirements and active boronate speciation) strongly modulate which ligand is best. Base ranking depends most on boron species because base is consumed in activating/transmetalating the boron nucleophile (and in protodeboronation side reactions), while leaving group has a moderate effect via the ",
+   "error": null
+  },
+  "1": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 0.9,
+     "boron_species": 0.8
+    },
+    "base": {
+     "leaving_group": 0.3,
+     "boron_species": 0.9
+    },
+    "solvent": {
+     "leaving_group": 0.2,
+     "boron_species": 0.5
+    }
+   },
+   "reason": "Ligand ranking is governed by the oxidative-addition/metalation steps, so both the electrophile leaving group (Cl/Br/I/OTf changes the rate-determining OA and thus which ligand electronics/sterics win) and the boron species (boronic acid vs pinacol ester vs trifluoroborate changes the transmetalation requirements and optimal ligand) strongly affect which ligand ranks best. Base ranking is dominated by the boron species because base must activate/transmetalate the specific boron reagent (e.g., K3PO4/CsF for trifluoroborate vs milder bases for boronic acids), while the leaving group has only a m",
+   "error": null
+  },
+  "2": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 0.3,
+     "boron_species": 0.8
+    },
+    "base": {
+     "leaving_group": 0.5,
+     "boron_species": 0.6
+    },
+    "solvent": {
+     "leaving_group": 0.2,
+     "boron_species": 0.4
+    }
+   },
+   "reason": "Ligand ranking is dominated by the oxidative addition/metalation demands of the electrophile and especially by the boron species, since the boron reagent controls the transmetalation step and its rate/steric profile strongly reshapes which ligand (e.g. bulky biaryl phosphines vs. ferrocenyl or monodentate) performs best. Base ranking is moderately sensitive to both attributes because base strength/fluoride-mediated activation and protodeboronation pathways depend on the leaving group and boron species, but the overall base ordering is more robust. Solvent ranking is mostly governed by general ",
+   "error": null
+  }
+ }
+}

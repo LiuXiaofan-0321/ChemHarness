@@ -1,0 +1,27 @@
+{
+ "n": 72,
+ "n_papers": 19,
+ "think_parsed_frac": 0.5416666666666666,
+ "mean_think_completion_tokens": 0.0,
+ "acc_prior": 0.3888888888888889,
+ "acc_refs_prompt": 0.6111111111111112,
+ "acc_refs_prompt_think": 0.4583333333333333,
+ "acc_rule": 0.6388888888888888,
+ "acc_DSD": 0.6388888888888888,
+ "acc_DSD_think": 0.5972222222222222,
+ "d_think_vs_nothink": "-0.153 [-0.256,-0.056] (n=72)",
+ "d_rule_vs_think": "+0.181 [+0.030,+0.312] (n=72)",
+ "d_DSD_think_vs_think": "+0.139 [+0.000,+0.263] (n=72)",
+ "d_u_DSD_think_vs_think": "+0.055 [-0.008,+0.129] (n=72)",
+ "think_follows_level_when_defined": 0.6071428571428571,
+ "defined=1": {
+  "acc_refs": 0.6607142857142857,
+  "acc_refs_think": 0.5178571428571429,
+  "acc_rule": 0.6964285714285714
+ },
+ "defined=0": {
+  "acc_refs": 0.4375,
+  "acc_refs_think": 0.25,
+  "acc_rule": 0.4375
+ }
+}

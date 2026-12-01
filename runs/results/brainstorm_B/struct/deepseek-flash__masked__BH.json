@@ -1,0 +1,80 @@
+{
+ "model": "deepseek-flash",
+ "variant": "masked",
+ "table": "BH",
+ "attrs": [
+  "halogen",
+  "arene",
+  "ring"
+ ],
+ "axes": [
+  "ligand",
+  "base",
+  "additive"
+ ],
+ "samples": {
+  "0": {
+   "weights": {
+    "ligand": {
+     "halogen": 0.9,
+     "arene": 0.4,
+     "ring": 0.5
+    },
+    "base": {
+     "halogen": 0.7,
+     "arene": 0.3,
+     "ring": 0.4
+    },
+    "additive": {
+     "halogen": 0.5,
+     "arene": 0.6,
+     "ring": 0.5
+    }
+   },
+   "reason": "Ligand ranking is dominated by the oxidative-addition step, so the halogen identity (Cl vs Br vs I) strongly controls which ligand class wins, with ring type (pyridyl vs phenyl) and arene electronics exerting moderate secondary effects. Base ranking depends mainly on halogen (base strength needed for the halide) with weaker arene/ring influence. Additive (isoxazole) effects are more substrate-specific and electronic, so arene substituent and ring type matter comparably to halogen, meaning rankings transfer only when both halogen and arene/ring are reasonably matched.",
+   "error": null
+  },
+  "1": {
+   "weights": {
+    "ligand": {
+     "halogen": 0.2,
+     "arene": 0.3,
+     "ring": 0.2
+    },
+    "base": {
+     "halogen": 0.2,
+     "arene": 0.3,
+     "ring": 0.2
+    },
+    "additive": {
+     "halogen": 0.6,
+     "arene": 0.7,
+     "ring": 0.5
+    }
+   },
+   "reason": "Ligand and base rankings are dominated by steric/electronic matching to the Pd centre and are largely insensitive to the aryl halide identity, so only weak dependence on substrate attributes is expected. The isoxazole additive acts as a ligand/modulator whose binding and speciation depend strongly on the halide (Cl/Br/I) and on the arene electronics (CF3 vs OMe vs pyridyl), so additive rankings transfer poorly unless halogen and arene match; ring type matters somewhat less than the specific arene substituent.",
+   "error": null
+  },
+  "2": {
+   "weights": {
+    "ligand": {
+     "halogen": 0.9,
+     "arene": 0.5,
+     "ring": 0.5
+    },
+    "base": {
+     "halogen": 0.8,
+     "arene": 0.4,
+     "ring": 0.4
+    },
+    "additive": {
+     "halogen": 0.5,
+     "arene": 0.8,
+     "ring": 0.7
+    }
+   },
+   "reason": "Ligand and base effects in Buchwald-Hartwig amination are dominated by the oxidative addition step, so the ranking depends most strongly on the halogen (Cl/Br/I reactivity and required ligand electronics); arene/ring have a secondary influence via electronic modulation. The isoxazole additive acts as a coordinating/solubilising modulator whose benefit depends strongly on the aryl halide's electronic character and chelation ability, so arene identity and ring type (pyridyl vs phenyl) matter more than halogen for additive ranking.",
+   "error": null
+  }
+ }
+}

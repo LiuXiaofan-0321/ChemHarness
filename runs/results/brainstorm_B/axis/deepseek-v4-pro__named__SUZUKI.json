@@ -1,0 +1,417 @@
+{
+ "model": "deepseek-v4-pro",
+ "variant": "named",
+ "table": "SUZUKI",
+ "n_parsed": 12,
+ "new_cost_usd": 0.013706220000000002,
+ "axis": {
+  "Cl|B(OH)2": {
+   "scores": {
+    "ligand": {
+     "AmPhos": 55.0,
+     "CataCXium A": 70.0,
+     "P(o-Tol)3": 45.0,
+     "P(tBu)3": 80.0,
+     "PCy3": 65.0,
+     "PPh3": 40.0,
+     "SPhos": 85.0,
+     "XPhos": 90.0,
+     "Xantphos": 50.0,
+     "dppf": 60.0,
+     "dtbpf": 75.0
+    },
+    "base": {
+     "CsF": 70.0,
+     "Et3N": 50.0,
+     "K3PO4": 85.0,
+     "KOH": 60.0,
+     "LiOtBu": 55.0,
+     "NaHCO3": 45.0,
+     "NaOH": 65.0
+    },
+    "solvent": {
+     "DMF": 80.0,
+     "MeCN": 55.0,
+     "MeOH": 40.0,
+     "THF": 75.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"AmPhos\": 55,\n    \"CataCXium A\": 70,\n    \"P(o-Tol)3\": 45,\n    \"P(tBu)3\": 80,\n    \"PCy3\": 65,\n    \"PPh3\": 40,\n    \"SPhos\": 85,\n    \"XPhos\": 90,\n    \"Xantphos\": 50,\n    \"dppf\": 60,\n    \"dtbpf\": 75\n  },\n  \"base\": {\n    \"CsF\": 70,\n    \"Et3N\": 50,\n    \"K3PO4\": 85,\n    \"KOH\": 60,\n    \"LiOtBu\": 55,\n    \"NaHCO3\": 45,\n    \"NaOH\": 65\n  },\n  \"solvent\": {\n    \"DMF\": 80,\n    \"MeCN\": 55,\n    \"MeOH\": 40,\n    \"THF\": 75\n  }\n}"
+  },
+  "Br|B(OH)2": {
+   "scores": {
+    "ligand": {
+     "AmPhos": 55.0,
+     "CataCXium A": 70.0,
+     "P(o-Tol)3": 45.0,
+     "P(tBu)3": 80.0,
+     "PCy3": 65.0,
+     "PPh3": 40.0,
+     "SPhos": 85.0,
+     "XPhos": 90.0,
+     "Xantphos": 50.0,
+     "dppf": 60.0,
+     "dtbpf": 75.0
+    },
+    "base": {
+     "CsF": 70.0,
+     "Et3N": 50.0,
+     "K3PO4": 85.0,
+     "KOH": 60.0,
+     "LiOtBu": 55.0,
+     "NaHCO3": 45.0,
+     "NaOH": 40.0
+    },
+    "solvent": {
+     "DMF": 80.0,
+     "MeCN": 55.0,
+     "MeOH": 35.0,
+     "THF": 75.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"AmPhos\": 55,\n    \"CataCXium A\": 70,\n    \"P(o-Tol)3\": 45,\n    \"P(tBu)3\": 80,\n    \"PCy3\": 65,\n    \"PPh3\": 40,\n    \"SPhos\": 85,\n    \"XPhos\": 90,\n    \"Xantphos\": 50,\n    \"dppf\": 60,\n    \"dtbpf\": 75\n  },\n  \"base\": {\n    \"CsF\": 70,\n    \"Et3N\": 50,\n    \"K3PO4\": 85,\n    \"KOH\": 60,\n    \"LiOtBu\": 55,\n    \"NaHCO3\": 45,\n    \"NaOH\": 40\n  },\n  \"solvent\": {\n    \"DMF\": 80,\n    \"MeCN\": 55,\n    \"MeOH\": 35,\n    \"THF\": 75\n  }\n}"
+  },
+  "OTf|B(OH)2": {
+   "scores": {
+    "ligand": {
+     "AmPhos": 55.0,
+     "CataCXium A": 70.0,
+     "P(o-Tol)3": 45.0,
+     "P(tBu)3": 75.0,
+     "PCy3": 65.0,
+     "PPh3": 40.0,
+     "SPhos": 85.0,
+     "XPhos": 90.0,
+     "Xantphos": 50.0,
+     "dppf": 60.0,
+     "dtbpf": 68.0
+    },
+    "base": {
+     "CsF": 80.0,
+     "Et3N": 55.0,
+     "K3PO4": 85.0,
+     "KOH": 60.0,
+     "LiOtBu": 50.0,
+     "NaHCO3": 65.0,
+     "NaOH": 55.0
+    },
+    "solvent": {
+     "DMF": 75.0,
+     "MeCN": 60.0,
+     "MeOH": 40.0,
+     "THF": 70.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"AmPhos\": 55,\n    \"CataCXium A\": 70,\n    \"P(o-Tol)3\": 45,\n    \"P(tBu)3\": 75,\n    \"PCy3\": 65,\n    \"PPh3\": 40,\n    \"SPhos\": 85,\n    \"XPhos\": 90,\n    \"Xantphos\": 50,\n    \"dppf\": 60,\n    \"dtbpf\": 68\n  },\n  \"base\": {\n    \"CsF\": 80,\n    \"Et3N\": 55,\n    \"K3PO4\": 85,\n    \"KOH\": 60,\n    \"LiOtBu\": 50,\n    \"NaHCO3\": 65,\n    \"NaOH\": 55\n  },\n  \"solvent\": {\n    \"DMF\": 75,\n    \"MeCN\": 60,\n    \"MeOH\": 40,\n    \"THF\": 70\n  }\n}"
+  },
+  "I|B(OH)2": {
+   "scores": {
+    "ligand": {
+     "AmPhos": 55.0,
+     "CataCXium A": 70.0,
+     "P(o-Tol)3": 45.0,
+     "P(tBu)3": 75.0,
+     "PCy3": 65.0,
+     "PPh3": 40.0,
+     "SPhos": 85.0,
+     "XPhos": 90.0,
+     "Xantphos": 60.0,
+     "dppf": 50.0,
+     "dtbpf": 68.0
+    },
+    "base": {
+     "CsF": 80.0,
+     "Et3N": 55.0,
+     "K3PO4": 85.0,
+     "KOH": 60.0,
+     "LiOtBu": 50.0,
+     "NaHCO3": 45.0,
+     "NaOH": 40.0
+    },
+    "solvent": {
+     "DMF": 75.0,
+     "MeCN": 55.0,
+     "MeOH": 35.0,
+     "THF": 70.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"AmPhos\": 55,\n    \"CataCXium A\": 70,\n    \"P(o-Tol)3\": 45,\n    \"P(tBu)3\": 75,\n    \"PCy3\": 65,\n    \"PPh3\": 40,\n    \"SPhos\": 85,\n    \"XPhos\": 90,\n    \"Xantphos\": 60,\n    \"dppf\": 50,\n    \"dtbpf\": 68\n  },\n  \"base\": {\n    \"CsF\": 80,\n    \"Et3N\": 55,\n    \"K3PO4\": 85,\n    \"KOH\": 60,\n    \"LiOtBu\": 50,\n    \"NaHCO3\": 45,\n    \"NaOH\": 40\n  },\n  \"solvent\": {\n    \"DMF\": 75,\n    \"MeCN\": 55,\n    \"MeOH\": 35,\n    \"THF\": 70\n  }\n}"
+  },
+  "OTf|Bpin": {
+   "scores": {
+    "ligand": {
+     "AmPhos": 55.0,
+     "CataCXium A": 70.0,
+     "P(o-Tol)3": 45.0,
+     "P(tBu)3": 80.0,
+     "PCy3": 65.0,
+     "PPh3": 40.0,
+     "SPhos": 85.0,
+     "XPhos": 90.0,
+     "Xantphos": 50.0,
+     "dppf": 60.0,
+     "dtbpf": 75.0
+    },
+    "base": {
+     "CsF": 75.0,
+     "Et3N": 50.0,
+     "K3PO4": 85.0,
+     "KOH": 60.0,
+     "LiOtBu": 55.0,
+     "NaHCO3": 45.0,
+     "NaOH": 40.0
+    },
+    "solvent": {
+     "DMF": 80.0,
+     "MeCN": 55.0,
+     "MeOH": 35.0,
+     "THF": 70.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"AmPhos\": 55,\n    \"CataCXium A\": 70,\n    \"P(o-Tol)3\": 45,\n    \"P(tBu)3\": 80,\n    \"PCy3\": 65,\n    \"PPh3\": 40,\n    \"SPhos\": 85,\n    \"XPhos\": 90,\n    \"Xantphos\": 50,\n    \"dppf\": 60,\n    \"dtbpf\": 75\n  },\n  \"base\": {\n    \"CsF\": 75,\n    \"Et3N\": 50,\n    \"K3PO4\": 85,\n    \"KOH\": 60,\n    \"LiOtBu\": 55,\n    \"NaHCO3\": 45,\n    \"NaOH\": 40\n  },\n  \"solvent\": {\n    \"DMF\": 80,\n    \"MeCN\": 55,\n    \"MeOH\": 35,\n    \"THF\": 70\n  }\n}"
+  },
+  "I|Bpin": {
+   "scores": {
+    "ligand": {
+     "AmPhos": 55.0,
+     "CataCXium A": 70.0,
+     "P(o-Tol)3": 45.0,
+     "P(tBu)3": 75.0,
+     "PCy3": 65.0,
+     "PPh3": 40.0,
+     "SPhos": 85.0,
+     "XPhos": 90.0,
+     "Xantphos": 50.0,
+     "dppf": 60.0,
+     "dtbpf": 68.0
+    },
+    "base": {
+     "CsF": 70.0,
+     "Et3N": 55.0,
+     "K3PO4": 80.0,
+     "KOH": 60.0,
+     "LiOtBu": 50.0,
+     "NaHCO3": 45.0,
+     "NaOH": 55.0
+    },
+    "solvent": {
+     "DMF": 75.0,
+     "MeCN": 55.0,
+     "MeOH": 40.0,
+     "THF": 70.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"AmPhos\": 55,\n    \"CataCXium A\": 70,\n    \"P(o-Tol)3\": 45,\n    \"P(tBu)3\": 75,\n    \"PCy3\": 65,\n    \"PPh3\": 40,\n    \"SPhos\": 85,\n    \"XPhos\": 90,\n    \"Xantphos\": 50,\n    \"dppf\": 60,\n    \"dtbpf\": 68\n  },\n  \"base\": {\n    \"CsF\": 70,\n    \"Et3N\": 55,\n    \"K3PO4\": 80,\n    \"KOH\": 60,\n    \"LiOtBu\": 50,\n    \"NaHCO3\": 45,\n    \"NaOH\": 55\n  },\n  \"solvent\": {\n    \"DMF\": 75,\n    \"MeCN\": 55,\n    \"MeOH\": 40,\n    \"THF\": 70\n  }\n}"
+  },
+  "Br|Bpin": {
+   "scores": {
+    "ligand": {
+     "AmPhos": 65.0,
+     "CataCXium A": 70.0,
+     "P(o-Tol)3": 55.0,
+     "P(tBu)3": 80.0,
+     "PCy3": 75.0,
+     "PPh3": 40.0,
+     "SPhos": 85.0,
+     "XPhos": 90.0,
+     "Xantphos": 50.0,
+     "dppf": 60.0,
+     "dtbpf": 68.0
+    },
+    "base": {
+     "CsF": 70.0,
+     "Et3N": 55.0,
+     "K3PO4": 85.0,
+     "KOH": 60.0,
+     "LiOtBu": 50.0,
+     "NaHCO3": 45.0,
+     "NaOH": 40.0
+    },
+    "solvent": {
+     "DMF": 80.0,
+     "MeCN": 55.0,
+     "MeOH": 35.0,
+     "THF": 70.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"AmPhos\": 65,\n    \"CataCXium A\": 70,\n    \"P(o-Tol)3\": 55,\n    \"P(tBu)3\": 80,\n    \"PCy3\": 75,\n    \"PPh3\": 40,\n    \"SPhos\": 85,\n    \"XPhos\": 90,\n    \"Xantphos\": 50,\n    \"dppf\": 60,\n    \"dtbpf\": 68\n  },\n  \"base\": {\n    \"CsF\": 70,\n    \"Et3N\": 55,\n    \"K3PO4\": 85,\n    \"KOH\": 60,\n    \"LiOtBu\": 50,\n    \"NaHCO3\": 45,\n    \"NaOH\": 40\n  },\n  \"solvent\": {\n    \"DMF\": 80,\n    \"MeCN\": 55,\n    \"MeOH\": 35,\n    \"THF\": 70\n  }\n}"
+  },
+  "Cl|Bpin": {
+   "scores": {
+    "ligand": {
+     "AmPhos": 65.0,
+     "CataCXium A": 70.0,
+     "P(o-Tol)3": 55.0,
+     "P(tBu)3": 75.0,
+     "PCy3": 60.0,
+     "PPh3": 40.0,
+     "SPhos": 85.0,
+     "XPhos": 90.0,
+     "Xantphos": 50.0,
+     "dppf": 45.0,
+     "dtbpf": 80.0
+    },
+    "base": {
+     "CsF": 70.0,
+     "Et3N": 55.0,
+     "K3PO4": 85.0,
+     "KOH": 60.0,
+     "LiOtBu": 50.0,
+     "NaHCO3": 45.0,
+     "NaOH": 40.0
+    },
+    "solvent": {
+     "DMF": 80.0,
+     "MeCN": 60.0,
+     "MeOH": 35.0,
+     "THF": 75.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"AmPhos\": 65,\n    \"CataCXium A\": 70,\n    \"P(o-Tol)3\": 55,\n    \"P(tBu)3\": 75,\n    \"PCy3\": 60,\n    \"PPh3\": 40,\n    \"SPhos\": 85,\n    \"XPhos\": 90,\n    \"Xantphos\": 50,\n    \"dppf\": 45,\n    \"dtbpf\": 80\n  },\n  \"base\": {\n    \"CsF\": 70,\n    \"Et3N\": 55,\n    \"K3PO4\": 85,\n    \"KOH\": 60,\n    \"LiOtBu\": 50,\n    \"NaHCO3\": 45,\n    \"NaOH\": 40\n  },\n  \"solvent\": {\n    \"DMF\": 80,\n    \"MeCN\": 60,\n    \"MeOH\": 35,\n    \"THF\": 75\n  }\n}"
+  },
+  "OTf|BF3K": {
+   "scores": {
+    "ligand": {
+     "AmPhos": 55.0,
+     "CataCXium A": 70.0,
+     "P(o-Tol)3": 45.0,
+     "P(tBu)3": 75.0,
+     "PCy3": 65.0,
+     "PPh3": 40.0,
+     "SPhos": 85.0,
+     "XPhos": 90.0,
+     "Xantphos": 60.0,
+     "dppf": 50.0,
+     "dtbpf": 80.0
+    },
+    "base": {
+     "CsF": 80.0,
+     "Et3N": 50.0,
+     "K3PO4": 75.0,
+     "KOH": 55.0,
+     "LiOtBu": 40.0,
+     "NaHCO3": 60.0,
+     "NaOH": 45.0
+    },
+    "solvent": {
+     "DMF": 70.0,
+     "MeCN": 55.0,
+     "MeOH": 35.0,
+     "THF": 80.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"AmPhos\": 55,\n    \"CataCXium A\": 70,\n    \"P(o-Tol)3\": 45,\n    \"P(tBu)3\": 75,\n    \"PCy3\": 65,\n    \"PPh3\": 40,\n    \"SPhos\": 85,\n    \"XPhos\": 90,\n    \"Xantphos\": 60,\n    \"dppf\": 50,\n    \"dtbpf\": 80\n  },\n  \"base\": {\n    \"CsF\": 80,\n    \"Et3N\": 50,\n    \"K3PO4\": 75,\n    \"KOH\": 55,\n    \"LiOtBu\": 40,\n    \"NaHCO3\": 60,\n    \"NaOH\": 45\n  },\n  \"solvent\": {\n    \"DMF\": 70,\n    \"MeCN\": 55,\n    \"MeOH\": 35,\n    \"THF\": 80\n  }\n}"
+  },
+  "I|BF3K": {
+   "scores": {
+    "ligand": {
+     "AmPhos": 55.0,
+     "CataCXium A": 70.0,
+     "P(o-Tol)3": 45.0,
+     "P(tBu)3": 75.0,
+     "PCy3": 65.0,
+     "PPh3": 40.0,
+     "SPhos": 85.0,
+     "XPhos": 90.0,
+     "Xantphos": 50.0,
+     "dppf": 60.0,
+     "dtbpf": 68.0
+    },
+    "base": {
+     "CsF": 80.0,
+     "Et3N": 50.0,
+     "K3PO4": 75.0,
+     "KOH": 55.0,
+     "LiOtBu": 45.0,
+     "NaHCO3": 40.0,
+     "NaOH": 35.0
+    },
+    "solvent": {
+     "DMF": 70.0,
+     "MeCN": 55.0,
+     "MeOH": 30.0,
+     "THF": 65.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"AmPhos\": 55,\n    \"CataCXium A\": 70,\n    \"P(o-Tol)3\": 45,\n    \"P(tBu)3\": 75,\n    \"PCy3\": 65,\n    \"PPh3\": 40,\n    \"SPhos\": 85,\n    \"XPhos\": 90,\n    \"Xantphos\": 50,\n    \"dppf\": 60,\n    \"dtbpf\": 68\n  },\n  \"base\": {\n    \"CsF\": 80,\n    \"Et3N\": 50,\n    \"K3PO4\": 75,\n    \"KOH\": 55,\n    \"LiOtBu\": 45,\n    \"NaHCO3\": 40,\n    \"NaOH\": 35\n  },\n  \"solvent\": {\n    \"DMF\": 70,\n    \"MeCN\": 55,\n    \"MeOH\": 30,\n    \"THF\": 65\n  }\n}"
+  },
+  "Br|BF3K": {
+   "scores": {
+    "ligand": {
+     "AmPhos": 55.0,
+     "CataCXium A": 70.0,
+     "P(o-Tol)3": 45.0,
+     "P(tBu)3": 80.0,
+     "PCy3": 65.0,
+     "PPh3": 40.0,
+     "SPhos": 85.0,
+     "XPhos": 90.0,
+     "Xantphos": 50.0,
+     "dppf": 60.0,
+     "dtbpf": 75.0
+    },
+    "base": {
+     "CsF": 70.0,
+     "Et3N": 50.0,
+     "K3PO4": 85.0,
+     "KOH": 60.0,
+     "LiOtBu": 55.0,
+     "NaHCO3": 45.0,
+     "NaOH": 40.0
+    },
+    "solvent": {
+     "DMF": 80.0,
+     "MeCN": 55.0,
+     "MeOH": 35.0,
+     "THF": 70.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"AmPhos\": 55,\n    \"CataCXium A\": 70,\n    \"P(o-Tol)3\": 45,\n    \"P(tBu)3\": 80,\n    \"PCy3\": 65,\n    \"PPh3\": 40,\n    \"SPhos\": 85,\n    \"XPhos\": 90,\n    \"Xantphos\": 50,\n    \"dppf\": 60,\n    \"dtbpf\": 75\n  },\n  \"base\": {\n    \"CsF\": 70,\n    \"Et3N\": 50,\n    \"K3PO4\": 85,\n    \"KOH\": 60,\n    \"LiOtBu\": 55,\n    \"NaHCO3\": 45,\n    \"NaOH\": 40\n  },\n  \"solvent\": {\n    \"DMF\": 80,\n    \"MeCN\": 55,\n    \"MeOH\": 35,\n    \"THF\": 70\n  }\n}"
+  },
+  "Cl|BF3K": {
+   "scores": {
+    "ligand": {
+     "AmPhos": 55.0,
+     "CataCXium A": 70.0,
+     "P(o-Tol)3": 45.0,
+     "P(tBu)3": 80.0,
+     "PCy3": 65.0,
+     "PPh3": 40.0,
+     "SPhos": 85.0,
+     "XPhos": 90.0,
+     "Xantphos": 50.0,
+     "dppf": 60.0,
+     "dtbpf": 75.0
+    },
+    "base": {
+     "CsF": 70.0,
+     "Et3N": 50.0,
+     "K3PO4": 85.0,
+     "KOH": 60.0,
+     "LiOtBu": 55.0,
+     "NaHCO3": 45.0,
+     "NaOH": 40.0
+    },
+    "solvent": {
+     "DMF": 75.0,
+     "MeCN": 55.0,
+     "MeOH": 35.0,
+     "THF": 65.0
+    }
+   },
+   "error": null,
+   "raw": "{\n  \"ligand\": {\n    \"AmPhos\": 55,\n    \"CataCXium A\": 70,\n    \"P(o-Tol)3\": 45,\n    \"P(tBu)3\": 80,\n    \"PCy3\": 65,\n    \"PPh3\": 40,\n    \"SPhos\": 85,\n    \"XPhos\": 90,\n    \"Xantphos\": 50,\n    \"dppf\": 60,\n    \"dtbpf\": 75\n  },\n  \"base\": {\n    \"CsF\": 70,\n    \"Et3N\": 50,\n    \"K3PO4\": 85,\n    \"KOH\": 60,\n    \"LiOtBu\": 55,\n    \"NaHCO3\": 45,\n    \"NaOH\": 40\n  },\n  \"solvent\": {\n    \"DMF\": 75,\n    \"MeCN\": 55,\n    \"MeOH\": 35,\n    \"THF\": 65\n  }\n}"
+  }
+ }
+}

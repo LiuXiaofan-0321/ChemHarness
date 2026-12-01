@@ -1,0 +1,5 @@
+deepseek-flash   recall Spearman 0.228  MAE 33.1  uncued prior on same rows 0.164  per campaign [nan, 0.23, nan, nan, nan]  constant answers 4/5
+deepseek-v4-pro  recall Spearman nan  MAE 34.3  uncued prior on same rows -0.053  per campaign [nan, nan, nan, nan, nan]  constant answers 5/5
+glm-4.7-flash    recall Spearman nan  MAE 64.9  uncued prior on same rows 0.184  per campaign [nan, nan, nan, nan, nan]  constant answers 5/5
+glm-4.5-flash    recall Spearman 0.253  MAE 48.8  uncued prior on same rows 0.194  per campaign [0.46, 0.14, 0.21, 0.26, 0.2]  constant answers 0/5
+new spend $0.0000

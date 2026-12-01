@@ -69,14 +69,26 @@ def main():
             cst = cost_of(m, r.usage)
             total += 0.0 if (r.cached or np.isnan(cst)) else cst
             n_distinct = len(set(rec)) if rec else 0
-            rows.append({"campaign": c.id, "spearman": rho, "mae": mae, "n_distinct_values": n_distinct,
+            # the uncued named prior on the same 30 combinations, for comparison
+            pf = D.ROOT / "runs" / "results" / "e1" / "priors" / f"{m}__named.json"
+            prior_rho = float("nan")
+            if pf.exists():
+                sc = json.loads(pf.read_text())["campaigns"][c.id]["scores"]
+                if sc:
+                    pr = [(sc["ligands"][c.cands[j][0]] + sc["bases"][c.cands[j][1]] + sc["additives"][c.cands[j][2]]) / 3
+                          for j in idx]
+                    prior_rho = float(spearmanr(pr, c.yields[idx]).statistic)
+            rows.append({"campaign": c.id, "spearman": rho, "prior_spearman_same_rows": prior_rho, "mae": mae,
+                         "n_distinct_values": n_distinct,
                          "recalled": rec, "error": r.error,
                          "cost_usd": cst, "cached": r.cached})
         sp = [x["spearman"] for x in rows if not np.isnan(x["spearman"])]
         out[m] = {"mean_spearman": float(np.mean(sp)) if sp else float("nan"),
                   "n_constant_answers": sum(x["n_distinct_values"] <= 1 for x in rows),
+                  "uncued_prior_spearman_same_rows": float(np.nanmean([x["prior_spearman_same_rows"] for x in rows])),
                   "mean_mae": float(np.nanmean([x["mae"] for x in rows])), "rows": rows}
         print(f"{m:16s} recall Spearman {out[m]['mean_spearman']:.3f}  MAE {out[m]['mean_mae']:.1f}  "
+              f"uncued prior on same rows {out[m]['uncued_prior_spearman_same_rows']:.3f}  "
               f"per campaign {[round(x['spearman'], 2) for x in rows]}  constant answers {out[m]['n_constant_answers']}/5", flush=True)
     out["new_spend_usd"] = total
     OUT.write_text(json.dumps(out, indent=1))

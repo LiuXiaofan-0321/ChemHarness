@@ -34,9 +34,21 @@ PROVIDERS = {
 # USD per 1M tokens (input cache-miss, output). DeepSeek: off-peak prices from
 # api-docs.deepseek.com (2026-12-01); peak is 2x. Zhipu prices are filled in
 # from the pricing page when known; None means "not yet known".
+_CNY = 1 / 7.2  # Zhipu prices are in RMB per 1M tokens (docs.bigmodel.cn pricing, 2026-12-01)
 PRICES = {
     ("deepseek", "deepseek-flash"): (0.15, 0.60),
     ("deepseek", "deepseek-v4-pro"): (0.66, 1.98),
+    ("zhipu", "glm-4.5-air"): (0.8 * _CNY, 6 * _CNY),
+    ("zhipu", "glm-4.5"): (2 * _CNY, 8 * _CNY),      # not listed; assumed GLM-4.7-like
+    ("zhipu", "glm-4.6"): (2 * _CNY, 8 * _CNY),      # not listed; assumed GLM-4.7-like
+    ("zhipu", "glm-4.7"): (3 * _CNY, 14 * _CNY),
+    ("zhipu", "glm-5"): (4 * _CNY, 18 * _CNY),
+    ("zhipu", "glm-5-turbo"): (5 * _CNY, 22 * _CNY),
+    ("zhipu", "glm-5.1"): (6 * _CNY, 24 * _CNY),
+    ("zhipu", "glm-5.2"): (8 * _CNY, 28 * _CNY),
+    ("zhipu", "glm-5.3"): (8 * _CNY, 28 * _CNY),
+    ("zhipu", "glm-5.3-flash"): (0.8 * _CNY, 2.8 * _CNY),
+    ("zhipu", "glm-5.3-flashx"): (2 * _CNY, 7 * _CNY),
 }
 
 
@@ -186,11 +198,18 @@ class LLM:
         return out  # type: ignore[return-value]
 
     def spend(self) -> list[tuple]:
+        """(provider, model, calls, est. USD at off-peak/list price, prompt tokens, completion tokens)."""
         with self._lock:
-            return self._db.execute(
-                "SELECT provider, model, COUNT(*), SUM(cost), SUM(json_extract(usage,'$.prompt_tokens')),"
+            rows = self._db.execute(
+                "SELECT provider, model, COUNT(*), SUM(json_extract(usage,'$.prompt_tokens')),"
                 " SUM(json_extract(usage,'$.completion_tokens')) FROM calls GROUP BY provider, model"
             ).fetchall()
+        out = []
+        for prov, model, n, pt, ct in rows:
+            price = PRICES.get((prov, model))
+            cost = ((pt or 0) * price[0] + (ct or 0) * price[1]) / 1e6 if price else None
+            out.append((prov, model, n, cost, pt, ct))
+        return out
 
 
 def extract_json(text: str) -> dict | None:
