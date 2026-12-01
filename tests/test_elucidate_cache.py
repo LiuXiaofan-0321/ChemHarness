@@ -26,9 +26,14 @@ def test_loop_runs_from_cache_without_new_calls():
     rec = json.loads(open(RAW).readline())
     item = next(it for it in data if it.get("id") == rec.get("id"))
     llm = LLM()
-    n_before = sum(r[2] for r in llm.spend())
-    out = VerifiedElucidator("deepseek-flash", n_samples=4, llm=llm).solve(item)
-    n_after = sum(r[2] for r in llm.spend())
+    tag = "test_elucidate_cache"            # cache hits write nothing; a new call would be logged under this tag
+
+    def n_tagged():
+        return llm._db.execute("SELECT COUNT(*) FROM calls WHERE tag=?", (tag,)).fetchone()[0]
+
+    n_before = n_tagged()
+    out = VerifiedElucidator("deepseek-flash", n_samples=4, llm=llm, tag=tag).solve(item)
+    n_after = n_tagged()
     assert out["pool"], "no cached candidates were found (cache miss)"
     assert isinstance(out["smiles"], str)
     assert n_after == n_before          # everything came from the cache

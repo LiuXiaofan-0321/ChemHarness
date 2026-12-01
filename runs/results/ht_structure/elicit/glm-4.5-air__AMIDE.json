@@ -1,0 +1,324 @@
+{
+ "model": "glm-4.5-air",
+ "table": "AMIDE",
+ "aggregate": {
+  "n_valid": 5,
+  "factor_importance": {
+   "activator": 0.8400000000000001,
+   "base": 0.44000000000000006,
+   "solvent": 0.34
+  },
+  "factor_rank": [
+   "activator",
+   "base",
+   "solvent"
+  ],
+  "factor_routing": {
+   "activator": "elec",
+   "base": null,
+   "solvent": null
+  },
+  "pairs": {
+   "activator|base": {
+    "interacts": 0.64,
+    "shared": 0.7000000000000001,
+    "route": null,
+    "declared": true
+   },
+   "activator|solvent": {
+    "interacts": 0.5,
+    "shared": 0.58,
+    "route": "elec",
+    "declared": true
+   },
+   "base|solvent": {
+    "interacts": 0.3,
+    "shared": 0.74,
+    "route": null,
+    "declared": false
+   }
+  },
+  "declared_pairs": {
+   "activator|base": null,
+   "activator|solvent": "elec"
+  },
+  "landscape": "pairwise",
+  "form": "pairs",
+  "landscape_votes": {
+   "pairwise": 5
+  }
+ },
+ "samples": [
+  {
+   "seed": 0,
+   "raw": "{\"factor_importance\":{\"activator\":0.8,\"base\":0.4,\"solvent\":0.3},\"factor_routing\":{\"activator\":\"elec\",\"base\":\"none\",\"solvent\":\"none\"},\"pairs\":{\"activator x base\":{\"interacts\":0.6,\"shared\":0.7,\"route\":\"none\"},\"activator x solvent\":{\"interacts\":0.5,\"shared\":0.6,\"route\":\"none\"},\"base x solvent\":{\"interacts\":0.3,\"shared\":0.5,\"route\":\"none\"}},\"landscape\":\"pairwise\",\"reason\":\"The activator is most important due to its direct role in the coupling mechanism, with electronic properties of the substrate being critical for transferability. Base and solvent show moderate importance with less substrate-specific dependencies. The pairwise landscape captures the significant two-factor interactions, particularly between activator and base, while not requiring full combination specificity.\"}",
+   "parsed": {
+    "factor_importance": {
+     "activator": 0.8,
+     "base": 0.4,
+     "solvent": 0.3
+    },
+    "factor_routing": {
+     "activator": "elec",
+     "base": null,
+     "solvent": null
+    },
+    "pairs": {
+     "activator|base": {
+      "interacts": 0.6,
+      "shared": 0.7,
+      "route": null
+     },
+     "activator|solvent": {
+      "interacts": 0.5,
+      "shared": 0.6,
+      "route": null
+     },
+     "base|solvent": {
+      "interacts": 0.3,
+      "shared": 0.5,
+      "route": null
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "The activator is most important due to its direct role in the coupling mechanism, with electronic properties of the substrate being critical for transferability. Base and solvent show moderate importance with less substrate-specific dependencies. The pairwise landscape captures the significant two-factor interactions, particularly between activator and base, while not requiring full combination specificity.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 268,
+    "prompt_tokens": 1220,
+    "total_tokens": 1488,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 86,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.0003588888888888889,
+   "model_reported": "glm-4.5-air"
+  },
+  {
+   "seed": 1,
+   "raw": "{\"factor_importance\":{\"activator\":0.8,\"base\":0.6,\"solvent\":0.4},\"factor_routing\":{\"activator\":\"elec\",\"base\":\"none\",\"solvent\":\"none\"},\"pairs\":{\"activator x base\":{\"interacts\":0.7,\"shared\":0.8,\"route\":\"none\"},\"activator x solvent\":{\"interacts\":0.5,\"shared\":0.6,\"route\":\"elec\"},\"base x solvent\":{\"interacts\":0.3,\"shared\":0.9,\"route\":\"none\"}},\"landscape\":\"pairwise\",\"reason\":\"Activator choice dominates due to electronic effects on aniline, with base compatibility being important but less substrate-dependent. Solvent effects are minimal but may vary with electronic properties. The landscape shows pairwise interactions rather than pure additive or fully combinatorial behavior.\"}",
+   "parsed": {
+    "factor_importance": {
+     "activator": 0.8,
+     "base": 0.6,
+     "solvent": 0.4
+    },
+    "factor_routing": {
+     "activator": "elec",
+     "base": null,
+     "solvent": null
+    },
+    "pairs": {
+     "activator|base": {
+      "interacts": 0.7,
+      "shared": 0.8,
+      "route": null
+     },
+     "activator|solvent": {
+      "interacts": 0.5,
+      "shared": 0.6,
+      "route": "elec"
+     },
+     "base|solvent": {
+      "interacts": 0.3,
+      "shared": 0.9,
+      "route": null
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "Activator choice dominates due to electronic effects on aniline, with base compatibility being important but less substrate-dependent. Solvent effects are minimal but may vary with electronic properties. The landscape shows pairwise interactions rather than pure additive or fully combinatorial behavior.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 255,
+    "prompt_tokens": 1220,
+    "total_tokens": 1475,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 86,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.00034805555555555555,
+   "model_reported": "glm-4.5-air"
+  },
+  {
+   "seed": 2,
+   "raw": "{\"factor_importance\":{\"activator\":0.8,\"base\":0.3,\"solvent\":0.4},\"factor_routing\":{\"activator\":\"elec\",\"base\":\"none\",\"solvent\":\"none\"},\"pairs\":{\"activator x base\":{\"interacts\":0.6,\"shared\":0.7,\"route\":\"elec\"},\"activator x solvent\":{\"interacts\":0.5,\"shared\":0.6,\"route\":\"elec\"},\"base x solvent\":{\"interacts\":0.3,\"shared\":0.8,\"route\":\"none\"}},\"landscape\":\"pairwise\",\"reason\":\"Activator choice is most critical due to its strong dependence on electronic properties of the aniline substrate. Base and solvent show moderate importance with base being less critical. Interactions between activator and other factors are significant but consistent across similar electronic substrates.\"}",
+   "parsed": {
+    "factor_importance": {
+     "activator": 0.8,
+     "base": 0.3,
+     "solvent": 0.4
+    },
+    "factor_routing": {
+     "activator": "elec",
+     "base": null,
+     "solvent": null
+    },
+    "pairs": {
+     "activator|base": {
+      "interacts": 0.6,
+      "shared": 0.7,
+      "route": "elec"
+     },
+     "activator|solvent": {
+      "interacts": 0.5,
+      "shared": 0.6,
+      "route": "elec"
+     },
+     "base|solvent": {
+      "interacts": 0.3,
+      "shared": 0.8,
+      "route": null
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "Activator choice is most critical due to its strong dependence on electronic properties of the aniline substrate. Base and solvent show moderate importance with base being less critical. Interactions between activator and other factors are significant but consistent across similar electronic substrates.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 256,
+    "prompt_tokens": 1220,
+    "total_tokens": 1476,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 1219,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.0003488888888888889,
+   "model_reported": "glm-4.5-air"
+  },
+  {
+   "seed": 3,
+   "raw": "{\"factor_importance\":{\"activator\":0.8,\"base\":0.4,\"solvent\":0.3},\"factor_routing\":{\"activator\":\"elec\",\"base\":\"none\",\"solvent\":\"none\"},\"pairs\":{\"activator x base\":{\"interacts\":0.6,\"shared\":0.7,\"route\":\"none\"},\"activator x solvent\":{\"interacts\":0.5,\"shared\":0.6,\"route\":\"elec\"},\"base x solvent\":{\"interacts\":0.3,\"shared\":0.8,\"route\":\"none\"}},\"landscape\":\"pairwise\",\"reason\":\"The activator shows the strongest importance due to its direct role in the coupling mechanism, with its effectiveness heavily influenced by the electronic properties of the aniline. The pairwise interactions between activator and base, and activator and solvent, suggest that the optimal activator choice may depend on the specific combination with base and solvent, though these patterns are fairly consistent across substrates.\"}",
+   "parsed": {
+    "factor_importance": {
+     "activator": 0.8,
+     "base": 0.4,
+     "solvent": 0.3
+    },
+    "factor_routing": {
+     "activator": "elec",
+     "base": null,
+     "solvent": null
+    },
+    "pairs": {
+     "activator|base": {
+      "interacts": 0.6,
+      "shared": 0.7,
+      "route": null
+     },
+     "activator|solvent": {
+      "interacts": 0.5,
+      "shared": 0.6,
+      "route": "elec"
+     },
+     "base|solvent": {
+      "interacts": 0.3,
+      "shared": 0.8,
+      "route": null
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "The activator shows the strongest importance due to its direct role in the coupling mechanism, with its effectiveness heavily influenced by the electronic properties of the aniline. The pairwise interactions between activator and base, and activator and solvent, suggest that the optimal activator choice may depend on the specific combination with base and solvent, though these patterns are fairly consistent across substrates.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 279,
+    "prompt_tokens": 1220,
+    "total_tokens": 1499,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 1219,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.00036805555555555555,
+   "model_reported": "glm-4.5-air"
+  },
+  {
+   "seed": 4,
+   "raw": "{\"factor_importance\":{\"activator\":1,\"base\":0.5,\"solvent\":0.3},\"factor_routing\":{\"activator\":\"elec\",\"base\":\"none\",\"solvent\":\"none\"},\"pairs\":{\"activator x base\":{\"interacts\":0.7,\"shared\":0.6,\"route\":\"elec\"},\"activator x solvent\":{\"interacts\":0.5,\"shared\":0.5,\"route\":\"none\"},\"base x solvent\":{\"interacts\":0.3,\"shared\":0.7,\"route\":\"none\"}},\"landscape\":\"pairwise\",\"reason\":\"The activator is the most critical factor due to its direct role in the amide bond formation mechanism, with performance strongly dependent on the electronic properties of the aniline substrate. The activator-base interaction shows moderate dependence on substrate electronics, while other interactions are less pronounced. The yield landscape is primarily pairwise, with the activator option being most critical and its optimal choice depending on substrate electronics, while other factors show more additive behavior.\"}",
+   "parsed": {
+    "factor_importance": {
+     "activator": 1.0,
+     "base": 0.5,
+     "solvent": 0.3
+    },
+    "factor_routing": {
+     "activator": "elec",
+     "base": null,
+     "solvent": null
+    },
+    "pairs": {
+     "activator|base": {
+      "interacts": 0.7,
+      "shared": 0.6,
+      "route": "elec"
+     },
+     "activator|solvent": {
+      "interacts": 0.5,
+      "shared": 0.5,
+      "route": null
+     },
+     "base|solvent": {
+      "interacts": 0.3,
+      "shared": 0.7,
+      "route": null
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "The activator is the most critical factor due to its direct role in the amide bond formation mechanism, with performance strongly dependent on the electronic properties of the aniline substrate. The activator-base interaction shows moderate dependence on substrate electronics, while other interactions are less pronounced. The yield landscape is primarily pairwise, with the activator option being most critical and its optimal choice depending on substrate electronics, while other factors show more additive behavior.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 289,
+    "prompt_tokens": 1220,
+    "total_tokens": 1509,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 1219,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.0003763888888888889,
+   "model_reported": "glm-4.5-air"
+  }
+ ],
+ "prompt": [
+  {
+   "role": "system",
+   "content": "You are an expert synthetic organic chemist specialising in reaction-condition optimisation and high-throughput experimentation. Reply with one JSON object only."
+  },
+  {
+   "role": "user",
+   "content": "10 high-throughput screening campaigns were run for the same reaction over the same full grid of conditions; the campaigns differ only in the substrate (aniline).\n\nReaction: Amide coupling of one fixed carboxylic acid with an aniline (activator 1.3 equiv., organic base 3 equiv., 0.1 M, 25 C, 24 h).\n\nCondition grid (identical in all campaigns; every combination was run):\n- activator: BOP-Cl, DPPCl, HATU, HOTU, PFTU, PyBOP, TCFH, TFFH\n- base: 1-Methylimidazole, 2,6-Lutidine, Diisopropylethylamine, N-methylmorpholine\n- solvent: DMF, MeCN, THF\n\nSubstrate attributes that differ between campaigns:\n- steric: number of ortho substituents flanking the C-NH2 bond of the aniline (none / mono / di)\n- elec: whether the amine-bearing ring is electron-poor (strong pi-acceptor such as CN, NO2, CF3, CO2Me, or an azine ring) or electronically neutral (poor / neutral)\n- ring: whether the NH2 sits on a benzenoid ring or on a heteroaromatic ring (benzenoid / heteroaryl)\n\nCampaigns (substrate; attributes):\n- 4-amino-2-(trifluoromethyl)benzonitrile; steric=none, elec=poor, ring=benzenoid\n- 1-(4-aminophenyl)-N-methylmethanesulfonamide; steric=none, elec=neutral, ring=benzenoid\n- 1,3-diphenyl-1H-pyrazol-5-amine; steric=mono, elec=neutral, ring=heteroaryl\n- 2-bromo-4,6-dimethylaniline; steric=di, elec=neutral, ring=benzenoid\n- 3-amino-4-chlorobenzonitrile; steric=mono, elec=poor, ring=benzenoid\n- 2-methyl-4-nitroaniline; steric=mono, elec=poor, ring=benzenoid\n- 6-methylquinolin-5-amine; steric=di, elec=neutral, ring=benzenoid\n- 2,6-diisopropylaniline; steric=di, elec=neutral, ring=benzenoid\n- 6-chloropyridazin-3-amine; steric=none, elec=poor, ring=heteroaryl\n- methyl 2-amino-4-chlorobenzoate; steric=mono, elec=poor, ring=benzenoid\n\nWe will optimise a NEW substrate of this kind with few experiments, transferring knowledge from completed campaigns. Give the STRUCTURE of the problem only: do not predict yields and do not rank options.\n\n1. factor_importance: for each factor, how strongly do you expect the yield of a typical new substrate to vary across that factor's options (0 = hardly, 1 = dominant)?\n2. factor_routing: for each factor, which ONE substrate attribute must match between two substrates for that factor's option ranking to transfer from one to the other? \"none\" if it transfers across all substrates.\n3. pairs: for each pair of factors,\n   interacts: 0-1, how strongly the best option of one factor depends on the option chosen for the other (a chemical interaction, e.g. compatibility, solubility, a shared mechanistic step);\n   shared: 0-1, how similar you expect that interaction pattern to be across the different substrates;\n   route: the ONE substrate attribute that must match for the interaction pattern to transfer, or \"none\".\n4. landscape: which description fits the yield landscape over this grid best?\n   \"additive\": each factor's best option is largely independent of the other factors;\n   \"pairwise\": largely additive plus the specific two-factor interactions you rated high;\n   \"combination\": yields are dominated by specific complete combinations of all factors (each full condition behaves as a unit).\n\nReturn exactly this JSON object and nothing else:\n{\"factor_importance\": {\"activator\": <0-1>, \"base\": <0-1>, \"solvent\": <0-1>}, \"factor_routing\": {\"activator\": \"<steric|elec|ring|none>\", \"base\": \"<steric|elec|ring|none>\", \"solvent\": \"<steric|elec|ring|none>\"}, \"pairs\": {\"activator x base\": {\"interacts\": <0-1>, \"shared\": <0-1>, \"route\": \"<steric|elec|ring|none>\"}, \"activator x solvent\": {\"interacts\": <0-1>, \"shared\": <0-1>, \"route\": \"<steric|elec|ring|none>\"}, \"base x solvent\": {\"interacts\": <0-1>, \"shared\": <0-1>, \"route\": \"<steric|elec|ring|none>\"}}, \"landscape\": \"<additive|pairwise|combination>\", \"reason\": \"<two or three sentences>\"}"
+  }
+ ],
+ "cost_usd": 0.0018002777777777778
+}

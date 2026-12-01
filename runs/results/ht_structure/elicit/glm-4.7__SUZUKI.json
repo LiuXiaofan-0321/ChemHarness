@@ -1,0 +1,354 @@
+{
+ "model": "glm-4.7",
+ "table": "SUZUKI",
+ "aggregate": {
+  "n_valid": 5,
+  "factor_importance": {
+   "ligand": 0.8699999999999999,
+   "base": 0.7,
+   "solvent": 0.49000000000000005
+  },
+  "factor_rank": [
+   "ligand",
+   "base",
+   "solvent"
+  ],
+  "factor_routing": {
+   "ligand": "leaving_group",
+   "base": "boron_species",
+   "solvent": null
+  },
+  "pairs": {
+   "ligand|base": {
+    "interacts": 0.6599999999999999,
+    "shared": 0.58,
+    "route": "boron_species",
+    "declared": true
+   },
+   "ligand|solvent": {
+    "interacts": 0.42000000000000004,
+    "shared": 0.7,
+    "route": null,
+    "declared": false
+   },
+   "base|solvent": {
+    "interacts": 0.7299999999999999,
+    "shared": 0.68,
+    "route": "boron_species",
+    "declared": true
+   }
+  },
+  "declared_pairs": {
+   "ligand|base": "boron_species",
+   "base|solvent": "boron_species"
+  },
+  "landscape": "pairwise",
+  "form": "pairs",
+  "landscape_votes": {
+   "pairwise": 5
+  }
+ },
+ "samples": [
+  {
+   "seed": 0,
+   "raw": "{\"factor_importance\":{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.45},\"factor_routing\":{\"ligand\":\"leaving_group\",\"base\":\"boron_species\",\"solvent\":\"none\"},\"pairs\":{\"ligand x base\":{\"interacts\":0.6,\"shared\":0.6,\"route\":\"boron_species\"},\"ligand x solvent\":{\"interacts\":0.4,\"shared\":0.7,\"route\":\"none\"},\"base x solvent\":{\"interacts\":0.65,\"shared\":0.7,\"route\":\"boron_species\"}},\"landscape\":\"pairwise\",\"reason\":\"Ligand choice dominates by controlling oxidative addition rate (which scales with leaving group) and transmetalation, while base choice is tightly coupled to boron-species activation and solubility, creating strong pairwise interactions. Solvent effects are comparatively modest and largely additive, so the landscape is best described by additive main effects plus key ligand-base and base-solvent interactions.\"}",
+   "parsed": {
+    "factor_importance": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.45
+    },
+    "factor_routing": {
+     "ligand": "leaving_group",
+     "base": "boron_species",
+     "solvent": null
+    },
+    "pairs": {
+     "ligand|base": {
+      "interacts": 0.6,
+      "shared": 0.6,
+      "route": "boron_species"
+     },
+     "ligand|solvent": {
+      "interacts": 0.4,
+      "shared": 0.7,
+      "route": null
+     },
+     "base|solvent": {
+      "interacts": 0.65,
+      "shared": 0.7,
+      "route": "boron_species"
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "Ligand choice dominates by controlling oxidative addition rate (which scales with leaving group) and transmetalation, while base choice is tightly coupled to boron-species activation and solubility, creating strong pairwise interactions. Solvent effects are comparatively modest and largely additive, so the landscape is best described by additive main effects plus key ligand-base and base-solvent interactions.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 245,
+    "prompt_tokens": 1135,
+    "total_tokens": 1380,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 0,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.0009493055555555557,
+   "model_reported": "glm-4.7"
+  },
+  {
+   "seed": 1,
+   "raw": "{\"factor_importance\":{\"ligand\":0.8,\"base\":0.7,\"solvent\":0.5},\"factor_routing\":{\"ligand\":\"leaving_group\",\"base\":\"boron_species\",\"solvent\":\"none\"},\"pairs\":{\"ligand x base\":{\"interacts\":0.5,\"shared\":0.6,\"route\":\"none\"},\"ligand x solvent\":{\"interacts\":0.4,\"shared\":0.7,\"route\":\"none\"},\"base x solvent\":{\"interacts\":0.7,\"shared\":0.6,\"route\":\"boron_species\"}},\"landscape\":\"pairwise\",\"reason\":\"Ligand choice dominates oxidative addition efficacy and is governed by the quinoline leaving group, while base selection is dictated by the boron species' activation mechanism. Strong base-solvent interactions arise from solubility and hydrolysis considerations that shift with the boron reagent form. The landscape is therefore largely additive with key pairwise interactions rather than behaving as isolated complete combinations.\"}",
+   "parsed": {
+    "factor_importance": {
+     "ligand": 0.8,
+     "base": 0.7,
+     "solvent": 0.5
+    },
+    "factor_routing": {
+     "ligand": "leaving_group",
+     "base": "boron_species",
+     "solvent": null
+    },
+    "pairs": {
+     "ligand|base": {
+      "interacts": 0.5,
+      "shared": 0.6,
+      "route": null
+     },
+     "ligand|solvent": {
+      "interacts": 0.4,
+      "shared": 0.7,
+      "route": null
+     },
+     "base|solvent": {
+      "interacts": 0.7,
+      "shared": 0.6,
+      "route": "boron_species"
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "Ligand choice dominates oxidative addition efficacy and is governed by the quinoline leaving group, while base selection is dictated by the boron species' activation mechanism. Strong base-solvent interactions arise from solubility and hydrolysis considerations that shift with the boron reagent form. The landscape is therefore largely additive with key pairwise interactions rather than behaving as isolated complete combinations.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 243,
+    "prompt_tokens": 1135,
+    "total_tokens": 1378,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 0,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.0009454166666666668,
+   "model_reported": "glm-4.7"
+  },
+  {
+   "seed": 2,
+   "raw": "{\"factor_importance\":{\"ligand\":0.9,\"base\":0.7,\"solvent\":0.5},\"factor_routing\":{\"ligand\":\"leaving_group\",\"base\":\"boron_species\",\"solvent\":\"none\"},\"pairs\":{\"ligand x base\":{\"interacts\":0.8,\"shared\":0.5,\"route\":\"boron_species\"},\"ligand x solvent\":{\"interacts\":0.4,\"shared\":0.7,\"route\":\"none\"},\"base x solvent\":{\"interacts\":0.7,\"shared\":0.6,\"route\":\"boron_species\"}},\"landscape\":\"pairwise\",\"reason\":\"Ligand choice dominates the oxidative addition step and is dictated by the leaving group, while base choice is governed by boron-species activation kinetics and strongly couples with solvent polarity and proticity. The landscape is best described as pairwise because the high-interacting ligand-base and base-solvent combinations reflect specific solubility and transmetalation-compatibility requirements rather than unique global combinations.\"}",
+   "parsed": {
+    "factor_importance": {
+     "ligand": 0.9,
+     "base": 0.7,
+     "solvent": 0.5
+    },
+    "factor_routing": {
+     "ligand": "leaving_group",
+     "base": "boron_species",
+     "solvent": null
+    },
+    "pairs": {
+     "ligand|base": {
+      "interacts": 0.8,
+      "shared": 0.5,
+      "route": "boron_species"
+     },
+     "ligand|solvent": {
+      "interacts": 0.4,
+      "shared": 0.7,
+      "route": null
+     },
+     "base|solvent": {
+      "interacts": 0.7,
+      "shared": 0.6,
+      "route": "boron_species"
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "Ligand choice dominates the oxidative addition step and is dictated by the leaving group, while base choice is governed by boron-species activation kinetics and strongly couples with solvent polarity and proticity. The landscape is best described as pairwise because the high-interacting ligand-base and base-solvent combinations reflect specific solubility and transmetalation-compatibility requirements rather than unique global combinations.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 247,
+    "prompt_tokens": 1135,
+    "total_tokens": 1382,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 1088,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.0009531944444444446,
+   "model_reported": "glm-4.7"
+  },
+  {
+   "seed": 3,
+   "raw": "{\"factor_importance\":{\"ligand\":0.9,\"base\":0.7,\"solvent\":0.5},\"factor_routing\":{\"ligand\":\"leaving_group\",\"base\":\"boron_species\",\"solvent\":\"none\"},\"pairs\":{\"ligand x base\":{\"interacts\":0.7,\"shared\":0.6,\"route\":\"boron_species\"},\"ligand x solvent\":{\"interacts\":0.5,\"shared\":0.7,\"route\":\"none\"},\"base x solvent\":{\"interacts\":0.8,\"shared\":0.8,\"route\":\"boron_species\"}},\"landscape\":\"pairwise\",\"reason\":\"Ligand choice dominates oxidative-addition turnover and is governed by the leaving group, while base selection is routed by the boron species since transmetalation activation and solubility differ markedly between B(OH)2, Bpin, and BF3K. Strong base–solvent and ligand–base interactions arise from solubility, fluoride-release, and alkoxide-generation compatibility, making the landscape largely additive with key pairwise interactions rather than fully additive or combination-specific.\"}",
+   "parsed": {
+    "factor_importance": {
+     "ligand": 0.9,
+     "base": 0.7,
+     "solvent": 0.5
+    },
+    "factor_routing": {
+     "ligand": "leaving_group",
+     "base": "boron_species",
+     "solvent": null
+    },
+    "pairs": {
+     "ligand|base": {
+      "interacts": 0.7,
+      "shared": 0.6,
+      "route": "boron_species"
+     },
+     "ligand|solvent": {
+      "interacts": 0.5,
+      "shared": 0.7,
+      "route": null
+     },
+     "base|solvent": {
+      "interacts": 0.8,
+      "shared": 0.8,
+      "route": "boron_species"
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "Ligand choice dominates oxidative-addition turnover and is governed by the leaving group, while base selection is routed by the boron species since transmetalation activation and solubility differ markedly between B(OH)2, Bpin, and BF3K. Strong base–solvent and ligand–base interactions arise from solubility, fluoride-release, and alkoxide-generation compatibility, making the landscape largely additive with key pairwise interactions rather than fully additive or combination-specific.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 265,
+    "prompt_tokens": 1135,
+    "total_tokens": 1400,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 1088,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.0009881944444444445,
+   "model_reported": "glm-4.7"
+  },
+  {
+   "seed": 4,
+   "raw": "{\"factor_importance\":{\"ligand\":0.9,\"base\":0.7,\"solvent\":0.5},\"factor_routing\":{\"ligand\":\"leaving_group\",\"base\":\"boron_species\",\"solvent\":\"none\"},\"pairs\":{\"ligand x base\":{\"interacts\":0.7,\"shared\":0.6,\"route\":\"boron_species\"},\"ligand x solvent\":{\"interacts\":0.4,\"shared\":0.7,\"route\":\"none\"},\"base x solvent\":{\"interacts\":0.8,\"shared\":0.7,\"route\":\"boron_species\"}},\"landscape\":\"pairwise\",\"reason\":\"Ligand choice dominates the oxidative addition step and its effectiveness is strongly coupled to the leaving group identity, while base activation of the boron reagent governs transmetalation and creates strong base-solvent and ligand-base interactions dependent on the boron species. The yield landscape is therefore pairwise: largely additive effects from each factor are modified by specific two-factor interactions, particularly ligand-base and base-solvent compatibility, rather than requiring full condition combinations.\"}",
+   "parsed": {
+    "factor_importance": {
+     "ligand": 0.9,
+     "base": 0.7,
+     "solvent": 0.5
+    },
+    "factor_routing": {
+     "ligand": "leaving_group",
+     "base": "boron_species",
+     "solvent": null
+    },
+    "pairs": {
+     "ligand|base": {
+      "interacts": 0.7,
+      "shared": 0.6,
+      "route": "boron_species"
+     },
+     "ligand|solvent": {
+      "interacts": 0.4,
+      "shared": 0.7,
+      "route": null
+     },
+     "base|solvent": {
+      "interacts": 0.8,
+      "shared": 0.7,
+      "route": "boron_species"
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "Ligand choice dominates the oxidative addition step and its effectiveness is strongly coupled to the leaving group identity, while base activation of the boron reagent governs transmetalation and creates strong base-solvent and ligand-base interactions dependent on the boron species. The yield landscape is therefore pairwise: largely additive effects from each factor are modified by specific two-factor interactions, particularly ligand-base and base-solvent compatibility, rather than requiring full condition combinations.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 262,
+    "prompt_tokens": 1135,
+    "total_tokens": 1397,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 1088,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.0009823611111111112,
+   "model_reported": "glm-4.7"
+  }
+ ],
+ "prompt": [
+  {
+   "role": "system",
+   "content": "You are an expert synthetic organic chemist specialising in reaction-condition optimisation and high-throughput experimentation. Reply with one JSON object only."
+  },
+  {
+   "role": "user",
+   "content": "12 high-throughput screening campaigns were run for the same reaction over the same full grid of conditions; the campaigns differ only in the substrate (electrophile / boron reagent pair).\n\nReaction: Pd-catalysed Suzuki-Miyaura cross-coupling of a 6-substituted quinoline electrophile with an indazole boron reagent (one Pd source, fixed loading, temperature and time).\n\nCondition grid (identical in all campaigns; every combination was run):\n- ligand: AmPhos, CataCXium A, P(o-Tol)3, P(tBu)3, PCy3, PPh3, SPhos, XPhos, Xantphos, dppf, dtbpf\n- base: CsF, Et3N, K3PO4, KOH, LiOtBu, NaHCO3, NaOH\n- solvent: DMF, MeCN, MeOH, THF\n\nSubstrate attributes that differ between campaigns:\n- leaving_group: leaving group on the quinoline electrophile (Cl / Br / I / OTf)\n- boron_species: form of the indazole boron reagent (B(OH)2 boronic acid / Bpin pinacol ester / BF3K trifluoroborate)\n\nCampaigns (substrate; attributes):\n- Cl|B(OH)2; leaving_group=Cl, boron_species=B(OH)2\n- Br|B(OH)2; leaving_group=Br, boron_species=B(OH)2\n- OTf|B(OH)2; leaving_group=OTf, boron_species=B(OH)2\n- I|B(OH)2; leaving_group=I, boron_species=B(OH)2\n- OTf|Bpin; leaving_group=OTf, boron_species=Bpin\n- I|Bpin; leaving_group=I, boron_species=Bpin\n- Br|Bpin; leaving_group=Br, boron_species=Bpin\n- Cl|Bpin; leaving_group=Cl, boron_species=Bpin\n- OTf|BF3K; leaving_group=OTf, boron_species=BF3K\n- I|BF3K; leaving_group=I, boron_species=BF3K\n- Br|BF3K; leaving_group=Br, boron_species=BF3K\n- Cl|BF3K; leaving_group=Cl, boron_species=BF3K\n\nWe will optimise a NEW substrate of this kind with few experiments, transferring knowledge from completed campaigns. Give the STRUCTURE of the problem only: do not predict yields and do not rank options.\n\n1. factor_importance: for each factor, how strongly do you expect the yield of a typical new substrate to vary across that factor's options (0 = hardly, 1 = dominant)?\n2. factor_routing: for each factor, which ONE substrate attribute must match between two substrates for that factor's option ranking to transfer from one to the other? \"none\" if it transfers across all substrates.\n3. pairs: for each pair of factors,\n   interacts: 0-1, how strongly the best option of one factor depends on the option chosen for the other (a chemical interaction, e.g. compatibility, solubility, a shared mechanistic step);\n   shared: 0-1, how similar you expect that interaction pattern to be across the different substrates;\n   route: the ONE substrate attribute that must match for the interaction pattern to transfer, or \"none\".\n4. landscape: which description fits the yield landscape over this grid best?\n   \"additive\": each factor's best option is largely independent of the other factors;\n   \"pairwise\": largely additive plus the specific two-factor interactions you rated high;\n   \"combination\": yields are dominated by specific complete combinations of all factors (each full condition behaves as a unit).\n\nReturn exactly this JSON object and nothing else:\n{\"factor_importance\": {\"ligand\": <0-1>, \"base\": <0-1>, \"solvent\": <0-1>}, \"factor_routing\": {\"ligand\": \"<leaving_group|boron_species|none>\", \"base\": \"<leaving_group|boron_species|none>\", \"solvent\": \"<leaving_group|boron_species|none>\"}, \"pairs\": {\"ligand x base\": {\"interacts\": <0-1>, \"shared\": <0-1>, \"route\": \"<leaving_group|boron_species|none>\"}, \"ligand x solvent\": {\"interacts\": <0-1>, \"shared\": <0-1>, \"route\": \"<leaving_group|boron_species|none>\"}, \"base x solvent\": {\"interacts\": <0-1>, \"shared\": <0-1>, \"route\": \"<leaving_group|boron_species|none>\"}}, \"landscape\": \"<additive|pairwise|combination>\", \"reason\": \"<two or three sentences>\"}"
+  }
+ ],
+ "cost_usd": 0.004818472222222222
+}

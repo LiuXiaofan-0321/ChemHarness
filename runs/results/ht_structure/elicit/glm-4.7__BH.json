@@ -1,0 +1,353 @@
+{
+ "model": "glm-4.7",
+ "table": "BH",
+ "aggregate": {
+  "n_valid": 5,
+  "factor_importance": {
+   "ligand": 0.8300000000000001,
+   "base": 0.5900000000000001,
+   "additive": 0.51
+  },
+  "factor_rank": [
+   "ligand",
+   "base",
+   "additive"
+  ],
+  "factor_routing": {
+   "ligand": "arene",
+   "base": null,
+   "additive": null
+  },
+  "pairs": {
+   "ligand|base": {
+    "interacts": 0.56,
+    "shared": 0.6599999999999999,
+    "route": "halogen",
+    "declared": true
+   },
+   "ligand|additive": {
+    "interacts": 0.39,
+    "shared": 0.7300000000000001,
+    "route": null,
+    "declared": false
+   },
+   "base|additive": {
+    "interacts": 0.32,
+    "shared": 0.7699999999999999,
+    "route": null,
+    "declared": false
+   }
+  },
+  "declared_pairs": {
+   "ligand|base": "halogen"
+  },
+  "landscape": "pairwise",
+  "form": "pairs",
+  "landscape_votes": {
+   "pairwise": 5
+  }
+ },
+ "samples": [
+  {
+   "seed": 0,
+   "raw": "{\"factor_importance\":{\"ligand\":0.85,\"base\":0.6,\"additive\":0.45},\"factor_routing\":{\"ligand\":\"ring\",\"base\":\"none\",\"additive\":\"none\"},\"pairs\":{\"ligand x base\":{\"interacts\":0.6,\"shared\":0.7,\"route\":\"none\"},\"ligand x additive\":{\"interacts\":0.3,\"shared\":0.8,\"route\":\"none\"},\"base x additive\":{\"interacts\":0.2,\"shared\":0.85,\"route\":\"none\"}},\"landscape\":\"pairwise\",\"reason\":\"Ligand choice is the dominant factor, with its optimal identity depending most strongly on whether the substrate is phenyl or pyridyl due to distinct coordination and oxidative-addition challenges. Base and additive effects are comparatively modest and largely transferable across substrates, with the main non-additivity arising from ligand–base compatibility (steric/electronic matching during the catalytic cycle). The landscape is therefore best described as pairwise: largely additive with a notable ligand–base interaction.\"}",
+   "parsed": {
+    "factor_importance": {
+     "ligand": 0.85,
+     "base": 0.6,
+     "additive": 0.45
+    },
+    "factor_routing": {
+     "ligand": "ring",
+     "base": null,
+     "additive": null
+    },
+    "pairs": {
+     "ligand|base": {
+      "interacts": 0.6,
+      "shared": 0.7,
+      "route": null
+     },
+     "ligand|additive": {
+      "interacts": 0.3,
+      "shared": 0.8,
+      "route": null
+     },
+     "base|additive": {
+      "interacts": 0.2,
+      "shared": 0.85,
+      "route": null
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "Ligand choice is the dominant factor, with its optimal identity depending most strongly on whether the substrate is phenyl or pyridyl due to distinct coordination and oxidative-addition challenges. Base and additive effects are comparatively modest and largely transferable across substrates, with the main non-additivity arising from ligand–base compatibility (steric/electronic matching during the catalytic cycle). The landscape is therefore best described as pairwise: largely additive with a notable ligand–base interaction.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 259,
+    "prompt_tokens": 1653,
+    "total_tokens": 1912,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 64,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.001192361111111111,
+   "model_reported": "glm-4.7"
+  },
+  {
+   "seed": 1,
+   "raw": "{\"factor_importance\":{\"ligand\":0.85,\"base\":0.65,\"additive\":0.55},\"factor_routing\":{\"ligand\":\"arene\",\"base\":\"ring\",\"additive\":\"none\"},\"pairs\":{\"ligand x base\":{\"interacts\":0.6,\"shared\":0.6,\"route\":\"ring\"},\"ligand x additive\":{\"interacts\":0.45,\"shared\":0.65,\"route\":\"none\"},\"base x additive\":{\"interacts\":0.4,\"shared\":0.7,\"route\":\"none\"}},\"landscape\":\"pairwise\",\"reason\":\"In Buchwald-Hartwig amination, ligand choice is the dominant factor and its optimal identity is governed mainly by the steric/electronic profile of the arene, while base selection is most sensitive to heteroaryl coordination (ring type). The isoxazole additives likely act as weakly coordinating ligands or buffers whose effects are comparatively substrate-independent, producing a largely additive landscape with a moderate ligand-base interaction that shifts between phenyl and pyridyl substrates.\"}",
+   "parsed": {
+    "factor_importance": {
+     "ligand": 0.85,
+     "base": 0.65,
+     "additive": 0.55
+    },
+    "factor_routing": {
+     "ligand": "arene",
+     "base": "ring",
+     "additive": null
+    },
+    "pairs": {
+     "ligand|base": {
+      "interacts": 0.6,
+      "shared": 0.6,
+      "route": "ring"
+     },
+     "ligand|additive": {
+      "interacts": 0.45,
+      "shared": 0.65,
+      "route": null
+     },
+     "base|additive": {
+      "interacts": 0.4,
+      "shared": 0.7,
+      "route": null
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "In Buchwald-Hartwig amination, ligand choice is the dominant factor and its optimal identity is governed mainly by the steric/electronic profile of the arene, while base selection is most sensitive to heteroaryl coordination (ring type). The isoxazole additives likely act as weakly coordinating ligands or buffers whose effects are comparatively substrate-independent, producing a largely additive landscape with a moderate ligand-base interaction that shifts between phenyl and pyridyl substrates.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 259,
+    "prompt_tokens": 1653,
+    "total_tokens": 1912,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 64,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.001192361111111111,
+   "model_reported": "glm-4.7"
+  },
+  {
+   "seed": 2,
+   "raw": "{\"factor_importance\":{\"ligand\":0.7,\"base\":0.4,\"additive\":0.6},\"factor_routing\":{\"ligand\":\"arene\",\"base\":\"halogen\",\"additive\":\"none\"},\"pairs\":{\"ligand x base\":{\"interacts\":0.5,\"shared\":0.6,\"route\":\"halogen\"},\"ligand x additive\":{\"interacts\":0.6,\"shared\":0.7,\"route\":\"none\"},\"base x additive\":{\"interacts\":0.4,\"shared\":0.7,\"route\":\"none\"}},\"landscape\":\"pairwise\",\"reason\":\"Ligand choice is strongly substrate-dependent (arene electronics/sterics dictate oxidative addition and selectivity), while the isoxazole additive acts as a general cocatalyst whose benefit transfers broadly. Halogen identity governs base-ligand compatibility (rate of oxidative addition vs. base-mediated side reactions), producing the main pairwise interactions. The landscape is therefore pairwise: additive effects plus specific ligand-base and ligand-additive interactions rather than irreducible full-combination behavior.\"}",
+   "parsed": {
+    "factor_importance": {
+     "ligand": 0.7,
+     "base": 0.4,
+     "additive": 0.6
+    },
+    "factor_routing": {
+     "ligand": "arene",
+     "base": "halogen",
+     "additive": null
+    },
+    "pairs": {
+     "ligand|base": {
+      "interacts": 0.5,
+      "shared": 0.6,
+      "route": "halogen"
+     },
+     "ligand|additive": {
+      "interacts": 0.6,
+      "shared": 0.7,
+      "route": null
+     },
+     "base|additive": {
+      "interacts": 0.4,
+      "shared": 0.7,
+      "route": null
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "Ligand choice is strongly substrate-dependent (arene electronics/sterics dictate oxidative addition and selectivity), while the isoxazole additive acts as a general cocatalyst whose benefit transfers broadly. Halogen identity governs base-ligand compatibility (rate of oxidative addition vs. base-mediated side reactions), producing the main pairwise interactions. The landscape is therefore pairwise: additive effects plus specific ligand-base and ligand-additive interactions rather than irreducible full-combination behavior.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 260,
+    "prompt_tokens": 1653,
+    "total_tokens": 1913,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 1600,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.0011943055555555557,
+   "model_reported": "glm-4.7"
+  },
+  {
+   "seed": 3,
+   "raw": "{\"factor_importance\":{\"ligand\":0.85,\"base\":0.6,\"additive\":0.35},\"factor_routing\":{\"ligand\":\"halogen\",\"base\":\"ring\",\"additive\":\"none\"},\"pairs\":{\"ligand x base\":{\"interacts\":0.5,\"shared\":0.7,\"route\":\"ring\"},\"ligand x additive\":{\"interacts\":0.2,\"shared\":0.8,\"route\":\"none\"},\"base x additive\":{\"interacts\":0.2,\"shared\":0.8,\"route\":\"none\"}},\"landscape\":\"pairwise\",\"reason\":\"The ligand is the dominant factor in Buchwald-Hartwig aminations, with its optimal choice strongly governed by the oxidative addition difficulty set by the halide, while the base is most sensitive to heteroaryl coordination (ring type). Additives act as mild modifiers whose effects are comparatively substrate-independent, and the landscape is best described by additive main effects plus a notable ligand-base compatibility interaction rather than indivisible full-condition combinations.\"}",
+   "parsed": {
+    "factor_importance": {
+     "ligand": 0.85,
+     "base": 0.6,
+     "additive": 0.35
+    },
+    "factor_routing": {
+     "ligand": "halogen",
+     "base": "ring",
+     "additive": null
+    },
+    "pairs": {
+     "ligand|base": {
+      "interacts": 0.5,
+      "shared": 0.7,
+      "route": "ring"
+     },
+     "ligand|additive": {
+      "interacts": 0.2,
+      "shared": 0.8,
+      "route": null
+     },
+     "base|additive": {
+      "interacts": 0.2,
+      "shared": 0.8,
+      "route": null
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "The ligand is the dominant factor in Buchwald-Hartwig aminations, with its optimal choice strongly governed by the oxidative addition difficulty set by the halide, while the base is most sensitive to heteroaryl coordination (ring type). Additives act as mild modifiers whose effects are comparatively substrate-independent, and the landscape is best described by additive main effects plus a notable ligand-base compatibility interaction rather than indivisible full-condition combinations.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 250,
+    "prompt_tokens": 1653,
+    "total_tokens": 1903,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 1600,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.0011748611111111111,
+   "model_reported": "glm-4.7"
+  },
+  {
+   "seed": 4,
+   "raw": "{\"factor_importance\":{\"ligand\":0.9,\"base\":0.7,\"additive\":0.6},\"factor_routing\":{\"ligand\":\"halogen\",\"base\":\"none\",\"additive\":\"none\"},\"pairs\":{\"ligand x base\":{\"interacts\":0.6,\"shared\":0.7,\"route\":\"halogen\"},\"ligand x additive\":{\"interacts\":0.4,\"shared\":0.7,\"route\":\"none\"},\"base x additive\":{\"interacts\":0.4,\"shared\":0.8,\"route\":\"none\"}},\"landscape\":\"pairwise\",\"reason\":\"Ligand choice is dominant as it controls oxidative addition rate (halide-dependent) and reductive elimination, so its ranking transfers primarily within the same halogen. Base and additive effects are expected to be more moderate and broadly transferable, reflecting general acid-base and catalyst-stabilisation phenomena that are less substrate-specific. The landscape is best described as pairwise because ligand-base compatibility and the additive's modulating role create meaningful but localised two-factor interactions on top of largely independent main effects.\"}",
+   "parsed": {
+    "factor_importance": {
+     "ligand": 0.9,
+     "base": 0.7,
+     "additive": 0.6
+    },
+    "factor_routing": {
+     "ligand": "halogen",
+     "base": null,
+     "additive": null
+    },
+    "pairs": {
+     "ligand|base": {
+      "interacts": 0.6,
+      "shared": 0.7,
+      "route": "halogen"
+     },
+     "ligand|additive": {
+      "interacts": 0.4,
+      "shared": 0.7,
+      "route": null
+     },
+     "base|additive": {
+      "interacts": 0.4,
+      "shared": 0.8,
+      "route": null
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "Ligand choice is dominant as it controls oxidative addition rate (halide-dependent) and reductive elimination, so its ranking transfers primarily within the same halogen. Base and additive effects are expected to be more moderate and broadly transferable, reflecting general acid-base and catalyst-stabilisation phenomena that are less substrate-specific. The landscape is best described as pairwise because ligand-base compatibility and the additive's modulating role create meaningful but localised two-factor interactions on top of largely independent main effects.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 262,
+    "prompt_tokens": 1653,
+    "total_tokens": 1915,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 1600,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.0011981944444444447,
+   "model_reported": "glm-4.7"
+  }
+ ],
+ "prompt": [
+  {
+   "role": "system",
+   "content": "You are an expert synthetic organic chemist specialising in reaction-condition optimisation and high-throughput experimentation. Reply with one JSON object only."
+  },
+  {
+   "role": "user",
+   "content": "15 high-throughput screening campaigns were run for the same reaction over the same full grid of conditions; the campaigns differ only in the substrate (aryl halide).\n\nReaction: Pd-catalysed Buchwald-Hartwig C-N coupling of an aryl or heteroaryl halide with p-toluidine, run with a Pd precatalyst of the listed biaryl phosphine ligand, an organic base, and one isoxazole additive per well (additive 1 equiv., DMSO, fixed temperature and time).\n\nCondition grid (identical in all campaigns; every combination was run):\n- ligand: AdBrettPhos, XPhos, t-BuBrettPhos, t-BuXPhos\n- base: BTMG, MTBD, P2Et\n- additive: 1,2-benzisoxazole, 2,1-benzisoxazole, 3,5-dimethylisoxazole, 3-methyl-5-phenylisoxazole, 3-methylisoxazole, 3-phenylisoxazole, 4-phenylisoxazole, 5-(2,6-difluorophenyl)isoxazole, 5-methyl-3-(1H-pyrrol-1-yl)isoxazole, 5-methylisoxazole, 5-phenylisoxazole, N,N-dibenzylisoxazol-3-amine, N,N-dibenzylisoxazol-5-amine, ethyl 3-methoxyisoxazole-5-carboxylate, ethyl 3-methylisoxazole-5-carboxylate, ethyl 5-methylisoxazole-3-carboxylate, ethyl 5-methylisoxazole-4-carboxylate, ethyl isoxazole-3-carboxylate, ethyl isoxazole-4-carboxylate, methyl 5-(furan-2-yl)isoxazole-3-carboxylate, methyl 5-(thiophen-2-yl)isoxazole-3-carboxylate, methyl isoxazole-5-carboxylate\n\nSubstrate attributes that differ between campaigns:\n- halogen: halide of the aryl halide (Cl / Br / I)\n- arene: the aryl group (4-CF3-phenyl / 4-OMe-phenyl / 4-Et-phenyl / 2-pyridyl / 3-pyridyl)\n- ring: phenyl or pyridyl ring\n\nCampaigns (substrate; attributes):\n- 1-chloro-4-(trifluoromethyl)benzene; halogen=Cl, arene=4-CF3-phenyl, ring=phenyl\n- 1-bromo-4-(trifluoromethyl)benzene; halogen=Br, arene=4-CF3-phenyl, ring=phenyl\n- 1-iodo-4-(trifluoromethyl)benzene; halogen=I, arene=4-CF3-phenyl, ring=phenyl\n- 4-chloroanisole; halogen=Cl, arene=4-OMe-phenyl, ring=phenyl\n- 4-bromoanisole; halogen=Br, arene=4-OMe-phenyl, ring=phenyl\n- 4-iodoanisole; halogen=I, arene=4-OMe-phenyl, ring=phenyl\n- 1-chloro-4-ethylbenzene; halogen=Cl, arene=4-Et-phenyl, ring=phenyl\n- 1-bromo-4-ethylbenzene; halogen=Br, arene=4-Et-phenyl, ring=phenyl\n- 1-ethyl-4-iodobenzene; halogen=I, arene=4-Et-phenyl, ring=phenyl\n- 2-chloropyridine; halogen=Cl, arene=2-pyridyl, ring=pyridyl\n- 2-bromopyridine; halogen=Br, arene=2-pyridyl, ring=pyridyl\n- 2-iodopyridine; halogen=I, arene=2-pyridyl, ring=pyridyl\n- 3-chloropyridine; halogen=Cl, arene=3-pyridyl, ring=pyridyl\n- 3-bromopyridine; halogen=Br, arene=3-pyridyl, ring=pyridyl\n- 3-iodopyridine; halogen=I, arene=3-pyridyl, ring=pyridyl\n\nWe will optimise a NEW substrate of this kind with few experiments, transferring knowledge from completed campaigns. Give the STRUCTURE of the problem only: do not predict yields and do not rank options.\n\n1. factor_importance: for each factor, how strongly do you expect the yield of a typical new substrate to vary across that factor's options (0 = hardly, 1 = dominant)?\n2. factor_routing: for each factor, which ONE substrate attribute must match between two substrates for that factor's option ranking to transfer from one to the other? \"none\" if it transfers across all substrates.\n3. pairs: for each pair of factors,\n   interacts: 0-1, how strongly the best option of one factor depends on the option chosen for the other (a chemical interaction, e.g. compatibility, solubility, a shared mechanistic step);\n   shared: 0-1, how similar you expect that interaction pattern to be across the different substrates;\n   route: the ONE substrate attribute that must match for the interaction pattern to transfer, or \"none\".\n4. landscape: which description fits the yield landscape over this grid best?\n   \"additive\": each factor's best option is largely independent of the other factors;\n   \"pairwise\": largely additive plus the specific two-factor interactions you rated high;\n   \"combination\": yields are dominated by specific complete combinations of all factors (each full condition behaves as a unit).\n\nReturn exactly this JSON object and nothing else:\n{\"factor_importance\": {\"ligand\": <0-1>, \"base\": <0-1>, \"additive\": <0-1>}, \"factor_routing\": {\"ligand\": \"<halogen|arene|ring|none>\", \"base\": \"<halogen|arene|ring|none>\", \"additive\": \"<halogen|arene|ring|none>\"}, \"pairs\": {\"ligand x base\": {\"interacts\": <0-1>, \"shared\": <0-1>, \"route\": \"<halogen|arene|ring|none>\"}, \"ligand x additive\": {\"interacts\": <0-1>, \"shared\": <0-1>, \"route\": \"<halogen|arene|ring|none>\"}, \"base x additive\": {\"interacts\": <0-1>, \"shared\": <0-1>, \"route\": \"<halogen|arene|ring|none>\"}}, \"landscape\": \"<additive|pairwise|combination>\", \"reason\": \"<two or three sentences>\"}"
+  }
+ ],
+ "cost_usd": 0.0059520833333333335
+}

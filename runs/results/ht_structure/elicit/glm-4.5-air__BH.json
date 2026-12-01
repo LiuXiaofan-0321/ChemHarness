@@ -1,0 +1,325 @@
+{
+ "model": "glm-4.5-air",
+ "table": "BH",
+ "aggregate": {
+  "n_valid": 5,
+  "factor_importance": {
+   "ligand": 0.76,
+   "base": 0.6,
+   "additive": 0.6599999999999999
+  },
+  "factor_rank": [
+   "ligand",
+   "additive",
+   "base"
+  ],
+  "factor_routing": {
+   "ligand": "ring",
+   "base": "halogen",
+   "additive": "arene"
+  },
+  "pairs": {
+   "ligand|base": {
+    "interacts": 0.6399999999999999,
+    "shared": 0.6799999999999999,
+    "route": "ring",
+    "declared": true
+   },
+   "ligand|additive": {
+    "interacts": 0.74,
+    "shared": 0.62,
+    "route": "arene",
+    "declared": true
+   },
+   "base|additive": {
+    "interacts": 0.62,
+    "shared": 0.6199999999999999,
+    "route": "halogen",
+    "declared": true
+   }
+  },
+  "declared_pairs": {
+   "ligand|base": "ring",
+   "ligand|additive": "arene",
+   "base|additive": "halogen"
+  },
+  "landscape": "pairwise",
+  "form": "pairs",
+  "landscape_votes": {
+   "pairwise": 5
+  }
+ },
+ "samples": [
+  {
+   "seed": 0,
+   "raw": "{\"factor_importance\":{\"ligand\":0.8,\"base\":0.6,\"additive\":0.7},\"factor_routing\":{\"ligand\":\"ring\",\"base\":\"halogen\",\"additive\":\"arene\"},\"pairs\":{\"ligand x base\":{\"interacts\":0.7,\"shared\":0.6,\"route\":\"ring\"},\"ligand x additive\":{\"interacts\":0.8,\"shared\":0.5,\"route\":\"arene\"},\"base x additive\":{\"interacts\":0.6,\"shared\":0.7,\"route\":\"halogen\"}},\"landscape\":\"pairwise\",\"reason\":\"The yield landscape is likely pairwise as ligand-base and ligand-additive interactions are significant but not completely dominant. The ring type strongly influences ligand performance, while halogen affects base compatibility and arene influences additive selection. These interactions show moderate consistency across substrates but require matching specific substrate attributes for reliable transfer.\"}",
+   "parsed": {
+    "factor_importance": {
+     "ligand": 0.8,
+     "base": 0.6,
+     "additive": 0.7
+    },
+    "factor_routing": {
+     "ligand": "ring",
+     "base": "halogen",
+     "additive": "arene"
+    },
+    "pairs": {
+     "ligand|base": {
+      "interacts": 0.7,
+      "shared": 0.6,
+      "route": "ring"
+     },
+     "ligand|additive": {
+      "interacts": 0.8,
+      "shared": 0.5,
+      "route": "arene"
+     },
+     "base|additive": {
+      "interacts": 0.6,
+      "shared": 0.7,
+      "route": "halogen"
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "The yield landscape is likely pairwise as ligand-base and ligand-additive interactions are significant but not completely dominant. The ring type strongly influences ligand performance, while halogen affects base compatibility and arene influences additive selection. These interactions show moderate consistency across substrates but require matching specific substrate attributes for reliable transfer.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 270,
+    "prompt_tokens": 1657,
+    "total_tokens": 1927,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 86,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.00040911111111111107,
+   "model_reported": "glm-4.5-air"
+  },
+  {
+   "seed": 1,
+   "raw": "{\"factor_importance\":{\"ligand\":0.7,\"base\":0.5,\"additive\":0.8},\"factor_routing\":{\"ligand\":\"ring\",\"base\":\"halogen\",\"additive\":\"arene\"},\"pairs\":{\"ligand x base\":{\"interacts\":0.6,\"shared\":0.7,\"route\":\"ring\"},\"ligand x additive\":{\"interacts\":0.8,\"shared\":0.6,\"route\":\"arene\"},\"base x additive\":{\"interacts\":0.7,\"shared\":0.5,\"route\":\"halogen\"}},\"landscape\":\"pairwise\",\"reason\":\"The yield landscape is best described as pairwise because the strong interactions between ligand-additive and base-additive pairs suggest specific combinations matter, but not complete condition sets. The importance of the isoxazole additives indicates they likely play a critical role in the catalytic cycle, with effectiveness dependent on the specific aryl group. Ligand choice appears most critical for pyridyl substrates, while base effectiveness likely varies with halogen reactivity.\"}",
+   "parsed": {
+    "factor_importance": {
+     "ligand": 0.7,
+     "base": 0.5,
+     "additive": 0.8
+    },
+    "factor_routing": {
+     "ligand": "ring",
+     "base": "halogen",
+     "additive": "arene"
+    },
+    "pairs": {
+     "ligand|base": {
+      "interacts": 0.6,
+      "shared": 0.7,
+      "route": "ring"
+     },
+     "ligand|additive": {
+      "interacts": 0.8,
+      "shared": 0.6,
+      "route": "arene"
+     },
+     "base|additive": {
+      "interacts": 0.7,
+      "shared": 0.5,
+      "route": "halogen"
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "The yield landscape is best described as pairwise because the strong interactions between ligand-additive and base-additive pairs suggest specific combinations matter, but not complete condition sets. The importance of the isoxazole additives indicates they likely play a critical role in the catalytic cycle, with effectiveness dependent on the specific aryl group. Ligand choice appears most critical for pyridyl substrates, while base effectiveness likely varies with halogen reactivity.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 295,
+    "prompt_tokens": 1657,
+    "total_tokens": 1952,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 86,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.00042994444444444444,
+   "model_reported": "glm-4.5-air"
+  },
+  {
+   "seed": 2,
+   "raw": "{\"factor_importance\":{\"ligand\":0.8,\"base\":0.7,\"additive\":0.6},\"factor_routing\":{\"ligand\":\"ring\",\"base\":\"halogen\",\"additive\":\"ring\"},\"pairs\":{\"ligand x base\":{\"interacts\":0.7,\"shared\":0.8,\"route\":\"ring\"},\"ligand x additive\":{\"interacts\":0.8,\"shared\":0.6,\"route\":\"ring\"},\"base x additive\":{\"interacts\":0.6,\"shared\":0.7,\"route\":\"none\"}},\"landscape\":\"pairwise\",\"reason\":\"The ligand and base show significant importance due to their direct role in catalysis, with ligand performance varying by ring type. The additive shows moderate importance as a modulator. Interactions between factors are primarily pairwise, with ligand-base and ligand-additive interactions being most significant, particularly dependent on ring type. The overall landscape is best described as pairwise rather than fully additive or combination-driven.\"}",
+   "parsed": {
+    "factor_importance": {
+     "ligand": 0.8,
+     "base": 0.7,
+     "additive": 0.6
+    },
+    "factor_routing": {
+     "ligand": "ring",
+     "base": "halogen",
+     "additive": "ring"
+    },
+    "pairs": {
+     "ligand|base": {
+      "interacts": 0.7,
+      "shared": 0.8,
+      "route": "ring"
+     },
+     "ligand|additive": {
+      "interacts": 0.8,
+      "shared": 0.6,
+      "route": "ring"
+     },
+     "base|additive": {
+      "interacts": 0.6,
+      "shared": 0.7,
+      "route": null
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "The ligand and base show significant importance due to their direct role in catalysis, with ligand performance varying by ring type. The additive shows moderate importance as a modulator. Interactions between factors are primarily pairwise, with ligand-base and ligand-additive interactions being most significant, particularly dependent on ring type. The overall landscape is best described as pairwise rather than fully additive or combination-driven.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 284,
+    "prompt_tokens": 1657,
+    "total_tokens": 1941,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 1656,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.00042077777777777784,
+   "model_reported": "glm-4.5-air"
+  },
+  {
+   "seed": 3,
+   "raw": "{\"factor_importance\":{\"ligand\":0.8,\"base\":0.6,\"additive\":0.4},\"factor_routing\":{\"ligand\":\"ring\",\"base\":\"halogen\",\"additive\":\"none\"},\"pairs\":{\"ligand x base\":{\"interacts\":0.7,\"shared\":0.6,\"route\":\"ring\"},\"ligand x additive\":{\"interacts\":0.5,\"shared\":0.8,\"route\":\"none\"},\"base x additive\":{\"interacts\":0.6,\"shared\":0.7,\"route\":\"halogen\"}},\"landscape\":\"pairwise\",\"reason\":\"The ligand choice is most critical as it directly coordinates the Pd center and affects oxidative addition rates, with pyridyl rings requiring different ligands than phenyls. Base choice matters for halide activation but depends on halogen identity. Additive effects are more transferable but still show some ligand-dependent behavior. Interactions between factors are significant but not overwhelmingly complex, suggesting a pairwise model captures most of the landscape.\"}",
+   "parsed": {
+    "factor_importance": {
+     "ligand": 0.8,
+     "base": 0.6,
+     "additive": 0.4
+    },
+    "factor_routing": {
+     "ligand": "ring",
+     "base": "halogen",
+     "additive": null
+    },
+    "pairs": {
+     "ligand|base": {
+      "interacts": 0.7,
+      "shared": 0.6,
+      "route": "ring"
+     },
+     "ligand|additive": {
+      "interacts": 0.5,
+      "shared": 0.8,
+      "route": null
+     },
+     "base|additive": {
+      "interacts": 0.6,
+      "shared": 0.7,
+      "route": "halogen"
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "The ligand choice is most critical as it directly coordinates the Pd center and affects oxidative addition rates, with pyridyl rings requiring different ligands than phenyls. Base choice matters for halide activation but depends on halogen identity. Additive effects are more transferable but still show some ligand-dependent behavior. Interactions between factors are significant but not overwhelmingly complex, suggesting a pairwise model captures most of the landscape.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 291,
+    "prompt_tokens": 1657,
+    "total_tokens": 1948,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 1656,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.00042661111111111106,
+   "model_reported": "glm-4.5-air"
+  },
+  {
+   "seed": 4,
+   "raw": "{\"factor_importance\":{\"ligand\":0.7,\"base\":0.6,\"additive\":0.8},\"factor_routing\":{\"ligand\":\"ring\",\"base\":\"none\",\"additive\":\"ring\"},\"pairs\":{\"ligand x base\":{\"interacts\":0.5,\"shared\":0.7,\"route\":\"none\"},\"ligand x additive\":{\"interacts\":0.8,\"shared\":0.6,\"route\":\"ring\"},\"base x additive\":{\"interacts\":0.6,\"shared\":0.5,\"route\":\"none\"}},\"landscape\":\"pairwise\",\"reason\":\"The yield landscape is primarily shaped by pairwise interactions between factors, particularly between ligand and additive choices. The ring type (phenyl vs pyridyl) significantly influences factor transferability due to differences in electronic properties and coordination chemistry. The additive shows the strongest individual impact on yields, likely due to its role in stabilizing reactive intermediates.\"}",
+   "parsed": {
+    "factor_importance": {
+     "ligand": 0.7,
+     "base": 0.6,
+     "additive": 0.8
+    },
+    "factor_routing": {
+     "ligand": "ring",
+     "base": null,
+     "additive": "ring"
+    },
+    "pairs": {
+     "ligand|base": {
+      "interacts": 0.5,
+      "shared": 0.7,
+      "route": null
+     },
+     "ligand|additive": {
+      "interacts": 0.8,
+      "shared": 0.6,
+      "route": "ring"
+     },
+     "base|additive": {
+      "interacts": 0.6,
+      "shared": 0.5,
+      "route": null
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "The yield landscape is primarily shaped by pairwise interactions between factors, particularly between ligand and additive choices. The ring type (phenyl vs pyridyl) significantly influences factor transferability due to differences in electronic properties and coordination chemistry. The additive shows the strongest individual impact on yields, likely due to its role in stabilizing reactive intermediates.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 271,
+    "prompt_tokens": 1657,
+    "total_tokens": 1928,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 1656,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.00040994444444444444,
+   "model_reported": "glm-4.5-air"
+  }
+ ],
+ "prompt": [
+  {
+   "role": "system",
+   "content": "You are an expert synthetic organic chemist specialising in reaction-condition optimisation and high-throughput experimentation. Reply with one JSON object only."
+  },
+  {
+   "role": "user",
+   "content": "15 high-throughput screening campaigns were run for the same reaction over the same full grid of conditions; the campaigns differ only in the substrate (aryl halide).\n\nReaction: Pd-catalysed Buchwald-Hartwig C-N coupling of an aryl or heteroaryl halide with p-toluidine, run with a Pd precatalyst of the listed biaryl phosphine ligand, an organic base, and one isoxazole additive per well (additive 1 equiv., DMSO, fixed temperature and time).\n\nCondition grid (identical in all campaigns; every combination was run):\n- ligand: AdBrettPhos, XPhos, t-BuBrettPhos, t-BuXPhos\n- base: BTMG, MTBD, P2Et\n- additive: 1,2-benzisoxazole, 2,1-benzisoxazole, 3,5-dimethylisoxazole, 3-methyl-5-phenylisoxazole, 3-methylisoxazole, 3-phenylisoxazole, 4-phenylisoxazole, 5-(2,6-difluorophenyl)isoxazole, 5-methyl-3-(1H-pyrrol-1-yl)isoxazole, 5-methylisoxazole, 5-phenylisoxazole, N,N-dibenzylisoxazol-3-amine, N,N-dibenzylisoxazol-5-amine, ethyl 3-methoxyisoxazole-5-carboxylate, ethyl 3-methylisoxazole-5-carboxylate, ethyl 5-methylisoxazole-3-carboxylate, ethyl 5-methylisoxazole-4-carboxylate, ethyl isoxazole-3-carboxylate, ethyl isoxazole-4-carboxylate, methyl 5-(furan-2-yl)isoxazole-3-carboxylate, methyl 5-(thiophen-2-yl)isoxazole-3-carboxylate, methyl isoxazole-5-carboxylate\n\nSubstrate attributes that differ between campaigns:\n- halogen: halide of the aryl halide (Cl / Br / I)\n- arene: the aryl group (4-CF3-phenyl / 4-OMe-phenyl / 4-Et-phenyl / 2-pyridyl / 3-pyridyl)\n- ring: phenyl or pyridyl ring\n\nCampaigns (substrate; attributes):\n- 1-chloro-4-(trifluoromethyl)benzene; halogen=Cl, arene=4-CF3-phenyl, ring=phenyl\n- 1-bromo-4-(trifluoromethyl)benzene; halogen=Br, arene=4-CF3-phenyl, ring=phenyl\n- 1-iodo-4-(trifluoromethyl)benzene; halogen=I, arene=4-CF3-phenyl, ring=phenyl\n- 4-chloroanisole; halogen=Cl, arene=4-OMe-phenyl, ring=phenyl\n- 4-bromoanisole; halogen=Br, arene=4-OMe-phenyl, ring=phenyl\n- 4-iodoanisole; halogen=I, arene=4-OMe-phenyl, ring=phenyl\n- 1-chloro-4-ethylbenzene; halogen=Cl, arene=4-Et-phenyl, ring=phenyl\n- 1-bromo-4-ethylbenzene; halogen=Br, arene=4-Et-phenyl, ring=phenyl\n- 1-ethyl-4-iodobenzene; halogen=I, arene=4-Et-phenyl, ring=phenyl\n- 2-chloropyridine; halogen=Cl, arene=2-pyridyl, ring=pyridyl\n- 2-bromopyridine; halogen=Br, arene=2-pyridyl, ring=pyridyl\n- 2-iodopyridine; halogen=I, arene=2-pyridyl, ring=pyridyl\n- 3-chloropyridine; halogen=Cl, arene=3-pyridyl, ring=pyridyl\n- 3-bromopyridine; halogen=Br, arene=3-pyridyl, ring=pyridyl\n- 3-iodopyridine; halogen=I, arene=3-pyridyl, ring=pyridyl\n\nWe will optimise a NEW substrate of this kind with few experiments, transferring knowledge from completed campaigns. Give the STRUCTURE of the problem only: do not predict yields and do not rank options.\n\n1. factor_importance: for each factor, how strongly do you expect the yield of a typical new substrate to vary across that factor's options (0 = hardly, 1 = dominant)?\n2. factor_routing: for each factor, which ONE substrate attribute must match between two substrates for that factor's option ranking to transfer from one to the other? \"none\" if it transfers across all substrates.\n3. pairs: for each pair of factors,\n   interacts: 0-1, how strongly the best option of one factor depends on the option chosen for the other (a chemical interaction, e.g. compatibility, solubility, a shared mechanistic step);\n   shared: 0-1, how similar you expect that interaction pattern to be across the different substrates;\n   route: the ONE substrate attribute that must match for the interaction pattern to transfer, or \"none\".\n4. landscape: which description fits the yield landscape over this grid best?\n   \"additive\": each factor's best option is largely independent of the other factors;\n   \"pairwise\": largely additive plus the specific two-factor interactions you rated high;\n   \"combination\": yields are dominated by specific complete combinations of all factors (each full condition behaves as a unit).\n\nReturn exactly this JSON object and nothing else:\n{\"factor_importance\": {\"ligand\": <0-1>, \"base\": <0-1>, \"additive\": <0-1>}, \"factor_routing\": {\"ligand\": \"<halogen|arene|ring|none>\", \"base\": \"<halogen|arene|ring|none>\", \"additive\": \"<halogen|arene|ring|none>\"}, \"pairs\": {\"ligand x base\": {\"interacts\": <0-1>, \"shared\": <0-1>, \"route\": \"<halogen|arene|ring|none>\"}, \"ligand x additive\": {\"interacts\": <0-1>, \"shared\": <0-1>, \"route\": \"<halogen|arene|ring|none>\"}, \"base x additive\": {\"interacts\": <0-1>, \"shared\": <0-1>, \"route\": \"<halogen|arene|ring|none>\"}}, \"landscape\": \"<additive|pairwise|combination>\", \"reason\": \"<two or three sentences>\"}"
+  }
+ ],
+ "cost_usd": 0.002096388888888889
+}

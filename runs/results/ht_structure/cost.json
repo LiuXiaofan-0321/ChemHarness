@@ -1,0 +1,56 @@
+{
+ "calls": [
+  {
+   "model": "glm-4.5-air",
+   "tag": "ht_struct_AMIDE",
+   "calls": 5,
+   "prompt_tokens": 6100,
+   "completion_tokens": 1347,
+   "cost_usd": 0.0018002777777777778
+  },
+  {
+   "model": "glm-4.5-air",
+   "tag": "ht_struct_BH",
+   "calls": 5,
+   "prompt_tokens": 8285,
+   "completion_tokens": 1411,
+   "cost_usd": 0.002096388888888889
+  },
+  {
+   "model": "glm-4.5-air",
+   "tag": "ht_struct_SUZUKI",
+   "calls": 5,
+   "prompt_tokens": 5695,
+   "completion_tokens": 1334,
+   "cost_usd": 0.0017444444444444445
+  },
+  {
+   "model": "glm-4.7",
+   "tag": "ht_struct_AMIDE",
+   "calls": 5,
+   "prompt_tokens": 6080,
+   "completion_tokens": 1296,
+   "cost_usd": 0.005053333333333333
+  },
+  {
+   "model": "glm-4.7",
+   "tag": "ht_struct_BH",
+   "calls": 5,
+   "prompt_tokens": 8265,
+   "completion_tokens": 1290,
+   "cost_usd": 0.0059520833333333335
+  },
+  {
+   "model": "glm-4.7",
+   "tag": "ht_struct_SUZUKI",
+   "calls": 5,
+   "prompt_tokens": 5675,
+   "completion_tokens": 1262,
+   "cost_usd": 0.004818472222222222
+  }
+ ],
+ "n_calls": 30,
+ "total_usd": 0.021465,
+ "total_cny_at_7.2": 0.15454800000000002,
+ "note": "GLM list prices (chemharness.llm.PRICES); reused brainstorm-B DeepSeek declarations from cache: 0 new calls"
+}

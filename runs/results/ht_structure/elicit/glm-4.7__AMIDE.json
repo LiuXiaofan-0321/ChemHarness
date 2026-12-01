@@ -1,0 +1,353 @@
+{
+ "model": "glm-4.7",
+ "table": "AMIDE",
+ "aggregate": {
+  "n_valid": 5,
+  "factor_importance": {
+   "activator": 0.85,
+   "base": 0.6300000000000001,
+   "solvent": 0.39
+  },
+  "factor_rank": [
+   "activator",
+   "base",
+   "solvent"
+  ],
+  "factor_routing": {
+   "activator": "steric",
+   "base": "steric",
+   "solvent": null
+  },
+  "pairs": {
+   "activator|base": {
+    "interacts": 0.72,
+    "shared": 0.64,
+    "route": "steric",
+    "declared": true
+   },
+   "activator|solvent": {
+    "interacts": 0.45999999999999996,
+    "shared": 0.7299999999999999,
+    "route": null,
+    "declared": false
+   },
+   "base|solvent": {
+    "interacts": 0.36000000000000004,
+    "shared": 0.76,
+    "route": null,
+    "declared": false
+   }
+  },
+  "declared_pairs": {
+   "activator|base": "steric"
+  },
+  "landscape": "pairwise",
+  "form": "pairs",
+  "landscape_votes": {
+   "pairwise": 5
+  }
+ },
+ "samples": [
+  {
+   "seed": 0,
+   "raw": "{\"factor_importance\":{\"activator\":0.85,\"base\":0.6,\"solvent\":0.35},\"factor_routing\":{\"activator\":\"steric\",\"base\":\"steric\",\"solvent\":\"none\"},\"pairs\":{\"activator x base\":{\"interacts\":0.7,\"shared\":0.6,\"route\":\"steric\"},\"activator x solvent\":{\"interacts\":0.4,\"shared\":0.7,\"route\":\"none\"},\"base x solvent\":{\"interacts\":0.3,\"shared\":0.7,\"route\":\"none\"}},\"landscape\":\"pairwise\",\"reason\":\"The activator is the dominant factor, but its optimal choice and compatibility with the base are strongly governed by steric demand, since bulky or ortho-substituted anilines require more reactive acylating species and may need specific base/activator pairings to avoid side-reactions. Solvent effects are comparatively modest and largely substrate-independent, so the landscape is best described as additive plus a key activator-base interaction that routes on sterics.\"}",
+   "parsed": {
+    "factor_importance": {
+     "activator": 0.85,
+     "base": 0.6,
+     "solvent": 0.35
+    },
+    "factor_routing": {
+     "activator": "steric",
+     "base": "steric",
+     "solvent": null
+    },
+    "pairs": {
+     "activator|base": {
+      "interacts": 0.7,
+      "shared": 0.6,
+      "route": "steric"
+     },
+     "activator|solvent": {
+      "interacts": 0.4,
+      "shared": 0.7,
+      "route": null
+     },
+     "base|solvent": {
+      "interacts": 0.3,
+      "shared": 0.7,
+      "route": null
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "The activator is the dominant factor, but its optimal choice and compatibility with the base are strongly governed by steric demand, since bulky or ortho-substituted anilines require more reactive acylating species and may need specific base/activator pairings to avoid side-reactions. Solvent effects are comparatively modest and largely substrate-independent, so the landscape is best described as additive plus a key activator-base interaction that routes on sterics.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 255,
+    "prompt_tokens": 1216,
+    "total_tokens": 1471,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 0,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.0010025,
+   "model_reported": "glm-4.7"
+  },
+  {
+   "seed": 1,
+   "raw": "{\"factor_importance\":{\"activator\":0.85,\"base\":0.6,\"solvent\":0.4},\"factor_routing\":{\"activator\":\"elec\",\"base\":\"steric\",\"solvent\":\"none\"},\"pairs\":{\"activator x base\":{\"interacts\":0.7,\"shared\":0.6,\"route\":\"elec\"},\"activator x solvent\":{\"interacts\":0.5,\"shared\":0.7,\"route\":\"none\"},\"base x solvent\":{\"interacts\":0.4,\"shared\":0.8,\"route\":\"none\"}},\"landscape\":\"pairwise\",\"reason\":\"The activator is the dominant factor, but its effectiveness is strongly coupled to base choice because the activator determines the reactive acylating species and the base must compatibly deprotonate both the aniline and the activated acid intermediate; this interaction is modulated by the electronic nature of the aniline. Solvent effects are comparatively generic and additive, while steric bulk primarily governs base-mediated turnover and mass transfer rather than activator selection per se.\"}",
+   "parsed": {
+    "factor_importance": {
+     "activator": 0.85,
+     "base": 0.6,
+     "solvent": 0.4
+    },
+    "factor_routing": {
+     "activator": "elec",
+     "base": "steric",
+     "solvent": null
+    },
+    "pairs": {
+     "activator|base": {
+      "interacts": 0.7,
+      "shared": 0.6,
+      "route": "elec"
+     },
+     "activator|solvent": {
+      "interacts": 0.5,
+      "shared": 0.7,
+      "route": null
+     },
+     "base|solvent": {
+      "interacts": 0.4,
+      "shared": 0.8,
+      "route": null
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "The activator is the dominant factor, but its effectiveness is strongly coupled to base choice because the activator determines the reactive acylating species and the base must compatibly deprotonate both the aniline and the activated acid intermediate; this interaction is modulated by the electronic nature of the aniline. Solvent effects are comparatively generic and additive, while steric bulk primarily governs base-mediated turnover and mass transfer rather than activator selection per se.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 256,
+    "prompt_tokens": 1216,
+    "total_tokens": 1472,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 0,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.0010044444444444445,
+   "model_reported": "glm-4.7"
+  },
+  {
+   "seed": 2,
+   "raw": "{\"factor_importance\":{\"activator\":0.8,\"base\":0.65,\"solvent\":0.35},\"factor_routing\":{\"activator\":\"steric\",\"base\":\"steric\",\"solvent\":\"none\"},\"pairs\":{\"activator x base\":{\"interacts\":0.7,\"shared\":0.7,\"route\":\"steric\"},\"activator x solvent\":{\"interacts\":0.5,\"shared\":0.75,\"route\":\"none\"},\"base x solvent\":{\"interacts\":0.4,\"shared\":0.8,\"route\":\"none\"}},\"landscape\":\"pairwise\",\"reason\":\"The activator and base dominate yield, with their interaction governed by steric demand around the amine since bulky anilines require less-hindered phosphonium/uronium reagents paired with non-nucleophilic bases to form the amide efficiently. Solvent effects are comparatively modest and mostly additive, so the landscape is best described by additive main effects plus a strong activator-base interaction whose pattern transfers primarily across substrates sharing the same steric class.\"}",
+   "parsed": {
+    "factor_importance": {
+     "activator": 0.8,
+     "base": 0.65,
+     "solvent": 0.35
+    },
+    "factor_routing": {
+     "activator": "steric",
+     "base": "steric",
+     "solvent": null
+    },
+    "pairs": {
+     "activator|base": {
+      "interacts": 0.7,
+      "shared": 0.7,
+      "route": "steric"
+     },
+     "activator|solvent": {
+      "interacts": 0.5,
+      "shared": 0.75,
+      "route": null
+     },
+     "base|solvent": {
+      "interacts": 0.4,
+      "shared": 0.8,
+      "route": null
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "The activator and base dominate yield, with their interaction governed by steric demand around the amine since bulky anilines require less-hindered phosphonium/uronium reagents paired with non-nucleophilic bases to form the amide efficiently. Solvent effects are comparatively modest and mostly additive, so the landscape is best described by additive main effects plus a strong activator-base interaction whose pattern transfers primarily across substrates sharing the same steric class.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 256,
+    "prompt_tokens": 1216,
+    "total_tokens": 1472,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 0,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.0010044444444444445,
+   "model_reported": "glm-4.7"
+  },
+  {
+   "seed": 3,
+   "raw": "{\"factor_importance\":{\"activator\":0.85,\"base\":0.6,\"solvent\":0.35},\"factor_routing\":{\"activator\":\"steric\",\"base\":\"steric\",\"solvent\":\"none\"},\"pairs\":{\"activator x base\":{\"interacts\":0.7,\"shared\":0.6,\"route\":\"steric\"},\"activator x solvent\":{\"interacts\":0.4,\"shared\":0.7,\"route\":\"none\"},\"base x solvent\":{\"interacts\":0.3,\"shared\":0.7,\"route\":\"none\"}},\"landscape\":\"pairwise\",\"reason\":\"Activator identity dominates yield but its best choice is gated by amine sterics, since bulky ortho-substituted anilines require less encumbered reagents and couple slowly with larger onium intermediates. Activator–base compatibility is the main pairwise interaction because the activator determines the reactive acylating species and byproducts that the base must neutralize, and this coupling is also most sensitive to steric context. Solvent effects are comparatively mild and mostly additive, transferring well across substrates.\"}",
+   "parsed": {
+    "factor_importance": {
+     "activator": 0.85,
+     "base": 0.6,
+     "solvent": 0.35
+    },
+    "factor_routing": {
+     "activator": "steric",
+     "base": "steric",
+     "solvent": null
+    },
+    "pairs": {
+     "activator|base": {
+      "interacts": 0.7,
+      "shared": 0.6,
+      "route": "steric"
+     },
+     "activator|solvent": {
+      "interacts": 0.4,
+      "shared": 0.7,
+      "route": null
+     },
+     "base|solvent": {
+      "interacts": 0.3,
+      "shared": 0.7,
+      "route": null
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "Activator identity dominates yield but its best choice is gated by amine sterics, since bulky ortho-substituted anilines require less encumbered reagents and couple slowly with larger onium intermediates. Activator–base compatibility is the main pairwise interaction because the activator determines the reactive acylating species and byproducts that the base must neutralize, and this coupling is also most sensitive to steric context. Solvent effects are comparatively mild and mostly additive, transferring well across substrates.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 267,
+    "prompt_tokens": 1216,
+    "total_tokens": 1483,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 1216,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.0010258333333333335,
+   "model_reported": "glm-4.7"
+  },
+  {
+   "seed": 4,
+   "raw": "{\"factor_importance\":{\"activator\":0.9,\"base\":0.7,\"solvent\":0.5},\"factor_routing\":{\"activator\":\"elec\",\"base\":\"steric\",\"solvent\":\"none\"},\"pairs\":{\"activator x base\":{\"interacts\":0.8,\"shared\":0.7,\"route\":\"elec\"},\"activator x solvent\":{\"interacts\":0.5,\"shared\":0.8,\"route\":\"none\"},\"base x solvent\":{\"interacts\":0.4,\"shared\":0.8,\"route\":\"none\"}},\"landscape\":\"pairwise\",\"reason\":\"The activator is the dominant factor as it directly dictates the acylating species and is mechanistically tied to the nucleophilicity of the aniline (elec). A strong activator-base interaction exists because the organic base must deprotonate the activated intermediate and buffer the HX byproduct, with the optimal base often constrained by steric hindrance near the amine. Solvent effects are comparatively modest but contribute a largely substrate-independent additive shift, making the overall landscape pairwise.\"}",
+   "parsed": {
+    "factor_importance": {
+     "activator": 0.9,
+     "base": 0.7,
+     "solvent": 0.5
+    },
+    "factor_routing": {
+     "activator": "elec",
+     "base": "steric",
+     "solvent": null
+    },
+    "pairs": {
+     "activator|base": {
+      "interacts": 0.8,
+      "shared": 0.7,
+      "route": "elec"
+     },
+     "activator|solvent": {
+      "interacts": 0.5,
+      "shared": 0.8,
+      "route": null
+     },
+     "base|solvent": {
+      "interacts": 0.4,
+      "shared": 0.8,
+      "route": null
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "The activator is the dominant factor as it directly dictates the acylating species and is mechanistically tied to the nucleophilicity of the aniline (elec). A strong activator-base interaction exists because the organic base must deprotonate the activated intermediate and buffer the HX byproduct, with the optimal base often constrained by steric hindrance near the amine. Solvent effects are comparatively modest but contribute a largely substrate-independent additive shift, making the overall landscape pairwise.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 262,
+    "prompt_tokens": 1216,
+    "total_tokens": 1478,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 1152,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.0010161111111111113,
+   "model_reported": "glm-4.7"
+  }
+ ],
+ "prompt": [
+  {
+   "role": "system",
+   "content": "You are an expert synthetic organic chemist specialising in reaction-condition optimisation and high-throughput experimentation. Reply with one JSON object only."
+  },
+  {
+   "role": "user",
+   "content": "10 high-throughput screening campaigns were run for the same reaction over the same full grid of conditions; the campaigns differ only in the substrate (aniline).\n\nReaction: Amide coupling of one fixed carboxylic acid with an aniline (activator 1.3 equiv., organic base 3 equiv., 0.1 M, 25 C, 24 h).\n\nCondition grid (identical in all campaigns; every combination was run):\n- activator: BOP-Cl, DPPCl, HATU, HOTU, PFTU, PyBOP, TCFH, TFFH\n- base: 1-Methylimidazole, 2,6-Lutidine, Diisopropylethylamine, N-methylmorpholine\n- solvent: DMF, MeCN, THF\n\nSubstrate attributes that differ between campaigns:\n- steric: number of ortho substituents flanking the C-NH2 bond of the aniline (none / mono / di)\n- elec: whether the amine-bearing ring is electron-poor (strong pi-acceptor such as CN, NO2, CF3, CO2Me, or an azine ring) or electronically neutral (poor / neutral)\n- ring: whether the NH2 sits on a benzenoid ring or on a heteroaromatic ring (benzenoid / heteroaryl)\n\nCampaigns (substrate; attributes):\n- 4-amino-2-(trifluoromethyl)benzonitrile; steric=none, elec=poor, ring=benzenoid\n- 1-(4-aminophenyl)-N-methylmethanesulfonamide; steric=none, elec=neutral, ring=benzenoid\n- 1,3-diphenyl-1H-pyrazol-5-amine; steric=mono, elec=neutral, ring=heteroaryl\n- 2-bromo-4,6-dimethylaniline; steric=di, elec=neutral, ring=benzenoid\n- 3-amino-4-chlorobenzonitrile; steric=mono, elec=poor, ring=benzenoid\n- 2-methyl-4-nitroaniline; steric=mono, elec=poor, ring=benzenoid\n- 6-methylquinolin-5-amine; steric=di, elec=neutral, ring=benzenoid\n- 2,6-diisopropylaniline; steric=di, elec=neutral, ring=benzenoid\n- 6-chloropyridazin-3-amine; steric=none, elec=poor, ring=heteroaryl\n- methyl 2-amino-4-chlorobenzoate; steric=mono, elec=poor, ring=benzenoid\n\nWe will optimise a NEW substrate of this kind with few experiments, transferring knowledge from completed campaigns. Give the STRUCTURE of the problem only: do not predict yields and do not rank options.\n\n1. factor_importance: for each factor, how strongly do you expect the yield of a typical new substrate to vary across that factor's options (0 = hardly, 1 = dominant)?\n2. factor_routing: for each factor, which ONE substrate attribute must match between two substrates for that factor's option ranking to transfer from one to the other? \"none\" if it transfers across all substrates.\n3. pairs: for each pair of factors,\n   interacts: 0-1, how strongly the best option of one factor depends on the option chosen for the other (a chemical interaction, e.g. compatibility, solubility, a shared mechanistic step);\n   shared: 0-1, how similar you expect that interaction pattern to be across the different substrates;\n   route: the ONE substrate attribute that must match for the interaction pattern to transfer, or \"none\".\n4. landscape: which description fits the yield landscape over this grid best?\n   \"additive\": each factor's best option is largely independent of the other factors;\n   \"pairwise\": largely additive plus the specific two-factor interactions you rated high;\n   \"combination\": yields are dominated by specific complete combinations of all factors (each full condition behaves as a unit).\n\nReturn exactly this JSON object and nothing else:\n{\"factor_importance\": {\"activator\": <0-1>, \"base\": <0-1>, \"solvent\": <0-1>}, \"factor_routing\": {\"activator\": \"<steric|elec|ring|none>\", \"base\": \"<steric|elec|ring|none>\", \"solvent\": \"<steric|elec|ring|none>\"}, \"pairs\": {\"activator x base\": {\"interacts\": <0-1>, \"shared\": <0-1>, \"route\": \"<steric|elec|ring|none>\"}, \"activator x solvent\": {\"interacts\": <0-1>, \"shared\": <0-1>, \"route\": \"<steric|elec|ring|none>\"}, \"base x solvent\": {\"interacts\": <0-1>, \"shared\": <0-1>, \"route\": \"<steric|elec|ring|none>\"}}, \"landscape\": \"<additive|pairwise|combination>\", \"reason\": \"<two or three sentences>\"}"
+  }
+ ],
+ "cost_usd": 0.005053333333333333
+}

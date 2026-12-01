@@ -1,0 +1,508 @@
+{
+ "all_equal": true,
+ "checks": [
+  {
+   "table": "SUZUKI",
+   "target": "Cl|B(OH)2",
+   "k": 2,
+   "model": "glm-4.7",
+   "form_harness": "pairs",
+   "form_fast": "pairs",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "SUZUKI",
+   "target": "Cl|B(OH)2",
+   "k": 2,
+   "model": "glm-4.5-air",
+   "form_harness": "pairs",
+   "form_fast": "pairs",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "SUZUKI",
+   "target": "Cl|B(OH)2",
+   "k": 3,
+   "model": "glm-4.7",
+   "form_harness": "main",
+   "form_fast": "main",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "SUZUKI",
+   "target": "Cl|B(OH)2",
+   "k": 3,
+   "model": "glm-4.5-air",
+   "form_harness": "pairs",
+   "form_fast": "pairs",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "SUZUKI",
+   "target": "Cl|B(OH)2",
+   "k": 11,
+   "model": "glm-4.7",
+   "form_harness": "main",
+   "form_fast": "main",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "SUZUKI",
+   "target": "Cl|B(OH)2",
+   "k": 11,
+   "model": "glm-4.5-air",
+   "form_harness": "main",
+   "form_fast": "main",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "SUZUKI",
+   "target": "Br|B(OH)2",
+   "k": 2,
+   "model": "glm-4.7",
+   "form_harness": "pairs",
+   "form_fast": "pairs",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "SUZUKI",
+   "target": "Br|B(OH)2",
+   "k": 2,
+   "model": "glm-4.5-air",
+   "form_harness": "pairs",
+   "form_fast": "pairs",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "SUZUKI",
+   "target": "Br|B(OH)2",
+   "k": 3,
+   "model": "glm-4.7",
+   "form_harness": "full",
+   "form_fast": "full",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "SUZUKI",
+   "target": "Br|B(OH)2",
+   "k": 3,
+   "model": "glm-4.5-air",
+   "form_harness": "full",
+   "form_fast": "full",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "SUZUKI",
+   "target": "Br|B(OH)2",
+   "k": 11,
+   "model": "glm-4.7",
+   "form_harness": "main",
+   "form_fast": "main",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "SUZUKI",
+   "target": "Br|B(OH)2",
+   "k": 11,
+   "model": "glm-4.5-air",
+   "form_harness": "main",
+   "form_fast": "main",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "SUZUKI",
+   "target": "OTf|B(OH)2",
+   "k": 2,
+   "model": "glm-4.7",
+   "form_harness": "pairs",
+   "form_fast": "pairs",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "SUZUKI",
+   "target": "OTf|B(OH)2",
+   "k": 2,
+   "model": "glm-4.5-air",
+   "form_harness": "pairs",
+   "form_fast": "pairs",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "SUZUKI",
+   "target": "OTf|B(OH)2",
+   "k": 3,
+   "model": "glm-4.7",
+   "form_harness": "full",
+   "form_fast": "full",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "SUZUKI",
+   "target": "OTf|B(OH)2",
+   "k": 3,
+   "model": "glm-4.5-air",
+   "form_harness": "full",
+   "form_fast": "full",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "SUZUKI",
+   "target": "OTf|B(OH)2",
+   "k": 11,
+   "model": "glm-4.7",
+   "form_harness": "main",
+   "form_fast": "main",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "SUZUKI",
+   "target": "OTf|B(OH)2",
+   "k": 11,
+   "model": "glm-4.5-air",
+   "form_harness": "main",
+   "form_fast": "main",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "BH",
+   "target": "1-chloro-4-(trifluoromethyl)benzene",
+   "k": 2,
+   "model": "glm-4.7",
+   "form_harness": "pairs",
+   "form_fast": "pairs",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "BH",
+   "target": "1-chloro-4-(trifluoromethyl)benzene",
+   "k": 2,
+   "model": "glm-4.5-air",
+   "form_harness": "pairs",
+   "form_fast": "pairs",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "BH",
+   "target": "1-chloro-4-(trifluoromethyl)benzene",
+   "k": 3,
+   "model": "glm-4.7",
+   "form_harness": "pairs",
+   "form_fast": "pairs",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "BH",
+   "target": "1-chloro-4-(trifluoromethyl)benzene",
+   "k": 3,
+   "model": "glm-4.5-air",
+   "form_harness": "main",
+   "form_fast": "main",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "BH",
+   "target": "1-chloro-4-(trifluoromethyl)benzene",
+   "k": 14,
+   "model": "glm-4.7",
+   "form_harness": "full",
+   "form_fast": "full",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "BH",
+   "target": "1-chloro-4-(trifluoromethyl)benzene",
+   "k": 14,
+   "model": "glm-4.5-air",
+   "form_harness": "full",
+   "form_fast": "full",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "BH",
+   "target": "1-bromo-4-(trifluoromethyl)benzene",
+   "k": 2,
+   "model": "glm-4.7",
+   "form_harness": "pairs",
+   "form_fast": "pairs",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "BH",
+   "target": "1-bromo-4-(trifluoromethyl)benzene",
+   "k": 2,
+   "model": "glm-4.5-air",
+   "form_harness": "pairs",
+   "form_fast": "pairs",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "BH",
+   "target": "1-bromo-4-(trifluoromethyl)benzene",
+   "k": 3,
+   "model": "glm-4.7",
+   "form_harness": "main",
+   "form_fast": "main",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "BH",
+   "target": "1-bromo-4-(trifluoromethyl)benzene",
+   "k": 3,
+   "model": "glm-4.5-air",
+   "form_harness": "main",
+   "form_fast": "main",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "BH",
+   "target": "1-bromo-4-(trifluoromethyl)benzene",
+   "k": 14,
+   "model": "glm-4.7",
+   "form_harness": "pairs",
+   "form_fast": "pairs",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "BH",
+   "target": "1-bromo-4-(trifluoromethyl)benzene",
+   "k": 14,
+   "model": "glm-4.5-air",
+   "form_harness": "main",
+   "form_fast": "main",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "BH",
+   "target": "1-iodo-4-(trifluoromethyl)benzene",
+   "k": 2,
+   "model": "glm-4.7",
+   "form_harness": "pairs",
+   "form_fast": "pairs",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "BH",
+   "target": "1-iodo-4-(trifluoromethyl)benzene",
+   "k": 2,
+   "model": "glm-4.5-air",
+   "form_harness": "pairs",
+   "form_fast": "pairs",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "BH",
+   "target": "1-iodo-4-(trifluoromethyl)benzene",
+   "k": 3,
+   "model": "glm-4.7",
+   "form_harness": "pairs",
+   "form_fast": "pairs",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "BH",
+   "target": "1-iodo-4-(trifluoromethyl)benzene",
+   "k": 3,
+   "model": "glm-4.5-air",
+   "form_harness": "main",
+   "form_fast": "main",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "BH",
+   "target": "1-iodo-4-(trifluoromethyl)benzene",
+   "k": 14,
+   "model": "glm-4.7",
+   "form_harness": "pairs",
+   "form_fast": "pairs",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "BH",
+   "target": "1-iodo-4-(trifluoromethyl)benzene",
+   "k": 14,
+   "model": "glm-4.5-air",
+   "form_harness": "main",
+   "form_fast": "main",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "AMIDE",
+   "target": "n1",
+   "k": 2,
+   "model": "glm-4.7",
+   "form_harness": "pairs",
+   "form_fast": "pairs",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "AMIDE",
+   "target": "n1",
+   "k": 2,
+   "model": "glm-4.5-air",
+   "form_harness": "pairs",
+   "form_fast": "pairs",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "AMIDE",
+   "target": "n1",
+   "k": 3,
+   "model": "glm-4.7",
+   "form_harness": "full",
+   "form_fast": "full",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "AMIDE",
+   "target": "n1",
+   "k": 3,
+   "model": "glm-4.5-air",
+   "form_harness": "full",
+   "form_fast": "full",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "AMIDE",
+   "target": "n1",
+   "k": 9,
+   "model": "glm-4.7",
+   "form_harness": "full",
+   "form_fast": "full",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "AMIDE",
+   "target": "n1",
+   "k": 9,
+   "model": "glm-4.5-air",
+   "form_harness": "full",
+   "form_fast": "full",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "AMIDE",
+   "target": "n2",
+   "k": 2,
+   "model": "glm-4.7",
+   "form_harness": "pairs",
+   "form_fast": "pairs",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "AMIDE",
+   "target": "n2",
+   "k": 2,
+   "model": "glm-4.5-air",
+   "form_harness": "pairs",
+   "form_fast": "pairs",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "AMIDE",
+   "target": "n2",
+   "k": 3,
+   "model": "glm-4.7",
+   "form_harness": "main",
+   "form_fast": "main",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "AMIDE",
+   "target": "n2",
+   "k": 3,
+   "model": "glm-4.5-air",
+   "form_harness": "main",
+   "form_fast": "main",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "AMIDE",
+   "target": "n2",
+   "k": 9,
+   "model": "glm-4.7",
+   "form_harness": "full",
+   "form_fast": "full",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "AMIDE",
+   "target": "n2",
+   "k": 9,
+   "model": "glm-4.5-air",
+   "form_harness": "full",
+   "form_fast": "full",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "AMIDE",
+   "target": "n3",
+   "k": 2,
+   "model": "glm-4.7",
+   "form_harness": "pairs",
+   "form_fast": "pairs",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "AMIDE",
+   "target": "n3",
+   "k": 2,
+   "model": "glm-4.5-air",
+   "form_harness": "pairs",
+   "form_fast": "pairs",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "AMIDE",
+   "target": "n3",
+   "k": 3,
+   "model": "glm-4.7",
+   "form_harness": "pairs",
+   "form_fast": "pairs",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "AMIDE",
+   "target": "n3",
+   "k": 3,
+   "model": "glm-4.5-air",
+   "form_harness": "pairs",
+   "form_fast": "pairs",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "AMIDE",
+   "target": "n3",
+   "k": 9,
+   "model": "glm-4.7",
+   "form_harness": "full",
+   "form_fast": "full",
+   "max_abs_diff": 0.0
+  },
+  {
+   "table": "AMIDE",
+   "target": "n3",
+   "k": 9,
+   "model": "glm-4.5-air",
+   "form_harness": "full",
+   "form_fast": "full",
+   "max_abs_diff": 0.0
+  }
+ ],
+ "trust": {
+  "all_equal": true,
+  "checks": [
+   {
+    "table": "SUZUKI",
+    "max_abs_diff": 1.1102230246251565e-16
+   },
+   {
+    "table": "BH",
+    "max_abs_diff": 1.3877787807814457e-17
+   },
+   {
+    "table": "AMIDE",
+    "max_abs_diff": 5.551115123125783e-17
+   }
+  ]
+ }
+}

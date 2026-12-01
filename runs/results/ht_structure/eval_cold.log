@@ -1,0 +1,12 @@
+SUZUKI k0: greedy=14.29, random4=13.07, lhs4=13.66, lhs8=13.03, dopt4=12.47, dopt8=12.78, ofat:llm:glm-4.7=14.11, ofat:llm:glm-4.5-air=14.11, ofat:true=14.11, ofat:rand=13.40
+BH k0: greedy=14.47, random4=14.51, lhs4=13.80, lhs8=15.23, dopt4=13.17, dopt8=14.55, ofat:llm:glm-4.7=13.09, ofat:llm:glm-4.5-air=13.09, ofat:true=15.05, ofat:rand=14.02
+SUZUKI k1: greedy=12.55, random4=12.70, lhs4=12.74, lhs8=13.19, dopt4=12.60, dopt8=13.25, ofat:llm:glm-4.7=11.83, ofat:llm:glm-4.5-air=11.83, ofat:true=11.83, ofat:rand=12.17
+BH k1: greedy=8.91, random4=10.91, lhs4=10.77, lhs8=12.94, dopt4=10.94, dopt8=12.92, ofat:llm:glm-4.7=9.09, ofat:llm:glm-4.5-air=9.09, ofat:true=7.85, ofat:rand=8.71
+SUZUKI k2: greedy=11.62, random4=12.23, lhs4=12.35, lhs8=13.18, dopt4=12.33, dopt8=13.35, ofat:llm:glm-4.7=10.75, ofat:llm:glm-4.5-air=10.75, ofat:true=10.75, ofat:rand=11.34
+wrote /home/dev/workspace/ChemHarness/runs/results/ht_structure/cold/SUZUKI.json
+AMIDE k0: greedy=15.91, random4=14.66, lhs4=15.43, lhs8=14.95, dopt4=16.17, dopt8=15.67, ofat:llm:glm-4.7=15.78, ofat:llm:glm-4.5-air=15.78, ofat:true=15.78, ofat:rand=15.58
+AMIDE k1: greedy=13.62, random4=13.87, lhs4=13.69, lhs8=14.63, dopt4=13.92, dopt8=14.54, ofat:llm:glm-4.7=13.83, ofat:llm:glm-4.5-air=13.83, ofat:true=13.83, ofat:rand=13.50
+AMIDE k2: greedy=13.34, random4=13.69, lhs4=13.79, lhs8=14.48, dopt4=13.66, dopt8=14.30, ofat:llm:glm-4.7=13.42, ofat:llm:glm-4.5-air=13.42, ofat:true=13.42, ofat:rand=13.36
+wrote /home/dev/workspace/ChemHarness/runs/results/ht_structure/cold/AMIDE.json
+BH k2: greedy=8.33, random4=10.53, lhs4=10.50, lhs8=12.61, dopt4=10.59, dopt8=12.72, ofat:llm:glm-4.7=8.29, ofat:llm:glm-4.5-air=8.29, ofat:true=7.35, ofat:rand=8.10
+wrote /home/dev/workspace/ChemHarness/runs/results/ht_structure/cold/BH.json

@@ -1,0 +1,325 @@
+{
+ "model": "glm-4.5-air",
+ "table": "SUZUKI",
+ "aggregate": {
+  "n_valid": 5,
+  "factor_importance": {
+   "ligand": 0.8,
+   "base": 0.64,
+   "solvent": 0.48
+  },
+  "factor_rank": [
+   "ligand",
+   "base",
+   "solvent"
+  ],
+  "factor_routing": {
+   "ligand": "leaving_group",
+   "base": "boron_species",
+   "solvent": null
+  },
+  "pairs": {
+   "ligand|base": {
+    "interacts": 0.78,
+    "shared": 0.64,
+    "route": "leaving_group",
+    "declared": true
+   },
+   "ligand|solvent": {
+    "interacts": 0.54,
+    "shared": 0.7,
+    "route": null,
+    "declared": true
+   },
+   "base|solvent": {
+    "interacts": 0.64,
+    "shared": 0.58,
+    "route": "boron_species",
+    "declared": true
+   }
+  },
+  "declared_pairs": {
+   "ligand|base": "leaving_group",
+   "ligand|solvent": null,
+   "base|solvent": "boron_species"
+  },
+  "landscape": "pairwise",
+  "form": "pairs",
+  "landscape_votes": {
+   "pairwise": 5
+  }
+ },
+ "samples": [
+  {
+   "seed": 0,
+   "raw": "{\"factor_importance\":{\"ligand\":0.8,\"base\":0.6,\"solvent\":0.4},\"factor_routing\":{\"ligand\":\"leaving_group\",\"base\":\"boron_species\",\"solvent\":\"none\"},\"pairs\":{\"ligand x base\":{\"interacts\":0.7,\"shared\":0.6,\"route\":\"leaving_group\"},\"ligand x solvent\":{\"interacts\":0.5,\"shared\":0.7,\"route\":\"none\"},\"base x solvent\":{\"interacts\":0.6,\"shared\":0.5,\"route\":\"boron_species\"}},\"landscape\":\"pairwise\",\"reason\":\"The yield landscape is primarily pairwise due to significant ligand-base interactions that depend on the leaving group, and base-solvent interactions that vary with boron species. While there are clear two-factor interactions, the overall pattern suggests that specific combinations of factors rather than complete condition sets dominate the performance.\"}",
+   "parsed": {
+    "factor_importance": {
+     "ligand": 0.8,
+     "base": 0.6,
+     "solvent": 0.4
+    },
+    "factor_routing": {
+     "ligand": "leaving_group",
+     "base": "boron_species",
+     "solvent": null
+    },
+    "pairs": {
+     "ligand|base": {
+      "interacts": 0.7,
+      "shared": 0.6,
+      "route": "leaving_group"
+     },
+     "ligand|solvent": {
+      "interacts": 0.5,
+      "shared": 0.7,
+      "route": null
+     },
+     "base|solvent": {
+      "interacts": 0.6,
+      "shared": 0.5,
+      "route": "boron_species"
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "The yield landscape is primarily pairwise due to significant ligand-base interactions that depend on the leaving group, and base-solvent interactions that vary with boron species. While there are clear two-factor interactions, the overall pattern suggests that specific combinations of factors rather than complete condition sets dominate the performance.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 270,
+    "prompt_tokens": 1139,
+    "total_tokens": 1409,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 58,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.00035155555555555553,
+   "model_reported": "glm-4.5-air"
+  },
+  {
+   "seed": 1,
+   "raw": "{\"factor_importance\":{\"ligand\":0.8,\"base\":0.6,\"solvent\":0.4},\"factor_routing\":{\"ligand\":\"leaving_group\",\"base\":\"boron_species\",\"solvent\":\"none\"},\"pairs\":{\"ligand x base\":{\"interacts\":0.7,\"shared\":0.6,\"route\":\"leaving_group\"},\"ligand x solvent\":{\"interacts\":0.5,\"shared\":0.7,\"route\":\"none\"},\"base x solvent\":{\"interacts\":0.6,\"shared\":0.5,\"route\":\"boron_species\"}},\"landscape\":\"pairwise\",\"reason\":\"Ligand choice is most critical as it directly influences oxidative addition with different leaving groups. Base compatibility varies with boron species due to transmetalation requirements. Solvent effects are more general but still show moderate interaction with ligand performance.\"}",
+   "parsed": {
+    "factor_importance": {
+     "ligand": 0.8,
+     "base": 0.6,
+     "solvent": 0.4
+    },
+    "factor_routing": {
+     "ligand": "leaving_group",
+     "base": "boron_species",
+     "solvent": null
+    },
+    "pairs": {
+     "ligand|base": {
+      "interacts": 0.7,
+      "shared": 0.6,
+      "route": "leaving_group"
+     },
+     "ligand|solvent": {
+      "interacts": 0.5,
+      "shared": 0.7,
+      "route": null
+     },
+     "base|solvent": {
+      "interacts": 0.6,
+      "shared": 0.5,
+      "route": "boron_species"
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "Ligand choice is most critical as it directly influences oxidative addition with different leaving groups. Base compatibility varies with boron species due to transmetalation requirements. Solvent effects are more general but still show moderate interaction with ligand performance.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 259,
+    "prompt_tokens": 1139,
+    "total_tokens": 1398,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 58,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.00034238888888888893,
+   "model_reported": "glm-4.5-air"
+  },
+  {
+   "seed": 2,
+   "raw": "{\"factor_importance\":{\"ligand\":0.8,\"base\":0.7,\"solvent\":0.6},\"factor_routing\":{\"ligand\":\"leaving_group\",\"base\":\"boron_species\",\"solvent\":\"none\"},\"pairs\":{\"ligand x base\":{\"interacts\":0.9,\"shared\":0.7,\"route\":\"leaving_group\"},\"ligand x solvent\":{\"interacts\":0.6,\"shared\":0.8,\"route\":\"none\"},\"base x solvent\":{\"interacts\":0.7,\"shared\":0.6,\"route\":\"boron_species\"}},\"landscape\":\"pairwise\",\"reason\":\"The Suzuki-Miyaura reaction shows strong ligand effects that depend on the leaving group, while base choice is more dependent on the boron species. Solvent effects are more general but still interact with ligand choice. The pairwise interactions between ligand-base and base-solvent are significant but follow consistent patterns across substrates.\"}",
+   "parsed": {
+    "factor_importance": {
+     "ligand": 0.8,
+     "base": 0.7,
+     "solvent": 0.6
+    },
+    "factor_routing": {
+     "ligand": "leaving_group",
+     "base": "boron_species",
+     "solvent": null
+    },
+    "pairs": {
+     "ligand|base": {
+      "interacts": 0.9,
+      "shared": 0.7,
+      "route": "leaving_group"
+     },
+     "ligand|solvent": {
+      "interacts": 0.6,
+      "shared": 0.8,
+      "route": null
+     },
+     "base|solvent": {
+      "interacts": 0.7,
+      "shared": 0.6,
+      "route": "boron_species"
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "The Suzuki-Miyaura reaction shows strong ligand effects that depend on the leaving group, while base choice is more dependent on the boron species. Solvent effects are more general but still interact with ligand choice. The pairwise interactions between ligand-base and base-solvent are significant but follow consistent patterns across substrates.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 277,
+    "prompt_tokens": 1139,
+    "total_tokens": 1416,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 1138,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.0003573888888888889,
+   "model_reported": "glm-4.5-air"
+  },
+  {
+   "seed": 3,
+   "raw": "{\"factor_importance\":{\"ligand\":0.8,\"base\":0.6,\"solvent\":0.4},\"factor_routing\":{\"ligand\":\"leaving_group\",\"base\":\"boron_species\",\"solvent\":\"none\"},\"pairs\":{\"ligand x base\":{\"interacts\":0.7,\"shared\":0.6,\"route\":\"leaving_group\"},\"ligand x solvent\":{\"interacts\":0.5,\"shared\":0.5,\"route\":\"none\"},\"base x solvent\":{\"interacts\":0.6,\"shared\":0.7,\"route\":\"boron_species\"}},\"landscape\":\"pairwise\",\"reason\":\"The leaving group primarily affects ligand selection due to oxidative addition kinetics, while the boron species influences base compatibility for transmetalation. Solvent effects are more general but still show some substrate-dependent interactions with both ligand and base.\"}",
+   "parsed": {
+    "factor_importance": {
+     "ligand": 0.8,
+     "base": 0.6,
+     "solvent": 0.4
+    },
+    "factor_routing": {
+     "ligand": "leaving_group",
+     "base": "boron_species",
+     "solvent": null
+    },
+    "pairs": {
+     "ligand|base": {
+      "interacts": 0.7,
+      "shared": 0.6,
+      "route": "leaving_group"
+     },
+     "ligand|solvent": {
+      "interacts": 0.5,
+      "shared": 0.5,
+      "route": null
+     },
+     "base|solvent": {
+      "interacts": 0.6,
+      "shared": 0.7,
+      "route": "boron_species"
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "The leaving group primarily affects ligand selection due to oxidative addition kinetics, while the boron species influences base compatibility for transmetalation. Solvent effects are more general but still show some substrate-dependent interactions with both ligand and base.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 258,
+    "prompt_tokens": 1139,
+    "total_tokens": 1397,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 1138,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.00034155555555555556,
+   "model_reported": "glm-4.5-air"
+  },
+  {
+   "seed": 4,
+   "raw": "{\"factor_importance\":{\"ligand\":0.8,\"base\":0.7,\"solvent\":0.6},\"factor_routing\":{\"ligand\":\"leaving_group\",\"base\":\"boron_species\",\"solvent\":\"none\"},\"pairs\":{\"ligand x base\":{\"interacts\":0.9,\"shared\":0.7,\"route\":\"leaving_group\"},\"ligand x solvent\":{\"interacts\":0.6,\"shared\":0.8,\"route\":\"none\"},\"base x solvent\":{\"interacts\":0.7,\"shared\":0.6,\"route\":\"boron_species\"}},\"landscape\":\"pairwise\",\"reason\":\"The Suzuki-Miyaura coupling reaction is known to have significant ligand and base interactions that depend on the leaving group, while solvent effects are more general. The boron species affects base compatibility more than ligand selection, creating substrate-dependent interaction patterns that are somewhat consistent but not fully transferable.\"}",
+   "parsed": {
+    "factor_importance": {
+     "ligand": 0.8,
+     "base": 0.7,
+     "solvent": 0.6
+    },
+    "factor_routing": {
+     "ligand": "leaving_group",
+     "base": "boron_species",
+     "solvent": null
+    },
+    "pairs": {
+     "ligand|base": {
+      "interacts": 0.9,
+      "shared": 0.7,
+      "route": "leaving_group"
+     },
+     "ligand|solvent": {
+      "interacts": 0.6,
+      "shared": 0.8,
+      "route": null
+     },
+     "base|solvent": {
+      "interacts": 0.7,
+      "shared": 0.6,
+      "route": "boron_species"
+     }
+    },
+    "landscape": "pairwise"
+   },
+   "reason": "The Suzuki-Miyaura coupling reaction is known to have significant ligand and base interactions that depend on the leaving group, while solvent effects are more general. The boron species affects base compatibility more than ligand selection, creating substrate-dependent interaction patterns that are somewhat consistent but not fully transferable.",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 270,
+    "prompt_tokens": 1139,
+    "total_tokens": 1409,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 1138,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "cost_usd": 0.00035155555555555553,
+   "model_reported": "glm-4.5-air"
+  }
+ ],
+ "prompt": [
+  {
+   "role": "system",
+   "content": "You are an expert synthetic organic chemist specialising in reaction-condition optimisation and high-throughput experimentation. Reply with one JSON object only."
+  },
+  {
+   "role": "user",
+   "content": "12 high-throughput screening campaigns were run for the same reaction over the same full grid of conditions; the campaigns differ only in the substrate (electrophile / boron reagent pair).\n\nReaction: Pd-catalysed Suzuki-Miyaura cross-coupling of a 6-substituted quinoline electrophile with an indazole boron reagent (one Pd source, fixed loading, temperature and time).\n\nCondition grid (identical in all campaigns; every combination was run):\n- ligand: AmPhos, CataCXium A, P(o-Tol)3, P(tBu)3, PCy3, PPh3, SPhos, XPhos, Xantphos, dppf, dtbpf\n- base: CsF, Et3N, K3PO4, KOH, LiOtBu, NaHCO3, NaOH\n- solvent: DMF, MeCN, MeOH, THF\n\nSubstrate attributes that differ between campaigns:\n- leaving_group: leaving group on the quinoline electrophile (Cl / Br / I / OTf)\n- boron_species: form of the indazole boron reagent (B(OH)2 boronic acid / Bpin pinacol ester / BF3K trifluoroborate)\n\nCampaigns (substrate; attributes):\n- Cl|B(OH)2; leaving_group=Cl, boron_species=B(OH)2\n- Br|B(OH)2; leaving_group=Br, boron_species=B(OH)2\n- OTf|B(OH)2; leaving_group=OTf, boron_species=B(OH)2\n- I|B(OH)2; leaving_group=I, boron_species=B(OH)2\n- OTf|Bpin; leaving_group=OTf, boron_species=Bpin\n- I|Bpin; leaving_group=I, boron_species=Bpin\n- Br|Bpin; leaving_group=Br, boron_species=Bpin\n- Cl|Bpin; leaving_group=Cl, boron_species=Bpin\n- OTf|BF3K; leaving_group=OTf, boron_species=BF3K\n- I|BF3K; leaving_group=I, boron_species=BF3K\n- Br|BF3K; leaving_group=Br, boron_species=BF3K\n- Cl|BF3K; leaving_group=Cl, boron_species=BF3K\n\nWe will optimise a NEW substrate of this kind with few experiments, transferring knowledge from completed campaigns. Give the STRUCTURE of the problem only: do not predict yields and do not rank options.\n\n1. factor_importance: for each factor, how strongly do you expect the yield of a typical new substrate to vary across that factor's options (0 = hardly, 1 = dominant)?\n2. factor_routing: for each factor, which ONE substrate attribute must match between two substrates for that factor's option ranking to transfer from one to the other? \"none\" if it transfers across all substrates.\n3. pairs: for each pair of factors,\n   interacts: 0-1, how strongly the best option of one factor depends on the option chosen for the other (a chemical interaction, e.g. compatibility, solubility, a shared mechanistic step);\n   shared: 0-1, how similar you expect that interaction pattern to be across the different substrates;\n   route: the ONE substrate attribute that must match for the interaction pattern to transfer, or \"none\".\n4. landscape: which description fits the yield landscape over this grid best?\n   \"additive\": each factor's best option is largely independent of the other factors;\n   \"pairwise\": largely additive plus the specific two-factor interactions you rated high;\n   \"combination\": yields are dominated by specific complete combinations of all factors (each full condition behaves as a unit).\n\nReturn exactly this JSON object and nothing else:\n{\"factor_importance\": {\"ligand\": <0-1>, \"base\": <0-1>, \"solvent\": <0-1>}, \"factor_routing\": {\"ligand\": \"<leaving_group|boron_species|none>\", \"base\": \"<leaving_group|boron_species|none>\", \"solvent\": \"<leaving_group|boron_species|none>\"}, \"pairs\": {\"ligand x base\": {\"interacts\": <0-1>, \"shared\": <0-1>, \"route\": \"<leaving_group|boron_species|none>\"}, \"ligand x solvent\": {\"interacts\": <0-1>, \"shared\": <0-1>, \"route\": \"<leaving_group|boron_species|none>\"}, \"base x solvent\": {\"interacts\": <0-1>, \"shared\": <0-1>, \"route\": \"<leaving_group|boron_species|none>\"}}, \"landscape\": \"<additive|pairwise|combination>\", \"reason\": \"<two or three sentences>\"}"
+  }
+ ],
+ "cost_usd": 0.0017444444444444445
+}
