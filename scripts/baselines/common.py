@@ -245,11 +245,14 @@ def chat_retry(llm, model: str, messages: list, *, tag: str, seed: int = 0, max_
     retries). Raises instead of returning an error result, so an API failure is never scored as a model answer."""
     t0 = time.time()
     delay = 20.0
+    if model.startswith("glm"):
+        max_wait_s = min(max_wait_s, 300.0)   # Zhipu: a persistent 429 usually means no balance -> stop and report
     while True:
         r = llm.chat(model, messages, tag=tag, seed=seed, **kw)
         if not r.error:
             return r
-        if any(c in r.error for c in ("Error code: 400", "Error code: 401", "Error code: 403", "Error code: 404")):
+        if any(c in r.error for c in ("Error code: 400", "Error code: 401", "Error code: 403", "Error code: 404",
+                                      "余额不足", "无可用资源包", "'1113'", "insufficient")):
             raise RuntimeError(f"fatal API error for {model}: {r.error[:300]}")
         if time.time() - t0 > max_wait_s:
             raise RuntimeError(f"API still failing after {max_wait_s:.0f}s for {model}: {r.error[:300]}")
@@ -265,7 +268,11 @@ def run_pool(fn, args_list, workers: int, label: str = "", log_every: int = 25):
         futs = {ex.submit(fn, *a): i for i, a in enumerate(args_list)}
         done = 0
         for f in __import__("concurrent.futures").futures.as_completed(futs):
-            out[futs[f]] = f.result()
+            try:
+                out[futs[f]] = f.result()
+            except Exception:
+                ex.shutdown(wait=False, cancel_futures=True)   # do not keep calling a failing API
+                raise
             done += 1
             if done % log_every == 0 or done == len(args_list):
                 print(f"  [{label}] {done}/{len(args_list)} ({time.time() - t0:.0f}s)", flush=True)

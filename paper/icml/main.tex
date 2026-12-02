@@ -28,7 +28,7 @@
 
 
 \begin{abstract}
-Chemists reuse a ligand screen on a new substrate not because the two reactions look alike but because the ligand acts on the same elementary step, whereas agent memories retrieve past experience by reaction or text similarity. We ask whether the transferability of a reaction-condition factor is determined by its mechanistic role rather than by overall reaction or text similarity, using five public high-throughput datasets, two of them analysed under pre-registration. Only on the Suzuki coupling does a role clearly beat similarity, where ligand effects follow the leaving group and role routing reaches 95\% of the best yield in 2.9 experiments versus 9.2 for fingerprint similarity; roles tie with similarity on Buchwald--Hartwig, and textbook and LLM-proposed roles fail on amide coupling and on both pre-registered tables. Because role hypotheses are often wrong and a model's self-verified solutions carry no outcome information, we build ChemHarness on measurements: memory stores outcomes keyed by design factor, and proposed roles are used only when completed campaigns confirm them. On reaction-condition selection it beats ChemAgent-style and dual-stream solution memories by 9--13 points on two LLM vendors, with most of the static gain coming from a model-free design rule that the LLM improves by 0--3 points.
+Chemists reuse a ligand screen on a new substrate not because the two reactions look alike but because the ligand acts on the same elementary step, whereas agent memories retrieve past experience by reaction or text similarity. We ask whether the transferability of a reaction-condition factor is determined by its mechanistic role rather than by overall reaction or text similarity, using five public high-throughput datasets, two of them analysed under pre-registration. Only on the Suzuki coupling does a role clearly beat similarity, where ligand effects follow the leaving group and role routing reaches 95\% of the best yield in 2.9 experiments versus 9.2 for fingerprint similarity; roles tie with similarity on Buchwald--Hartwig, and textbook and LLM-proposed roles fail on amide coupling and on both pre-registered tables. Because role hypotheses are often wrong and a model's self-verified solutions carry no outcome information, we build ChemHarness on measurements: memory stores outcomes keyed by design factor, and proposed roles are used only when completed campaigns confirm them. On reaction-condition selection it beats ChemAgent-style and dual-stream solution memories by 9--13 points on two of three backbones and ties with them on the third, with most of its gain coming from a model-free design rule that the LLM improves by 0--3 points.
 \end{abstract}
 \section{Introduction}
 
@@ -56,7 +56,7 @@ For choosing conditions for a new reaction, the relevant knowledge is the outcom
 \item \emph{Results} (\S{}6).
 \begin{itemize}
 \item Static condition selection: +5.6 to +19.4 points over precedents in the prompt on four LLMs (+2.5 / +5.3 on a frontier model); most of this is a model-free design rule, which the LLM improves by 0--3 points.
-\item DSD beats ChemAgent-style, dual-stream and gold-verified solution memories by 9--13 points on two vendors.
+\item DSD beats ChemAgent-style, dual-stream and gold-verified solution memories by 9--13 points on GLM-4.5-Air and GPT-6-Luna and ties with them on GLM-4.7, where re-using past reasoning helps but admission quality still does not matter.
 \item On SciBench-chem, executing the model's structure as a second view beats a ChemAgent-style memory by +3.5 [+0.2, +6.8] points with fewer calls; the margin is narrow.
 \end{itemize}
 \item \emph{What the LLM contributes} (\S{}7): a reasoner on reasoning-bound tasks and a proposer of testable structural hypotheses on information-bound ones.
@@ -214,18 +214,7 @@ Table 1 (\S{}3) compares routings under one planner. ChemHarness's sequential co
 
 \textbf{Transfer form.} On amide coupling the transferable information sits in activator $\times$ base interactions, which a main-effects prior cannot carry: whole-condition transfer needs 9.4 experiments versus 14.4 for main effects alone, and the gate selects it. A flat-attribute prior with hybrid transfer, using no LLM and no roles, improves on naive transfer on all three large tables (Appendix C).
 
-\textbf{Few sources and unseen attribute values (P6).}
-
-\begin{itemize}
-\item With 3--4 source campaigns, LLM-declared structure beats data-learned routing by 1.0--1.7 experiments, but a flat-attribute prior without an LLM recovers 0.9--1.1 of that. Only DeepSeek-V4-Pro is significantly better than the flat prior, and its routing equals the textbook routing.
-\item For unseen attribute values, LLM value-similarity helps in one of four holdouts (unseen boron reagents, $-$4.0 to $-$4.5 experiments), exactly where its similarity correlates with the data (r = 0.70); elsewhere r is between $-$0.27 and +0.27.
-\item On real data the structure gate behaves as a safety device rather than a source of gain:
-\begin{itemize}
-\item it rejects the wrong activator routing on amide coupling for 10/10 targets;
-\item it brings a wrong GLM-4.7 routing on Suzuki back to the flat-attribute level (8.3 vs 10.0 experiments);
-\item when the proposed routing is already right, it costs about one experiment (6.25 $\rightarrow$ 7.33).
-\end{itemize}
-\end{itemize}
+\textbf{Few sources and unseen attribute values (P6).} With 3--4 source campaigns, LLM-declared structure beats data-learned routing by 1.0--1.7 experiments, but a flat-attribute prior without an LLM recovers 0.9--1.1 of that; only DeepSeek-V4-Pro is significantly better, and its routing equals the textbook routing. For unseen attribute values, LLM value-similarity helps in one of four holdouts (unseen boron reagents, $-$4.0 to $-$4.5 experiments), exactly where it correlates with the data (r = 0.70 vs $-$0.27 to +0.27 elsewhere). The structure gate acts as a safety device rather than a source of gain: it rejects the wrong activator routing on amide coupling for 10/10 targets, returns a wrong GLM-4.7 routing on Suzuki to the flat-attribute level (8.3 vs 10.0), and costs about one experiment when the proposed routing is already right (6.25 $\rightarrow$ 7.33).
 
 \subsection{Measurements in the prompt versus solution memories}
 
@@ -246,7 +235,7 @@ This section compares a decision rule over the measured rows each question shows
 
 \textbf{DSD versus memory.} Pooled over both subsets, DSD beats ChemAgent-style memory by +12.0 [+7.1, +17.0] points, dual-stream memory by +13.1 [+8.5, +17.6] and oracle memory by +9.5 [+4.9, +14.0], using half to a third of their tokens.
 
-\textbf{Where the memory gains come from.} The memory arms gain 5--6 points over the prompt baseline, but none of that comes from what they store:
+\textbf{Where the memory gains come from.} On GLM-4.5-Air the memory arms gain 5--6 points over the prompt baseline, but none of that comes from what they store:
 
 \begin{itemize}
 \item self-judged admission equals admitting everything (+0.3 [$-$1.7, +2.3]), and more than half of the admitted solutions are wrong (precision 0.48--0.49);
@@ -255,7 +244,9 @@ This section compares a decision rule over the measured rows each question shows
 \item the learning curve is flat while the memory triples in size.
 \end{itemize}
 
-\textbf{Second vendor, full stream.} On GPT-6-Luna over all 1,160 questions, DSD reaches 0.584; the solution memories reach 0.471--0.493, one CoT call 0.510 and precedents in the prompt 0.482. DSD leads every memory by 9.1--11.3 points, with CIs excluding 0 on both subsets. The memories raise utility by 2.4--3.7 points (higher-yield wrong options) but not accuracy. On GLM-4.7 (first 464 questions by date) DSD leads by 2.6--5.2 points, not significantly.
+\textbf{Second vendor, full stream.} On GPT-6-Luna over all 1,160 questions, DSD reaches 0.584; the solution memories reach 0.471--0.493, one CoT call 0.510 and precedents in the prompt 0.482. DSD leads every memory by 9.1--11.3 points, with CIs excluding 0 on both subsets. The memories raise utility by 2.4--3.7 points (higher-yield wrong options) but not accuracy.
+
+\textbf{Stronger GLM backbone, full stream.} On GLM-4.7 the picture changes. Solution memory beats one CoT call (ChemAgent $-$ CoT: +5.0 [+1.5, +8.5]), DSD's accuracy lead over the four memories shrinks to 0.8--2.2 points with every CI including 0, and the memories have higher utility (+2.4 to +2.7). Admission still does not matter (ChemAgent $-$ admit everything: +0.7 [$-$1.0, +2.4]; oracle $-$ ChemAgent: +0.7 [$-$1.7, +3.2]): the gain comes from re-using the model's reasoning, as Prop. 1 predicts, not from verified content. DSD still beats precedents in the prompt (+6.3 [+3.4, +9.2]) and CoT (+6.5 [+3.3, +9.7]).
 
 \subsection{ChemAgent's benchmark: verified structure as a second view}
 
@@ -274,31 +265,9 @@ SciBench-chem ~\citep{wang2024scibench} has 229 test items in the paper version.
 \raggedright \textbf{H3 (ours)} & \raggedright \textbf{81.4} & \raggedright \textbf{82.8} & \raggedright \textbf{2.3 / 2.2} \tabularnewline
 \bottomrule\end{tabular}\end{table}
 
-\textbf{Paired item-level CIs for H3 on GPT-6-Luna.}
+\textbf{Paired item-level CIs.} On GPT-6-Luna, H3 beats direct CoT by +3.9 [+1.1, +7.0], ChemAgent-style memory by +3.5 [+0.2, +6.8], SC@3 by +2.4 [$-$0.2, +5.2] and the dev-seeded ChemAgent by +2.0 [$-$1.3, +5.2]. On GPT-6-Sol it beats SC@3 by +2.4 [+0.2, +4.8], ChemAgent by +2.4 [$-$0.4, +5.5] and direct by +2.0 [+0.0, +4.1]. On a one-in-four subset of frontier GPT-6.2-Sol there is no gain (83.9 vs 83.9, n = 56).
 
-\begin{itemize}
-\item vs direct: +3.9 [+1.1, +7.0].
-\item vs ChemAgent-style memory: +3.5 [+0.2, +6.8].
-\item vs SC@3: +2.4 [$-$0.2, +5.2].
-\item vs the dev-seeded ChemAgent: +2.0 [$-$1.3, +5.2].
-\end{itemize}
-
-\textbf{On GPT-6-Sol.}
-
-\begin{itemize}
-\item vs SC@3: +2.4 [+0.2, +4.8].
-\item vs ChemAgent: +2.4 [$-$0.4, +5.5].
-\item vs direct: +2.0 [+0.0, +4.1].
-\item On a one-in-four subset of frontier GPT-6.2-Sol: no gain (83.9 vs 83.9, n = 56).
-\end{itemize}
-
-\textbf{H3 has the highest accuracy of all arms and uses fewer calls than every 3-call arm, but the margin is narrow;} dual-stream memory uses fewer calls (2) and scores 1.5 points lower in its single run. Where the gain comes from:
-
-\begin{itemize}
-\item A second view that executes the model's own structure, combined with adaptive escalation on disagreement: sign errors fall from 5 to 1 per run.
-\item Not memory: a dev-verified equation-template memory adds nothing (80.8), and ChemAgent's memory adds +0.4 over direct.
-\item Not trusted values: values taken from the model give 78.2 vs 77.9.
-\end{itemize}
+\textbf{H3 has the highest accuracy of all arms and uses fewer calls than every 3-call arm, but the margin is narrow;} dual-stream memory uses fewer calls (2) and scores 1.5 points lower in its single run. The gain comes from a second view that executes the model's own structure, with escalation on disagreement (sign errors fall from 5 to 1 per run), not from memory (a dev-verified equation-template memory adds nothing; ChemAgent's memory adds +0.4 over direct) and not from trusted values (values taken from the model give 78.2 vs 77.9).
 
 \textbf{Why the margin cannot grow much.} About 12\% of items are answered wrongly by both views in the same way: textbook conventions and gold-label noise. No method that only re-uses the model's own knowledge can fix these (Prop. 1).
 
@@ -314,7 +283,7 @@ On condition selection the LLM's most useful output is structure, not values. It
 
 \section{Limitations}
 
-The textbook roles were written by an LLM assistant, not a bench chemist, and for three tables after those tables had been analysed; the pre-registration of the other two is internal (time-stamped hashes), not an external registry. The positive role result rests on one table (Suzuki), and HTE evidence covers 10--64 campaigns per table. Static gains come mostly from the design centre of published screening tables. GPT models were reached through a third-party relay; their identity and release dates are unverified.
+The textbook roles were written by an LLM assistant, not a bench chemist, and for three tables after those tables had been analysed; the pre-registration of the other two is internal (time-stamped hashes), not an external registry. The positive role result rests on one table (Suzuki), and HTE evidence covers 10--64 campaigns per table. Static gains come mostly from the design centre of published screening tables, and DSD only ties solution memories on GLM-4.7. GPT models were reached through a third-party relay; their identity and release dates are unverified.
 
 \section*{AI Use Statement}
 
