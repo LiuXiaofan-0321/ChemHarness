@@ -25,9 +25,9 @@ MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 # figure -> (inserted after the line that starts with this heading, caption)
 FIGURES = [
     ("fig_gen_axis.png", ROOT / "runs/results/gen/fig_gen_axis.png", "### 4.1",
-     "Figure 2. Accuracy of distinct LLMs on a fixed 32% subset of RxnOptBench (left; GPT models omitted from the "
-     "date axis because their release dates are unverified), share of choices that are option 1 (middle), and "
-     "accuracy on all-varying questions versus design-centre recovery (right)."),
+     "Figure 2. (a) Accuracy of distinct LLMs on a fixed subset of RxnOptBench by release date (GPT models omitted "
+     "because their release dates are unverified); (b) share of choices that are option 1; (c) accuracy on "
+     "all-varying questions versus design-centre recovery, with the model-free design-centre rule (dashed)."),
     ("fig_kernel_partial.png", ROOT / "runs/results/mech_role/fig_kernel_partial.png", "## 3. Does",
      "Figure 1. Transfer kernel. For each factor (role feature in parentheses), partial correlation of between-campaign "
      "profile agreement with sharing the role feature (circles), Tanimoto similarity (squares) and text similarity "
@@ -156,9 +156,12 @@ def _year(key: str) -> int:
 
 
 def inline(s: str) -> str:
-    parts = re.split(r"(`[^`]+`|\[@[^\]]+\])", s)
+    parts = re.split(r"(`[^`]+`|\[@[^\]]+\]|\$[^$\n]+\$)", s)
     res = []
     for p in parts:
+        if len(p) > 2 and p.startswith("$") and p.endswith("$"):   # inline math passes through unchanged
+            res.append(p)
+            continue
         if p.startswith("[@") and p.endswith("]"):
             keys = [k.strip().lstrip("@") for k in p[1:-1].split(";")]
             keys = sorted(keys, key=_year)          # stable: same-year keys keep their order
@@ -235,14 +238,17 @@ def build_tex(md: str, write: bool = True):
             ncol = max(len(r) for r in rows)
             rows = [r + [""] * (ncol - len(r)) for r in rows]
             lens = [min(60, max(4, max(len(r[c]) for r in rows))) for c in range(ncol)]
+            if ncol >= 7:                                # wide tables: room for unbreakable labels and headers
+                lens = [int(lens[0] * 1.4)] + [l + 2 for l in lens[1:]]
             tot = sum(lens)
             narrow = in_app or (tot <= 72 and ncol <= 4)  # fits one ICML column
             env, unit = ("table", "\\columnwidth") if narrow else ("table*", "\\textwidth")
-            widths = [max(0.08 if narrow else 0.035, (0.99 - 0.052 * ncol if narrow else 0.99 - 0.025 * ncol) * l / tot) for l in lens]
+            widths = [max(0.08 if narrow else (0.06 if ncol >= 7 else 0.035), (0.99 - 0.052 * ncol if narrow else 0.99 - 0.025 * ncol) * l / tot) for l in lens]
             spec = "".join("p{%.3f%s}" % (w, unit) for w in widths)
-            out.append("\\begin{%s}[%s]\\centering\\footnotesize\\renewcommand{\\arraystretch}{1.1}"
+            sep = "\\setlength{\\tabcolsep}{4pt}" if ncol >= 7 else ""
+            out.append("\\begin{%s}[%s]\\centering\\footnotesize\\renewcommand{\\arraystretch}{1.1}%s"
                        "%s\\begin{tabular}{%s}\\toprule"
-                       % (env, "H" if in_app else "t", ("\\caption{%s}" % inline(caption)) if caption else "", spec))
+                       % (env, "H" if in_app else "t", sep, ("\\caption{%s}" % inline(caption)) if caption else "", spec))
             caption = None
             for k, r in enumerate(rows):
                 cells = [("\\raggedright " + inline(c)) for c in r]

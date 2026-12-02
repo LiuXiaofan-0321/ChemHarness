@@ -15,7 +15,7 @@ Implementations
   DataLearnedStructure learns from completed campaigns how strongly per-factor effects agree
                        between campaigns that share / do not share each attribute
 On Suzuki HTE (12 campaigns, leave-one-campaign-out; runs/results/brainstorm_B/REPORT.md) steps to
-95% of the best yield: uniform 10.5, LLM-elicited 4.4-5.8, data-learned 4.3, chemist rule 3.5.
+95% of the best yield: uniform 10.5, LLM-elicited 4.4-5.8, data-learned 4.3, textbook-role rule 3.5 (written by an LLM assistant from textbook mechanisms).
 """
 from __future__ import annotations
 

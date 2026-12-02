@@ -30,8 +30,7 @@ def label(x, y, t, color, ha="left"):
     ax.text(x, y, t, fontsize=7.4, color=color, style="italic", ha=ha, va="center")
 
 
-ax.text(1, 68.6, "ChemHarness — the model supplies structure, experiments supply values, memory stores only what the model cannot know",
-        fontsize=10.5, weight="bold", color=INK, va="top")
+# (no in-graphic title: ICML asks for captions only)
 
 # language model (structure only)
 box(32, 56.5, 74, 6, "Language model:  identity · routing · fallback  —  never values", [], fc="#f4f4f4", ec=GREY, tc=GREY, ls="--")

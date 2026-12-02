@@ -11,7 +11,7 @@ weighted mean of the sources' tables, with source weights of its own per pair.
 Which pairs to transfer is a structural question. It can be answered by
   NoPairs            main effects only
   AllPairs           every pair, source weights from a StructureOracle (closest to "hybrid")
-  DeclaredPairs      pairs declared by a chemist or a language model, optionally routed by a substrate attribute
+  DeclaredPairs      pairs declared by a user (e.g. from textbook mechanisms) or a language model, optionally routed by a substrate attribute
   DataSelectedPairs  pairs whose transferred interaction predicts held-out completed campaigns (needs >= 2 sources)
   GatedPairs         a proposal (e.g. DeclaredPairs) per pair, kept only if it predicts held-out completed
                      campaigns at least as well as the fallback
@@ -124,7 +124,7 @@ class AllPairs:
 
 @dataclass
 class DeclaredPairs:
-    """Pairs declared to interact (by a chemist or a language model). declared[(f, g)] = substrate attribute that
+    """Pairs declared to interact (by a user or a language model). declared[(f, g)] = substrate attribute that
     must match for the pair's interaction pattern to transfer, or None (transfers across all substrates).
     Non-matching sources get weight `eps`; if no source matches, the pair falls back to all sources."""
 

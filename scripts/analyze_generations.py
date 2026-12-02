@@ -261,17 +261,19 @@ def plot(res):
         ax[1].plot([x], [m["pos1_rate"]], mk, color=col[m["vendor"]])
     b = res["baselines"]
     ax[0].axhline(b["random"][0], ls=":", color="grey", lw=1, label="random")
-    ax[0].set_title("Accuracy by release date")
+    ax[0].set_title("(a)", loc="left", fontsize=9)
+    ax[0].set_ylabel("accuracy")
     ax[0].legend(fontsize=7)
     ax[1].axhline(res["baselines"]["answer_is_first_rate"], ls=":", color="grey", lw=1, label="answer is option 1")
-    ax[1].set_title("Share of choices = option 1")
+    ax[1].set_title("(b)", loc="left", fontsize=9)
+    ax[1].set_ylabel("share of choices = option 1")
     ax[1].legend(fontsize=7)
     if "medoid_rule_all_varying" in b:
         ax[2].axhline(b["medoid_rule_all_varying"][0], ls="--", color="k", lw=1, label="no-LLM design-centre rule")
         ax[2].legend(fontsize=7)
     ax[2].set_xlabel("design-centre recovery (unique-centre questions)")
     ax[2].set_ylabel("accuracy, all-varying")
-    ax[2].set_title("Accuracy tracks design-centre recovery")
+    ax[2].set_title("(c)", loc="left", fontsize=9)
     for a_ in ax[:2]:
         a_.tick_params(axis="x", labelrotation=30, labelsize=7)
     fig.tight_layout()
