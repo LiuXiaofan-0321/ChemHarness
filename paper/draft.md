@@ -183,9 +183,9 @@ Table: Solution memories versus DSD on the precedent stream (GLM-4.5-Air): accur
 
 ### 6.4 ChemAgent's benchmark: verified structure as a second view
 
-SciBench-chem [@wang2024scibench] has 229 test items in the paper version. All design choices were frozen on the 43 disjoint development items with worked solutions, and the test items were run once. Every LLM call counts towards the calls per item, cache hits included.
+SciBench-chem [@wang2024scibench] has 229 test items in the paper version (Table 5). All design choices were frozen on the 43 disjoint development items with worked solutions, and the test items were run once. Every LLM call counts towards the calls per item, cache hits included.
 
-**H3.** The LLM writes a typed, unit-annotated solution structure. Values come from trusted sources: CODATA constants [@mohr2025codata], IUPAC atomic weights [@prohaska2022atomic], pint units [@grecco2026pint], and typed numerical operators (integration, root finding, eigenvalues) evaluated with SciPy [@virtanen2020scipy] in a sandbox. Exact checks verify dimensions, a pV-work sign convention and the order of magnitude. A direct CoT [@wei2022cot] answer is the second view. If the executed structure and the CoT answer agree within 5%, that value is returned (2 calls). Otherwise a second structure and then a second CoT sample are drawn and a majority vote decides. Table 5 gives accuracy and calls.
+**H3.** The LLM writes a typed, unit-annotated solution structure. Values come from trusted sources: CODATA constants [@mohr2025codata], IUPAC atomic weights [@prohaska2022atomic], pint units [@grecco2026pint], and typed numerical operators (integration, root finding, eigenvalues) evaluated with SciPy [@virtanen2020scipy] in a sandbox. Exact checks verify dimensions, a pV-work sign convention and the order of magnitude. A direct CoT [@wei2022cot] answer is the second view. If the executed structure and the CoT answer agree within 5%, that value is returned (2 calls). Otherwise a second structure and then a second CoT sample are drawn and a majority vote decides.
 
 Table: SciBench-chem accuracy (%) on the 229-item version and LLM calls per item; mean of 3 runs on GPT-6-Luna (dual-stream: 2) and 2 runs on GPT-6-Sol.
 
@@ -214,7 +214,7 @@ On condition selection the LLM's most useful output is structure, not values. It
 
 ## 8. Limitations
 
-The textbook roles were written by an LLM assistant, not a bench chemist, and for three tables after those tables had been analysed; the pre-registration of the other two is internal (time-stamped hashes), not an external registry. The positive role result rests on one table (Suzuki), and HTE evidence covers 10–64 campaigns per table. Static gains come mostly from the design centre of published screening tables, and DSD only ties solution memories on GLM-4.7. GPT models were reached through a third-party relay; their identity and release dates are unverified.
+The textbook roles were written by an LLM assistant, not a bench chemist, and for three tables after those tables had been analysed; the pre-registration of the other two is internal (time-stamped hashes), not an external registry. The positive role result rests on one table (Suzuki), and HTE evidence covers 10–64 campaigns per table. Static gains come mostly from the design centre of published screening tables, and DSD only ties solution memories on GLM-4.7. GPT model identities are unverified (third-party relay).
 
 ## AI Use Statement
 
