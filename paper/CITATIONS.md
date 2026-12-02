@@ -1,6 +1,6 @@
 # Citation map for `paper/draft.md` (v2, 2026-12-02)
 
-Bibliography: `paper/refs.bib`, with 55 entries. Every entry has a title, authors (or editors), a year, and a venue, URL or DOI.
+Bibliography: `paper/refs.bib`, with 65 entries: the 55 described here plus 10 added on 2026-12-02 (see §7). Every entry has a title, authors (or editors), a year, and a venue, URL or DOI.
 Checked 2026-12-02:
 - 53 entries are verified field by field against a primary page.
 - 2 entries carry `note = {unverified: ...}`: `montgomery2020design` (edition number) and `cohen2007greenbook` (one editor's spelling, and the edition number).
@@ -192,10 +192,70 @@ These are included because the draft relies on them or the brief asked for them:
      - **DeepSeek-V4.1-Flash**. The V4 report covers V4-Pro and V4-Flash only;
      - **GPT-5.6-Luna, GPT-6-Luna, GPT-6.1-Sol, GPT-6.2-Sol**.
    - Cite provider model pages or API documentation with access dates. The draft already says that GPT release dates are unverified (§8).
+   - **Addressed in §7**: `zhipu2026glmdocs`, `deepseek2026apidocs`, `openai2026gptrelay`.
 2. **"Release dates span 2025-07 to 2026-10" (line 66).** This needs per-model release sources, which are the same gap as item 1.
 3. **"sandboxed arithmetic" (line 257).** The sandbox is not named. If it is a third-party tool, cite it.
 4. **"the 223-item release is also scored" (line 255).** Cite the SciBench repository (https://github.com/mandyyyyii/scibench, main commit e14e0ca, per `data/raw/scibench/VERSION.txt`) in a footnote, or add it as a `@misc` entry.
 5. **Adjacent work the research files say reviewers will expect.** The draft does not mention these yet; they were not added to `refs.bib`.
    - The memory baselines MemEvolve (ICML 2026), Dynamic Cheatsheet (EACL 2026) and "RAG in a Trenchcoat" (NeurIPS 2026), from E §2 "must be baselines".
    - The cross-campaign optimisers SciSelect-Gym (arXiv 2611.15154), MEMIG (arXiv 2610.41245), GOLLuM (Nat. Mach. Intell. 2026) and ChemBOMAS (arXiv 2509.08736), from `research/02_digest/bench_design_opt.md` and VR §10.
+   - **Addressed in §7**: all seven are now in `refs.bib`. The one-sentence positioning for each is in `paper/related_additions.md`.
 6. **RxnOptBench paper count (line 63).** The draft says 235; the benchmark paper says 232 (see §1 above). This is a factual check, not a missing citation.
+
+---
+
+## 7. Additions of 2026-12-02 (10 keys)
+
+These were checked the same way as above. Author lists are copied by script from the cached records.
+- **Generator.** `make_additions.py` in the session scratchpad (`refs2/`), with the cached pages beside it.
+- **Compile check.** A scratch compile with tectonic and `icml2026.bst`, using `\nocite{*}`, gives 65 `\bibitem`s and no BibTeX warnings or errors.
+- **No existing entry changed.** The first 55 entries are byte-identical: the sha256 of the original file prefix is unchanged.
+- **New source.** OpenReview's `api2.openreview.net/notes/search?term=…` endpoint answered today. The `notes?id=` endpoint still returned a bot challenge.
+
+### 7.1 Related work (positioning sentences in `paper/related_additions.md`)
+
+| Key | Venue (verified) | Verification source |
+|---|---|---|
+| `zhang2026memevolve` | ICML 2026, PMLR 306:158215–158234 | https://proceedings.mlr.press/v306/zhang26fa.html (citation_* meta and PMLR BibTeX); OpenReview qpkG0eKx4v, venue "ICML 2026 regular" (search API); AX 2512.18746 |
+| `suzgun2026cheatsheet` | EACL 2026 (Volume 1: Long Papers), pp. 7080–7106 | https://aclanthology.org/2026.eacl-long.333/ and its `.bib`; CR 10.18653/v1/2026.eacl-long.333; AX 2504.07952 |
+| `liu2026trenchcoat` | NeurIPS 2026 poster (venueid `NeurIPS.cc/2026/Conference`, Submission32180) | OpenReview aUiKcKSG3t via the search API (title, authors, venue, `_bibtex`); AX 2611.22179 (comment "40th Conference on Neural Information Processing Systems (NeurIPS 2026), Main Conference"). The NeurIPS 2026 proceedings index returned 404, so there are no page numbers |
+| `jang2026memig` | arXiv preprint | AX 2610.41245. OpenReview (search API): nt79mcXL8Y "ICLR 2027 Conference Withdrawn Submission"; HaRunC282X "NeurIPS 2026 Workshop AgenticLS Poster". Cited as arXiv |
+| `tang2026sciselect` | arXiv preprint (comment "Under journal review") | AX 2611.15154. No OpenReview record found |
+| `rankovic2026gollum` | Nature Machine Intelligence 8(9):1466–1477, 2026 | CR 10.1038/s42256-026-01283-z; https://www.nature.com/articles/s42256-026-01283-z (citation_* meta). Workshop precursor: OpenReview 2ORViHAUbf (ICLR 2025 Workshop World Models), not cited |
+| `han2025chembomas` | arXiv preprint (v2, 2025-11-10) | AX 2509.08736. OpenReview XEkQu1ZWGN has venueid `ICLR.cc/2026/Conference/Rejected_Submission`, under a longer title, so it is not cited as a venue |
+
+**Name and record discrepancies.** The bib follows the venue record when there is one, as with ChemAgent in §3.
+- **MemEvolve.** arXiv lists 8 authors, adding Zhenhong Zhou. PMLR and OpenReview list 7. The bib follows PMLR.
+- **RAG in a Trenchcoat.**
+  - arXiv lists "Xu, Zach"; OpenReview lists "Zhen Xu". The bib follows OpenReview.
+  - The title's apostrophe is straight ("Isn't"), as on arXiv.
+- **MEMIG.**
+  - The bib cites arXiv, so it uses the arXiv names: "Wang, Zach", "Chuang, Kangway", "Lisanza, Sidney".
+  - OpenReview gives "Zichen Wang", "Kangway V. Chuang" and "Sidney L Lisanza".
+- **SciSelect-Gym.** arXiv splits the fourth author as "Xiang, Ng Jing", which renders as "Xiang, N. J.". This may be "Ng, Jing Xiang". It is kept as recorded; change it only if confirmed from the paper.
+- **ChemBOMAS.** The arXiv v2 title is used, "ChemBOMAS: Accelerated BO in Chemistry with LLM-Enhanced Multi-Agent System". The ICLR 2026 submission was titled "…Accelerated Bayesian Optimization for Scientific Discovery in Chemistry with…" and has a different author order.
+
+### 7.2 Model provider pages (§6 item 1)
+
+All URLs were fetched on 2026-12-02 and returned HTTP 200 directly, with no redirect.
+
+| Key | Covers | URL and what it shows |
+|---|---|---|
+| `zhipu2026glmdocs` | GLM-4.7, GLM-5.3, GLM-5.3-Flash | https://docs.bigmodel.cn/cn/guide/start/model-overview, page title "模型概览 - 智谱AI开放文档". It lists GLM-5.3 and GLM-5.3-Flash under recommended models and GLM-4.7 under language models. Per-model pages for GLM-4.7 and GLM-5.3 also return 200; `/glm-5.3-flash` returns 404 |
+| `deepseek2026apidocs` | DeepSeek-V4.1-Flash | https://api-docs.deepseek.com/quick_start/pricing/ ("Models & Pricing \| DeepSeek API Docs"). It states that API model name `deepseek-flash` is served by **DeepSeek-V4.1-Flash-1017**, and that the legacy names `deepseek-v4-flash` and `deepseek-v4-flash-vision-exp` are retired and now served by the same model. Footer: "Copyright © 2026 DeepSeek, Inc." |
+| `openai2026gptrelay` | GPT-5.6-Luna, GPT-6-Luna, GPT-6-Sol, GPT-6.1-Sol, GPT-6.2-Sol | Official pages exist for each exact identifier: `https://developers.openai.com/api/docs/models/<id>`, with page titles such as "GPT-6 Luna Model \| OpenAI API". `platform.openai.com/docs/models/<id>` redirects there with a 301. The `note` keeps the requested relay statement verbatim. These pages show that the identifiers are official OpenAI models. They cannot show that the relay served those models |
+
+**Notes on these three entries.**
+- **Access date.** The `note` says "Accessed 2026-12-02", the date the pages were actually fetched, not 2026-12-01 as first requested. Change it if 2026-12-01 is meant to be the date of use.
+- **Organization names.**
+  - "Zhipu AI" romanizes the site name 智谱AI. The page has no English company name; the official SDK is `zhipuai`.
+  - "DeepSeek" follows the page footer.
+- **GPT-6-Sol.** It was not in the original request. It was added because the draft uses it (§6.4) and `runs/results/scibench_harness/h3_results.json` contains the identifier `gpt-6-sol`.
+- **Release dates (§6 item 2).** The OpenAI pages give knowledge cutoffs, not release dates:
+  - GPT-5.6-Luna: Feb 16, 2026;
+  - GPT-6-Sol: Apr 20, 2026;
+  - GPT-6.1-Sol: Apr 30, 2026;
+  - GPT-6-Luna: May 18, 2026;
+  - GPT-6.2-Sol: Jun 01, 2026.
+
+  These are not release dates, so item 2 stays open.

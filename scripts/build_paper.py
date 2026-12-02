@@ -186,8 +186,11 @@ def build_tex(md: str, write: bool = True):
             stack.append((env, indent))
         out.append("\\item " + inline(text))
 
+    in_app = False                                   # appendix tables stay in place, one column
     while i < len(lines):
         ln = lines[i]
+        if ln.startswith("## Appendix"):
+            in_app = True
         if ln.startswith("@@FIG "):
             close_list()
             name, cap = ln[6:-2].split("|", 1)
@@ -214,14 +217,16 @@ def build_tex(md: str, write: bool = True):
             rows = [r + [""] * (ncol - len(r)) for r in rows]
             lens = [min(60, max(4, max(len(r[c]) for r in rows))) for c in range(ncol)]
             tot = sum(lens)
-            widths = [max(0.05, 0.94 * l / tot) for l in lens]
-            spec = "".join("p{%.3f\\textwidth}" % w for w in widths)
-            out.append("\\begin{table*}[t]\\centering\\footnotesize\\renewcommand{\\arraystretch}{1.1}"
-                       "\\begin{tabular}{%s}\\toprule" % spec)
+            narrow = in_app or (tot <= 72 and ncol <= 4)  # fits one ICML column
+            env, unit = ("table", "\\columnwidth") if narrow else ("table*", "\\textwidth")
+            widths = [max(0.08 if narrow else 0.035, (0.99 - 0.052 * ncol if narrow else 0.99 - 0.025 * ncol) * l / tot) for l in lens]
+            spec = "".join("p{%.3f%s}" % (w, unit) for w in widths)
+            out.append("\\begin{%s}[%s]\\centering\\footnotesize\\renewcommand{\\arraystretch}{1.1}"
+                       "\\begin{tabular}{%s}\\toprule" % (env, "H" if in_app else "t", spec))
             for k, r in enumerate(rows):
                 cells = [("\\raggedright " + inline(c)) for c in r]
                 out.append(" & ".join(cells) + " \\tabularnewline" + (" \\midrule" if k == 0 else ""))
-            out.append("\\bottomrule\\end{tabular}\\end{table*}")
+            out.append("\\bottomrule\\end{tabular}\\end{%s}" % env)
             continue
         elif re.match(r"^\s*- ", ln):
             indent = len(ln) - len(ln.lstrip(" "))
@@ -258,6 +263,7 @@ ICML_PREAMBLE = r"""\documentclass{article}
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{float}
 \usepackage{hyperref}
 \newcommand{\theHalgorithm}{\arabic{algorithm}}
 \usepackage{icml2026}  %% swap for icml2027 when the official style is released
@@ -306,8 +312,12 @@ def build_icml(md: str) -> Path:
     body = re.sub(r"^(\\emph\{|\*)Draft v.*$", "", body, flags=re.M)
     running = "Mechanistic Roles or Similarity?"
     shutil.copy(PAPER / "refs.bib", ICML_DIR / "refs.bib")
+    appendix = ""
+    if "\\section*{Appendix}" in body:          # ICML: appendix goes after the references
+        body, appendix = body.split("\\section*{Appendix}", 1)
+        appendix = "\n\\clearpage\n\\appendix\n\\raggedbottom\n" + appendix
     out = (ICML_PREAMBLE % {"title": title, "running": running} + body
-           + "\n\\bibliography{refs}\n\\bibliographystyle{icml2026}\n\\end{document}\n")
+           + "\n\\bibliography{refs}\n\\bibliographystyle{icml2026}\n" + appendix + "\n\\end{document}\n")
     path = ICML_DIR / "main.tex"
     path.write_text(out)
     return path
