@@ -1,0 +1,70 @@
+{
+ "model": "glm-4.7",
+ "variant": "named",
+ "table": "SUZUKI",
+ "attrs": [
+  "leaving_group",
+  "boron_species"
+ ],
+ "axes": [
+  "ligand",
+  "base",
+  "solvent"
+ ],
+ "samples": {
+  "0": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 0.8,
+     "boron_species": 0.9
+    },
+    "base": {
+     "leaving_group": 0.3,
+     "boron_species": 0.9
+    },
+    "solvent": {
+     "leaving_group": 0.2,
+     "boron_species": 0.6
+    }
+   },
+   "reason": "Ligand and base rankings depend strongly on the boron species because the transmetalation step—and thus the optimal activation/catalytic cycle—changes dramatically between boronic acids, pinacol esters, and trifluoroborates; leaving group also matters for ligand choice due to oxidative addition rate differences. Solvent rankings are more general but still moderately influenced by boron species solubility and hydrolysis behavior, while leaving group effects on solvent and base are comparatively minor.",
+   "error": null
+  },
+  "1": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 0.3,
+     "boron_species": 0.8
+    },
+    "base": {
+     "leaving_group": 0.2,
+     "boron_species": 0.9
+    },
+    "solvent": {
+     "leaving_group": 0.1,
+     "boron_species": 0.7
+    }
+   },
+   "reason": "Ligand and base rankings are dominated by the boron nucleophile's speciation, as transmetallation is turnover-limiting and its mechanism differs fundamentally between boronic acids, esters, and trifluoroborates, each requiring distinct activation and base/ligand cooperation. The leaving group has a secondary effect—mainly modulating oxidative addition rates for Cl/Br/I/OTf—which can weakly perturb the optimal ligand but rarely changes the base or solvent ranking.",
+   "error": null
+  },
+  "2": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 0.8,
+     "boron_species": 0.9
+    },
+    "base": {
+     "leaving_group": 0.4,
+     "boron_species": 0.9
+    },
+    "solvent": {
+     "leaving_group": 0.2,
+     "boron_species": 0.6
+    }
+   },
+   "reason": "Ligand rankings are dominated by oxidative addition kinetics (leaving-group dependent) and transmetalation compatibility (boron-species dependent), so both attributes must match closely. Base rankings hinge primarily on the boron species' activation mechanism (e.g., hydrolysis of trifluoroborates vs. ester cleavage), with a secondary dependence on leaving group via Pd–X speciation. Solvent rankings are comparatively robust but still shift moderately with boron species due to solubility and nucleophile stability effects, and only weakly with leaving group.",
+   "error": null
+  }
+ }
+}

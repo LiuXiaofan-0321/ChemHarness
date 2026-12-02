@@ -1,0 +1,22 @@
+glm-4.7          named   SUZUKI  sim: parsed 132/132  new spend $0.0413
+glm-4.7          named   SUZUKI  axis: parsed 12/12  new spend $0.0103
+glm-4.7          masked  SUZUKI  sim: parsed 132/132  new spend $0.0890
+glm-4.7          masked  SUZUKI  axis: parsed 12/12  new spend $0.0093
+spend ('deepseek', 'deepseek-flash', 22444, 5.34990675, 14528201, 5284461)
+spend ('deepseek', 'deepseek-v4-pro', 2376, 1.42615902, 1737499, 141116)
+glm-4.7          named   SUZUKI  struct: parsed 3/3  {"ligand": {"leaving_group": 0.63, "boron_species": 0.87}, "base": {"leaving_group": 0.3, "boron_species": 0.9}, "solvent": {"leaving_group": 0.17, "boron_species": 0.63}}
+glm-4.7          masked  SUZUKI  struct: parsed 3/3  {"ligand": {"leaving_group": 0.63, "boron_species": 0.87}, "base": {"leaving_group": 0.57, "boron_species": 0.77}, "solvent": {"leaving_group": 0.23, "boron_species": 0.57}}
+glm-4.7          named   BH      struct: parsed 3/3  {"ligand": {"halogen": 1.0, "arene": 0.47, "ring": 0.9}, "base": {"halogen": 0.8, "arene": 0.5, "ring": 0.93}, "additive": {"halogen": 0.63, "arene": 0.77, "ring": 0.97}}
+glm-4.7          masked  BH      struct: parsed 3/3  {"ligand": {"halogen": 1.0, "arene": 0.57, "ring": 0.7}, "base": {"halogen": 0.7, "arene": 0.57, "ring": 0.77}, "additive": {"halogen": 0.63, "arene": 0.9, "ring": 0.93}}
+glm-5.2          named   SUZUKI  sim: parsed 132/132  new spend $0.2305
+glm-5.2          named   SUZUKI  axis: parsed 12/12  new spend $0.0244
+glm-5.2          masked  SUZUKI  sim: parsed 132/132  new spend $0.2150
+glm-5.2          masked  SUZUKI  axis: parsed 12/12  new spend $0.0222
+spend ('deepseek', 'deepseek-flash', 22444, 5.34990675, 14528201, 5284461)
+spend ('deepseek', 'deepseek-v4-pro', 2376, 1.42615902, 1737499, 141116)
+glm-5.2          named   SUZUKI  struct: parsed 3/3  {"ligand": {"leaving_group": 0.87, "boron_species": 0.77}, "base": {"leaving_group": 0.5, "boron_species": 0.93}, "solvent": {"leaving_group": 0.23, "boron_species": 0.47}}
+glm-5.2          masked  SUZUKI  struct: parsed 3/3  {"ligand": {"leaving_group": 1.0, "boron_species": 1.0}, "base": {"leaving_group": 0.93, "boron_species": 1.0}, "solvent": {"leaving_group": 0.27, "boron_species": 0.33}}
+glm-5.2          named   BH      struct: parsed 3/3  {"ligand": {"halogen": 1.0, "arene": 0.53, "ring": 0.8}, "base": {"halogen": 0.8, "arene": 0.53, "ring": 0.8}, "additive": {"halogen": 0.3, "arene": 0.57, "ring": 0.6}}
+glm-5.2          masked  BH      struct: parsed 3/3  {"ligand": {"halogen": 1.0, "arene": 0.7, "ring": 0.93}, "base": {"halogen": 1.0, "arene": 0.53, "ring": 0.8}, "additive": {"halogen": 0.7, "arene": 0.93, "ring": 0.93}}
+glm-4.7          named   BH      sim: parsed 210/210  new spend $0.1775
+glm-4.7          named   BH      axis: parsed 15/15  new spend $0.0240

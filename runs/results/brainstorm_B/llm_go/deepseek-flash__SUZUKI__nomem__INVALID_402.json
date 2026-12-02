@@ -1,0 +1,2965 @@
+{
+ "model": "deepseek-flash",
+ "table": "SUZUKI",
+ "memory": false,
+ "seeds": 2,
+ "agg": {
+  "steps": {
+   "mean": 17.041666666666668,
+   "lo": 14.291666666666666,
+   "hi": 19.625,
+   "n": 12
+  },
+  "reached": {
+   "mean": 0.375,
+   "lo": 0.125,
+   "hi": 0.625,
+   "n": 12
+  },
+  "best1": {
+   "mean": 0.43714051674131427,
+   "lo": 0.36381273184733737,
+   "hi": 0.5143719348058972,
+   "n": 12
+  },
+  "best3": {
+   "mean": 0.5143340931325632,
+   "lo": 0.4309621964237154,
+   "hi": 0.5975536681351569,
+   "n": 12
+  },
+  "best5": {
+   "mean": 0.6700336481575438,
+   "lo": 0.5512091057253621,
+   "hi": 0.7872400701948918,
+   "n": 12
+  },
+  "best10": {
+   "mean": 0.8237388917932025,
+   "lo": 0.7337124146902368,
+   "hi": 0.8950308106414191,
+   "n": 12
+  },
+  "best20": {
+   "mean": 0.8687561594399756,
+   "lo": 0.7863899793710486,
+   "hi": 0.9345512963441385,
+   "n": 12
+  },
+  "auc": {
+   "mean": 0.7527858622775984,
+   "lo": 0.6800110442894977,
+   "hi": 0.8154028419227585,
+   "n": 12
+  }
+ },
+ "per_campaign": {
+  "Cl|B(OH)2": {
+   "steps": 21.0,
+   "reached": 0.0,
+   "best1": 0.5117967332123412,
+   "best3": 0.5640546599765133,
+   "best5": 0.5704067470908509,
+   "best10": 0.674495569552685,
+   "best20": 0.7089249492900609,
+   "auc": 0.6496850645884489
+  },
+  "Br|B(OH)2": {
+   "steps": 18.5,
+   "reached": 0.5,
+   "best1": 0.291934989267096,
+   "best3": 0.4396913012368394,
+   "best5": 0.9387713380353675,
+   "best10": 0.9387713380353675,
+   "best20": 0.9665235612797711,
+   "auc": 0.8361826638045591
+  },
+  "OTf|B(OH)2": {
+   "steps": 13.5,
+   "reached": 0.5,
+   "best1": 0.5559728001623871,
+   "best3": 0.5559728001623871,
+   "best5": 0.9144423018370039,
+   "best10": 0.937683954125647,
+   "best20": 0.951080889069319,
+   "auc": 0.8821221962853953
+  },
+  "I|B(OH)2": {
+   "steps": 8.5,
+   "reached": 1.0,
+   "best1": 0.3867666430236093,
+   "best3": 0.607052386260006,
+   "best5": 0.9258283514033844,
+   "best10": 0.9671192623366096,
+   "best20": 0.9870807579288682,
+   "auc": 0.8780043570777181
+  },
+  "OTf|Bpin": {
+   "steps": 12.5,
+   "reached": 1.0,
+   "best1": 0.5584626305648515,
+   "best3": 0.6440016225534936,
+   "best5": 0.7241152012980427,
+   "best10": 0.9291146942500761,
+   "best20": 0.9580164283541223,
+   "auc": 0.8420723050400567
+  },
+  "I|Bpin": {
+   "steps": 9.5,
+   "reached": 1.0,
+   "best1": 0.457,
+   "best3": 0.73615,
+   "best5": 0.9077,
+   "best10": 0.92225,
+   "best20": 0.9801,
+   "auc": 0.89332
+  },
+  "Br|Bpin": {
+   "steps": 21.0,
+   "reached": 0.0,
+   "best1": 0.4268733850129199,
+   "best3": 0.4444444444444444,
+   "best5": 0.5369509043927648,
+   "best10": 0.8098191214470285,
+   "best20": 0.8917312661498709,
+   "auc": 0.7391731266149871
+  },
+  "Cl|Bpin": {
+   "steps": 21.0,
+   "reached": 0.0,
+   "best1": 0.7382470550091862,
+   "best3": 0.7382470550091862,
+   "best5": 0.7382470550091862,
+   "best10": 0.7382470550091862,
+   "best20": 0.7770993191397384,
+   "auc": 0.7401896682157139
+  },
+  "OTf|BF3K": {
+   "steps": 21.0,
+   "reached": 0.0,
+   "best1": 0.33536153119092627,
+   "best3": 0.42042769376181477,
+   "best5": 0.42273156899810965,
+   "best10": 0.8128544423440454,
+   "best20": 0.8752953686200378,
+   "auc": 0.6973682655954632
+  },
+  "I|BF3K": {
+   "steps": 16.0,
+   "reached": 0.5,
+   "best1": 0.36728795564468564,
+   "best3": 0.3748377963902324,
+   "best5": 0.37796390232393534,
+   "best10": 0.8348472336911643,
+   "best20": 0.906393771381385,
+   "auc": 0.7077090951987732
+  },
+  "Br|BF3K": {
+   "steps": 21.0,
+   "reached": 0.0,
+   "best1": 0.2168626402993052,
+   "best3": 0.24191608765366113,
+   "best5": 0.5780331373597006,
+   "best10": 0.884152859433458,
+   "best20": 0.9070016034206307,
+   "auc": 0.7168927044361305
+  },
+  "Cl|BF3K": {
+   "steps": 21.0,
+   "reached": 0.0,
+   "best1": 0.39911983750846314,
+   "best3": 0.4052132701421801,
+   "best5": 0.4052132701421801,
+   "best10": 0.43551117129316186,
+   "best20": 0.515825998645904,
+   "auc": 0.4507109004739337
+  }
+ },
+ "runs": {
+  "Cl|B(OH)2": {
+   "0": {
+    "steps": 21,
+    "reached": 0.0,
+    "best1": 0.5117967332123412,
+    "best3": 0.5586633927618234,
+    "best5": 0.5713675669904986,
+    "best10": 0.7795452119141667,
+    "best20": 0.8484039713889185,
+    "auc": 0.7356891213835807,
+    "n_fallback": 12,
+    "n_calls": 44,
+    "cost_usd": 0.0,
+    "picked": [
+     [
+      "SPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "DMF"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "MeOH"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "CsF",
+      "MeCN"
+     ],
+     [
+      "dppf",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "NaOH",
+      "DMF"
+     ],
+     [
+      "PPh3",
+      "KOH",
+      "DMF"
+     ],
+     [
+      "P(o-Tol)3",
+      "NaOH",
+      "DMF"
+     ],
+     [
+      "P(tBu)3",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "AmPhos",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "NaOH",
+      "DMF"
+     ],
+     [
+      "AmPhos",
+      "Et3N",
+      "MeCN"
+     ],
+     [
+      "CataCXium A",
+      "NaOH",
+      "THF"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "DMF"
+     ],
+     [
+      "XPhos",
+      "Et3N",
+      "MeOH"
+     ]
+    ]
+   },
+   "1": {
+    "steps": 21,
+    "reached": 0.0,
+    "best1": 0.5117967332123412,
+    "best3": 0.5694459271912032,
+    "best5": 0.5694459271912032,
+    "best10": 0.5694459271912032,
+    "best20": 0.5694459271912032,
+    "auc": 0.5636810077933172,
+    "n_fallback": 16,
+    "n_calls": 52,
+    "cost_usd": 0.0,
+    "picked": [
+     [
+      "SPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "PPh3",
+      "Et3N",
+      "DMF"
+     ],
+     [
+      "PPh3",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "Xantphos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "dtbpf",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "CataCXium A",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "MeOH"
+     ],
+     [
+      "dtbpf",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "P(o-Tol)3",
+      "NaHCO3",
+      "DMF"
+     ],
+     [
+      "P(tBu)3",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "dppf",
+      "KOH",
+      "THF"
+     ],
+     [
+      "PCy3",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "P(o-Tol)3",
+      "NaOH",
+      "THF"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "THF"
+     ],
+     [
+      "P(o-Tol)3",
+      "NaHCO3",
+      "MeOH"
+     ]
+    ]
+   }
+  },
+  "Br|B(OH)2": {
+   "0": {
+    "steps": 16,
+    "reached": 1.0,
+    "best1": 0.22733312889706633,
+    "best3": 0.5228457528365532,
+    "best5": 0.9316160686905858,
+    "best10": 0.9316160686905858,
+    "best20": 0.9871205151793928,
+    "auc": 0.8437033629765921,
+    "n_fallback": 14,
+    "n_calls": 48,
+    "cost_usd": 0.0,
+    "picked": [
+     [
+      "SPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "SPhos",
+      "KOH",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "KOH",
+      "DMF"
+     ],
+     [
+      "SPhos",
+      "KOH",
+      "MeOH"
+     ],
+     [
+      "SPhos",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "KOH",
+      "MeOH"
+     ],
+     [
+      "dppf",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "MeCN"
+     ],
+     [
+      "PPh3",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "P(o-Tol)3",
+      "NaOH",
+      "MeCN"
+     ],
+     [
+      "P(tBu)3",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "KOH",
+      "DMF"
+     ],
+     [
+      "AmPhos",
+      "NaOH",
+      "DMF"
+     ],
+     [
+      "AmPhos",
+      "Et3N",
+      "DMF"
+     ],
+     [
+      "CataCXium A",
+      "NaOH",
+      "THF"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "DMF"
+     ],
+     [
+      "XPhos",
+      "Et3N",
+      "MeOH"
+     ],
+     [
+      "dtbpf",
+      "CsF",
+      "MeOH"
+     ],
+     [
+      "PPh3",
+      "KOH",
+      "DMF"
+     ]
+    ]
+   },
+   "1": {
+    "steps": 21,
+    "reached": 0.0,
+    "best1": 0.3565368496371257,
+    "best3": 0.3565368496371257,
+    "best5": 0.9459266073801493,
+    "best10": 0.9459266073801493,
+    "best20": 0.9459266073801493,
+    "auc": 0.828661964632526,
+    "n_fallback": 15,
+    "n_calls": 50,
+    "cost_usd": 0.0,
+    "picked": [
+     [
+      "SPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "PPh3",
+      "CsF",
+      "THF"
+     ],
+     [
+      "PPh3",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "Xantphos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "dtbpf",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "CataCXium A",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "MeOH"
+     ],
+     [
+      "dtbpf",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "P(o-Tol)3",
+      "NaHCO3",
+      "DMF"
+     ],
+     [
+      "P(tBu)3",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "dppf",
+      "KOH",
+      "THF"
+     ],
+     [
+      "PCy3",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "P(o-Tol)3",
+      "NaOH",
+      "THF"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "THF"
+     ]
+    ]
+   }
+  },
+  "OTf|B(OH)2": {
+   "0": {
+    "steps": 6,
+    "reached": 1.0,
+    "best1": 0.5559728001623871,
+    "best3": 0.5559728001623871,
+    "best5": 0.9144423018370039,
+    "best10": 0.9609256064142901,
+    "best20": 0.9877194763016339,
+    "auc": 0.9035725159849793,
+    "n_fallback": 16,
+    "n_calls": 52,
+    "cost_usd": 0.0,
+    "picked": [
+     [
+      "SPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "dppf",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "MeCN"
+     ],
+     [
+      "PPh3",
+      "KOH",
+      "MeOH"
+     ],
+     [
+      "P(o-Tol)3",
+      "NaOH",
+      "MeCN"
+     ],
+     [
+      "P(tBu)3",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "AmPhos",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "NaOH",
+      "DMF"
+     ],
+     [
+      "AmPhos",
+      "Et3N",
+      "DMF"
+     ],
+     [
+      "CataCXium A",
+      "NaOH",
+      "THF"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "DMF"
+     ],
+     [
+      "XPhos",
+      "Et3N",
+      "THF"
+     ],
+     [
+      "dtbpf",
+      "CsF",
+      "MeOH"
+     ],
+     [
+      "PPh3",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "SPhos",
+      "NaHCO3",
+      "DMF"
+     ],
+     [
+      "dtbpf",
+      "LiOtBu",
+      "THF"
+     ]
+    ]
+   },
+   "1": {
+    "steps": 21,
+    "reached": 0.0,
+    "best1": 0.5559728001623871,
+    "best3": 0.5559728001623871,
+    "best5": 0.9144423018370039,
+    "best10": 0.9144423018370039,
+    "best20": 0.9144423018370039,
+    "auc": 0.8606718765858113,
+    "n_fallback": 16,
+    "n_calls": 52,
+    "cost_usd": 0.0,
+    "picked": [
+     [
+      "SPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "PPh3",
+      "Et3N",
+      "DMF"
+     ],
+     [
+      "PPh3",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "Xantphos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "dtbpf",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "CataCXium A",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "MeOH"
+     ],
+     [
+      "dtbpf",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "P(o-Tol)3",
+      "NaHCO3",
+      "DMF"
+     ],
+     [
+      "P(tBu)3",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "dppf",
+      "KOH",
+      "THF"
+     ],
+     [
+      "PCy3",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "P(o-Tol)3",
+      "NaOH",
+      "THF"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "THF"
+     ],
+     [
+      "P(o-Tol)3",
+      "NaHCO3",
+      "MeOH"
+     ]
+    ]
+   }
+  },
+  "I|B(OH)2": {
+   "0": {
+    "steps": 9,
+    "reached": 1.0,
+    "best1": 0.3867666430236093,
+    "best3": 0.607052386260006,
+    "best5": 0.9258283514033844,
+    "best10": 0.9572398419292735,
+    "best20": 0.9741615158577364,
+    "auc": 0.8727125341979937,
+    "n_fallback": 14,
+    "n_calls": 49,
+    "cost_usd": 0.00024615,
+    "picked": [
+     [
+      "XPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "dppf",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "DMF"
+     ],
+     [
+      "PPh3",
+      "KOH",
+      "MeOH"
+     ],
+     [
+      "P(o-Tol)3",
+      "NaOH",
+      "MeCN"
+     ],
+     [
+      "P(tBu)3",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "NaOH",
+      "DMF"
+     ],
+     [
+      "AmPhos",
+      "Et3N",
+      "DMF"
+     ],
+     [
+      "CataCXium A",
+      "NaOH",
+      "THF"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "DMF"
+     ],
+     [
+      "XPhos",
+      "Et3N",
+      "MeOH"
+     ],
+     [
+      "dtbpf",
+      "CsF",
+      "MeOH"
+     ],
+     [
+      "PPh3",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "CataCXium A",
+      "KOH",
+      "MeOH"
+     ]
+    ]
+   },
+   "1": {
+    "steps": 8,
+    "reached": 1.0,
+    "best1": 0.3867666430236093,
+    "best3": 0.607052386260006,
+    "best5": 0.9258283514033844,
+    "best10": 0.9769986827439457,
+    "best20": 1.0,
+    "auc": 0.8832961799574424,
+    "n_fallback": 13,
+    "n_calls": 47,
+    "cost_usd": 0.0007296,
+    "picked": [
+     [
+      "XPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "PPh3",
+      "CsF",
+      "THF"
+     ],
+     [
+      "PPh3",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "Xantphos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "dtbpf",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "CataCXium A",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "MeOH"
+     ],
+     [
+      "dtbpf",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "P(o-Tol)3",
+      "NaHCO3",
+      "DMF"
+     ],
+     [
+      "P(tBu)3",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "dppf",
+      "KOH",
+      "THF"
+     ],
+     [
+      "PPh3",
+      "LiOtBu",
+      "MeOH"
+     ],
+     [
+      "PPh3",
+      "LiOtBu",
+      "MeCN"
+     ],
+     [
+      "PCy3",
+      "KOH",
+      "THF"
+     ]
+    ]
+   }
+  },
+  "OTf|Bpin": {
+   "0": {
+    "steps": 9,
+    "reached": 1.0,
+    "best1": 0.5584626305648515,
+    "best3": 0.6207281208802353,
+    "best5": 0.7533718689788055,
+    "best10": 0.955278369333739,
+    "best20": 0.955278369333739,
+    "auc": 0.8417604705405131,
+    "n_fallback": 14,
+    "n_calls": 49,
+    "cost_usd": 0.0007529999999999999,
+    "picked": [
+     [
+      "SPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "dppf",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "DMF"
+     ],
+     [
+      "PPh3",
+      "KOH",
+      "MeOH"
+     ],
+     [
+      "P(o-Tol)3",
+      "NaOH",
+      "MeCN"
+     ],
+     [
+      "P(tBu)3",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "NaOH",
+      "DMF"
+     ],
+     [
+      "AmPhos",
+      "Et3N",
+      "DMF"
+     ],
+     [
+      "CataCXium A",
+      "NaOH",
+      "THF"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "DMF"
+     ],
+     [
+      "AmPhos",
+      "KOH",
+      "MeOH"
+     ],
+     [
+      "CataCXium A",
+      "KOH",
+      "MeOH"
+     ],
+     [
+      "XPhos",
+      "Et3N",
+      "THF"
+     ],
+     [
+      "dtbpf",
+      "CsF",
+      "MeOH"
+     ]
+    ]
+   },
+   "1": {
+    "steps": 16,
+    "reached": 1.0,
+    "best1": 0.5584626305648515,
+    "best3": 0.6672751242267518,
+    "best5": 0.6948585336172801,
+    "best10": 0.9029510191664132,
+    "best20": 0.9607544873745055,
+    "auc": 0.8423841395396003,
+    "n_fallback": 13,
+    "n_calls": 48,
+    "cost_usd": 0.0007261500000000001,
+    "picked": [
+     [
+      "SPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "PPh3",
+      "CsF",
+      "THF"
+     ],
+     [
+      "PPh3",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "Xantphos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "dtbpf",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "CataCXium A",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "MeOH"
+     ],
+     [
+      "dtbpf",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "P(o-Tol)3",
+      "NaHCO3",
+      "DMF"
+     ],
+     [
+      "PPh3",
+      "LiOtBu",
+      "MeOH"
+     ],
+     [
+      "PPh3",
+      "LiOtBu",
+      "THF"
+     ],
+     [
+      "P(tBu)3",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "dppf",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "PCy3",
+      "KOH",
+      "THF"
+     ]
+    ]
+   }
+  },
+  "I|Bpin": {
+   "0": {
+    "steps": 12,
+    "reached": 1.0,
+    "best1": 0.4393,
+    "best3": 0.6591,
+    "best5": 0.8896,
+    "best10": 0.8896,
+    "best20": 0.9904999999999999,
+    "auc": 0.8764000000000001,
+    "n_fallback": 13,
+    "n_calls": 48,
+    "cost_usd": 0.0007366499999999999,
+    "picked": [
+     [
+      "XPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "dppf",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "DMF"
+     ],
+     [
+      "PPh3",
+      "KOH",
+      "MeOH"
+     ],
+     [
+      "P(o-Tol)3",
+      "NaOH",
+      "MeCN"
+     ],
+     [
+      "P(tBu)3",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "NaOH",
+      "DMF"
+     ],
+     [
+      "AmPhos",
+      "Et3N",
+      "DMF"
+     ],
+     [
+      "CataCXium A",
+      "NaOH",
+      "THF"
+     ],
+     [
+      "AmPhos",
+      "KOH",
+      "MeOH"
+     ],
+     [
+      "AmPhos",
+      "NaOH",
+      "MeCN"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "DMF"
+     ],
+     [
+      "XPhos",
+      "Et3N",
+      "THF"
+     ],
+     [
+      "dtbpf",
+      "CsF",
+      "MeOH"
+     ]
+    ]
+   },
+   "1": {
+    "steps": 7,
+    "reached": 1.0,
+    "best1": 0.4747,
+    "best3": 0.8131999999999999,
+    "best5": 0.9258,
+    "best10": 0.9549,
+    "best20": 0.9697,
+    "auc": 0.9102399999999999,
+    "n_fallback": 14,
+    "n_calls": 48,
+    "cost_usd": 0.0007281,
+    "picked": [
+     [
+      "SPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "PPh3",
+      "Et3N",
+      "DMF"
+     ],
+     [
+      "PPh3",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "Xantphos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "dtbpf",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "CataCXium A",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "MeOH"
+     ],
+     [
+      "dtbpf",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "P(o-Tol)3",
+      "NaHCO3",
+      "DMF"
+     ],
+     [
+      "CataCXium A",
+      "LiOtBu",
+      "MeOH"
+     ],
+     [
+      "CataCXium A",
+      "LiOtBu",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "P(tBu)3",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "dppf",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "PCy3",
+      "LiOtBu",
+      "MeOH"
+     ]
+    ]
+   }
+  },
+  "Br|Bpin": {
+   "0": {
+    "steps": 21,
+    "reached": 0.0,
+    "best1": 0.4268733850129199,
+    "best3": 0.4444444444444444,
+    "best5": 0.5180361757105942,
+    "best10": 0.9295090439276487,
+    "best20": 0.9295090439276487,
+    "auc": 0.7914832041343669,
+    "n_fallback": 12,
+    "n_calls": 45,
+    "cost_usd": 0.00042525,
+    "picked": [
+     [
+      "XPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "SPhos",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "SPhos",
+      "KOH",
+      "MeOH"
+     ],
+     [
+      "dppf",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "DMF"
+     ],
+     [
+      "PPh3",
+      "KOH",
+      "DMF"
+     ],
+     [
+      "P(o-Tol)3",
+      "NaOH",
+      "DMF"
+     ],
+     [
+      "P(tBu)3",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "AmPhos",
+      "KOH",
+      "DMF"
+     ],
+     [
+      "AmPhos",
+      "NaHCO3",
+      "THF"
+     ],
+     [
+      "AmPhos",
+      "Et3N",
+      "DMF"
+     ],
+     [
+      "CataCXium A",
+      "NaOH",
+      "MeOH"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "DMF"
+     ],
+     [
+      "XPhos",
+      "Et3N",
+      "MeOH"
+     ],
+     [
+      "dtbpf",
+      "CsF",
+      "MeOH"
+     ]
+    ]
+   },
+   "1": {
+    "steps": 21,
+    "reached": 0.0,
+    "best1": 0.4268733850129199,
+    "best3": 0.4444444444444444,
+    "best5": 0.5558656330749354,
+    "best10": 0.6901291989664082,
+    "best20": 0.8539534883720931,
+    "auc": 0.6868630490956074,
+    "n_fallback": 13,
+    "n_calls": 46,
+    "cost_usd": 0.0,
+    "picked": [
+     [
+      "XPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "PPh3",
+      "CsF",
+      "MeOH"
+     ],
+     [
+      "PPh3",
+      "KOH",
+      "THF"
+     ],
+     [
+      "Xantphos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "dtbpf",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "CataCXium A",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "MeOH"
+     ],
+     [
+      "dtbpf",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "P(o-Tol)3",
+      "LiOtBu",
+      "THF"
+     ],
+     [
+      "P(tBu)3",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "dppf",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "PCy3",
+      "KOH",
+      "THF"
+     ]
+    ]
+   }
+  },
+  "Cl|Bpin": {
+   "0": {
+    "steps": 21,
+    "reached": 0.0,
+    "best1": 0.7382470550091862,
+    "best3": 0.7382470550091862,
+    "best5": 0.7382470550091862,
+    "best10": 0.7382470550091862,
+    "best20": 0.8159515832702907,
+    "auc": 0.7421322814222414,
+    "n_fallback": 15,
+    "n_calls": 50,
+    "cost_usd": 0.0,
+    "picked": [
+     [
+      "XPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "dppf",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "SPhos",
+      "NaOH",
+      "MeCN"
+     ],
+     [
+      "PPh3",
+      "KOH",
+      "MeOH"
+     ],
+     [
+      "P(o-Tol)3",
+      "NaOH",
+      "MeCN"
+     ],
+     [
+      "P(tBu)3",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "NaOH",
+      "DMF"
+     ],
+     [
+      "AmPhos",
+      "Et3N",
+      "DMF"
+     ],
+     [
+      "CataCXium A",
+      "NaOH",
+      "THF"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "DMF"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "THF"
+     ],
+     [
+      "dtbpf",
+      "CsF",
+      "MeOH"
+     ],
+     [
+      "PPh3",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "SPhos",
+      "LiOtBu",
+      "MeCN"
+     ]
+    ]
+   },
+   "1": {
+    "steps": 21,
+    "reached": 0.0,
+    "best1": 0.7382470550091862,
+    "best3": 0.7382470550091862,
+    "best5": 0.7382470550091862,
+    "best10": 0.7382470550091862,
+    "best20": 0.7382470550091862,
+    "auc": 0.7382470550091862,
+    "n_fallback": 15,
+    "n_calls": 50,
+    "cost_usd": 0.0,
+    "picked": [
+     [
+      "XPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "PPh3",
+      "CsF",
+      "THF"
+     ],
+     [
+      "PPh3",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "Xantphos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "dtbpf",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "CataCXium A",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "MeOH"
+     ],
+     [
+      "dtbpf",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "P(o-Tol)3",
+      "NaHCO3",
+      "DMF"
+     ],
+     [
+      "P(tBu)3",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "dppf",
+      "KOH",
+      "THF"
+     ],
+     [
+      "PCy3",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "P(o-Tol)3",
+      "NaOH",
+      "THF"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "THF"
+     ]
+    ]
+   }
+  },
+  "OTf|BF3K": {
+   "0": {
+    "steps": 21,
+    "reached": 0.0,
+    "best1": 0.37889886578449905,
+    "best3": 0.42273156899810965,
+    "best5": 0.42273156899810965,
+    "best10": 0.8819706994328923,
+    "best20": 0.8819706994328923,
+    "auc": 0.7271266540642723,
+    "n_fallback": 14,
+    "n_calls": 48,
+    "cost_usd": 0.0,
+    "picked": [
+     [
+      "XPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "DMF"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "dppf",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "NaOH",
+      "MeCN"
+     ],
+     [
+      "PPh3",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "P(o-Tol)3",
+      "NaOH",
+      "MeCN"
+     ],
+     [
+      "P(tBu)3",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "NaOH",
+      "DMF"
+     ],
+     [
+      "AmPhos",
+      "Et3N",
+      "DMF"
+     ],
+     [
+      "CataCXium A",
+      "NaOH",
+      "THF"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "DMF"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "THF"
+     ],
+     [
+      "dtbpf",
+      "CsF",
+      "MeOH"
+     ],
+     [
+      "PPh3",
+      "KOH",
+      "DMF"
+     ]
+    ]
+   },
+   "1": {
+    "steps": 21,
+    "reached": 0.0,
+    "best1": 0.2918241965973535,
+    "best3": 0.41812381852551983,
+    "best5": 0.42273156899810965,
+    "best10": 0.7437381852551985,
+    "best20": 0.8686200378071833,
+    "auc": 0.667609877126654,
+    "n_fallback": 12,
+    "n_calls": 44,
+    "cost_usd": 0.0,
+    "picked": [
+     [
+      "SPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "DMF"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "MeCN"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "MeOH"
+     ],
+     [
+      "AmPhos",
+      "CsF",
+      "MeOH"
+     ],
+     [
+      "PPh3",
+      "CsF",
+      "MeOH"
+     ],
+     [
+      "PPh3",
+      "KOH",
+      "MeOH"
+     ],
+     [
+      "Xantphos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "dtbpf",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "CataCXium A",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "THF"
+     ],
+     [
+      "dtbpf",
+      "KOH",
+      "DMF"
+     ],
+     [
+      "P(o-Tol)3",
+      "LiOtBu",
+      "THF"
+     ],
+     [
+      "P(tBu)3",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "dppf",
+      "LiOtBu",
+      "DMF"
+     ]
+    ]
+   }
+  },
+  "I|BF3K": {
+   "0": {
+    "steps": 21,
+    "reached": 0.0,
+    "best1": 0.36286422083284187,
+    "best3": 0.37171169045652946,
+    "best5": 0.37796390232393534,
+    "best10": 0.8348472336911643,
+    "best20": 0.8348472336911643,
+    "auc": 0.6722248436947033,
+    "n_fallback": 12,
+    "n_calls": 44,
+    "cost_usd": 0.0,
+    "picked": [
+     [
+      "SPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "CsF",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "KOH",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "dppf",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "DMF"
+     ],
+     [
+      "PPh3",
+      "KOH",
+      "DMF"
+     ],
+     [
+      "P(o-Tol)3",
+      "NaOH",
+      "DMF"
+     ],
+     [
+      "P(tBu)3",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "AmPhos",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "NaOH",
+      "DMF"
+     ],
+     [
+      "AmPhos",
+      "Et3N",
+      "DMF"
+     ],
+     [
+      "CataCXium A",
+      "NaOH",
+      "THF"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "DMF"
+     ],
+     [
+      "XPhos",
+      "Et3N",
+      "THF"
+     ]
+    ]
+   },
+   "1": {
+    "steps": 11,
+    "reached": 1.0,
+    "best1": 0.37171169045652946,
+    "best3": 0.37796390232393534,
+    "best5": 0.37796390232393534,
+    "best10": 0.8348472336911643,
+    "best20": 0.9779403090716057,
+    "auc": 0.7431933467028431,
+    "n_fallback": 11,
+    "n_calls": 42,
+    "cost_usd": 0.0,
+    "picked": [
+     [
+      "XPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "CsF",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "SPhos",
+      "CsF",
+      "DMF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "SPhos",
+      "CsF",
+      "MeOH"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "PPh3",
+      "CsF",
+      "MeOH"
+     ],
+     [
+      "PPh3",
+      "KOH",
+      "MeOH"
+     ],
+     [
+      "Xantphos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "dtbpf",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "CataCXium A",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "THF"
+     ],
+     [
+      "dtbpf",
+      "KOH",
+      "DMF"
+     ],
+     [
+      "P(o-Tol)3",
+      "LiOtBu",
+      "THF"
+     ],
+     [
+      "P(tBu)3",
+      "K3PO4",
+      "MeOH"
+     ]
+    ]
+   }
+  },
+  "Br|BF3K": {
+   "0": {
+    "steps": 21,
+    "reached": 0.0,
+    "best1": 0.2168626402993052,
+    "best3": 0.2311598075895243,
+    "best5": 0.9033939070016034,
+    "best10": 0.9033939070016034,
+    "best20": 0.9033939070016034,
+    "auc": 0.8011290753607698,
+    "n_fallback": 12,
+    "n_calls": 44,
+    "cost_usd": 0.0,
+    "picked": [
+     [
+      "XPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "CataCXium A",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "CataCXium A",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "CataCXium A",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "CataCXium A",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "CataCXium A",
+      "CsF",
+      "THF"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "dppf",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "DMF"
+     ],
+     [
+      "PPh3",
+      "LiOtBu",
+      "MeCN"
+     ],
+     [
+      "P(tBu)3",
+      "CsF",
+      "MeCN"
+     ],
+     [
+      "P(tBu)3",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "NaOH",
+      "DMF"
+     ],
+     [
+      "AmPhos",
+      "Et3N",
+      "DMF"
+     ],
+     [
+      "P(o-Tol)3",
+      "Et3N",
+      "DMF"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "DMF"
+     ],
+     [
+      "XPhos",
+      "Et3N",
+      "MeOH"
+     ]
+    ]
+   },
+   "1": {
+    "steps": 21,
+    "reached": 0.0,
+    "best1": 0.2168626402993052,
+    "best3": 0.25267236771779794,
+    "best5": 0.25267236771779794,
+    "best10": 0.8649118118653126,
+    "best20": 0.910609299839658,
+    "auc": 0.6326563335114912,
+    "n_fallback": 12,
+    "n_calls": 44,
+    "cost_usd": 0.0,
+    "picked": [
+     [
+      "XPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "CsF",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "CsF",
+      "THF"
+     ],
+     [
+      "PPh3",
+      "CsF",
+      "MeOH"
+     ],
+     [
+      "PPh3",
+      "KOH",
+      "MeOH"
+     ],
+     [
+      "Xantphos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "dtbpf",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "CataCXium A",
+      "LiOtBu",
+      "DMF"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "THF"
+     ],
+     [
+      "dtbpf",
+      "KOH",
+      "DMF"
+     ],
+     [
+      "P(o-Tol)3",
+      "LiOtBu",
+      "THF"
+     ],
+     [
+      "P(tBu)3",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "dppf",
+      "LiOtBu",
+      "DMF"
+     ]
+    ]
+   }
+  },
+  "Cl|BF3K": {
+   "0": {
+    "steps": 21,
+    "reached": 0.0,
+    "best1": 0.3930264048747461,
+    "best3": 0.4052132701421801,
+    "best5": 0.4052132701421801,
+    "best10": 0.4052132701421801,
+    "best20": 0.5248815165876778,
+    "auc": 0.4547731888964117,
+    "n_fallback": 8,
+    "n_calls": 36,
+    "cost_usd": 0.0,
+    "picked": [
+     [
+      "XPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "CsF",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "KOH",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "SPhos",
+      "KOH",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "DMF"
+     ],
+     [
+      "SPhos",
+      "CsF",
+      "DMF"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "MeCN"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "MeOH"
+     ],
+     [
+      "AmPhos",
+      "CsF",
+      "MeOH"
+     ],
+     [
+      "dppf",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "NaOH",
+      "DMF"
+     ],
+     [
+      "PPh3",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "P(o-Tol)3",
+      "NaHCO3",
+      "THF"
+     ],
+     [
+      "P(tBu)3",
+      "Et3N",
+      "THF"
+     ],
+     [
+      "AmPhos",
+      "KOH",
+      "DMF"
+     ],
+     [
+      "AmPhos",
+      "NaHCO3",
+      "THF"
+     ]
+    ]
+   },
+   "1": {
+    "steps": 21,
+    "reached": 0.0,
+    "best1": 0.4052132701421801,
+    "best3": 0.4052132701421801,
+    "best5": 0.4052132701421801,
+    "best10": 0.46580907244414355,
+    "best20": 0.50677048070413,
+    "auc": 0.4466486120514556,
+    "n_fallback": 8,
+    "n_calls": 36,
+    "cost_usd": 0.0,
+    "picked": [
+     [
+      "SPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "CsF",
+      "THF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "XPhos",
+      "CsF",
+      "DMF"
+     ],
+     [
+      "SPhos",
+      "K3PO4",
+      "MeCN"
+     ],
+     [
+      "CataCXium A",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "CataCXium A",
+      "K3PO4",
+      "DMF"
+     ],
+     [
+      "CataCXium A",
+      "CsF",
+      "THF"
+     ],
+     [
+      "CataCXium A",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "CataCXium A",
+      "KOH",
+      "THF"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "THF"
+     ],
+     [
+      "PPh3",
+      "Et3N",
+      "MeCN"
+     ],
+     [
+      "PPh3",
+      "LiOtBu",
+      "MeCN"
+     ],
+     [
+      "Xantphos",
+      "KOH",
+      "DMF"
+     ],
+     [
+      "dtbpf",
+      "KOH",
+      "MeCN"
+     ],
+     [
+      "AmPhos",
+      "K3PO4",
+      "MeOH"
+     ],
+     [
+      "CataCXium A",
+      "NaHCO3",
+      "DMF"
+     ],
+     [
+      "dppf",
+      "CsF",
+      "THF"
+     ]
+    ]
+   }
+  }
+ },
+ "new_cost_usd": 0.0043449
+}

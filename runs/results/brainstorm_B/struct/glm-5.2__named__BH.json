@@ -1,0 +1,80 @@
+{
+ "model": "glm-5.2",
+ "variant": "named",
+ "table": "BH",
+ "attrs": [
+  "halogen",
+  "arene",
+  "ring"
+ ],
+ "axes": [
+  "ligand",
+  "base",
+  "additive"
+ ],
+ "samples": {
+  "0": {
+   "weights": {
+    "ligand": {
+     "halogen": 1.0,
+     "arene": 0.5,
+     "ring": 0.8
+    },
+    "base": {
+     "halogen": 0.8,
+     "arene": 0.5,
+     "ring": 0.8
+    },
+    "additive": {
+     "halogen": 0.3,
+     "arene": 0.5,
+     "ring": 0.5
+    }
+   },
+   "reason": "Ligand rankings depend strongly on the halogen (oxidative addition rate dictates steric/electronic requirements) and on whether the arene is pyridyl vs phenyl (heteroaryl coordination changes ligand preference), with moderate dependence on the specific arene substituent. Base rankings are similarly governed by heteroaryl vs phenyl (acidic N–H or product inhibition) and halogen identity, while additive rankings are comparatively substrate-insensitive because isoxazole additives primarily tune the Pd centre through general coordination/protodecomposition pathways rather than substrate-specific i",
+   "error": null
+  },
+  "1": {
+   "weights": {
+    "ligand": {
+     "halogen": 1.0,
+     "arene": 0.5,
+     "ring": 0.8
+    },
+    "base": {
+     "halogen": 0.8,
+     "arene": 0.5,
+     "ring": 0.8
+    },
+    "additive": {
+     "halogen": 0.3,
+     "arene": 0.7,
+     "ring": 0.7
+    }
+   },
+   "reason": "Ligand rankings depend strongly on the halogen (oxidative addition kinetics dictate steric/electronic requirements) and on whether the arene is pyridyl vs phenyl (heteroaryl coordination to Pd alters ligand choice), with moderate dependence on the specific arene substituent. Base rankings are similarly governed by halogen identity and ring type because the rate-limiting step and catalyst resting state (which determine the base's role) shift with these variables. Additive rankings are most sensitive to the arene and ring type, since the isoxazole additives likely act as ligands or inhibitors wh",
+   "error": null
+  },
+  "2": {
+   "weights": {
+    "ligand": {
+     "halogen": 1.0,
+     "arene": 0.6,
+     "ring": 0.8
+    },
+    "base": {
+     "halogen": 0.8,
+     "arene": 0.6,
+     "ring": 0.8
+    },
+    "additive": {
+     "halogen": 0.3,
+     "arene": 0.5,
+     "ring": 0.6
+    }
+   },
+   "reason": "Ligand rankings depend most on halogen identity because oxidative addition rates dictate which Pd/ligand speciation is productive, while pyridyl substrates can coordinate Pd and alter the effective ligand demand. Base rankings are strongly influenced by halogen and ring type because the rate-limiting step (deprotonation vs. oxidative addition) and substrate/basicity interactions shift the optimal pKa/steric profile. Additive rankings are comparatively substrate-tolerant since isoxazoles primarily act as ligand/metal modulators, so only subtle arene/ring-dependent shifts are expected.",
+   "error": null
+  }
+ }
+}

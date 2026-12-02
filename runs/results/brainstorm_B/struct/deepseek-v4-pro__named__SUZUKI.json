@@ -1,0 +1,70 @@
+{
+ "model": "deepseek-v4-pro",
+ "variant": "named",
+ "table": "SUZUKI",
+ "attrs": [
+  "leaving_group",
+  "boron_species"
+ ],
+ "axes": [
+  "ligand",
+  "base",
+  "solvent"
+ ],
+ "samples": {
+  "0": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 0.9,
+     "boron_species": 0.7
+    },
+    "base": {
+     "leaving_group": 0.8,
+     "boron_species": 0.6
+    },
+    "solvent": {
+     "leaving_group": 0.3,
+     "boron_species": 0.4
+    }
+   },
+   "reason": "Ligand choice is highly dependent on the electrophile's leaving group because oxidative addition rates and selectivity vary strongly with C–X bond strength, and to a lesser extent on the boron species due to transmetalation kinetics. Base ranking is also sensitive to leaving group (affecting activation energy for oxidative addition and halide scavenging) and moderately to boron species (protodeboronation vs. boronate formation). Solvent effects are more general, with weaker dependence on both attributes, though boron species can influence solubility and stability of the nucleophile.",
+   "error": null
+  },
+  "1": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 0.9,
+     "boron_species": 0.7
+    },
+    "base": {
+     "leaving_group": 0.6,
+     "boron_species": 0.8
+    },
+    "solvent": {
+     "leaving_group": 0.3,
+     "boron_species": 0.5
+    }
+   },
+   "reason": "Ligand ranking is strongly influenced by the leaving group because oxidative addition rates and selectivity depend on the C–X bond strength and sterics, while boron species affects transmetalation kinetics. Base ranking depends more on boron species (e.g., boronic acid vs. ester vs. trifluoroborate) due to different activation requirements, but leaving group also matters for base-sensitive side reactions. Solvent ranking is less sensitive to both attributes, though boron species can affect solubility and stability of the nucleophile.",
+   "error": null
+  },
+  "2": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 0.9,
+     "boron_species": 0.7
+    },
+    "base": {
+     "leaving_group": 0.8,
+     "boron_species": 0.6
+    },
+    "solvent": {
+     "leaving_group": 0.6,
+     "boron_species": 0.5
+    }
+   },
+   "reason": "The leaving group strongly influences the oxidative addition step, which is highly ligand-dependent, so ligand ranking transfers best when leaving group matches; boron species affects transmetalation rate and stability, also influencing ligand and base effectiveness. Base ranking is sensitive to leaving group because base strength and halide scavenging requirements differ (e.g., OTf vs Cl), and boron species affects hydrolysis/activation needs. Solvent ranking is less dependent on both, but polar aprotic solvents may be needed for difficult oxidative addition (OTf) or to solubilize certain bor",
+   "error": null
+  }
+ }
+}

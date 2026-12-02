@@ -1,0 +1,80 @@
+{
+ "model": "deepseek-v4-pro",
+ "variant": "masked",
+ "table": "BH",
+ "attrs": [
+  "halogen",
+  "arene",
+  "ring"
+ ],
+ "axes": [
+  "ligand",
+  "base",
+  "additive"
+ ],
+ "samples": {
+  "0": {
+   "weights": {
+    "ligand": {
+     "halogen": 0.8,
+     "arene": 0.6,
+     "ring": 0.4
+    },
+    "base": {
+     "halogen": 0.7,
+     "arene": 0.5,
+     "ring": 0.3
+    },
+    "additive": {
+     "halogen": 0.5,
+     "arene": 0.8,
+     "ring": 0.6
+    }
+   },
+   "reason": "Ligand and base rankings are most sensitive to the halide because oxidative addition rates and base strength requirements vary strongly with C–X bond strength. Additive effects depend more on the arene electronics/sterics and ring type, as isoxazole coordination and solubility interactions are substrate-specific.",
+   "error": null
+  },
+  "1": {
+   "weights": {
+    "ligand": {
+     "halogen": 0.8,
+     "arene": 0.6,
+     "ring": 0.4
+    },
+    "base": {
+     "halogen": 0.7,
+     "arene": 0.5,
+     "ring": 0.3
+    },
+    "additive": {
+     "halogen": 0.4,
+     "arene": 0.8,
+     "ring": 0.6
+    }
+   },
+   "reason": "Ligand and base rankings are most sensitive to the halide because oxidative addition and deprotonation rates vary with C–X bond strength and halide basicity; arene electronics also modulate these steps, while pyridyl coordination can alter ligand binding but less consistently. Additive effects depend strongly on arene identity due to specific interactions (e.g., π-stacking, H-bonding with substituents) and ring type, but halogen has a smaller influence on additive performance.",
+   "error": null
+  },
+  "2": {
+   "weights": {
+    "ligand": {
+     "halogen": 0.3,
+     "arene": 0.8,
+     "ring": 0.6
+    },
+    "base": {
+     "halogen": 0.7,
+     "arene": 0.4,
+     "ring": 0.5
+    },
+    "additive": {
+     "halogen": 0.2,
+     "arene": 0.6,
+     "ring": 0.7
+    }
+   },
+   "reason": "Ligand ranking depends most on the electronic/steric nature of the arene (and ring type) because oxidative addition and reductive elimination are sensitive to aryl electronics. Base ranking is more influenced by halogen identity due to differences in deprotonation and halide scavenging kinetics. Additive effects are more substrate-specific to the heterocyclic ring, as isoxazole coordination is modulated by aryl electronics but halogen variation has minor impact.",
+   "error": null
+  }
+ }
+}

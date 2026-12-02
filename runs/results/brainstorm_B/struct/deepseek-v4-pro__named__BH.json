@@ -1,0 +1,80 @@
+{
+ "model": "deepseek-v4-pro",
+ "variant": "named",
+ "table": "BH",
+ "attrs": [
+  "halogen",
+  "arene",
+  "ring"
+ ],
+ "axes": [
+  "ligand",
+  "base",
+  "additive"
+ ],
+ "samples": {
+  "0": {
+   "weights": {
+    "ligand": {
+     "halogen": 0.8,
+     "arene": 0.6,
+     "ring": 0.4
+    },
+    "base": {
+     "halogen": 0.7,
+     "arene": 0.5,
+     "ring": 0.3
+    },
+    "additive": {
+     "halogen": 0.3,
+     "arene": 0.9,
+     "ring": 0.8
+    }
+   },
+   "reason": "Ligand and base rankings are most sensitive to the halide because oxidative addition rates and base strength requirements vary strongly with C–X bond strength, while arene electronics have a moderate effect and ring identity a smaller one. Additive effects depend primarily on the arene's electronic and steric profile (including ring type) because isoxazole coordination/activation is tuned to the aryl group, with halogen playing a lesser role.",
+   "error": null
+  },
+  "1": {
+   "weights": {
+    "ligand": {
+     "halogen": 0.8,
+     "arene": 0.6,
+     "ring": 0.7
+    },
+    "base": {
+     "halogen": 0.7,
+     "arene": 0.5,
+     "ring": 0.6
+    },
+    "additive": {
+     "halogen": 0.3,
+     "arene": 0.8,
+     "ring": 0.5
+    }
+   },
+   "reason": "Ligand and base rankings depend strongly on the halogen because oxidative addition rates and base strength requirements vary with C–X bond strength, and moderately on arene electronics/ring type due to steric and electronic effects on palladium. Additive effects are more substrate-specific to the arene (especially heteroarene coordination) but less halogen-dependent, as isoxazoles primarily modulate catalyst resting state and transmetalation.",
+   "error": null
+  },
+  "2": {
+   "weights": {
+    "ligand": {
+     "halogen": 0.8,
+     "arene": 0.4,
+     "ring": 0.3
+    },
+    "base": {
+     "halogen": 0.2,
+     "arene": 0.1,
+     "ring": 0.1
+    },
+    "additive": {
+     "halogen": 0.1,
+     "arene": 0.8,
+     "ring": 0.6
+    }
+   },
+   "reason": "Ligand performance is most sensitive to the halide because oxidative addition rates differ strongly between Cl, Br, and I, while electronic/steric effects of the arene have a smaller but non-negligible effect. Base ranking is largely independent of substrate since the bases have similar basicity and only need to neutralize HX, so no attribute strongly matters. Additive ranking depends mainly on the arene electronic nature and ring type, as isoxazole additives can coordinate or interact with the aryl group during transmetallation/reductive elimination, but halogen has little influence once oxid",
+   "error": null
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "model": "deepseek-v4-pro",
+ "variant": "masked",
+ "table": "SUZUKI",
+ "attrs": [
+  "leaving_group",
+  "boron_species"
+ ],
+ "axes": [
+  "ligand",
+  "base",
+  "solvent"
+ ],
+ "samples": {
+  "0": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 0.9,
+     "boron_species": 0.7
+    },
+    "base": {
+     "leaving_group": 0.8,
+     "boron_species": 0.6
+    },
+    "solvent": {
+     "leaving_group": 0.3,
+     "boron_species": 0.4
+    }
+   },
+   "reason": "Ligand and base rankings are strongly influenced by the electrophile's leaving group because oxidative addition rates and halide/base compatibility vary with Cl, Br, I, OTf. Boron species also affects transmetallation kinetics and base requirements, but to a lesser extent. Solvent effects are more general and less dependent on substrate attributes, though slight differences arise from solubility and boronate stability.",
+   "error": null
+  },
+  "1": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 0.9,
+     "boron_species": 0.3
+    },
+    "base": {
+     "leaving_group": 0.2,
+     "boron_species": 0.8
+    },
+    "solvent": {
+     "leaving_group": 0.1,
+     "boron_species": 0.2
+    }
+   },
+   "reason": "Ligand ranking is highly sensitive to the electrophile's leaving group because oxidative addition rates and selectivity depend strongly on C–X bond strength and halide coordination. Base ranking is more influenced by the boron species, as different boronates require different activation pathways (e.g., transmetalation from boronic acid vs. trifluoroborate). Solvent effects are relatively general and less dependent on either substrate attribute.",
+   "error": null
+  },
+  "2": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 0.9,
+     "boron_species": 0.3
+    },
+    "base": {
+     "leaving_group": 0.6,
+     "boron_species": 0.8
+    },
+    "solvent": {
+     "leaving_group": 0.4,
+     "boron_species": 0.5
+    }
+   },
+   "reason": "Ligand ranking is strongly influenced by the leaving group because oxidative addition rates and halide coordination vary with Cl, Br, I, OTf, while boron species has a smaller effect on ligand performance. Base ranking depends more on boron species due to differences in transmetalation and hydrolysis rates (boronic acid vs pinacol ester vs trifluoroborate), but leaving group also matters for base selection. Solvent ranking is moderately affected by both attributes, as solvent polarity and coordination can tune both oxidative addition and transmetalation steps, but the effects are less pronounc",
+   "error": null
+  }
+ }
+}

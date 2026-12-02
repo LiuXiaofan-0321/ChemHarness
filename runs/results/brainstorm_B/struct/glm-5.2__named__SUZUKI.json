@@ -1,0 +1,70 @@
+{
+ "model": "glm-5.2",
+ "variant": "named",
+ "table": "SUZUKI",
+ "attrs": [
+  "leaving_group",
+  "boron_species"
+ ],
+ "axes": [
+  "ligand",
+  "base",
+  "solvent"
+ ],
+ "samples": {
+  "0": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 0.8,
+     "boron_species": 0.7
+    },
+    "base": {
+     "leaving_group": 0.6,
+     "boron_species": 0.9
+    },
+    "solvent": {
+     "leaving_group": 0.3,
+     "boron_species": 0.6
+    }
+   },
+   "reason": "Ligand rankings depend strongly on both the leaving group (oxidative addition kinetics differ greatly for Cl/Br/I/OTf on quinolines) and the boron species (transmetalation rate and competing protodeboronation dictate the optimal Pd/ligand manifold). Base rankings are dominated by the boron species because activation of boronic acids, pinacol esters, and trifluoroborates requires different base strength and stoichiometry, while leaving group has a moderate influence via halide/base compatibility. Solvent rankings are comparatively substrate-tolerant but still depend moderately on the boron spec",
+   "error": null
+  },
+  "1": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 0.8,
+     "boron_species": 0.6
+    },
+    "base": {
+     "leaving_group": 0.7,
+     "boron_species": 0.9
+    },
+    "solvent": {
+     "leaving_group": 0.3,
+     "boron_species": 0.5
+    }
+   },
+   "reason": "Ligand rankings depend strongly on the leaving group because oxidative addition rates differ dramatically across Cl, Br, I, and OTf, dictating the required Pd/ligand electronics and sterics; the boron species also matters because transmetalation turnover influences the optimal ligand. Base rankings depend most heavily on the boron species, since activation of boronic acids, pinacol esters, and trifluoroborates requires different base strengths and mechanisms, while the leaving group modulates catalyst stability under basic conditions. Solvent rankings are comparatively more substrate-independe",
+   "error": null
+  },
+  "2": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 1.0,
+     "boron_species": 1.0
+    },
+    "base": {
+     "leaving_group": 0.2,
+     "boron_species": 1.0
+    },
+    "solvent": {
+     "leaving_group": 0.1,
+     "boron_species": 0.3
+    }
+   },
+   "reason": "Ligand rankings are highly sensitive to both the oxidative addition kinetics governed by the leaving group and the transmetallation behavior of the boron species, so both attributes must match for reliable transfer. Base rankings depend predominantly on the boron species because the base is directly responsible for activating the boron nucleophile, whereas the leaving group plays only a minor role. Solvent rankings are largely governed by global physicochemical properties (polarity, proticity) and are comparatively insensitive to either substrate attribute, though slight dependencies arise fro",
+   "error": null
+  }
+ }
+}

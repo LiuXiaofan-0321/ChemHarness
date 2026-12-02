@@ -1,0 +1,70 @@
+{
+ "model": "glm-4.7",
+ "variant": "masked",
+ "table": "SUZUKI",
+ "attrs": [
+  "leaving_group",
+  "boron_species"
+ ],
+ "axes": [
+  "ligand",
+  "base",
+  "solvent"
+ ],
+ "samples": {
+  "0": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 0.8,
+     "boron_species": 0.9
+    },
+    "base": {
+     "leaving_group": 0.7,
+     "boron_species": 0.8
+    },
+    "solvent": {
+     "leaving_group": 0.3,
+     "boron_species": 0.6
+    }
+   },
+   "reason": "Ligand and base rankings depend strongly on both leaving group and boron species, as oxidative addition rates vary dramatically with halide/pseudohalide identity and transmetallation efficiency is governed by the boron nucleophile's activation profile. Solvent ranking is more robust but still moderately influenced by boron species (which dictates protodeboronation susceptibility and phase behaviour) and weakly by leaving group. Thus, reliable transfer of any axis ranking to a new campaign requires matching on boron species at minimum, and ideally on leaving group as well.",
+   "error": null
+  },
+  "1": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 0.8,
+     "boron_species": 0.9
+    },
+    "base": {
+     "leaving_group": 0.3,
+     "boron_species": 0.9
+    },
+    "solvent": {
+     "leaving_group": 0.2,
+     "boron_species": 0.7
+    }
+   },
+   "reason": "Ligand rankings depend strongly on both attributes because oxidative addition rates differ dramatically across halide/triflate leaving groups, and transmetallation efficiency is governed by the boron species, so both must match for reliable transfer. Base rankings are dominated by the boron species, as the base must activate the specific boron nucleophile (acid vs. ester vs. trifluoroborate), while the leaving group plays a minor role. Solvent rankings are moderately influenced by the boron species (which dictates solubility and protodeboronation sensitivity) and only weakly by the leaving gro",
+   "error": null
+  },
+  "2": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 0.3,
+     "boron_species": 0.8
+    },
+    "base": {
+     "leaving_group": 0.7,
+     "boron_species": 0.6
+    },
+    "solvent": {
+     "leaving_group": 0.2,
+     "boron_species": 0.4
+    }
+   },
+   "reason": "Ligand rankings are dominated by the oxidative addition/transmetalation balance, which is heavily influenced by the boron species' ability to form the active Pd–B species; the leaving group plays a secondary role. Base rankings depend strongly on the leaving group (halide vs. pseudohalide byproducts alter the basic medium) and moderately on the boron species (activation pathway and solubility). Solvent rankings are relatively robust but still depend weakly on both attributes through solubility and phase behavior.",
+   "error": null
+  }
+ }
+}

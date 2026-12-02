@@ -1,0 +1,80 @@
+{
+ "model": "glm-4.7-flash",
+ "variant": "masked",
+ "table": "BH",
+ "attrs": [
+  "halogen",
+  "arene",
+  "ring"
+ ],
+ "axes": [
+  "ligand",
+  "base",
+  "additive"
+ ],
+ "samples": {
+  "0": {
+   "weights": {
+    "ligand": {
+     "halogen": 0.2,
+     "arene": 0.8,
+     "ring": 0.1
+    },
+    "base": {
+     "halogen": 0.3,
+     "arene": 0.7,
+     "ring": 0.0
+    },
+    "additive": {
+     "halogen": 0.1,
+     "arene": 0.9,
+     "ring": 0.0
+    }
+   },
+   "reason": "The ranking on the ligand axis strongly depends on the arene (e.g., electron-donating vs. withdrawing groups), moderately on halogen, and weakly on ring type. For base and additive, the arene is the dominant factor, with halogen having a minor influence and ring type being irrelevant.",
+   "error": null
+  },
+  "1": {
+   "weights": {
+    "ligand": {
+     "halogen": 0.2,
+     "arene": 0.8,
+     "ring": 0.1
+    },
+    "base": {
+     "halogen": 0.3,
+     "arene": 0.7,
+     "ring": 0.0
+    },
+    "additive": {
+     "halogen": 0.1,
+     "arene": 0.9,
+     "ring": 0.0
+    }
+   },
+   "reason": "The ranking of ligands, bases, and additives depends strongly on the arene structure due to electronic and steric interactions, while halogen and ring attributes have minimal influence. Matching the arene is critical for reliable transfer of rankings.",
+   "error": null
+  },
+  "2": {
+   "weights": {
+    "ligand": {
+     "halogen": 0.2,
+     "arene": 0.7,
+     "ring": 0.1
+    },
+    "base": {
+     "halogen": 0.3,
+     "arene": 0.6,
+     "ring": 0.1
+    },
+    "additive": {
+     "halogen": 0.1,
+     "arene": 0.8,
+     "ring": 0.1
+    }
+   },
+   "reason": "Ligand rankings depend strongly on the arene due to steric and electronic effects; base rankings are moderately influenced by halogen and arene; additive rankings are most sensitive to the arene structure, with minimal impact from halogen or ring type.",
+   "error": null
+  }
+ }
+}

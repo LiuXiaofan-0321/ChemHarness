@@ -1,0 +1,1359 @@
+{
+ "model": "glm-4.7",
+ "variant": "named",
+ "table": "SUZUKI",
+ "axes": [
+  "ligand",
+  "base",
+  "solvent"
+ ],
+ "n_pairs": 132,
+ "n_parsed": 132,
+ "new_cost_usd": 0.04134986111111111,
+ "sim": {
+  "Cl|B(OH)2": {
+   "Br|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.9,
+     "solvent": 0.9,
+     "reason": "The only difference is Cl vs Br on the quinoline electrophile; this changes oxidative addition rate but not the fundamental chemistry governing ligand, base, and solvent preferences in Suzuki-Miyaura couplings, so condition rankings should transfer well with only minor shifts possible at the oxidative-addition-limited margin."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.9,\"solvent\":0.9,\"reason\":\"The only difference is Cl vs Br on the quinoline electrophile; this changes oxidative addition rate but not the fundamental chemistry governing ligand, base, and solvent preferences in Suzuki-Miyaura couplings, so condition rankings should transfer well with only minor shifts possible at the oxidative-addition-limited margin.\"}"
+   },
+   "OTf|B(OH)2": {
+    "scores": {
+     "ligand": 0.8,
+     "base": 0.7,
+     "solvent": 0.85,
+     "reason": "The electrophile change from triflate to chloride primarily slows oxidative addition but does not fundamentally alter the relative ligand/base/solvent preferences for this Pd-catalysed Suzuki-Miyaura coupling; bulky electron-rich phosphines, inorganic bases, and polar solvents should remain optimal in both campaigns, with minor reordering possible due to the slower OA of the chloride."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.8,\"base\":0.7,\"solvent\":0.85,\"reason\":\"The electrophile change from triflate to chloride primarily slows oxidative addition but does not fundamentally alter the relative ligand/base/solvent preferences for this Pd-catalysed Suzuki-Miyaura coupling; bulky electron-rich phosphines, inorganic bases, and polar solvents should remain optimal in both campaigns, with minor reordering possible due to the slower OA of the chloride.\"}"
+   },
+   "I|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.9,
+     "reason": "The I→Cl switch primarily slows oxidative addition, which disproportionately disfavours weak ligands (PPh3, P(o-Tol)3) in A relative to B, so ligand ranking transfers well but not perfectly; base and solvent rankings transfer strongly since the nucleophile is identical and the quinoline core/THP protecting group impose the same protodeboronation and solubility constraints, with only minor perturba"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.9,\"reason\":\"The I→Cl switch primarily slows oxidative addition, which disproportionately disfavours weak ligands (PPh3, P(o-Tol)3) in A relative to B, so ligand ranking transfers well but not perfectly; base and solvent rankings transfer strongly since the nucleophile is identical and the quinoline core/THP protecting group impose the same protodeboronation and solubility constraints, with only minor perturbation from the slower OA step.\"}"
+   },
+   "OTf|Bpin": {
+    "scores": {
+     "ligand": 0.3,
+     "base": 0.5,
+     "solvent": 0.7,
+     "reason": "The switch from triflate to chloride electrophile fundamentally changes the oxidative addition step, disproportionately affecting ligand preferences (triflates favor bulky electron-rich bisphosphines; chlorides may favor different Pd/ligand regimes), so ligand ranking transfers poorly. Base ranking partially transfers since transmetalation of the same indazolyl boronate is common to both, but the "
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.3,\"base\":0.5,\"solvent\":0.7,\"reason\":\"The switch from triflate to chloride electrophile fundamentally changes the oxidative addition step, disproportionately affecting ligand preferences (triflates favor bulky electron-rich bisphosphines; chlorides may favor different Pd/ligand regimes), so ligand ranking transfers poorly. Base ranking partially transfers since transmetalation of the same indazolyl boronate is common to both, but the switch from pinacol ester to boronic acid alters hydrolysis/rate dependence on base. Solvent effects are the most conserved because the same polar/prot"
+   },
+   "I|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "The iodide-to-chloride switch mainly slows oxidative addition, so the ligand ranking (which governs this step) transfers well but with some reshuffling toward more electron-rich/bulky ligands; base and solvent rankings transfer moderately well since the boronic acid vs. pinacol ester changes transmetallation kinetics and solubility, but the overall chemoselectivity and compatibility landscape is l"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.8,\"reason\":\"The iodide-to-chloride switch mainly slows oxidative addition, so the ligand ranking (which governs this step) transfers well but with some reshuffling toward more electron-rich/bulky ligands; base and solvent rankings transfer moderately well since the boronic acid vs. pinacol ester changes transmetallation kinetics and solubility, but the overall chemoselectivity and compatibility landscape is largely conserved.\"}"
+   },
+   "Br|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "The Cl vs Br electrophile switch mainly slows oxidative addition but the same bulky electron-rich ligands (XPhos, SPhos, AmPhos) should remain optimal, so ligand ranking transfers well; base and solvent rankings transfer moderately well since the boronic acid vs pinacol ester change alters transmetalation kinetics and solubility, slightly shifting base/solvent preferences, but the overall trends ("
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.8,\"reason\":\"The Cl vs Br electrophile switch mainly slows oxidative addition but the same bulky electron-rich ligands (XPhos, SPhos, AmPhos) should remain optimal, so ligand ranking transfers well; base and solvent rankings transfer moderately well since the boronic acid vs pinacol ester change alters transmetalation kinetics and solubility, slightly shifting base/solvent preferences, but the overall trends (fluoride/hydroxide bases, polar solvents) should largely hold.\"}"
+   },
+   "Cl|Bpin": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.85,
+     "solvent": 0.9,
+     "reason": "The only difference is boronic acid vs. pinacol boronic ester on the same nucleophile scaffold; this primarily affects transmetalation rate but should not substantially reorder ligand, base, or solvent preferences, since the same oxidative addition and overall catalytic cycle operate with the same electrophile and closely related nucleophile."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.85,\"solvent\":0.9,\"reason\":\"The only difference is boronic acid vs. pinacol boronic ester on the same nucleophile scaffold; this primarily affects transmetalation rate but should not substantially reorder ligand, base, or solvent preferences, since the same oxidative addition and overall catalytic cycle operate with the same electrophile and closely related nucleophile.\"}"
+   },
+   "OTf|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.3,
+     "solvent": 0.6,
+     "reason": "Ligand preferences transfer moderately well since both are Pd-catalysed Suzuki couplings of 6-substituted quinolines, though triflate vs chloride and boronic acid vs trifluoroborate alter oxidative addition and transmetalation rates; base ranking transfers poorly because trifluoroborate requires hydrolytic activation (favouring hydroxide/water-compatible bases) whereas boronic acid does not, funda"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.7,\"base\":0.3,\"solvent\":0.6,\"reason\":\"Ligand preferences transfer moderately well since both are Pd-catalysed Suzuki couplings of 6-substituted quinolines, though triflate vs chloride and boronic acid vs trifluoroborate alter oxidative addition and transmetalation rates; base ranking transfers poorly because trifluoroborate requires hydrolytic activation (favouring hydroxide/water-compatible bases) whereas boronic acid does not, fundamentally changing base-dependent selectivity; solvent transfer is moderate as the nucleophile form and by-product differences (CsF/K salts vs KF from t"
+   },
+   "I|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.3,
+     "solvent": 0.6,
+     "reason": "Ligand preferences transfer moderately well since oxidative addition is fast for both C–I and C–Cl on electron-poor quinolines, so the same bulky electron-rich biaryl phosphines should excel; base ranking transfers poorly because the boronic acid in A is more Lewis-acidic and protodeboronates differently than the trifluoroborate in B, shifting optimal base identity; solvent ranking transfers parti"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.7,\"base\":0.3,\"solvent\":0.6,\"reason\":\"Ligand preferences transfer moderately well since oxidative addition is fast for both C–I and C–Cl on electron-poor quinolines, so the same bulky electron-rich biaryl phosphines should excel; base ranking transfers poorly because the boronic acid in A is more Lewis-acidic and protodeboronates differently than the trifluoroborate in B, shifting optimal base identity; solvent ranking transfers partially as polarity/proticity effects are similar but the boronic acid vs trifluoroborate solubility and activation requirements introduce some divergence"
+   },
+   "Br|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.5,
+     "solvent": 0.8,
+     "reason": "Ligand and solvent rankings should transfer well because the core Pd-catalysed C–C bond formation and the N-THP-protected indazole moiety are common to both campaigns, so steric/electronic ligand preferences and solvent effects on Pd speciation and solubility are largely conserved despite the Cl→Br and boronic acid→trifluoroborate changes. Base rankings transfer only partially because the switch f"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.5,\"solvent\":0.8,\"reason\":\"Ligand and solvent rankings should transfer well because the core Pd-catalysed C–C bond formation and the N-THP-protected indazole moiety are common to both campaigns, so steric/electronic ligand preferences and solvent effects on Pd speciation and solubility are largely conserved despite the Cl→Br and boronic acid→trifluoroborate changes. Base rankings transfer only partially because the switch from a trifluoroborate (requiring hydrolytic/fluoride-mediated unmasking) to a free boronic acid changes the base's role, so bases optimal for BF3K act"
+   },
+   "Cl|BF3K": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.3,
+     "solvent": 0.7,
+     "reason": "The electrophile is identical and the nucleophile core/protecting group are the same, so ligand preferences (bulky electron-rich biaryl phosphines) should transfer well; however, switching from trifluoroborate to boronic acid changes the rate-limiting transmetalation and base-activation mechanism, so base ranking transfers poorly, while solvent effects transfer moderately since solubility and pola"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.3,\"solvent\":0.7,\"reason\":\"The electrophile is identical and the nucleophile core/protecting group are the same, so ligand preferences (bulky electron-rich biaryl phosphines) should transfer well; however, switching from trifluoroborate to boronic acid changes the rate-limiting transmetalation and base-activation mechanism, so base ranking transfers poorly, while solvent effects transfer moderately since solubility and polarity considerations are similar but not identical.\"}"
+   }
+  },
+  "Br|B(OH)2": {
+   "Cl|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.9,
+     "reason": "The only substrate change is Br→Cl on the electrophile; both are aryl halides on the same scaffold with the same nucleophile, so the ligand and solvent rankings should transfer very well. The base ranking transfers slightly less because the more reactive C–Br bond is less sensitive to base-mediated boronate activation than the more challenging C–Cl bond, but the overall preference order should lar"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.9,\"reason\":\"The only substrate change is Br→Cl on the electrophile; both are aryl halides on the same scaffold with the same nucleophile, so the ligand and solvent rankings should transfer very well. The base ranking transfers slightly less because the more reactive C–Br bond is less sensitive to base-mediated boronate activation than the more challenging C–Cl bond, but the overall preference order should largely hold.\"}"
+   },
+   "OTf|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.75,
+     "solvent": 0.8,
+     "reason": "The switch from quinolinyl triflate to 6-bromoquinoline primarily changes oxidative addition facility (triflate is harder, bromide is easier) but does not fundamentally alter the Pd(0)/Pd(II) catalytic cycle, so ligand rankings (favoring bulky electron-rich biaryl phosphines) transfer well with minor shifts now that OA is less demanding; base rankings transfer reasonably since the boronic acid nuc"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.75,\"solvent\":0.8,\"reason\":\"The switch from quinolinyl triflate to 6-bromoquinoline primarily changes oxidative addition facility (triflate is harder, bromide is easier) but does not fundamentally alter the Pd(0)/Pd(II) catalytic cycle, so ligand rankings (favoring bulky electron-rich biaryl phosphines) transfer well with minor shifts now that OA is less demanding; base rankings transfer reasonably since the boronic acid nucleophile is identical, though the weaker base preference seen with triflates may relax for the bromide; solvent rankings transfer well as the same nu"
+   },
+   "I|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.9,
+     "reason": "The Br-to-I switch on the quinoline electrophile primarily changes oxidative addition rate/ease but does not fundamentally alter the ligand or solvent preferences for this coupling; base transfer is slightly lower because the slower oxidative addition with bromide can make the base/protodeboronation balance more influential, but overall the same condition ranking should largely carry over."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.9,\"reason\":\"The Br-to-I switch on the quinoline electrophile primarily changes oxidative addition rate/ease but does not fundamentally alter the ligand or solvent preferences for this coupling; base transfer is slightly lower because the slower oxidative addition with bromide can make the base/protodeboronation balance more influential, but overall the same condition ranking should largely carry over.\"}"
+   },
+   "OTf|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "The switch from triflate to bromide and boronic acid pinacol ester to boronic acid modestly alters transmetalation kinetics and base sensitivity, but the core Pd/ligand preferences for this quinoline–indazolyl coupling should largely transfer across all axes; ligand ranking is most robust, while base ranking is somewhat less transferable due to the boronic acid's greater sensitivity to strong base"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.8,\"reason\":\"The switch from triflate to bromide and boronic acid pinacol ester to boronic acid modestly alters transmetalation kinetics and base sensitivity, but the core Pd/ligand preferences for this quinoline–indazolyl coupling should largely transfer across all axes; ligand ranking is most robust, while base ranking is somewhat less transferable due to the boronic acid's greater sensitivity to strong base and the triflate's distinct base requirements.\"}"
+   },
+   "I|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.75,
+     "solvent": 0.9,
+     "reason": "The iodo-to-bromo electrophile switch mainly slows oxidative addition but does not fundamentally change the ligand/base/solvent landscape for this scaffold; the boronic acid vs pinacol ester difference modestly affects base-dependent transmetalation kinetics, lowering base transfer slightly, while ligand and solvent preferences should transfer well."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.75,\"solvent\":0.9,\"reason\":\"The iodo-to-bromo electrophile switch mainly slows oxidative addition but does not fundamentally change the ligand/base/solvent landscape for this scaffold; the boronic acid vs pinacol ester difference modestly affects base-dependent transmetalation kinetics, lowering base transfer slightly, while ligand and solvent preferences should transfer well.\"}"
+   },
+   "Br|Bpin": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.85,
+     "solvent": 0.9,
+     "reason": "The only difference is boronic acid vs. boronic acid pinacol ester; the same Pd/ligand speciation, base-mediated transmetalation trends, and solvent effects should largely transfer, with minor reductions for base and ligand because the pinacol ester's slower hydrolysis and boronate speciation can modestly shift which base/ligand combinations are optimal."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.85,\"solvent\":0.9,\"reason\":\"The only difference is boronic acid vs. boronic acid pinacol ester; the same Pd/ligand speciation, base-mediated transmetalation trends, and solvent effects should largely transfer, with minor reductions for base and ligand because the pinacol ester's slower hydrolysis and boronate speciation can modestly shift which base/ligand combinations are optimal.\"}"
+   },
+   "Cl|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.9,
+     "reason": "The switch from aryl chloride to aryl bromide primarily lowers oxidative addition difficulty, so the ligand ranking (which is dominated by the need for bulky electron-rich phosphines) transfers well; the base ranking transfers moderately since the boronic acid vs. pinacol ester changes the rate-determining transmetalation/base-activation step; the solvent ranking transfers very well because the po"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.9,\"reason\":\"The switch from aryl chloride to aryl bromide primarily lowers oxidative addition difficulty, so the ligand ranking (which is dominated by the need for bulky electron-rich phosphines) transfers well; the base ranking transfers moderately since the boronic acid vs. pinacol ester changes the rate-determining transmetalation/base-activation step; the solvent ranking transfers very well because the polar aprotic preference is governed by solubility and Pd-species stabilization that are nearly identical across both substrate sets.\"}"
+   },
+   "OTf|BF3K": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.3,
+     "solvent": 0.6,
+     "reason": "Ligand preferences transfer moderately well since both are Pd-catalysed Suzuki couplings of 6-substituted quinolines, though bromide vs triflate changes oxidative addition and may shift optimal ligand electronics. Base ranking transfers poorly because boronic acid vs trifluoroborate salt have fundamentally different activation mechanisms and byproduct profiles, drastically altering base sensitivit"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.7,\"base\":0.3,\"solvent\":0.6,\"reason\":\"Ligand preferences transfer moderately well since both are Pd-catalysed Suzuki couplings of 6-substituted quinolines, though bromide vs triflate changes oxidative addition and may shift optimal ligand electronics. Base ranking transfers poorly because boronic acid vs trifluoroborate salt have fundamentally different activation mechanisms and byproduct profiles, drastically altering base sensitivity. Solvent ranking transfers reasonably as both reactions involve similar polar substrates and Pd speciation, but the different nucleophile salt form a"
+   },
+   "I|BF3K": {
+    "scores": {
+     "ligand": 0.8,
+     "base": 0.3,
+     "solvent": 0.6,
+     "reason": "Ligand ranking transfers well because oxidative addition rate differences between Br and I are large but the same bulky electron-rich phosphines (e.g., XPhos, SPhos) generally optimise Suzuki couplings of heteroaryl halides regardless. Base ranking transfers poorly because the boronic acid (Campaign A) is far more sensitive to protodeboronation and hydrolysis under strongly basic or nucleophilic c"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.8,\"base\":0.3,\"solvent\":0.6,\"reason\":\"Ligand ranking transfers well because oxidative addition rate differences between Br and I are large but the same bulky electron-rich phosphines (e.g., XPhos, SPhos) generally optimise Suzuki couplings of heteroaryl halides regardless. Base ranking transfers poorly because the boronic acid (Campaign A) is far more sensitive to protodeboronation and hydrolysis under strongly basic or nucleophilic conditions (KOH, NaOH, LiOtBu) than the trifluoroborate (Campaign B), reshaping the base landscape. Solvent ranking transfers moderately since the same "
+   },
+   "Br|BF3K": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.3,
+     "solvent": 0.7,
+     "reason": "Ligand ranking should transfer well since both campaigns use the same electrophile and Pd-catalysed cross-coupling manifold, so optimal ligands (e.g. bulky electron-rich phosphines) should be conserved. Base ranking transfers poorly because switching from trifluoroborate (requires hydrolytic/fluoride-mediated deboronation, favouring bases like CsF or KOH) to boronic acid (more protodeboronation-se"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.3,\"solvent\":0.7,\"reason\":\"Ligand ranking should transfer well since both campaigns use the same electrophile and Pd-catalysed cross-coupling manifold, so optimal ligands (e.g. bulky electron-rich phosphines) should be conserved. Base ranking transfers poorly because switching from trifluoroborate (requires hydrolytic/fluoride-mediated deboronation, favouring bases like CsF or KOH) to boronic acid (more protodeboronation-sensitive, favouring milder bases like K3PO4) fundamentally changes which bases are effective. Solvent ranking transfers moderately since general compati"
+   },
+   "Cl|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "Ligand ranking transfers well because the oxidative addition challenge (Cl vs Br) is the main differentiator and both substrates favor bulky electron-rich biaryl phosphines; base ranking transfers moderately since the switch from trifluoroborate to boronic acid changes the rate-limiting transmetalation and fluoride-release dynamics, altering which bases are optimal; solvent ranking transfers reaso"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.8,\"reason\":\"Ligand ranking transfers well because the oxidative addition challenge (Cl vs Br) is the main differentiator and both substrates favor bulky electron-rich biaryl phosphines; base ranking transfers moderately since the switch from trifluoroborate to boronic acid changes the rate-limiting transmetalation and fluoride-release dynamics, altering which bases are optimal; solvent ranking transfers reasonably well as both campaigns share the same polar aprotic/protic screen and similar solubility profiles, though boronic acid stability in MeOH/THF int"
+   }
+  },
+  "OTf|B(OH)2": {
+   "Cl|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.9,
+     "solvent": 0.9,
+     "reason": "The only substrate change is triflate vs chloride electrophile; both are Pd(0)/Pd(II) oxidative-addition substrates for the same Suzuki-Miyaura manifold with the same nucleophile, so ligand, base, and solvent rankings should transfer well, with only minor differences expected because triflate is more reactive and may broaden the effective ligand/base space slightly."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.9,\"solvent\":0.9,\"reason\":\"The only substrate change is triflate vs chloride electrophile; both are Pd(0)/Pd(II) oxidative-addition substrates for the same Suzuki-Miyaura manifold with the same nucleophile, so ligand, base, and solvent rankings should transfer well, with only minor differences expected because triflate is more reactive and may broaden the effective ligand/base space slightly.\"}"
+   },
+   "Br|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.9,
+     "solvent": 0.9,
+     "reason": "The quinolinyl triflate (A) vs 6-bromoquinoline (B) changes the electrophile leaving group, but both are efficient Pd(0) oxidative-addition partners on the same heteroaryl core, so the optimal ligand/base/solvent combination should transfer well; minor differences in OA rate and triflate-specific solvolysis/side-reactions introduce only slight uncertainty."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.9,\"solvent\":0.9,\"reason\":\"The quinolinyl triflate (A) vs 6-bromoquinoline (B) changes the electrophile leaving group, but both are efficient Pd(0) oxidative-addition partners on the same heteroaryl core, so the optimal ligand/base/solvent combination should transfer well; minor differences in OA rate and triflate-specific solvolysis/side-reactions introduce only slight uncertainty.\"}"
+   },
+   "I|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.9,
+     "solvent": 0.9,
+     "reason": "The quinolinyl triflate (A) vs 6-iodoquinoline (B) changes the electrophile leaving group, but both are efficient Pd(0) oxidative-addition partners for Suzuki-Miyaura coupling, so the optimal ligand/base/solvent rankings should largely transfer; minor differences arise because triflates can be more base-sensitive and may undergo solvolysis, slightly perturbing base and solvent preferences."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.9,\"solvent\":0.9,\"reason\":\"The quinolinyl triflate (A) vs 6-iodoquinoline (B) changes the electrophile leaving group, but both are efficient Pd(0) oxidative-addition partners for Suzuki-Miyaura coupling, so the optimal ligand/base/solvent rankings should largely transfer; minor differences arise because triflates can be more base-sensitive and may undergo solvolysis, slightly perturbing base and solvent preferences.\"}"
+   },
+   "OTf|Bpin": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.85,
+     "solvent": 0.9,
+     "reason": "The only difference is boronic acid vs. pinacol boronic ester on the same nucleophile; this primarily affects transmetalation kinetics but does not fundamentally alter how ligand, base, or solvent preferences rank for this Pd-catalysed Suzuki-Miyaura coupling of the same quinolinyl triflate electrophile, so rankings should transfer well across all axes with only minor perturbation."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.85,\"solvent\":0.9,\"reason\":\"The only difference is boronic acid vs. pinacol boronic ester on the same nucleophile; this primarily affects transmetalation kinetics but does not fundamentally alter how ligand, base, or solvent preferences rank for this Pd-catalysed Suzuki-Miyaura coupling of the same quinolinyl triflate electrophile, so rankings should transfer well across all axes with only minor perturbation.\"}"
+   },
+   "I|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.75,
+     "solvent": 0.9,
+     "reason": "The electrophile switch from iodide to triflate slightly alters oxidative addition kinetics and can change ligand preferences at the margin, but the same bulky electron-rich biaryl phosphines should dominate; base ranking is partially perturbed because the free boronic acid in Campaign A (vs. pinacol ester in B) changes the transmetalation rate and hydrolysis pathway, making base choice less direc"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.75,\"solvent\":0.9,\"reason\":\"The electrophile switch from iodide to triflate slightly alters oxidative addition kinetics and can change ligand preferences at the margin, but the same bulky electron-rich biaryl phosphines should dominate; base ranking is partially perturbed because the free boronic acid in Campaign A (vs. pinacol ester in B) changes the transmetalation rate and hydrolysis pathway, making base choice less directly transferable; solvent effects are largely governed by Pd-catalyst stability and inorganic-base solubility, which are minimally affected by the su"
+   },
+   "Br|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.75,
+     "solvent": 0.9,
+     "reason": "The electrophile change (triflate vs bromide) mainly affects oxidative addition rate/ease, so ligand rankings (bulky electron-rich biaryl phosphines favored) transfer well; the boronic acid vs pinacol ester nucleophile change modestly affects transmetalation and base-mediated hydrolysis, slightly reducing base ranking transfer; solvent effects are dominated by Pd-catalyst solubility and inorganic "
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.75,\"solvent\":0.9,\"reason\":\"The electrophile change (triflate vs bromide) mainly affects oxidative addition rate/ease, so ligand rankings (bulky electron-rich biaryl phosphines favored) transfer well; the boronic acid vs pinacol ester nucleophile change modestly affects transmetalation and base-mediated hydrolysis, slightly reducing base ranking transfer; solvent effects are dominated by Pd-catalyst solubility and inorganic base compatibility, which are largely unchanged across both campaigns.\"}"
+   },
+   "Cl|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.75,
+     "solvent": 0.9,
+     "reason": "The triflate is more reactive than chloride, so the optimal ligand set may shift slightly toward less electron-rich/less bulky ligands, but the general ligand preferences should largely transfer. The boronic acid (Campaign A) vs. pinacol ester (Campaign B) difference modestly affects base requirements since the free acid protodeboronates more readily and transboronates faster, but the base ranking"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.75,\"solvent\":0.9,\"reason\":\"The triflate is more reactive than chloride, so the optimal ligand set may shift slightly toward less electron-rich/less bulky ligands, but the general ligand preferences should largely transfer. The boronic acid (Campaign A) vs. pinacol ester (Campaign B) difference modestly affects base requirements since the free acid protodeboronates more readily and transboronates faster, but the base ranking should still transfer reasonably well. Solvent effects are dominated by Pd-catalysis and solubility considerations that are nearly invariant to thes"
+   },
+   "OTf|BF3K": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.7,
+     "solvent": 0.85,
+     "reason": "The only difference is the boron nucleophile form (boronic acid vs trifluoroborate), which primarily affects the transmetalation rate and base requirement; ligand and solvent rankings should transfer well since the electrophile is identical, while base ranking transfers only partially because the two nucleophile forms have different base-activation mechanisms (trifluoroborate requires hydrolytic d"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.7,\"solvent\":0.85,\"reason\":\"The only difference is the boron nucleophile form (boronic acid vs trifluoroborate), which primarily affects the transmetalation rate and base requirement; ligand and solvent rankings should transfer well since the electrophile is identical, while base ranking transfers only partially because the two nucleophile forms have different base-activation mechanisms (trifluoroborate requires hydrolytic deboronation).\"}"
+   },
+   "I|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.5,
+     "solvent": 0.7,
+     "reason": "Ligand transfer is high because both reactions are Pd(0)-catalysed cross-couplings of 6-halo/6-OTf quinolines with the same heteroaryl nucleophile, so the optimal bulky electron-rich phosphines should be similar. Base transfer is moderate because switching from trifluoroborate (requires hydrolysis) to boronic acid changes the base role, and triflate is more base-sensitive than iodide. Solvent tran"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.5,\"solvent\":0.7,\"reason\":\"Ligand transfer is high because both reactions are Pd(0)-catalysed cross-couplings of 6-halo/6-OTf quinolines with the same heteroaryl nucleophile, so the optimal bulky electron-rich phosphines should be similar. Base transfer is moderate because switching from trifluoroborate (requires hydrolysis) to boronic acid changes the base role, and triflate is more base-sensitive than iodide. Solvent transfer is moderately high since both use polar aprotic/protic solvents for Pd-catalysed coupling, but triflate stability and boronic acid protodeboronat"
+   },
+   "Br|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "Ligand preferences transfer well since both are Pd-catalysed Suzuki couplings on 6-substituted quinolines with the same indazolyl nucleophile, though triflate vs bromide can subtly alter oxidative-addition kinetics. Base ranking transfers moderately because the boronic acid (Campaign A) vs trifluoroborate (Campaign B) changes the transmetalation mechanism and base role, but common inorganic bases "
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.8,\"reason\":\"Ligand preferences transfer well since both are Pd-catalysed Suzuki couplings on 6-substituted quinolines with the same indazolyl nucleophile, though triflate vs bromide can subtly alter oxidative-addition kinetics. Base ranking transfers moderately because the boronic acid (Campaign A) vs trifluoroborate (Campaign B) changes the transmetalation mechanism and base role, but common inorganic bases still behave similarly across both. Solvent effects transfer reasonably well as both campaigns use the same solvent set and similar polar aprotic/dono"
+   },
+   "Cl|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.3,
+     "solvent": 0.7,
+     "reason": "Ligand preferences transfer well since both electrophiles are activated heteroaryl substrates and the same biaryl product forms, so bulky electron-rich phosphines (e.g., XPhos, SPhos, P(tBu)3) should dominate in both. Base ranking transfers poorly because the switch from trifluoroborate (requiring hydrolytic activation, favoring strong bases) to boronic acid (sensitive to protodeboronation under s"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.3,\"solvent\":0.7,\"reason\":\"Ligand preferences transfer well since both electrophiles are activated heteroaryl substrates and the same biaryl product forms, so bulky electron-rich phosphines (e.g., XPhos, SPhos, P(tBu)3) should dominate in both. Base ranking transfers poorly because the switch from trifluoroborate (requiring hydrolytic activation, favoring strong bases) to boronic acid (sensitive to protodeboronation under strongly basic conditions) fundamentally changes the optimal base strength. Solvent ranking transfers moderately since the quinoline/indazole scaffold "
+   }
+  },
+  "I|B(OH)2": {
+   "Cl|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.9,
+     "solvent": 0.9,
+     "reason": "The only difference is the halide leaving group (I vs Cl); the iodide is more reactive, so the optimal ligand/base/solvent rankings should largely transfer, with minor shifts possible because the more facile oxidative addition of the iodide may reduce the stringency of ligand and base selection."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.9,\"solvent\":0.9,\"reason\":\"The only difference is the halide leaving group (I vs Cl); the iodide is more reactive, so the optimal ligand/base/solvent rankings should largely transfer, with minor shifts possible because the more facile oxidative addition of the iodide may reduce the stringency of ligand and base selection.\"}"
+   },
+   "Br|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.85,
+     "solvent": 0.9,
+     "reason": "The only difference is I vs Br on the quinoline electrophile; both undergo oxidative addition to Pd(0) with the same ligand preferences (bulky electron-rich biaryl phosphines), and the base and solvent effects are governed by the same boronate activation and solubility considerations, so rankings transfer well with only minor shifts expected from the faster, more facile C–I activation."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.85,\"solvent\":0.9,\"reason\":\"The only difference is I vs Br on the quinoline electrophile; both undergo oxidative addition to Pd(0) with the same ligand preferences (bulky electron-rich biaryl phosphines), and the base and solvent effects are governed by the same boronate activation and solubility considerations, so rankings transfer well with only minor shifts expected from the faster, more facile C–I activation.\"}"
+   },
+   "OTf|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.9,
+     "solvent": 0.9,
+     "reason": "The only difference is the leaving group (iodide vs triflate) on the same 6-position of quinoline; both are excellent electrophiles for Suzuki-Miyaura coupling, so the optimal ligand, base, and solvent rankings should transfer very well, with only minor differences possible due to iodide-specific side reactions (e.g., dehalogenation) or triflate-specific solvolysis tendencies."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.9,\"solvent\":0.9,\"reason\":\"The only difference is the leaving group (iodide vs triflate) on the same 6-position of quinoline; both are excellent electrophiles for Suzuki-Miyaura coupling, so the optimal ligand, base, and solvent rankings should transfer very well, with only minor differences possible due to iodide-specific side reactions (e.g., dehalogenation) or triflate-specific solvolysis tendencies.\"}"
+   },
+   "OTf|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.75,
+     "solvent": 0.8,
+     "reason": "The switch from triflate to iodide primarily affects oxidative addition rate and base sensitivity, but the same bulky electron-rich biaryl phosphines (SPhos/XPhos) should dominate in both campaigns; base ranking transfers moderately well since the boronic acid vs pinacol ester difference changes hydrolysis/protodeboronation sensitivity, and solvent ranking transfers well as polar aprotic solvents "
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.75,\"solvent\":0.8,\"reason\":\"The switch from triflate to iodide primarily affects oxidative addition rate and base sensitivity, but the same bulky electron-rich biaryl phosphines (SPhos/XPhos) should dominate in both campaigns; base ranking transfers moderately well since the boronic acid vs pinacol ester difference changes hydrolysis/protodeboronation sensitivity, and solvent ranking transfers well as polar aprotic solvents remain favored for both electrophile types.\"}"
+   },
+   "I|Bpin": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.85,
+     "solvent": 0.9,
+     "reason": "The only difference is boronic acid vs. pinacol boronic ester on the same nucleophile scaffold; this primarily affects transmetallation kinetics/rate rather than changing the fundamental ligand/base/solvent preferences, so rankings should transfer well with only minor perturbation."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.85,\"solvent\":0.9,\"reason\":\"The only difference is boronic acid vs. pinacol boronic ester on the same nucleophile scaffold; this primarily affects transmetallation kinetics/rate rather than changing the fundamental ligand/base/solvent preferences, so rankings should transfer well with only minor perturbation.\"}"
+   },
+   "Br|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "Ligand ranking should transfer well since both aryl halides undergo oxidative addition to the same Pd(0) catalyst pool and bulky electron-rich biaryl phosphines (SPhos/XPhos) are expected to dominate in both cases; base ranking transfers moderately because the same boronate nucleophile is used but the switch from pinacol ester to free boronic acid alters the transmetalation mechanism and boronate "
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.8,\"reason\":\"Ligand ranking should transfer well since both aryl halides undergo oxidative addition to the same Pd(0) catalyst pool and bulky electron-rich biaryl phosphines (SPhos/XPhos) are expected to dominate in both cases; base ranking transfers moderately because the same boronate nucleophile is used but the switch from pinacol ester to free boronic acid alters the transmetalation mechanism and boronate speciation, changing base sensitivity; solvent ranking transfers reasonably well as both reactions share similar solubility and polarity requirements,"
+   },
+   "Cl|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.9,
+     "reason": "The aryl iodide in Campaign A is more reactive than the aryl chloride in Campaign B, so the optimal ligand may shift toward less bulky/electron-rich options, but the overall ligand ranking should largely transfer; base and solvent rankings transfer well since the nucleophile and general reaction manifold are conserved, with minor differences expected from altered oxidative-addition rates affecting"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.9,\"reason\":\"The aryl iodide in Campaign A is more reactive than the aryl chloride in Campaign B, so the optimal ligand may shift toward less bulky/electron-rich options, but the overall ligand ranking should largely transfer; base and solvent rankings transfer well since the nucleophile and general reaction manifold are conserved, with minor differences expected from altered oxidative-addition rates affecting side-reaction profiles.\"}"
+   },
+   "OTf|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.75,
+     "solvent": 0.8,
+     "reason": "Ligand ranking transfers well since both are Pd(0)-catalysed Suzuki couplings of 6-substituted quinolines with the same indazolyl nucleophile, though iodide vs triflate changes oxidative addition and boronic acid vs trifluoroborate changes transmetalation slightly. Base and solvent rankings transfer moderately because the optimal base/solvent combination for boronic acid activation differs somewha"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.75,\"solvent\":0.8,\"reason\":\"Ligand ranking transfers well since both are Pd(0)-catalysed Suzuki couplings of 6-substituted quinolines with the same indazolyl nucleophile, though iodide vs triflate changes oxidative addition and boronic acid vs trifluoroborate changes transmetalation slightly. Base and solvent rankings transfer moderately because the optimal base/solvent combination for boronic acid activation differs somewhat from trifluoroborate activation, but the quinoline substrate class and nanomole-scale HTE constraints favour similar polar, high-boiling solvents a"
+   },
+   "I|BF3K": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.3,
+     "solvent": 0.7,
+     "reason": "The identical electrophile and closely related nucleophile scaffold mean ligand rankings (driven by oxidative addition and reductive elimination) should transfer well; however, switching from trifluoroborate to boronic acid changes the rate-limiting transmetallation step and its base-dependence (hydrolysis vs. activation), so base rankings transfer poorly, while solvent rankings transfer moderatel"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.3,\"solvent\":0.7,\"reason\":\"The identical electrophile and closely related nucleophile scaffold mean ligand rankings (driven by oxidative addition and reductive elimination) should transfer well; however, switching from trifluoroborate to boronic acid changes the rate-limiting transmetallation step and its base-dependence (hydrolysis vs. activation), so base rankings transfer poorly, while solvent rankings transfer moderately since protic/aprotic effects are similar but boronic acid stability differs.\"}"
+   },
+   "Br|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.5,
+     "solvent": 0.75,
+     "reason": "Ligand preferences transfer well since both are Pd-catalysed Suzuki couplings of 6-haloquinolines with the same indazolyl nucleophile, with only minor oxidative-addaptation-rate shifts from I vs Br. Solvent ranking transfers reasonably as the same polar aprotic/protic effects dominate, though the boronic acid (A) is more solvent-sensitive for solubility/protodeboronation than the trifluoroborate ("
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.5,\"solvent\":0.75,\"reason\":\"Ligand preferences transfer well since both are Pd-catalysed Suzuki couplings of 6-haloquinolines with the same indazolyl nucleophile, with only minor oxidative-addaptation-rate shifts from I vs Br. Solvent ranking transfers reasonably as the same polar aprotic/protic effects dominate, though the boronic acid (A) is more solvent-sensitive for solubility/protodeboronation than the trifluoroborate (B). Base ranking transfers poorly because the switch from trifluoroborate (requires hydrolytic activation, favouring hydroxide/fluoride) to boronic a"
+   },
+   "Cl|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.5,
+     "solvent": 0.7,
+     "reason": "Ligand rankings transfer well because the more reactive aryl iodide in Campaign A still favors the same bulky electron-rich biaryl phosphines (SPhos/XPhos) that activate Pd for coupling the bulky indazolyl nucleophile to a heteroaryl substrate. Base rankings transfer only moderately because the switch from trifluoroborate (requiring hydrolytic activation) to boronic acid changes the optimal base s"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.5,\"solvent\":0.7,\"reason\":\"Ligand rankings transfer well because the more reactive aryl iodide in Campaign A still favors the same bulky electron-rich biaryl phosphines (SPhos/XPhos) that activate Pd for coupling the bulky indazolyl nucleophile to a heteroaryl substrate. Base rankings transfer only moderately because the switch from trifluoroborate (requiring hydrolytic activation) to boronic acid changes the optimal base strength and fluoride need. Solvent rankings transfer reasonably because heteroaryl Suzuki couplings generally prefer similar polar aprotic solvents (D"
+   }
+  },
+  "OTf|Bpin": {
+   "Cl|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.75,
+     "solvent": 0.8,
+     "reason": "The triflate vs chloride electrophile switch mainly accelerates oxidative addition, so the optimal bulky electron-rich biaryl phosphines (SPhos/XPhos) and general base/solvent preferences transfer well; minor differences arise because the more reactive triflate is less sensitive to ligand choice and tolerates weaker bases, slightly reducing transferability for the base and ligand axes."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.75,\"solvent\":0.8,\"reason\":\"The triflate vs chloride electrophile switch mainly accelerates oxidative addition, so the optimal bulky electron-rich biaryl phosphines (SPhos/XPhos) and general base/solvent preferences transfer well; minor differences arise because the more reactive triflate is less sensitive to ligand choice and tolerates weaker bases, slightly reducing transferability for the base and ligand axes.\"}"
+   },
+   "Br|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "The triflate vs bromide electrophile and boronic ester vs boronic acid nucleophile differences minimally impact ligand and solvent preferences, so those rankings transfer well; base ranking transfers moderately because the switch from boronic acid to pinacol ester alters the transmetalation pathway and base sensitivity, and the triflate may be more base-labile, partially shifting optimal base choi"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.8,\"reason\":\"The triflate vs bromide electrophile and boronic ester vs boronic acid nucleophile differences minimally impact ligand and solvent preferences, so those rankings transfer well; base ranking transfers moderately because the switch from boronic acid to pinacol ester alters the transmetalation pathway and base sensitivity, and the triflate may be more base-labile, partially shifting optimal base choice.\"}"
+   },
+   "OTf|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.7,
+     "solvent": 0.85,
+     "reason": "The only structural difference is boronic acid (B(OH)2) vs. pinacol boronate ester (Bpin) on the same N-THP-methylindazolyl nucleophile; the identical electrophile and closely related nucleophile mean ligand and solvent rankings should transfer very well, while base rankings transfer slightly less because the rate-limiting transmetalation step and boronate activation pathway are more sensitive to "
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.7,\"solvent\":0.85,\"reason\":\"The only structural difference is boronic acid (B(OH)2) vs. pinacol boronate ester (Bpin) on the same N-THP-methylindazolyl nucleophile; the identical electrophile and closely related nucleophile mean ligand and solvent rankings should transfer very well, while base rankings transfer slightly less because the rate-limiting transmetalation step and boronate activation pathway are more sensitive to the B(OH)2/Bpin distinction.\"}"
+   },
+   "I|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.75,
+     "solvent": 0.9,
+     "reason": "The switch from aryl iodide to aryl triflate slightly alters oxidative addition and can promote Pd-catalysed triflate/iodide exchange or phosphine coordination effects, modestly reducing ligand and base transferability, but the nucleophile change (boronic acid to pinacol ester) mainly affects transmetalation rate without fundamentally reshaping the optimal ligand/base/solvent landscape, so ranking"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.75,\"solvent\":0.9,\"reason\":\"The switch from aryl iodide to aryl triflate slightly alters oxidative addition and can promote Pd-catalysed triflate/iodide exchange or phosphine coordination effects, modestly reducing ligand and base transferability, but the nucleophile change (boronic acid to pinacol ester) mainly affects transmetalation rate without fundamentally reshaping the optimal ligand/base/solvent landscape, so rankings transfer well across all axes.\"}"
+   },
+   "I|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.9,
+     "solvent": 0.95,
+     "reason": "The only difference is the leaving group (triflate vs iodide) on the quinoline electrophile; the nucleophile is identical. Since oxidative addition of aryl triflates and aryl iodides both proceed readily with the same Pd(0)/phosphine catalysts, and the transmetalation/reductive elimination steps are governed by the same N-THP-indazolylboronate, the ligand, base, and solvent rankings should transfe"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.9,\"solvent\":0.95,\"reason\":\"The only difference is the leaving group (triflate vs iodide) on the quinoline electrophile; the nucleophile is identical. Since oxidative addition of aryl triflates and aryl iodides both proceed readily with the same Pd(0)/phosphine catalysts, and the transmetalation/reductive elimination steps are governed by the same N-THP-indazolylboronate, the ligand, base, and solvent rankings should transfer very well, with only minor differences possible at the ligand axis due to subtle rate differences in oxidative addition.\"}"
+   },
+   "Br|Bpin": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.85,
+     "solvent": 0.9,
+     "reason": "The only difference is the leaving group (triflate vs bromide) on the same 6-position of quinoline; triflate is more reactive but both undergo the same oxidative addition pathway, so ligand/base/solvent rankings should largely transfer with minor differences due to triflate's greater sensitivity to strong base and protic solvents."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.85,\"solvent\":0.9,\"reason\":\"The only difference is the leaving group (triflate vs bromide) on the same 6-position of quinoline; triflate is more reactive but both undergo the same oxidative addition pathway, so ligand/base/solvent rankings should largely transfer with minor differences due to triflate's greater sensitivity to strong base and protic solvents.\"}"
+   },
+   "Cl|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.9,
+     "reason": "The triflate vs chloride switch primarily accelerates oxidative addition, so ligand and solvent rankings (favouring bulky electron-rich biaryl phosphines and polar solvents) transfer well; base rankings transfer moderately since the same inorganic bases still dominate but the faster OA with triflate slightly shifts the optimal base strength and tolerance profile."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.9,\"reason\":\"The triflate vs chloride switch primarily accelerates oxidative addition, so ligand and solvent rankings (favouring bulky electron-rich biaryl phosphines and polar solvents) transfer well; base rankings transfer moderately since the same inorganic bases still dominate but the faster OA with triflate slightly shifts the optimal base strength and tolerance profile.\"}"
+   },
+   "OTf|BF3K": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.3,
+     "solvent": 0.7,
+     "reason": "The electrophile is identical, so ligand preferences (bulky electron-rich biarylphosphines) should transfer well. The nucleophile changes from trifluoroborate to pinacol boronate, which alters the rate-limiting transmetalation step and its dependence on base activation, so base ranking transfers poorly. Solvent effects are governed largely by electrophile/ligand/catalyst solubility and quinoline c"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.3,\"solvent\":0.7,\"reason\":\"The electrophile is identical, so ligand preferences (bulky electron-rich biarylphosphines) should transfer well. The nucleophile changes from trifluoroborate to pinacol boronate, which alters the rate-limiting transmetalation step and its dependence on base activation, so base ranking transfers poorly. Solvent effects are governed largely by electrophile/ligand/catalyst solubility and quinoline coordination, so moderate-to-good transfer is expected.\"}"
+   },
+   "I|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.5,
+     "solvent": 0.7,
+     "reason": "Ligand ranking transfers well because both are Pd-catalysed Suzuki couplings of 6-substituted quinolines with the same indazolyl nucleophile, so optimal bulky electron-rich biaryl phosphines should be conserved. Base ranking transfers only moderately because the switch from trifluoroborate (requires hydrolytic activation) to pinacol boronate changes base-dependent nucleophile activation, and solve"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.5,\"solvent\":0.7,\"reason\":\"Ligand ranking transfers well because both are Pd-catalysed Suzuki couplings of 6-substituted quinolines with the same indazolyl nucleophile, so optimal bulky electron-rich biaryl phosphines should be conserved. Base ranking transfers only moderately because the switch from trifluoroborate (requires hydrolytic activation) to pinacol boronate changes base-dependent nucleophile activation, and solvent ranking transfers partially because the triflate electrophile is more labile to solvolysis than the iodide.\"}"
+   },
+   "Br|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.5,
+     "solvent": 0.7,
+     "reason": "Ligand ranking transfers well because the same Pd(0)/phosphine manifold couples both aryl triflates and aryl bromides with the same heteroaryl nucleophile, so the optimal bulky electron-rich biaryl/dialkylphosphines should largely coincide. Base ranking transfers only partially because the switch from trifluoroborate (requires hydrolytic defluorination, favouring hydroxide/fluoride) to pinacol bor"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.5,\"solvent\":0.7,\"reason\":\"Ligand ranking transfers well because the same Pd(0)/phosphine manifold couples both aryl triflates and aryl bromides with the same heteroaryl nucleophile, so the optimal bulky electron-rich biaryl/dialkylphosphines should largely coincide. Base ranking transfers only partially because the switch from trifluoroborate (requires hydrolytic defluorination, favouring hydroxide/fluoride) to pinacol boronate (transmetalates under milder, less hydrolytic conditions) changes the relative base performance. Solvent ranking transfers moderately: the same "
+   },
+   "Cl|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.3,
+     "solvent": 0.6,
+     "reason": "Ligand preferences transfer well because both reactions are Pd-catalysed couplings of a 6-substituted quinoline with the same indazolyl nucleophile, so steric/electronic demands on the Pd centre are similar despite the triflate vs chloride change. Base ranking transfers poorly because the switch from trifluoroborate (requires hydrolysis, favours fluoride/hydroxide bases) to pinacol boronate ester "
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.3,\"solvent\":0.6,\"reason\":\"Ligand preferences transfer well because both reactions are Pd-catalysed couplings of a 6-substituted quinoline with the same indazolyl nucleophile, so steric/electronic demands on the Pd centre are similar despite the triflate vs chloride change. Base ranking transfers poorly because the switch from trifluoroborate (requires hydrolysis, favours fluoride/hydroxide bases) to pinacol boronate ester (transmetalates under milder, less hydrolytic conditions) fundamentally alters which bases are productive. Solvent transfer is moderate since the same"
+   }
+  },
+  "I|Bpin": {
+   "Cl|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.85,
+     "solvent": 0.9,
+     "reason": "The substrate changes (I vs Cl electrophile, pinacol boronate vs boronic acid) alter absolute rates but minimally change the relative ranking within each axis: bulky electron-rich biaryl phosphines remain optimal ligands, inorganic bases remain preferred, and polar aprotic solvents remain best, so rankings transfer well."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.85,\"solvent\":0.9,\"reason\":\"The substrate changes (I vs Cl electrophile, pinacol boronate vs boronic acid) alter absolute rates but minimally change the relative ranking within each axis: bulky electron-rich biaryl phosphines remain optimal ligands, inorganic bases remain preferred, and polar aprotic solvents remain best, so rankings transfer well.\"}"
+   },
+   "Br|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.75,
+     "solvent": 0.8,
+     "reason": "The substrate changes (I vs Br electrophile, boronic acid pinacol ester vs boronic acid nucleophile) affect each axis differently: ligand ranking transfers well since oxidative addition is facile for both halides and the same Pd/ligand manifold applies; base ranking transfers moderately since the boronic acid vs pinacol ester changes transmetalation kinetics and boronate formation, but the same in"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.75,\"solvent\":0.8,\"reason\":\"The substrate changes (I vs Br electrophile, boronic acid pinacol ester vs boronic acid nucleophile) affect each axis differently: ligand ranking transfers well since oxidative addition is facile for both halides and the same Pd/ligand manifold applies; base ranking transfers moderately since the boronic acid vs pinacol ester changes transmetalation kinetics and boronate formation, but the same inorganic/fluoride bases remain broadly applicable; solvent ranking transfers well as the same polar aprotic/aprotic solvent effects govern both reacti"
+   },
+   "OTf|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.75,
+     "solvent": 0.8,
+     "reason": "The electrophile switch from triflate to iodide mainly alters oxidative addition facility (iodide is generally more reactive), so ligand rankings should transfer well; base rankings transfer moderately since the same boronic acid vs. pinacol ester nucleophile difference affects transmetalation rates across both campaigns; solvent rankings transfer well as the polar aprotic/protic preferences are g"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.75,\"solvent\":0.8,\"reason\":\"The electrophile switch from triflate to iodide mainly alters oxidative addition facility (iodide is generally more reactive), so ligand rankings should transfer well; base rankings transfer moderately since the same boronic acid vs. pinacol ester nucleophile difference affects transmetalation rates across both campaigns; solvent rankings transfer well as the polar aprotic/protic preferences are governed largely by the common base/salt combinations rather than the leaving group.\"}"
+   },
+   "I|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.85,
+     "solvent": 0.9,
+     "reason": "The only structural difference is the boronate ester (pinacol) vs. free boronic acid, which primarily affects the rate of transmetalation through boronate formation; the oxidative addition and reductive elimination steps are identical, so ligand, base, and solvent rankings should transfer very well with only minor perturbation from the slower boronate hydrolysis/transmetalation kinetics of the pin"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.85,\"solvent\":0.9,\"reason\":\"The only structural difference is the boronate ester (pinacol) vs. free boronic acid, which primarily affects the rate of transmetalation through boronate formation; the oxidative addition and reductive elimination steps are identical, so ligand, base, and solvent rankings should transfer very well with only minor perturbation from the slower boronate hydrolysis/transmetalation kinetics of the pinacol ester.\"}"
+   },
+   "OTf|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "The aryl iodide vs aryl triflate electrophile change primarily affects oxidative addition rate/ease, so ligand rankings (bulky electron-rich biaryl phosphines favoured) transfer well; base and solvent rankings transfer moderately since the same boronate nucleophile is used, but the different electrophile and potential triflate-specific solvolysis/counter-cation effects introduce some shifts in opt"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.8,\"reason\":\"The aryl iodide vs aryl triflate electrophile change primarily affects oxidative addition rate/ease, so ligand rankings (bulky electron-rich biaryl phosphines favoured) transfer well; base and solvent rankings transfer moderately since the same boronate nucleophile is used, but the different electrophile and potential triflate-specific solvolysis/counter-cation effects introduce some shifts in optimal base and solvent.\"}"
+   },
+   "Br|Bpin": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.85,
+     "solvent": 0.9,
+     "reason": "The only difference is I vs Br on the quinoline electrophile; both undergo the same oxidative addition manifold so ligand, base, and solvent rankings should largely transfer, with minor reductions for base and ligand because oxidative addition rate differences can subtly shift which ligand/base pairing is optimal."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.85,\"solvent\":0.9,\"reason\":\"The only difference is I vs Br on the quinoline electrophile; both undergo the same oxidative addition manifold so ligand, base, and solvent rankings should largely transfer, with minor reductions for base and ligand because oxidative addition rate differences can subtly shift which ligand/base pairing is optimal.\"}"
+   },
+   "Cl|Bpin": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.85,
+     "solvent": 0.9,
+     "reason": "The only change is C–Cl to C–I on the quinoline electrophile; both are aryl (pseudo)halides undergoing the same Suzuki–Miyaura manifold with the same boronate nucleophile, so ligand/base/solvent rankings should transfer strongly. I is more reactive than Cl, so the optimal ligand/base/solvent set is very likely unchanged, though weakly coordinating bases or very bulky electron-rich ligands that wer"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.85,\"solvent\":0.9,\"reason\":\"The only change is C–Cl to C–I on the quinoline electrophile; both are aryl (pseudo)halides undergoing the same Suzuki–Miyaura manifold with the same boronate nucleophile, so ligand/base/solvent rankings should transfer strongly. I is more reactive than Cl, so the optimal ligand/base/solvent set is very likely unchanged, though weakly coordinating bases or very bulky electron-rich ligands that were marginal for Cl may become slightly more competitive for I, preventing a perfect 1.0.\"}"
+   },
+   "OTf|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.3,
+     "solvent": 0.7,
+     "reason": "Ligand preferences transfer well because both campaigns involve the same Pd-catalysed coupling of a 6-substituted quinoline with the same N-THP-methylindazolyl nucleophile, so steric/electronic ligand effects are largely conserved despite the electrophile (iodide vs triflate) and boron reagent (pinacol boronate vs trifluoroborate) changes. Base ranking transfers poorly because the optimal base is "
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.3,\"solvent\":0.7,\"reason\":\"Ligand preferences transfer well because both campaigns involve the same Pd-catalysed coupling of a 6-substituted quinoline with the same N-THP-methylindazolyl nucleophile, so steric/electronic ligand effects are largely conserved despite the electrophile (iodide vs triflate) and boron reagent (pinacol boronate vs trifluoroborate) changes. Base ranking transfers poorly because the optimal base is strongly coupled to the boron reagent identity: trifluoroborates require hydrolytic/fluoride-generating bases (e.g. CsF, K3PO4) to release the active "
+   },
+   "I|BF3K": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.5,
+     "solvent": 0.8,
+     "reason": "The electrophile is identical and the nucleophile differs only in boronate form (pinacol ester vs trifluoroborate), so ligand and solvent rankings should transfer well; however, the base axis is strongly coupled to boronate activation/hydrolysis kinetics, so its ranking transfers only partially."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.5,\"solvent\":0.8,\"reason\":\"The electrophile is identical and the nucleophile differs only in boronate form (pinacol ester vs trifluoroborate), so ligand and solvent rankings should transfer well; however, the base axis is strongly coupled to boronate activation/hydrolysis kinetics, so its ranking transfers only partially.\"}"
+   },
+   "Br|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.5,
+     "solvent": 0.75,
+     "reason": "Ligand preferences transfer well since both are Pd-catalysed Suzuki couplings of 6-haloquinolines with the same indazolyl nucleophile, with only minor oxidative-addaptation rate differences between Ar-I and Ar-Br. Base ranking is only partially transferable because the switch from trifluoroborate to boronic ester pinacol changes the rate-limiting transmetalation activation and thus base/nucleophil"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.5,\"solvent\":0.75,\"reason\":\"Ligand preferences transfer well since both are Pd-catalysed Suzuki couplings of 6-haloquinolines with the same indazolyl nucleophile, with only minor oxidative-addaptation rate differences between Ar-I and Ar-Br. Base ranking is only partially transferable because the switch from trifluoroborate to boronic ester pinacol changes the rate-limiting transmetalation activation and thus base/nucleophile compatibility. Solvent effects transfer moderately well as both campaigns share the same polar aprotic/aprotic screen and similar solubility profil"
+   },
+   "Cl|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.5,
+     "solvent": 0.75,
+     "reason": "The aryl iodide in Campaign A is far more reactive than the aryl chloride in Campaign B, so the ligand ranking transfers well (bulky electron-rich biaryl phosphines remain optimal, though the advantage margin shrinks). Solvent ranking transfers reasonably since both use polar aprotic media, but the switch from trifluoroborate to boronic ester pinacol ester changes hydrolytic and solubility dynamic"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.5,\"solvent\":0.75,\"reason\":\"The aryl iodide in Campaign A is far more reactive than the aryl chloride in Campaign B, so the ligand ranking transfers well (bulky electron-rich biaryl phosphines remain optimal, though the advantage margin shrinks). Solvent ranking transfers reasonably since both use polar aprotic media, but the switch from trifluoroborate to boronic ester pinacol ester changes hydrolytic and solubility dynamics, partially disrupting base ranking—fluoride bases are less critical for pinacol esters, and strong hydroxide bases may cause protodeboronation.\"}"
+   }
+  },
+  "Br|Bpin": {
+   "Cl|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "The C-Br vs C-Cl switch makes oxidative addition much easier in Campaign A, so the same bulky electron-rich biaryl phosphines (SPhos/XPhos) should remain optimal but the penalty for weaker ligands is reduced, giving high but not perfect ligand transfer. The boronic acid vs pinacol ester change most directly affects the base axis (transmetalation rate and hydrolysis requirements), so base ranking t"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.8,\"reason\":\"The C-Br vs C-Cl switch makes oxidative addition much easier in Campaign A, so the same bulky electron-rich biaryl phosphines (SPhos/XPhos) should remain optimal but the penalty for weaker ligands is reduced, giving high but not perfect ligand transfer. The boronic acid vs pinacol ester change most directly affects the base axis (transmetalation rate and hydrolysis requirements), so base ranking transfers only partially; solvent ranking transfers well since the same polar aprotic solvents should remain favoured, with only minor shifts due to al"
+   },
+   "Br|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.85,
+     "solvent": 0.9,
+     "reason": "The only structural difference is the boronate ester (pinacol) vs. free boronic acid on the same N-THP-methylindazolyl nucleophile; this changes transmetallation kinetics modestly but does not alter the fundamental Pd-catalytic cycle, ligand preferences, base requirements, or solvent effects, so condition rankings should transfer well across all axes."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.85,\"solvent\":0.9,\"reason\":\"The only structural difference is the boronate ester (pinacol) vs. free boronic acid on the same N-THP-methylindazolyl nucleophile; this changes transmetallation kinetics modestly but does not alter the fundamental Pd-catalytic cycle, ligand preferences, base requirements, or solvent effects, so condition rankings should transfer well across all axes.\"}"
+   },
+   "OTf|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "The electrophile switch from triflate to bromide mainly affects oxidative addition rate but does not fundamentally change which Pd/ligand systems are effective for this heteroaryl coupling, so ligand ranking transfers well; base ranking transfers moderately since the same fluoride/hydroxide bases should still be preferred for activating the boron nucleophile, though triflate's leaving-group counte"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.8,\"reason\":\"The electrophile switch from triflate to bromide mainly affects oxidative addition rate but does not fundamentally change which Pd/ligand systems are effective for this heteroaryl coupling, so ligand ranking transfers well; base ranking transfers moderately since the same fluoride/hydroxide bases should still be preferred for activating the boron nucleophile, though triflate's leaving-group counterion effects are lost; solvent ranking transfers well because the same polar aprotic solvent preferences (DMF/MeCN) should apply to both electrophiles"
+   },
+   "I|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.75,
+     "solvent": 0.9,
+     "reason": "The I→Br electrophile switch primarily affects oxidative addition kinetics (faster for I), so ligand and solvent rankings should transfer well; the boronic acid→pinacol ester change modestly alters transmetalation dependence on base activation, slightly reducing base-ranking transferability, but the overall Pd-catalysed Suzuki-Miyaura mechanism and condition preferences remain largely conserved ac"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.75,\"solvent\":0.9,\"reason\":\"The I→Br electrophile switch primarily affects oxidative addition kinetics (faster for I), so ligand and solvent rankings should transfer well; the boronic acid→pinacol ester change modestly alters transmetalation dependence on base activation, slightly reducing base-ranking transferability, but the overall Pd-catalysed Suzuki-Miyaura mechanism and condition preferences remain largely conserved across both campaigns.\"}"
+   },
+   "OTf|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "The switch from triflate to bromide electrophile primarily alters oxidative addition facility, modestly perturbing base and solvent preferences (triflates are more sensitive to nucleophilic bases and polar solvents), but the ligand ranking—dominated by the need to couple a sterically encumbered, heteroaryl boronate with a heteroaryl electrophile—transfers well since the same bulky, electron-rich b"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.8,\"reason\":\"The switch from triflate to bromide electrophile primarily alters oxidative addition facility, modestly perturbing base and solvent preferences (triflates are more sensitive to nucleophilic bases and polar solvents), but the ligand ranking—dominated by the need to couple a sterically encumbered, heteroaryl boronate with a heteroaryl electrophile—transfers well since the same bulky, electron-rich biaryl phosphines should excel in both campaigns.\"}"
+   },
+   "I|Bpin": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.85,
+     "solvent": 0.9,
+     "reason": "The only change is Br→I on the quinoline electrophile; both are aryl halides undergoing the same Suzuki–Miyaura coupling with an identical boronate nucleophile, so ligand/base/solvent rankings should transfer well, with slightly reduced confidence for base because halide identity can modulate base–catalyst compatibility and transmetalation kinetics."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.85,\"solvent\":0.9,\"reason\":\"The only change is Br→I on the quinoline electrophile; both are aryl halides undergoing the same Suzuki–Miyaura coupling with an identical boronate nucleophile, so ligand/base/solvent rankings should transfer well, with slightly reduced confidence for base because halide identity can modulate base–catalyst compatibility and transmetalation kinetics.\"}"
+   },
+   "Cl|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.9,
+     "solvent": 0.9,
+     "reason": "The only difference is Br vs Cl on the quinoline electrophile; both are aryl halides undergoing the same Suzuki coupling with the same nucleophile, so ligand/base/solvent rankings should transfer well, with minor reductions because the more reactive C-Br bond may reduce the discrimination between strong and weak ligands/bases seen with the less reactive C-Cl substrate."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.9,\"solvent\":0.9,\"reason\":\"The only difference is Br vs Cl on the quinoline electrophile; both are aryl halides undergoing the same Suzuki coupling with the same nucleophile, so ligand/base/solvent rankings should transfer well, with minor reductions because the more reactive C-Br bond may reduce the discrimination between strong and weak ligands/bases seen with the less reactive C-Cl substrate.\"}"
+   },
+   "OTf|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.5,
+     "solvent": 0.7,
+     "reason": "Ligand preferences transfer well because both campaigns involve the same Pd-catalysed C–C bond formation on the same quinoline core, so bulky electron-rich biaryl phosphines should dominate in both. Base ranking transfers only partially because the switch from trifluoroborate (requires hydrolysis, favours strong bases) to pinacol boronate ester alters transmetallation kinetics and base sensitivity"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.5,\"solvent\":0.7,\"reason\":\"Ligand preferences transfer well because both campaigns involve the same Pd-catalysed C–C bond formation on the same quinoline core, so bulky electron-rich biaryl phosphines should dominate in both. Base ranking transfers only partially because the switch from trifluoroborate (requires hydrolysis, favours strong bases) to pinacol boronate ester alters transmetallation kinetics and base sensitivity. Solvent ranking transfers moderately since the same polar/aprotic preferences apply, but the different nucleophile solubility and the triflate vs br"
+   },
+   "I|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.5,
+     "solvent": 0.75,
+     "reason": "Ligand preferences transfer well since both are Pd-catalysed Suzuki couplings on 6-haloquinolines with the same indazolyl nucleophile, with only minor perturbation from Br vs I. Base ranking is only partially transferable because the switch from trifluoroborate to boronic ester pinacol changes the rate-limiting transmetalation and fluoride-release pathway, altering which bases are optimal. Solvent"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.5,\"solvent\":0.75,\"reason\":\"Ligand preferences transfer well since both are Pd-catalysed Suzuki couplings on 6-haloquinolines with the same indazolyl nucleophile, with only minor perturbation from Br vs I. Base ranking is only partially transferable because the switch from trifluoroborate to boronic ester pinacol changes the rate-limiting transmetalation and fluoride-release pathway, altering which bases are optimal. Solvent effects transfer reasonably well as both campaigns share the same polar aprotic/aprotic grid and similar solubility profiles, though boronic ester s"
+   },
+   "Br|BF3K": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.7,
+     "solvent": 0.85,
+     "reason": "The only structural difference is the boronate leaving group (pinacol ester vs trifluoroborate), which primarily affects activation/protodeboronation kinetics rather than the fundamental Pd/ligand preference for this quinoline–indazole coupling; ligand ranking should transfer very well, solvent slightly less so due to solubility/protodeboronation differences, and base ranking partially since the o"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.7,\"solvent\":0.85,\"reason\":\"The only structural difference is the boronate leaving group (pinacol ester vs trifluoroborate), which primarily affects activation/protodeboronation kinetics rather than the fundamental Pd/ligand preference for this quinoline–indazole coupling; ligand ranking should transfer very well, solvent slightly less so due to solubility/protodeboronation differences, and base ranking partially since the optimal base strength/counter-cation can shift between boronate forms.\"}"
+   },
+   "Cl|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.3,
+     "solvent": 0.7,
+     "reason": "Ligand ranking transfers well because both campaigns couple the same heteroaryl nucleophile to 6-haloquinolines, so the same bulky electron-rich biaryl phosphines (SPhos/XPhos) should dominate. Base ranking transfers poorly because switching from trifluoroborate (requires hydrolysis, favors K3PO4/CsF) to pinacol boronate (favors strong bases like LiOtBu/KOH) fundamentally changes the base–nucleoph"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.3,\"solvent\":0.7,\"reason\":\"Ligand ranking transfers well because both campaigns couple the same heteroaryl nucleophile to 6-haloquinolines, so the same bulky electron-rich biaryl phosphines (SPhos/XPhos) should dominate. Base ranking transfers poorly because switching from trifluoroborate (requires hydrolysis, favors K3PO4/CsF) to pinacol boronate (favors strong bases like LiOtBu/KOH) fundamentally changes the base–nucleophile interaction. Solvent ranking transfers moderately since the same polar aprotic solvents (DMF/MeCN) should remain preferred, though the different b"
+   }
+  },
+  "Cl|Bpin": {
+   "Cl|B(OH)2": {
+    "scores": {
+     "ligand": 0.95,
+     "base": 0.9,
+     "solvent": 0.95,
+     "reason": "The only structural difference is the boronate ester (pinacol) vs. free boronic acid, which primarily affects transmetalation kinetics rather than the fundamental ligand/base/solvent preferences in Suzuki-Miyaura couplings; thus the condition rankings should transfer very well across all axes, with only minor expected deviations for base and solvent due to subtle changes in boronate activation and"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.95,\"base\":0.9,\"solvent\":0.95,\"reason\":\"The only structural difference is the boronate ester (pinacol) vs. free boronic acid, which primarily affects transmetalation kinetics rather than the fundamental ligand/base/solvent preferences in Suzuki-Miyaura couplings; thus the condition rankings should transfer very well across all axes, with only minor expected deviations for base and solvent due to subtle changes in boronate activation and byproduct solubility.\"}"
+   },
+   "Br|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.85,
+     "solvent": 0.9,
+     "reason": "The substrate changes (Cl vs Br electrophile, boronic acid vs pinacol ester) are minor relative to the core Pd-catalysed Suzuki-Miyaura mechanism, so ligand, base, and solvent rankings should transfer well; slight reductions reflect marginally altered oxidative-addition kinetics (Cl) and transmetallation rate (pinacol ester) that could modestly shift optima."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.85,\"solvent\":0.9,\"reason\":\"The substrate changes (Cl vs Br electrophile, boronic acid vs pinacol ester) are minor relative to the core Pd-catalysed Suzuki-Miyaura mechanism, so ligand, base, and solvent rankings should transfer well; slight reductions reflect marginally altered oxidative-addition kinetics (Cl) and transmetallation rate (pinacol ester) that could modestly shift optima.\"}"
+   },
+   "OTf|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.75,
+     "solvent": 0.8,
+     "reason": "The electrophile switch from triflate to chloride mainly modulates oxidative addition rate but does not fundamentally alter the Pd/ligand preference for this heteroaryl coupling, so ligand ranking transfers well; base and solvent rankings transfer moderately-to-well since the same quinoline/indazole heteroaryl protonation and solubility considerations apply, though the boronic acid vs. pinacol est"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.75,\"solvent\":0.8,\"reason\":\"The electrophile switch from triflate to chloride mainly modulates oxidative addition rate but does not fundamentally alter the Pd/ligand preference for this heteroaryl coupling, so ligand ranking transfers well; base and solvent rankings transfer moderately-to-well since the same quinoline/indazole heteroaryl protonation and solubility considerations apply, though the boronic acid vs. pinacol ester difference slightly shifts hydrolysis/boronate-formation dependence on base and solvent.\"}"
+   },
+   "I|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.75,
+     "solvent": 0.9,
+     "reason": "The C-Cl vs C-I bond changes oxidative addition rate but not ligand preference (bulky electron-rich biaryl phosphines remain optimal), and the boronic acid vs pinacol ester mainly affects transmetalation rate rather than base/solvent ranking; minor differences arise because the slower OA of the chloride makes the overall ranking slightly more sensitive to ligand strength, and the pinacol ester's h"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.75,\"solvent\":0.9,\"reason\":\"The C-Cl vs C-I bond changes oxidative addition rate but not ligand preference (bulky electron-rich biaryl phosphines remain optimal), and the boronic acid vs pinacol ester mainly affects transmetalation rate rather than base/solvent ranking; minor differences arise because the slower OA of the chloride makes the overall ranking slightly more sensitive to ligand strength, and the pinacol ester's hydrolysis dependence introduces small base/solvent perturbations.\"}"
+   },
+   "OTf|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.9,
+     "reason": "The electrophile change from triflate to chloride primarily affects oxidative addition rate, so ligand rankings (bulky electron-rich biaryl phosphines favored) transfer well; base and solvent preferences are largely governed by the shared boronate nucleophile and protodeboronation/decomposition pathways, so they also transfer well, with slight reduction for base due to triflate's greater sensitivi"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.9,\"reason\":\"The electrophile change from triflate to chloride primarily affects oxidative addition rate, so ligand rankings (bulky electron-rich biaryl phosphines favored) transfer well; base and solvent preferences are largely governed by the shared boronate nucleophile and protodeboronation/decomposition pathways, so they also transfer well, with slight reduction for base due to triflate's greater sensitivity to strong nucleophilic bases.\"}"
+   },
+   "I|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.9,
+     "solvent": 0.95,
+     "reason": "The only change is Cl→I on the quinoline electrophile, which alters oxidative addition rate but not the fundamental transmetalation/reductive elimination chemistry; thus ligand, base, and solvent rankings should largely transfer, with slightly reduced confidence for ligand since the slower oxidative addition of the chloride can shift the rate-limiting step and subtly alter which ligand is optimal."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.9,\"solvent\":0.95,\"reason\":\"The only change is Cl→I on the quinoline electrophile, which alters oxidative addition rate but not the fundamental transmetalation/reductive elimination chemistry; thus ligand, base, and solvent rankings should largely transfer, with slightly reduced confidence for ligand since the slower oxidative addition of the chloride can shift the rate-limiting step and subtly alter which ligand is optimal.\"}"
+   },
+   "Br|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.9,
+     "solvent": 0.9,
+     "reason": "The only difference is Cl vs Br on the quinoline electrophile; this changes oxidative addition rate but not the fundamental ligand/base/solvent preferences for this Pd-catalysed Suzuki-Miyaura coupling with the same nucleophile, so condition rankings should transfer well, with minor reductions because optimal catalyst loading/turnover may shift with the less reactive aryl chloride."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.9,\"solvent\":0.9,\"reason\":\"The only difference is Cl vs Br on the quinoline electrophile; this changes oxidative addition rate but not the fundamental ligand/base/solvent preferences for this Pd-catalysed Suzuki-Miyaura coupling with the same nucleophile, so condition rankings should transfer well, with minor reductions because optimal catalyst loading/turnover may shift with the less reactive aryl chloride.\"}"
+   },
+   "OTf|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.5,
+     "solvent": 0.7,
+     "reason": "Ligand preferences transfer well because both campaigns involve Pd-catalysed coupling of a 6-substituted quinoline with the same N-THP-methylindazolyl nucleophile, so steric/electronic ligand effects are largely conserved despite the electrophile (Cl vs OTf) and boron-source (pinacol ester vs trifluoroborate) differences. Base ranking transfers only partially because the trifluoroborate requires h"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.5,\"solvent\":0.7,\"reason\":\"Ligand preferences transfer well because both campaigns involve Pd-catalysed coupling of a 6-substituted quinoline with the same N-THP-methylindazolyl nucleophile, so steric/electronic ligand effects are largely conserved despite the electrophile (Cl vs OTf) and boron-source (pinacol ester vs trifluoroborate) differences. Base ranking transfers only partially because the trifluoroborate requires hydrolytic activation (making base choice more critical and solvent/base-coupled in B) whereas the pinacol ester in A has different transmetalation kin"
+   },
+   "I|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.3,
+     "solvent": 0.7,
+     "reason": "Ligand ranking transfers well because the oxidative addition difference (I vs Cl) mainly shifts the required ligand strength rather than reordering preferences, so bulky electron-rich biaryl phosphines should still dominate. Base ranking transfers poorly because switching from a trifluoroborate (requiring hydrolytic/fluoride-compatible bases) to a pinacol boronate changes the base's role in transm"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.3,\"solvent\":0.7,\"reason\":\"Ligand ranking transfers well because the oxidative addition difference (I vs Cl) mainly shifts the required ligand strength rather than reordering preferences, so bulky electron-rich biaryl phosphines should still dominate. Base ranking transfers poorly because switching from a trifluoroborate (requiring hydrolytic/fluoride-compatible bases) to a pinacol boronate changes the base's role in transmetalation and protodeboronation susceptibility. Solvent ranking transfers moderately since the same polarity/coordination considerations apply, but th"
+   },
+   "Br|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.5,
+     "solvent": 0.9,
+     "reason": "Ligand and solvent rankings should transfer well since the core Pd-catalytic cycle and solvent compatibility are governed by the same quinoline/indazole scaffold; however, the base ranking is only partially transferable because switching from a trifluoroborate (requiring hydrolytic/fluoride-mediated deprotection) to a pinacol boronate ester changes the base's role in transmetalation activation, al"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.5,\"solvent\":0.9,\"reason\":\"Ligand and solvent rankings should transfer well since the core Pd-catalytic cycle and solvent compatibility are governed by the same quinoline/indazole scaffold; however, the base ranking is only partially transferable because switching from a trifluoroborate (requiring hydrolytic/fluoride-mediated deprotection) to a pinacol boronate ester changes the base's role in transmetalation activation, altering which bases are optimal.\"}"
+   },
+   "Cl|BF3K": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.5,
+     "solvent": 0.8,
+     "reason": "The ligand ranking should transfer very well because the identical electrophile and closely related nucleophile share the same oxidative addition and transmetalation requirements, making optimal Pd-ligand systems consistent. Solvent effects are largely governed by the common electrophile and salt/base solubility, so transfer is good. Base ranking transfers only partially because switching from a t"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.5,\"solvent\":0.8,\"reason\":\"The ligand ranking should transfer very well because the identical electrophile and closely related nucleophile share the same oxidative addition and transmetalation requirements, making optimal Pd-ligand systems consistent. Solvent effects are largely governed by the common electrophile and salt/base solubility, so transfer is good. Base ranking transfers only partially because switching from a trifluoroborate (requiring hydrolytic activation) to a pinacol boronate changes the optimal base strength and nucleophilicity needed for productive tran"
+   }
+  },
+  "OTf|BF3K": {
+   "Cl|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.5,
+     "solvent": 0.7,
+     "reason": "Ligand transfer is high because the same bulky electron-rich biaryl phosphines (SPhos/XPhos) should dominate both couplings despite the triflate vs chloride difference; base transfer is only moderate because the switch from a neutral boronic acid to an anionic trifluoroborate nucleophile changes the rate-determining transmetalation step and its base dependence; solvent transfer is moderately high "
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.5,\"solvent\":0.7,\"reason\":\"Ligand transfer is high because the same bulky electron-rich biaryl phosphines (SPhos/XPhos) should dominate both couplings despite the triflate vs chloride difference; base transfer is only moderate because the switch from a neutral boronic acid to an anionic trifluoroborate nucleophile changes the rate-determining transmetalation step and its base dependence; solvent transfer is moderately high since the same polar aprotic solvents (DMF/MeCN) should remain optimal for both nanomole-scale Pd couplings.\"}"
+   },
+   "Br|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.75,
+     "solvent": 0.8,
+     "reason": "The triflate electrophile in Campaign A vs. bromide in Campaign B slightly shifts optimal ligand preferences (triflates favor less electron-rich/bulky ligands), while the switch from boronic acid to trifluoroborate nucleophile modestly alters base and solvent rankings (trifluoroborates need hydrolytic activation, favoring aqueous/protic conditions), but the overall condition landscape transfers we"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.75,\"solvent\":0.8,\"reason\":\"The triflate electrophile in Campaign A vs. bromide in Campaign B slightly shifts optimal ligand preferences (triflates favor less electron-rich/bulky ligands), while the switch from boronic acid to trifluoroborate nucleophile modestly alters base and solvent rankings (trifluoroborates need hydrolytic activation, favoring aqueous/protic conditions), but the overall condition landscape transfers well since the core Pd-catalyzed C-C bond formation and N-THP-protected indazole nucleophile are conserved.\"}"
+   },
+   "OTf|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.85,
+     "solvent": 0.9,
+     "reason": "The only difference is the boron nucleophile form (trifluoroborate vs. boronic acid); the electrophile, ligand, base, and solvent grids are identical. Ligand and solvent rankings should transfer very well since they are governed mainly by the shared electrophile and Pd speciation; base ranking transfers slightly less because the trifluoroborate requires hydrolytic/fluoride-mediated activation, mod"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.85,\"solvent\":0.9,\"reason\":\"The only difference is the boron nucleophile form (trifluoroborate vs. boronic acid); the electrophile, ligand, base, and solvent grids are identical. Ligand and solvent rankings should transfer very well since they are governed mainly by the shared electrophile and Pd speciation; base ranking transfers slightly less because the trifluoroborate requires hydrolytic/fluoride-mediated activation, modestly shifting which bases are optimal.\"}"
+   },
+   "I|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.9,
+     "reason": "The electrophile switch from iodide to triflate and nucleophile switch from boronic acid to trifluoroborate modestly perturb all axes, but the dominant trends—bulky electron-rich biaryl phosphines outperforming small phosphines, inorganic bases outperforming amines, and polar aprotic solvents (DMF/MeCN) outperforming protic/ethereal solvents—transfer well across both campaigns."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.9,\"reason\":\"The electrophile switch from iodide to triflate and nucleophile switch from boronic acid to trifluoroborate modestly perturb all axes, but the dominant trends—bulky electron-rich biaryl phosphines outperforming small phosphines, inorganic bases outperforming amines, and polar aprotic solvents (DMF/MeCN) outperforming protic/ethereal solvents—transfer well across both campaigns.\"}"
+   },
+   "OTf|Bpin": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.5,
+     "solvent": 0.85,
+     "reason": "The identical electrophile and closely related nucleophile mean ligand and solvent rankings should transfer well, as oxidative addition and general solvation effects are governed by the same quinoline triflate scaffold; however, the switch from a boronic ester to a trifluoroborate salt changes the rate-limiting transmetalation mechanism and its base-dependence (requiring hydrolytic activation of t"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.5,\"solvent\":0.85,\"reason\":\"The identical electrophile and closely related nucleophile mean ligand and solvent rankings should transfer well, as oxidative addition and general solvation effects are governed by the same quinoline triflate scaffold; however, the switch from a boronic ester to a trifluoroborate salt changes the rate-limiting transmetalation mechanism and its base-dependence (requiring hydrolytic activation of the trifluoroborate), so base rankings transfer only partially.\"}"
+   },
+   "I|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.5,
+     "solvent": 0.8,
+     "reason": "Ligand and solvent rankings should transfer well since the core Pd-catalysed C-C bond formation is analogous and both use polar aprotic/protic solvent mixtures compatible with the two nucleophile types. Base transfer is only moderate because the switch from a neutral boronic ester to an anionic trifluoroborate salt changes the rate-determining transmetalation step and its base dependence, so the o"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.5,\"solvent\":0.8,\"reason\":\"Ligand and solvent rankings should transfer well since the core Pd-catalysed C-C bond formation is analogous and both use polar aprotic/protic solvent mixtures compatible with the two nucleophile types. Base transfer is only moderate because the switch from a neutral boronic ester to an anionic trifluoroborate salt changes the rate-determining transmetalation step and its base dependence, so the optimal base identity may shift.\"}"
+   },
+   "Br|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.5,
+     "solvent": 0.7,
+     "reason": "Ligand ranking transfers well because the same Pd(0)/phosphine system governs oxidative addition to 6-halo/6-triflyloxy quinolines and transmetalation with the same indazolyl nucleophile, so bulky electron-rich biaryl phosphines should dominate in both. Base ranking is only moderately transferable because the switch from a boronic ester to a trifluoroborate salt changes the rate- and solubility-li"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.5,\"solvent\":0.7,\"reason\":\"Ligand ranking transfers well because the same Pd(0)/phosphine system governs oxidative addition to 6-halo/6-triflyloxy quinolines and transmetalation with the same indazolyl nucleophile, so bulky electron-rich biaryl phosphines should dominate in both. Base ranking is only moderately transferable because the switch from a boronic ester to a trifluoroborate salt changes the rate- and solubility-limiting hydrolysis/activation step, altering which bases are optimal. Solvent ranking transfers partially since the same polar aprotic/protic balance a"
+   },
+   "Cl|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.3,
+     "solvent": 0.7,
+     "reason": "Ligand preferences transfer well because both reactions are Pd-catalysed Suzuki couplings of 6-substituted quinolines with the same indazolyl nucleophile, so the optimal bulky electron-rich phosphines should be similar. Base ranking transfers poorly because the switch from a boronic ester to a trifluoroborate salt fundamentally changes the rate- and equilibrium-limiting transmetalation activation "
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.3,\"solvent\":0.7,\"reason\":\"Ligand preferences transfer well because both reactions are Pd-catalysed Suzuki couplings of 6-substituted quinolines with the same indazolyl nucleophile, so the optimal bulky electron-rich phosphines should be similar. Base ranking transfers poorly because the switch from a boronic ester to a trifluoroborate salt fundamentally changes the rate- and equilibrium-limiting transmetalation activation requirements, making the optimal base (e.g., needing hydrolysis/fluoride liberation vs. direct boronate activation) substrate-dependent. Solvent prefe"
+   },
+   "I|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.9,
+     "solvent": 0.9,
+     "reason": "The only difference is the leaving group (triflate vs iodide) on the quinoline electrophile; the nucleophile is identical. Since oxidative addition of aryl triflates and aryl iodides both proceed readily with the same Pd(0)/phosphine catalyst systems, and the transmetalation and reductive elimination steps are governed by the same indazolylboron nucleophile, the ligand, base, and solvent rankings "
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.9,\"solvent\":0.9,\"reason\":\"The only difference is the leaving group (triflate vs iodide) on the quinoline electrophile; the nucleophile is identical. Since oxidative addition of aryl triflates and aryl iodides both proceed readily with the same Pd(0)/phosphine catalyst systems, and the transmetalation and reductive elimination steps are governed by the same indazolylboron nucleophile, the ligand, base, and solvent rankings should transfer very well. Minor differences may arise from the faster oxidative addition of iodide or subtle anion effects on the Pd cycle, but these"
+   },
+   "Br|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.9,
+     "solvent": 0.8,
+     "reason": "The electrophile changes from a bromide to a triflate, but both are efficient Pd(0) oxidative-addition partners for Suzuki-Miyaura coupling, so the optimal ligand, base, and solvent rankings should largely transfer; minor differences arise because triflates can be more base-sensitive and may show slightly altered solvent/ligand preferences."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.9,\"solvent\":0.8,\"reason\":\"The electrophile changes from a bromide to a triflate, but both are efficient Pd(0) oxidative-addition partners for Suzuki-Miyaura coupling, so the optimal ligand, base, and solvent rankings should largely transfer; minor differences arise because triflates can be more base-sensitive and may show slightly altered solvent/ligand preferences.\"}"
+   },
+   "Cl|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.9,
+     "solvent": 0.95,
+     "reason": "The only difference is the electrophile leaving group (triflate vs chloride); both are Pd(0)/Pd(II) oxidative-addition substrates with the same nucleophile, so the optimal ligand, base, and solvent rankings should largely transfer, with minor reductions because triflate's faster oxidative addition and different byproduct (TfO- vs Cl-) can subtly shift ligand and base preferences."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.9,\"solvent\":0.95,\"reason\":\"The only difference is the electrophile leaving group (triflate vs chloride); both are Pd(0)/Pd(II) oxidative-addition substrates with the same nucleophile, so the optimal ligand, base, and solvent rankings should largely transfer, with minor reductions because triflate's faster oxidative addition and different byproduct (TfO- vs Cl-) can subtly shift ligand and base preferences.\"}"
+   }
+  },
+  "I|BF3K": {
+   "Cl|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.9,
+     "solvent": 0.95,
+     "reason": "The substrate changes (Cl→I electrophile, boronic acid→trifluoroborate nucleophile) are relatively conservative for this coupling: the iodide is more reactive but does not fundamentally alter the ligand class preferences (bulky electron-rich biaryl phosphines remain optimal), the boronic acid→trifluoroborate switch is handled by the same base/solvent system for in situ activation, and the solvent "
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.9,\"solvent\":0.95,\"reason\":\"The substrate changes (Cl→I electrophile, boronic acid→trifluoroborate nucleophile) are relatively conservative for this coupling: the iodide is more reactive but does not fundamentally alter the ligand class preferences (bulky electron-rich biaryl phosphines remain optimal), the boronic acid→trifluoroborate switch is handled by the same base/solvent system for in situ activation, and the solvent ranking (polar aprotic, especially DMF) should transfer almost intact. Minor reordering is possible at the iodide's lower oxidative-addition barrier,"
+   },
+   "Br|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "The I vs Br electrophile and trifluoroborate vs boronic acid nucleophile differences mainly modulate rate and activation requirements but do not fundamentally alter the ligand/base/solvent preferences for this Pd-catalysed Suzuki-Miyaura coupling; ligand ranking transfers best (bulky electron-rich biaryl phosphines remain optimal), while base transfer is slightly lower because trifluoroborate hydr"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.8,\"reason\":\"The I vs Br electrophile and trifluoroborate vs boronic acid nucleophile differences mainly modulate rate and activation requirements but do not fundamentally alter the ligand/base/solvent preferences for this Pd-catalysed Suzuki-Miyaura coupling; ligand ranking transfers best (bulky electron-rich biaryl phosphines remain optimal), while base transfer is slightly lower because trifluoroborate hydrolysis introduces a nucleophile-dependent base sensitivity, and solvent transfer is high since the same polar/aprotic compatibility requirements apply"
+   },
+   "OTf|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.3,
+     "solvent": 0.7,
+     "reason": "Ligand preferences transfer well since both are Pd(0)-catalysed quinoline C-C couplings with the same nucleophile, though aryl iodides are more reactive than triflates, slightly broadening the effective ligand set. Base ranking transfers poorly because the trifluoroborate nucleophile requires hydrolytic activation (favouring hydroxide/water-compatible bases) whereas the boronic acid in campaign B "
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.3,\"solvent\":0.7,\"reason\":\"Ligand preferences transfer well since both are Pd(0)-catalysed quinoline C-C couplings with the same nucleophile, though aryl iodides are more reactive than triflates, slightly broadening the effective ligand set. Base ranking transfers poorly because the trifluoroborate nucleophile requires hydrolytic activation (favouring hydroxide/water-compatible bases) whereas the boronic acid in campaign B does not, fundamentally reordering base efficacy. Solvent transfer is moderate-to-good as general polarity/proticity trends are shared, but the trifla"
+   },
+   "I|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.85,
+     "solvent": 0.9,
+     "reason": "The only difference between campaigns is the boron nucleophile form (trifluoroborate vs. boronic acid), which primarily affects the rate of boronate generation and thus the base axis (slightly lower transfer since trifluoroborates require hydrolytic deboronation); ligand and solvent preferences should transfer well since the electrophile, Pd/ligand coordination, and overall coupling manifold are i"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.85,\"solvent\":0.9,\"reason\":\"The only difference between campaigns is the boron nucleophile form (trifluoroborate vs. boronic acid), which primarily affects the rate of boronate generation and thus the base axis (slightly lower transfer since trifluoroborates require hydrolytic deboronation); ligand and solvent preferences should transfer well since the electrophile, Pd/ligand coordination, and overall coupling manifold are identical.\"}"
+   },
+   "OTf|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.5,
+     "solvent": 0.7,
+     "reason": "Ligand transfer is high because both are Pd-catalysed Suzuki couplings on 6-substituted quinolines with the same indazolyl nucleophile, so the optimal bulky electron-rich biaryl phosphines should largely carry over despite the iodide vs triflate difference. Base transfer is only moderate because the switch from a boronic ester to a trifluoroborate salt changes the rate- and order-dependence of bas"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.5,\"solvent\":0.7,\"reason\":\"Ligand transfer is high because both are Pd-catalysed Suzuki couplings on 6-substituted quinolines with the same indazolyl nucleophile, so the optimal bulky electron-rich biaryl phosphines should largely carry over despite the iodide vs triflate difference. Base transfer is only moderate because the switch from a boronic ester to a trifluoroborate salt changes the rate- and order-dependence of base-mediated transmetalation, so the best base may differ. Solvent transfer is moderately high since the same polar aprotic/aprotic options should perfo"
+   },
+   "I|Bpin": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.7,
+     "solvent": 0.85,
+     "reason": "The electrophile is identical and the nucleophile differs only in boronate form (trifluoroborate vs. pinacol boronate), so ligand and solvent rankings should transfer very well; base transfer is slightly lower because the rate of trifluoroborate hydrolysis/activation is more sensitive to base identity and strength than the pinacol ester, but the overall ranking should still largely hold."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.7,\"solvent\":0.85,\"reason\":\"The electrophile is identical and the nucleophile differs only in boronate form (trifluoroborate vs. pinacol boronate), so ligand and solvent rankings should transfer very well; base transfer is slightly lower because the rate of trifluoroborate hydrolysis/activation is more sensitive to base identity and strength than the pinacol ester, but the overall ranking should still largely hold.\"}"
+   },
+   "Br|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.9,
+     "reason": "The ligand and solvent rankings should transfer well since the core Pd-catalysed C-C bond formation and solvent compatibility are largely insensitive to switching from ArBr to ArI and from boronic ester to trifluoroborate. Base ranking transfers moderately: the optimal base class is likely conserved, but the relative performance of fluoride-free vs fluoride bases shifts because trifluoroborates re"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.9,\"reason\":\"The ligand and solvent rankings should transfer well since the core Pd-catalysed C-C bond formation and solvent compatibility are largely insensitive to switching from ArBr to ArI and from boronic ester to trifluoroborate. Base ranking transfers moderately: the optimal base class is likely conserved, but the relative performance of fluoride-free vs fluoride bases shifts because trifluoroborates require hydrolytic unmasking, making the I/Br electrophile reactivity difference and base-mediated protodeboronation risks more influential on the base "
+   },
+   "Cl|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "The switch from aryl chloride to aryl iodide makes oxidative addition much easier, so the ligand ranking should largely transfer (bulky electron-rich biaryl phosphines remain optimal) though the exact optimum may shift slightly toward less forcing ligands; base ranking transfers moderately well since the same inorganic bases should still be preferred for this boronate/trifluoroborate nucleophile, "
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.8,\"reason\":\"The switch from aryl chloride to aryl iodide makes oxidative addition much easier, so the ligand ranking should largely transfer (bulky electron-rich biaryl phosphines remain optimal) though the exact optimum may shift slightly toward less forcing ligands; base ranking transfers moderately well since the same inorganic bases should still be preferred for this boronate/trifluoroborate nucleophile, but trifluoroborate hydrolysis requirements introduce some divergence; solvent ranking transfers well as polar aprotic solvents (DMF/MeCN) should rema"
+   },
+   "OTf|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "The nucleophile is identical across campaigns, so the main differentiator is the electrophile leaving group (iodide vs. triflate); this primarily shifts the optimal ligand slightly (iodides tolerate a broader/bulky-electron-rich set, while triflates favour biarylphosphines), with more modest perturbation of base and solvent rankings since the same Pd/boronate/solvent-base interactions govern turno"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.8,\"reason\":\"The nucleophile is identical across campaigns, so the main differentiator is the electrophile leaving group (iodide vs. triflate); this primarily shifts the optimal ligand slightly (iodides tolerate a broader/bulky-electron-rich set, while triflates favour biarylphosphines), with more modest perturbation of base and solvent rankings since the same Pd/boronate/solvent-base interactions govern turnover and protodeboronation in both.\"}"
+   },
+   "Br|BF3K": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.85,
+     "solvent": 0.9,
+     "reason": "The only difference is the halide leaving group (I vs Br) on the same 6-position of quinoline; the oxidative addition step is faster with iodide but the same Pd/ligand, base, and solvent preferences should largely transfer since the nucleophile, protecting group, and core scaffold are identical."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.85,\"solvent\":0.9,\"reason\":\"The only difference is the halide leaving group (I vs Br) on the same 6-position of quinoline; the oxidative addition step is faster with iodide but the same Pd/ligand, base, and solvent preferences should largely transfer since the nucleophile, protecting group, and core scaffold are identical.\"}"
+   },
+   "Cl|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.9,
+     "solvent": 0.9,
+     "reason": "The only difference is the electrophile leaving group (I vs Cl); the aryl iodide is more reactive, so the same ligand/base/solvent rankings should largely transfer, with minor shifts at the low-reactivity end of the ligand axis where the more challenging C-Cl coupling may have required more electron-rich/bulky ligands that become less critical for the C-I substrate."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.9,\"solvent\":0.9,\"reason\":\"The only difference is the electrophile leaving group (I vs Cl); the aryl iodide is more reactive, so the same ligand/base/solvent rankings should largely transfer, with minor shifts at the low-reactivity end of the ligand axis where the more challenging C-Cl coupling may have required more electron-rich/bulky ligands that become less critical for the C-I substrate.\"}"
+   }
+  },
+  "Br|BF3K": {
+   "Cl|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.9,
+     "reason": "The substrate changes (Cl→Br electrophile, boronic acid→trifluoroborate nucleophile) primarily affect oxidative addition rate and boron activation, but the relative ligand and solvent rankings should largely transfer since the same Pd-catalyzed C-C bond formation is operative; base ranking transfers moderately well because the optimal base must still balance trifluoroborate hydrolysis with deproto"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.9,\"reason\":\"The substrate changes (Cl→Br electrophile, boronic acid→trifluoroborate nucleophile) primarily affect oxidative addition rate and boron activation, but the relative ligand and solvent rankings should largely transfer since the same Pd-catalyzed C-C bond formation is operative; base ranking transfers moderately well because the optimal base must still balance trifluoroborate hydrolysis with deprotonation, though the nucleophile change introduces some shift in base preference.\"}"
+   },
+   "Br|B(OH)2": {
+    "scores": {
+     "ligand": 0.95,
+     "base": 0.85,
+     "solvent": 0.9,
+     "reason": "The only structural difference is the boron nucleophile form (trifluoroborate vs. boronic acid), which shares the same N-THP-methylindazolyl core; ligand and solvent rankings should transfer very well since the electrophile is identical and the coupling event is governed by the same oxidative addition/aryl-aryl reductive elimination manifold, while base rankings transfer slightly less because the "
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.95,\"base\":0.85,\"solvent\":0.9,\"reason\":\"The only structural difference is the boron nucleophile form (trifluoroborate vs. boronic acid), which shares the same N-THP-methylindazolyl core; ligand and solvent rankings should transfer very well since the electrophile is identical and the coupling event is governed by the same oxidative addition/aryl-aryl reductive elimination manifold, while base rankings transfer slightly less because the rate-limiting transmetalation step and boronate activation mechanism differ between trifluoroborate (requiring hydrolytic defluorination) and boronic"
+   },
+   "OTf|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.75,
+     "solvent": 0.8,
+     "reason": "The electrophile switch from triflate to bromide slightly alters oxidative addition kinetics but both are competent Pd(0) substrates, so ligand rankings (favouring bulky electron-rich biaryl phosphines) transfer well; base rankings transfer reasonably since the nucleophile is identical, though triflates are more base-sensitive to hydrolysis than bromides; solvent rankings transfer well as both cam"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.75,\"solvent\":0.8,\"reason\":\"The electrophile switch from triflate to bromide slightly alters oxidative addition kinetics but both are competent Pd(0) substrates, so ligand rankings (favouring bulky electron-rich biaryl phosphines) transfer well; base rankings transfer reasonably since the nucleophile is identical, though triflates are more base-sensitive to hydrolysis than bromides; solvent rankings transfer well as both campaigns share the same nucleophile and similar polar aprotic/donor solvent preferences, with only minor differences in triflate solvolysis versus brom"
+   },
+   "I|B(OH)2": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.3,
+     "solvent": 0.6,
+     "reason": "Ligand preferences should transfer reasonably well since both campaigns use the same Pd-catalysed Suzuki-Miyaura manifold with the same nucleophile scaffold, though the switch from boronic acid to trifluoroborate and bromide to iodide alters kinetics and protodeboronation risk. Base ranking transfers poorly because the boronic acid (Campaign B) and trifluoroborate (Campaign A) have fundamentally d"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.7,\"base\":0.3,\"solvent\":0.6,\"reason\":\"Ligand preferences should transfer reasonably well since both campaigns use the same Pd-catalysed Suzuki-Miyaura manifold with the same nucleophile scaffold, though the switch from boronic acid to trifluoroborate and bromide to iodide alters kinetics and protodeboronation risk. Base ranking transfers poorly because the boronic acid (Campaign B) and trifluoroborate (Campaign A) have fundamentally different activation requirements—boronic acids need mild base to avoid protodeboronation, while trifluoroborates require hydrolytic/fluoride-mediated l"
+   },
+   "OTf|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.3,
+     "solvent": 0.5,
+     "reason": "Ligand preferences transfer moderately well since both are Pd-catalysed Suzuki couplings of 6-substituted quinolines with the same indazolyl nucleophile, though triflate vs bromide and trifluoroborate vs boronate ester shift optimal ligand choice somewhat; base ranking transfers poorly because trifluoroborate activation requires hydroxide/fluoride while boronate esters are compatible with milder b"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.7,\"base\":0.3,\"solvent\":0.5,\"reason\":\"Ligand preferences transfer moderately well since both are Pd-catalysed Suzuki couplings of 6-substituted quinolines with the same indazolyl nucleophile, though triflate vs bromide and trifluoroborate vs boronate ester shift optimal ligand choice somewhat; base ranking transfers poorly because trifluoroborate activation requires hydroxide/fluoride while boronate esters are compatible with milder bases; solvent transfer is partial as the switch from triflate to bromide and trifluoroborate to boronate alters solubility and protodeboronation consid"
+   },
+   "I|Bpin": {
+    "scores": {
+     "ligand": 0.7,
+     "base": 0.3,
+     "solvent": 0.6,
+     "reason": "Ligand preferences transfer moderately well since both are heteroaryl Suzuki couplings on the same quinoline scaffold, though the switch from iodide to bromide and pinacolboronate to trifluoroborate shifts optimal catalyst turnover requirements. Base ranking transfers poorly because trifluoroborates require hydrolytic activation (favouring hydroxide/water-compatible bases) whereas pinacolboronates"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.7,\"base\":0.3,\"solvent\":0.6,\"reason\":\"Ligand preferences transfer moderately well since both are heteroaryl Suzuki couplings on the same quinoline scaffold, though the switch from iodide to bromide and pinacolboronate to trifluoroborate shifts optimal catalyst turnover requirements. Base ranking transfers poorly because trifluoroborates require hydrolytic activation (favouring hydroxide/water-compatible bases) whereas pinacolboronates transmetallate under milder, non-hydrolytic conditions, fundamentally changing the base landscape. Solvent preferences transfer partially since the sa"
+   },
+   "Br|Bpin": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.85,
+     "solvent": 0.9,
+     "reason": "The only substrate difference is the boron nucleophile form (trifluoroborate vs. boronic ester), which shares the same N-THP-methylindazolyl core and couples at the same carbon; the electrophile is identical. Ligand and solvent rankings should transfer very well since the key oxidative addition and transmetalation selectivity are governed by the same aryl-quinoline/indazolyl framework, while base "
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.85,\"solvent\":0.9,\"reason\":\"The only substrate difference is the boron nucleophile form (trifluoroborate vs. boronic ester), which shares the same N-THP-methylindazolyl core and couples at the same carbon; the electrophile is identical. Ligand and solvent rankings should transfer very well since the key oxidative addition and transmetalation selectivity are governed by the same aryl-quinoline/indazolyl framework, while base rankings transfer slightly less because the rate of trifluoroborate hydrolysis/activation is more base-sensitive than the pre-formed boronic ester, th"
+   },
+   "Cl|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.8,
+     "reason": "Ligand ranking transfers well since both aryl halides require bulky electron-rich phosphines for oxidative addition, with only minor shifts expected from C-Br vs C-Cl. Base ranking transfers moderately because the switch from a boronic ester to a trifluoroborate salt changes activation/deboronation kinetics, but strong inorganic bases remain broadly preferred. Solvent ranking transfers reasonably "
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.8,\"reason\":\"Ligand ranking transfers well since both aryl halides require bulky electron-rich phosphines for oxidative addition, with only minor shifts expected from C-Br vs C-Cl. Base ranking transfers moderately because the switch from a boronic ester to a trifluoroborate salt changes activation/deboronation kinetics, but strong inorganic bases remain broadly preferred. Solvent ranking transfers reasonably well as the polar aprotic/protic balance is governed mainly by the Pd catalyst and inorganic base solubility rather than the boronate identity.\"}"
+   },
+   "OTf|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.5,
+     "solvent": 0.7,
+     "reason": "The electrophile changes from triflate to bromide, which primarily impacts base selection (triflates are base-sensitive, bromides are not), so ligand transferability is high and base transferability is only moderate; solvent effects are somewhat coupled to base choice and substrate solubility, giving intermediate transferability."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.5,\"solvent\":0.7,\"reason\":\"The electrophile changes from triflate to bromide, which primarily impacts base selection (triflates are base-sensitive, bromides are not), so ligand transferability is high and base transferability is only moderate; solvent effects are somewhat coupled to base choice and substrate solubility, giving intermediate transferability.\"}"
+   },
+   "I|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.9,
+     "solvent": 0.95,
+     "reason": "The only change is Br→I on the quinoline electrophile, which primarily affects oxidative addition rate/ease rather than the fundamental transmetalation/reductive elimination manifold; thus ligand, base, and solvent rankings should transfer very well, with minor erosion on ligand because the more challenging C–Br activation can subtly shift which electron-rich biaryl phosphines are optimal."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.9,\"solvent\":0.95,\"reason\":\"The only change is Br→I on the quinoline electrophile, which primarily affects oxidative addition rate/ease rather than the fundamental transmetalation/reductive elimination manifold; thus ligand, base, and solvent rankings should transfer very well, with minor erosion on ligand because the more challenging C–Br activation can subtly shift which electron-rich biaryl phosphines are optimal.\"}"
+   },
+   "Cl|BF3K": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.85,
+     "solvent": 0.9,
+     "reason": "The only difference is Br vs Cl on the quinoline electrophile; both are aryl halides coupling with the same boronate, so the oxidative-addition step is faster for Br but the optimal ligand/base/solvent classes (bulky electron-rich phosphines, strong bases, polar solvents) should transfer well, with only minor re-ranking possible near the threshold where Cl fails but Br still couples."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.85,\"solvent\":0.9,\"reason\":\"The only difference is Br vs Cl on the quinoline electrophile; both are aryl halides coupling with the same boronate, so the oxidative-addition step is faster for Br but the optimal ligand/base/solvent classes (bulky electron-rich phosphines, strong bases, polar solvents) should transfer well, with only minor re-ranking possible near the threshold where Cl fails but Br still couples.\"}"
+   }
+  },
+  "Cl|BF3K": {
+   "Cl|B(OH)2": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.85,
+     "solvent": 0.9,
+     "reason": "The only difference is the boron nucleophile form (trifluoroborate vs. boronic acid), which shares the same N-THP-methylindazolyl core and identical electrophile; ligand and solvent preferences should transfer very well, while base ranking transfers slightly less because the rate of trifluoroborate hydrolysis/activation is base-dependent, introducing a modest perturbation on optimal base choice."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.85,\"solvent\":0.9,\"reason\":\"The only difference is the boron nucleophile form (trifluoroborate vs. boronic acid), which shares the same N-THP-methylindazolyl core and identical electrophile; ligand and solvent preferences should transfer very well, while base ranking transfers slightly less because the rate of trifluoroborate hydrolysis/activation is base-dependent, introducing a modest perturbation on optimal base choice.\"}"
+   },
+   "Br|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.75,
+     "solvent": 0.9,
+     "reason": "The substrate changes (Cl vs Br electrophile, trifluoroborate vs boronic acid nucleophile) alter absolute rates but should not fundamentally change the optimal ligand/base/solvent preferences for this coupling; ligand and solvent rankings transfer very well, while base ranking transfers slightly less because the switch from boronic acid to trifluoroborate changes the rate-limiting transmetalation "
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.75,\"solvent\":0.9,\"reason\":\"The substrate changes (Cl vs Br electrophile, trifluoroborate vs boronic acid nucleophile) alter absolute rates but should not fundamentally change the optimal ligand/base/solvent preferences for this coupling; ligand and solvent rankings transfer very well, while base ranking transfers slightly less because the switch from boronic acid to trifluoroborate changes the rate-limiting transmetalation step and the fluoride-releasing CsF becomes relatively more competitive.\"}"
+   },
+   "OTf|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.75,
+     "solvent": 0.8,
+     "reason": "The switch from aryl triflate to aryl chloride primarily impacts oxidative addition facility, but the same bulky electron-rich biaryl phosphines (SPhos/XPhos) that excel with triflates remain optimal for heteroaryl chlorides, so ligand ranking transfers well; base ranking transfers moderately since the same fluoride/hydroxide bases activate the boron nucleophile, though triflate's greater sensitiv"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.75,\"solvent\":0.8,\"reason\":\"The switch from aryl triflate to aryl chloride primarily impacts oxidative addition facility, but the same bulky electron-rich biaryl phosphines (SPhos/XPhos) that excel with triflates remain optimal for heteroaryl chlorides, so ligand ranking transfers well; base ranking transfers moderately since the same fluoride/hydroxide bases activate the boron nucleophile, though triflate's greater sensitivity to strong base introduces minor reordering; solvent ranking transfers well as polar aprotic solvents (DMF/MeCN) remain preferred for both electro"
+   },
+   "I|B(OH)2": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.9,
+     "reason": "The iodide-to-chloride switch primarily affects oxidative addition facility (well-accommodated by the same electron-rich biaryl/alkyl phosphine ligands), so ligand and solvent rankings transfer well; the boronic acid-to-trifluoroborate switch alters base-dependent boronate generation kinetics, partially reducing base-ranking transfer, though strong inorganic bases remain favored in both cases."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.9,\"reason\":\"The iodide-to-chloride switch primarily affects oxidative addition facility (well-accommodated by the same electron-rich biaryl/alkyl phosphine ligands), so ligand and solvent rankings transfer well; the boronic acid-to-trifluoroborate switch alters base-dependent boronate generation kinetics, partially reducing base-ranking transfer, though strong inorganic bases remain favored in both cases.\"}"
+   },
+   "OTf|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.3,
+     "solvent": 0.7,
+     "reason": "Ligand preferences transfer well since both are Pd-catalysed Suzuki couplings of 6-substituted quinolines with the same indazolyl nucleophile, with only minor adjustment expected for the less reactive chloride. Base ranking transfers poorly because the switch from boronic ester to trifluoroborate nucleophile fundamentally changes the hydrolytic/fluoride-release requirements, and the electrophile c"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.3,\"solvent\":0.7,\"reason\":\"Ligand preferences transfer well since both are Pd-catalysed Suzuki couplings of 6-substituted quinolines with the same indazolyl nucleophile, with only minor adjustment expected for the less reactive chloride. Base ranking transfers poorly because the switch from boronic ester to trifluoroborate nucleophile fundamentally changes the hydrolytic/fluoride-release requirements, and the electrophile change from triflate to chloride alters the sensitivity to strong bases. Solvent transfer is moderate-to-good as general compatibility (THF/MeCN favour"
+   },
+   "I|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.9,
+     "reason": "Ligand and solvent rankings should transfer well since the core Pd-catalytic cycle and phase behavior are similar across both halide/boronate variants; base ranking transfers moderately because the switch from pinacol boronate ester to trifluoroborate salt changes the rate-limiting transmetalation activation pathway and introduces fluoride-specific effects, partially decoupling base performance."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.9,\"reason\":\"Ligand and solvent rankings should transfer well since the core Pd-catalytic cycle and phase behavior are similar across both halide/boronate variants; base ranking transfers moderately because the switch from pinacol boronate ester to trifluoroborate salt changes the rate-limiting transmetalation activation pathway and introduces fluoride-specific effects, partially decoupling base performance.\"}"
+   },
+   "Br|Bpin": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.7,
+     "solvent": 0.9,
+     "reason": "Ligand and solvent rankings should transfer well since the core Pd-catalytic cycle and phase behavior are largely unchanged across these substrate variations. Base ranking transfers moderately: the switch from a boronic ester to a trifluoroborate nucleophile changes the rate-limiting transmetalation activation pathway, so the relative base strengths and fluoride-specific effects (e.g., CsF) will n"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.7,\"solvent\":0.9,\"reason\":\"Ligand and solvent rankings should transfer well since the core Pd-catalytic cycle and phase behavior are largely unchanged across these substrate variations. Base ranking transfers moderately: the switch from a boronic ester to a trifluoroborate nucleophile changes the rate-limiting transmetalation activation pathway, so the relative base strengths and fluoride-specific effects (e.g., CsF) will not map identically.\"}"
+   },
+   "Cl|Bpin": {
+    "scores": {
+     "ligand": 0.9,
+     "base": 0.7,
+     "solvent": 0.85,
+     "reason": "The electrophile is identical and the nucleophile differs only in boronate form (trifluoroborate vs. Bpin), so ligand and solvent rankings should transfer very well; base rankings transfer partially because the switch to trifluoroborate shifts the rate-limiting transmetalation step and its hydrolysis/activation requirements, altering which bases are optimal."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.9,\"base\":0.7,\"solvent\":0.85,\"reason\":\"The electrophile is identical and the nucleophile differs only in boronate form (trifluoroborate vs. Bpin), so ligand and solvent rankings should transfer very well; base rankings transfer partially because the switch to trifluoroborate shifts the rate-limiting transmetalation step and its hydrolysis/activation requirements, altering which bases are optimal.\"}"
+   },
+   "OTf|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.9,
+     "solvent": 0.9,
+     "reason": "The only difference is the electrophile leaving group (chloride vs triflate) on the same 6-quinoline scaffold; the nucleophile is identical. Chloride is less reactive, which may shift the optimal ligand slightly toward more electron-rich/bulky variants, but the overall ranking of ligands, bases, and solvents should transfer well since the same Pd(0)/Pd(II) catalytic cycle, transmetalation, and bas"
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.9,\"solvent\":0.9,\"reason\":\"The only difference is the electrophile leaving group (chloride vs triflate) on the same 6-quinoline scaffold; the nucleophile is identical. Chloride is less reactive, which may shift the optimal ligand slightly toward more electron-rich/bulky variants, but the overall ranking of ligands, bases, and solvents should transfer well since the same Pd(0)/Pd(II) catalytic cycle, transmetalation, and base/solvent effects govern both reactions.\"}"
+   },
+   "I|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.9,
+     "solvent": 0.9,
+     "reason": "The only difference is Cl vs I on the quinoline electrophile, which changes oxidative addition rate but not the fundamental chemistry of ligand, base, or solvent effects; the same bulky electron-rich phosphines, strong bases, and polar solvents should remain optimal, so rankings transfer well with only minor reordering near the bottom."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.9,\"solvent\":0.9,\"reason\":\"The only difference is Cl vs I on the quinoline electrophile, which changes oxidative addition rate but not the fundamental chemistry of ligand, base, or solvent effects; the same bulky electron-rich phosphines, strong bases, and polar solvents should remain optimal, so rankings transfer well with only minor reordering near the bottom.\"}"
+   },
+   "Br|BF3K": {
+    "scores": {
+     "ligand": 0.85,
+     "base": 0.9,
+     "solvent": 0.9,
+     "reason": "The only difference is Cl vs Br on the quinoline electrophile; both are aryl halides undergoing the same Pd(0)/Pd(II) cycle with the same boronate nucleophile, so ligand/base/solvent rankings should transfer well, with minor reductions reflecting that the more challenging C-Cl oxidative addition may modestly shift optimal ligand requirements toward more electron-rich/bulky phosphines."
+    },
+    "error": null,
+    "raw": "{\"ligand\":0.85,\"base\":0.9,\"solvent\":0.9,\"reason\":\"The only difference is Cl vs Br on the quinoline electrophile; both are aryl halides undergoing the same Pd(0)/Pd(II) cycle with the same boronate nucleophile, so ligand/base/solvent rankings should transfer well, with minor reductions reflecting that the more challenging C-Cl oxidative addition may modestly shift optimal ligand requirements toward more electron-rich/bulky phosphines.\"}"
+   }
+  }
+ }
+}

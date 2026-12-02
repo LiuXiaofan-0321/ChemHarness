@@ -1,0 +1,80 @@
+{
+ "model": "glm-5.2",
+ "variant": "masked",
+ "table": "BH",
+ "attrs": [
+  "halogen",
+  "arene",
+  "ring"
+ ],
+ "axes": [
+  "ligand",
+  "base",
+  "additive"
+ ],
+ "samples": {
+  "0": {
+   "weights": {
+    "ligand": {
+     "halogen": 1.0,
+     "arene": 0.8,
+     "ring": 0.8
+    },
+    "base": {
+     "halogen": 1.0,
+     "arene": 0.6,
+     "ring": 0.6
+    },
+    "additive": {
+     "halogen": 0.8,
+     "arene": 1.0,
+     "ring": 1.0
+    }
+   },
+   "reason": "Ligand rankings depend strongly on the halogen's oxidative addition kinetics and on the arene/ring electronics and coordination motifs that govern the Pd turnover-limiting step. Base rankings are dominated by halogen identity (which sets the rate-limiting step and acid strength of the amine conjugate) with moderate dependence on arene/ring effects. Additive rankings are most sensitive to arene and ring identity because substrate-controlled catalyst speciation and coordination determine which isoxazole additive best stabilises the active Pd species, with a somewhat weaker dependence on halogen.",
+   "error": null
+  },
+  "1": {
+   "weights": {
+    "ligand": {
+     "halogen": 1.0,
+     "arene": 0.8,
+     "ring": 1.0
+    },
+    "base": {
+     "halogen": 1.0,
+     "arene": 0.5,
+     "ring": 0.8
+    },
+    "additive": {
+     "halogen": 0.8,
+     "arene": 0.8,
+     "ring": 0.8
+    }
+   },
+   "reason": "Ligand rankings depend strongly on the oxidative addition barrier, which is governed by the C–X bond strength (halogen) and the electronic/coordination properties of the arene and heteroaryl ring. Base rankings are most sensitive to the halide leaving group and the acidity of the amine, with a moderate dependence on the arene's electronic nature. Additive rankings, which reflect the stabilization of the Pd cycle and potential substrate–additive interactions, depend on the overall electronic profile of the substrate, with all three attributes contributing.",
+   "error": null
+  },
+  "2": {
+   "weights": {
+    "ligand": {
+     "halogen": 1.0,
+     "arene": 0.5,
+     "ring": 1.0
+    },
+    "base": {
+     "halogen": 1.0,
+     "arene": 0.5,
+     "ring": 1.0
+    },
+    "additive": {
+     "halogen": 0.5,
+     "arene": 1.0,
+     "ring": 1.0
+    }
+   },
+   "reason": "For the ligand and base axes, the halogen identity is critical because the oxidative addition rate and subsequent transmetalation/base-mediated steps dictate which Pd-ligand/base combinations are productive, and heteroaryl (pyridyl) substrates can bind to Pd and further perturb ligand/base rankings. For the additive axis, the arene and ring type matter most because isoxazole additives likely interact with or are activated by substrate-specific features (e.g., coordinating pyridyl nitrogens or electronic effects from substituents), whereas halogen identity has a weaker secondary influence.",
+   "error": null
+  }
+ }
+}

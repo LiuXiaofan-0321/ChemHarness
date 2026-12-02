@@ -1,0 +1,26 @@
+Cl|B(OH)2    seed 0: steps 21 best5 0.57 best20 0.85 fallback 12 cost $0.000
+Cl|B(OH)2    seed 1: steps 21 best5 0.57 best20 0.57 fallback 16 cost $0.000
+Br|B(OH)2    seed 0: steps 16 best5 0.93 best20 0.99 fallback 14 cost $0.000
+Br|B(OH)2    seed 1: steps 21 best5 0.95 best20 0.95 fallback 15 cost $0.000
+OTf|B(OH)2   seed 0: steps  6 best5 0.91 best20 0.99 fallback 16 cost $0.000
+OTf|B(OH)2   seed 1: steps 21 best5 0.91 best20 0.91 fallback 16 cost $0.000
+I|B(OH)2     seed 0: steps  9 best5 0.93 best20 0.97 fallback 14 cost $0.000
+I|B(OH)2     seed 1: steps  8 best5 0.93 best20 1.00 fallback 13 cost $0.001
+OTf|Bpin     seed 0: steps  9 best5 0.75 best20 0.96 fallback 14 cost $0.001
+OTf|Bpin     seed 1: steps 16 best5 0.69 best20 0.96 fallback 13 cost $0.001
+I|Bpin       seed 0: steps 12 best5 0.89 best20 0.99 fallback 13 cost $0.001
+I|Bpin       seed 1: steps  7 best5 0.93 best20 0.97 fallback 14 cost $0.001
+Br|Bpin      seed 0: steps 21 best5 0.52 best20 0.93 fallback 12 cost $0.000
+Br|Bpin      seed 1: steps 21 best5 0.56 best20 0.85 fallback 13 cost $0.000
+Cl|Bpin      seed 0: steps 21 best5 0.74 best20 0.82 fallback 15 cost $0.000
+Cl|Bpin      seed 1: steps 21 best5 0.74 best20 0.74 fallback 15 cost $0.000
+OTf|BF3K     seed 0: steps 21 best5 0.42 best20 0.88 fallback 14 cost $0.000
+OTf|BF3K     seed 1: steps 21 best5 0.42 best20 0.87 fallback 12 cost $0.000
+I|BF3K       seed 0: steps 21 best5 0.38 best20 0.83 fallback 12 cost $0.000
+I|BF3K       seed 1: steps 11 best5 0.38 best20 0.98 fallback 11 cost $0.000
+Br|BF3K      seed 0: steps 21 best5 0.90 best20 0.90 fallback 12 cost $0.000
+Br|BF3K      seed 1: steps 21 best5 0.25 best20 0.91 fallback 12 cost $0.000
+Cl|BF3K      seed 0: steps 21 best5 0.41 best20 0.52 fallback 8 cost $0.000
+Cl|BF3K      seed 1: steps 21 best5 0.41 best20 0.51 fallback 8 cost $0.000
+
+deepseek-flash SUZUKI nomem: steps 17.04 [14.3, 19.6] reached 0.38 best@5 0.670 best@10 0.824 best@20 0.869  new spend $0.004

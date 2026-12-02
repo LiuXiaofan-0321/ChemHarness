@@ -1,0 +1,70 @@
+{
+ "model": "glm-5.2",
+ "variant": "masked",
+ "table": "SUZUKI",
+ "attrs": [
+  "leaving_group",
+  "boron_species"
+ ],
+ "axes": [
+  "ligand",
+  "base",
+  "solvent"
+ ],
+ "samples": {
+  "0": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 1.0,
+     "boron_species": 1.0
+    },
+    "base": {
+     "leaving_group": 0.8,
+     "boron_species": 1.0
+    },
+    "solvent": {
+     "leaving_group": 0.3,
+     "boron_species": 0.5
+    }
+   },
+   "reason": "Ligand rankings depend strongly on both the oxidative addition kinetics governed by the leaving group and the transmetallation pathway dictated by the boron species, so both attributes must match for transferability. Base rankings are similarly sensitive to boron species (which determines the required activation mode) and moderately to leaving group, while solvent rankings are comparatively more robust but still influenced by the solubility and phase behavior of both coupling partners.",
+   "error": null
+  },
+  "1": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 1.0,
+     "boron_species": 1.0
+    },
+    "base": {
+     "leaving_group": 1.0,
+     "boron_species": 1.0
+    },
+    "solvent": {
+     "leaving_group": 0.5,
+     "boron_species": 0.5
+    }
+   },
+   "reason": "In Suzuki-Miyaura couplings of heteroaryl substrates, the oxidative addition rate is governed by the leaving group, while transmetalation is governed by the boron species; both steps dictate ligand and base rankings, so those attributes must match for transfer. Solvent rankings are more generic but still modulate solubility and transmetalation, so partial dependence is assigned.",
+   "error": null
+  },
+  "2": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 1.0,
+     "boron_species": 1.0
+    },
+    "base": {
+     "leaving_group": 1.0,
+     "boron_species": 1.0
+    },
+    "solvent": {
+     "leaving_group": 0.0,
+     "boron_species": 0.0
+    }
+   },
+   "reason": "Ligand and base rankings depend strongly on both the leaving group (oxidative addition kinetics vary dramatically across Cl, Br, I, OTf) and the boron species (transmetalation rate and activation pathway differ between boronic acids, esters, and trifluoroborates). Solvent rankings are primarily driven by polarity and phase behaviour, which are largely substrate-independent, so they can transfer without matching either attribute.",
+   "error": null
+  }
+ }
+}

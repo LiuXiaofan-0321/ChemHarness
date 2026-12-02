@@ -1,0 +1,57 @@
+{
+ "model": "glm-4.7-flash",
+ "variant": "masked",
+ "table": "SUZUKI",
+ "attrs": [
+  "leaving_group",
+  "boron_species"
+ ],
+ "axes": [
+  "ligand",
+  "base",
+  "solvent"
+ ],
+ "samples": {
+  "0": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 0.2,
+     "boron_species": 0.1
+    },
+    "base": {
+     "leaving_group": 0.1,
+     "boron_species": 0.1
+    },
+    "solvent": {
+     "leaving_group": 0.1,
+     "boron_species": 0.1
+    }
+   },
+   "reason": "The ranking of ligands is primarily governed by steric and electronic properties, which are largely independent of the specific leaving group or boron species. Therefore, campaigns with different substrates are still informative for ligand ranking.",
+   "error": null
+  },
+  "1": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 0.9,
+     "boron_species": 0.1
+    },
+    "base": {
+     "leaving_group": 0.1,
+     "boron_species": 0.1
+    },
+    "solvent": {
+     "leaving_group": 0.1,
+     "boron_species": 0.1
+    }
+   },
+   "reason": "Ligand selection is the dominant factor in Suzuki-Miyaura coupling, with the leaving group being the most critical substrate attribute for ligand performance. Base and solvent effects are generally less sensitive to these specific substrate attributes.",
+   "error": null
+  },
+  "2": {
+   "weights": null,
+   "reason": "",
+   "error": "RateLimitError: Error code: 429 - 该模型当前访问量过大，请您稍后再试"
+  }
+ }
+}

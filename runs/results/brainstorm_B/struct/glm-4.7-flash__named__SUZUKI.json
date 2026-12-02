@@ -1,0 +1,57 @@
+{
+ "model": "glm-4.7-flash",
+ "variant": "named",
+ "table": "SUZUKI",
+ "attrs": [
+  "leaving_group",
+  "boron_species"
+ ],
+ "axes": [
+  "ligand",
+  "base",
+  "solvent"
+ ],
+ "samples": {
+  "0": {
+   "weights": null,
+   "reason": "",
+   "error": "RateLimitError: Error code: 429 - 该模型当前访问量过大，请您稍后再试"
+  },
+  "1": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 0.9,
+     "boron_species": 0.1
+    },
+    "base": {
+     "leaving_group": 0.8,
+     "boron_species": 0.2
+    },
+    "solvent": {
+     "leaving_group": 0.7,
+     "boron_species": 0.3
+    }
+   },
+   "reason": "The ranking of ligands is strongly dependent on the electrophile's leaving group, as steric and electronic properties of the ligand must match the reactivity of the halide. The boron species has a minor influence, while the base and solvent rankings are moderately dependent on both attributes.",
+   "error": null
+  },
+  "2": {
+   "weights": {
+    "ligand": {
+     "leaving_group": 0.2,
+     "boron_species": 0.1
+    },
+    "base": {
+     "leaving_group": 0.9,
+     "boron_species": 0.1
+    },
+    "solvent": {
+     "leaving_group": 0.4,
+     "boron_species": 0.5
+    }
+   },
+   "reason": "Ligand selection is primarily influenced by the electrophile's leaving group, while base choice is strongly dependent on it. Solvent effects show a balanced dependence on both attributes.",
+   "error": null
+  }
+ }
+}
