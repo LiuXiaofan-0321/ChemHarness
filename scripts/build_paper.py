@@ -27,7 +27,8 @@ FIGURES = [
     ("fig_gen_axis.png", ROOT / "runs/results/gen/fig_gen_axis.png", "### 4.1",
      "Figure 2. (a) Accuracy of distinct LLMs on a fixed subset of RxnOptBench by release date (GPT models omitted "
      "because their release dates are unverified); (b) share of choices that are option 1; (c) accuracy on "
-     "all-varying questions versus design-centre recovery, with the model-free design-centre rule (dashed)."),
+     "the subset's 149 all-varying questions versus design-centre recovery on unique-centre questions, with the "
+     "model-free design-centre rule (dashed); colours give the vendor, squares thinking mode."),
     ("fig_kernel_partial.png", ROOT / "runs/results/mech_role/fig_kernel_partial.png", "## 3. Does",
      "Figure 1. Transfer kernel. For each factor (role feature in parentheses), partial correlation of between-campaign "
      "profile agreement with sharing the role feature (circles), Tanimoto similarity (squares) and text similarity "

@@ -245,20 +245,41 @@ def plot(res):
         return
     col = {"GLM": "#3b6fb6", "DeepSeek": "#c0504d", "OpenAI": "#2e7d4f"}
     fig, ax = plt.subplots(1, 3, figsize=(13, 3.8))
+    lab0, lab2 = [], []
     for m in ms:
         mk = "s" if m["thinking"] not in ("off", "default") else "o"
         a = m["acc"]
         if m["medoid_recovery"] is not None:
             ax[2].plot([m["medoid_recovery"]], [m["acc_all_varying"][0]], mk, color=col[m["vendor"]])
-            ax[2].annotate(m["label"].split(" ")[0], (m["medoid_recovery"], m["acc_all_varying"][0]), fontsize=6,
-                           xytext=(3, 3), textcoords="offset points")
+            lab2.append((m["medoid_recovery"], m["acc_all_varying"][0], m["label"].split(" ")[0]))
         if not m["release"]:
             continue
         x = date.fromisoformat(m["release"])
         ax[0].errorbar([x], [a[0]], yerr=[[a[0] - a[1]], [a[2] - a[0]]], fmt=mk, color=col[m["vendor"]], capsize=2)
-        ax[0].annotate(m["label"].replace(" (think low)", "*").replace(" (think high)", "*"), (x, a[0]),
-                       fontsize=6, xytext=(3, 3), textcoords="offset points")
+        lab0.append((x, a[0], m["label"].replace(" (think low)", "*").replace(" (think high)", "*")))
         ax[1].plot([x], [m["pos1_rate"]], mk, color=col[m["vendor"]])
+    # (a) labels: points released within 60 days form a group; their labels are stacked evenly to the right
+    from datetime import timedelta
+    groups = []
+    for x_, y_, t_ in sorted(lab0, key=lambda z: z[0]):
+        if groups and (x_ - groups[-1][-1][0]).days <= 60:
+            groups[-1].append((x_, y_, t_))
+        else:
+            groups.append([(x_, y_, t_)])
+    for g in groups:
+        g = sorted(g, key=lambda z: z[1])
+        y0 = sum(z[1] for z in g) / len(g)
+        for k, (x_, y_, t_) in enumerate(g):
+            ty = y0 + (k - (len(g) - 1) / 2) * 0.013
+            ax[0].annotate(t_, (x_, y_), xytext=(max(z[0] for z in g) + timedelta(days=12), ty), textcoords="data",
+                           fontsize=6, va="center", arrowprops=dict(arrowstyle="-", lw=0.3, color="grey"))
+    # (c) label only points outside the dense cluster; colours identify the vendor (legend in b)
+    for x_, y_, t_ in lab2:
+        if x_ < 0.5:
+            ax[2].annotate(t_, (x_, y_), fontsize=6, xytext=(5, 4), textcoords="offset points")
+    from matplotlib.lines import Line2D
+    handles = [Line2D([], [], marker="o", ls="", color=c, label=v) for v, c in col.items()]
+    handles.append(Line2D([], [], marker="s", ls="", color="grey", label="thinking mode"))
     b = res["baselines"]
     ax[0].axhline(b["random"][0], ls=":", color="grey", lw=1, label="random")
     ax[0].set_title("(a)", loc="left", fontsize=9)
@@ -267,11 +288,11 @@ def plot(res):
     ax[1].axhline(res["baselines"]["answer_is_first_rate"], ls=":", color="grey", lw=1, label="answer is option 1")
     ax[1].set_title("(b)", loc="left", fontsize=9)
     ax[1].set_ylabel("share of choices = option 1")
-    ax[1].legend(fontsize=7)
+    ax[1].legend(handles=handles + [ax[1].get_lines()[-1]], fontsize=6, loc="upper right")
     if "medoid_rule_all_varying" in b:
         ax[2].axhline(b["medoid_rule_all_varying"][0], ls="--", color="k", lw=1, label="no-LLM design-centre rule")
         ax[2].legend(fontsize=7)
-    ax[2].set_xlabel("design-centre recovery (unique-centre questions)")
+    ax[2].set_xlabel("design-centre recovery")
     ax[2].set_ylabel("accuracy, all-varying")
     ax[2].set_title("(c)", loc="left", fontsize=9)
     for a_ in ax[:2]:
