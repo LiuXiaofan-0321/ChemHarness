@@ -43,7 +43,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 BSA = ROOT / "runs" / "brainstorm_A"
 
 SYSTEM = "You are an expert synthetic organic chemist."
-MAX_WORKERS = 4
+MAX_WORKERS = 8  # per process; GLM runs used <= 4 in total, the GPT relay allows more
 K_RETRIEVE = 3
 
 

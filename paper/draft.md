@@ -233,11 +233,23 @@ Papers are streamed in publication order; memory is written after each question 
 
 **Equal-call comparison.** At equal call counts, memory beats self-consistency by about +5 points; we report this.
 
-**Other backbones.** On the first 464 questions by date we repeated the comparison on two more models.
-- *GPT-6-Luna (second vendor).* DSD 0.616 vs ChemAgent-style 0.476, dual-stream 0.517 and oracle memory 0.481. That is +10 to +14 points, and all CIs exclude 0. Here the solution memories are *worse* than one CoT call without memory (ChemAgent − CoT: −6.0 [−10.6, −1.3]), and oracle admission equals self-judged admission (+0.4 [−2.7, +3.3]).
-- *GLM-4.7.* DSD leads by 2.6–5.2 points, which is not significant on this prefix.
+**Second vendor, full stream.** On GPT-6-Luna, over all 1,160 precedent questions:
 
-Across the three backbones, the gain of solution memory ranges from +6 to −3 points and never exceeds a single CoT call.
+| Arm | Accuracy | Utility | Calls / q |
+|---|---|---|---|
+| precedents in prompt | 0.482 | 0.780 | 1 |
+| one CoT stream, no memory | 0.510 | 0.797 | 1 |
+| ChemAgent-style memory | 0.483 | 0.810 | 2 |
+| admit everything | 0.471 | 0.804 | 2 |
+| dual-stream memory | 0.493 | 0.810 | 3 |
+| oracle memory | 0.485 | 0.817 | 1.5 |
+| **DSD** | **0.584** | **0.822** | 2 |
+
+DSD leads all four solution memories by 9.1–11.3 points, and the CIs exclude 0 on both subsets. The memories raise utility by 2.4–3.7 points (picking higher-yield wrong options) but do not raise accuracy over the prompt baseline, and they stay below one CoT call without memory.
+
+**Stronger backbone.** On GLM-4.7 (first 464 questions by date), DSD leads by 2.6–5.2 points, which is not significant.
+
+**Overall.** Across the three backbones, the gain from solution memory ranges from +6 to −3 points and never exceeds a single CoT call.
 
 ### 6.4 ChemAgent's benchmark: verified structure as a second view
 
