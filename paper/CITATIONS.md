@@ -7,6 +7,8 @@ Checked 2026-12-02:
 
 Delete those two `note` fields once the fields are settled, because ICML's `icml2026.bst` prints `note`.
 
+*Update 2026-12-02.* The `montgomery2020design` note was removed (ISBN record settles the fields). `cohen2007greenbook` keeps its note but is not cited, so it does not appear in the PDF. The paper now uses the official `icml2027.bst`, which is identical to `icml2026.bst` apart from the year, so the compile checks below still apply; the final ICML build has no BibTeX warnings.
+
 **Checks.** A scratch compile with tectonic and `icml2026.bst`, using `\nocite{*}`, produced 55 `\bibitem`s and no BibTeX warnings. Nothing under `paper/icml/` was changed.
 
 **How entries were checked.** No author list was retyped by hand.
