@@ -217,7 +217,7 @@ Table 1 (\S{}3) compares routings under one planner. ChemHarness's sequential co
 
 \subsection{Measurements in the prompt versus solution memories}
 
-This section compares a decision rule over the measured rows each question shows (DSD) with memories of the model's own past solutions, the design of ChemAgent and the dual-stream submission. A cross-question memory of \emph{measurements} does not help on this benchmark (Appendix B), because papers rarely share conditions. Papers are streamed in publication order; solution memory is written after each question and retrieved by TF-IDF top-3 over question text. Table 4 gives GLM-4.5-Air on the 850 single / 310 all-varying precedent questions.
+We compare DSD, a rule over the measured rows each question shows, with memories of the model's own past solutions as in ChemAgent and the dual-stream submission; a cross-question memory of \emph{measurements} does not help here because papers rarely share conditions (Appendix B). Papers are streamed in publication order; solution memory is written after each question and retrieved by TF-IDF top-3 (re-implementations: Appendix E). Table 4 gives GLM-4.5-Air on the 850 single / 310 all-varying precedent questions.
 
 
 \begin{table*}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{Solution memories versus DSD on the precedent stream (GLM-4.5-Air): accuracy on single- and all-varying questions and LLM calls per question.}\begin{tabular}{p{0.586\textwidth}p{0.101\textwidth}p{0.101\textwidth}p{0.101\textwidth}}\toprule
@@ -227,18 +227,19 @@ This section compares a decision rule over the measured rows each question shows
 \raggedright one CoT stream, no memory & \raggedright 0.516 & \raggedright 0.274 & \raggedright 1 \tabularnewline
 \raggedright ChemAgent-style memory (self-judged admission) & \raggedright 0.514 & \raggedright 0.271 & \raggedright 2 \tabularnewline
 \raggedright same pipeline, admit everything & \raggedright 0.514 & \raggedright 0.261 & \raggedright 2 \tabularnewline
-\raggedright dual-stream agreement memory & \raggedright 0.509 & \raggedright 0.242 & \raggedright 3 \tabularnewline
+\raggedright dual-stream agreement memory (symmetric) & \raggedright 0.509 & \raggedright 0.242 & \raggedright 3 \tabularnewline
+\raggedright dual-stream memory, asymmetric (as in the original) & \raggedright 0.532 & \raggedright 0.303 & \raggedright 2 \tabularnewline
 \raggedright oracle solution memory (admits only correct answers) & \raggedright 0.532 & \raggedright 0.316 & \raggedright 1.5 \tabularnewline
 \raggedright \textbf{DSD (ours)} & \raggedright \textbf{0.633} & \raggedright \textbf{0.394} & \raggedright 2 \tabularnewline
 \bottomrule\end{tabular}\end{table*}
 
-\textbf{DSD versus memory.} Pooled over both subsets, DSD beats ChemAgent-style memory by +12.0 [+7.1, +17.0] points, dual-stream memory by +13.1 [+8.5, +17.6] and oracle memory by +9.5 [+4.9, +14.0], using half to a third of their tokens.
+\textbf{DSD versus memory.} Pooled over both subsets, DSD beats ChemAgent-style memory by +12.0 [+7.1, +17.0] points, the asymmetric dual-stream memory by +9.8 [+5.2, +14.3] and oracle memory by +9.5 [+4.9, +14.0], using half to a third of their tokens.
 
 \textbf{Where the memory gains come from.} On GLM-4.5-Air the memory arms gain 5--6 points over the prompt baseline, but not from what they store: self-judged admission equals admitting everything (+0.3 [$-$1.7, +2.3]) although more than half of the admitted solutions are wrong; one CoT call without memory reproduces the gain (ChemAgent $-$ CoT: $-$0.3 [$-$4.2, +3.7]); gold-verified admission adds only +2.8 [+0.3, +5.2]; and the learning curve is flat while the memory triples in size.
 
-\textbf{Second vendor, full stream.} On GPT-6-Luna over all 1,160 questions, DSD reaches 0.584; the solution memories reach 0.471--0.493, one CoT call 0.510 and precedents in the prompt 0.482. DSD leads every memory by 9.1--11.3 points, with CIs excluding 0 on both subsets. The memories raise utility by 2.4--3.7 points (higher-yield wrong options) but not accuracy.
+\textbf{Second vendor, full stream.} On GPT-6-Luna over all 1,160 questions, DSD reaches 0.584; the five solution memories reach 0.471--0.493, one CoT call 0.510 and precedents in the prompt 0.482. DSD leads every memory by 9.1--11.3 points (asymmetric dual-stream: +9.7 [+6.0, +13.6]), with CIs excluding 0 on both subsets. The memories raise utility by 2.4--3.7 points (higher-yield wrong options) but not accuracy.
 
-\textbf{Stronger GLM backbone, full stream.} On GLM-4.7 the picture changes. Solution memory beats one CoT call (ChemAgent $-$ CoT: +5.0 [+1.5, +8.5]), DSD's accuracy lead over the four memories shrinks to 0.8--2.2 points with every CI including 0, and the memories have higher utility (+2.4 to +2.7). Admission still does not matter (ChemAgent $-$ admit everything: +0.7 [$-$1.0, +2.4]; oracle $-$ ChemAgent: +0.7 [$-$1.7, +3.2]): the gain comes from re-using the model's reasoning, as Prop. 1 predicts, not from verified content. DSD still beats precedents in the prompt (+6.3 [+3.4, +9.2]) and CoT (+6.5 [+3.3, +9.7]).
+\textbf{Stronger GLM backbone, full stream.} On GLM-4.7 the picture changes. Solution memory beats one CoT call (ChemAgent $-$ CoT: +5.0 [+1.5, +8.5]), DSD's accuracy lead over the five memories shrinks to 0.8--3.3 points with every CI including 0, and the memories have higher utility (+2.4 to +2.7). Admission still does not matter (ChemAgent $-$ admit everything: +0.7 [$-$1.0, +2.4]; oracle $-$ ChemAgent: +0.7 [$-$1.7, +3.2]): the gain comes from re-using the model's reasoning, as Prop. 1 predicts, not from verified content. DSD still beats precedents in the prompt (+6.3 [+3.4, +9.2]) and CoT (+6.5 [+3.3, +9.7]).
 
 \subsection{ChemAgent's benchmark: verified structure as a second view}
 
@@ -346,6 +347,10 @@ Notation: a question $X$, its unknown outcome $Y$ (the best condition or a yield
 \raggedright most important factor for a first batch & \raggedright cold start & \raggedright Wrong on Buchwald--Hartwig (ligand vs additive). No better than a D-optimal batch \tabularnewline
 \raggedright per-factor routing & \raggedright 3 HTE tables, few sources & \raggedright Only DeepSeek-V4-Pro beats a flat-attribute prior, and its routing equals the textbook routing \tabularnewline
 \bottomrule\end{tabular}\end{table}
+
+\section{Baseline implementations}
+
+\emph{ChemAgent-style memory} keeps the original's admission rule (the same model judges its own answer; only answers judged correct are stored) and stores the question, the chosen option and a one-line rationale; it retrieves by online TF-IDF top-3 instead of Llama-3 embeddings, omits the planning and knowledge memories and the evaluate-and-refine loop, and writes memory online in date order instead of from a development set. \emph{Dual-stream memory, asymmetric} keeps the original's asymmetry: the memory-reading answer stream is verified by a memory-free CoT stream, and an item is stored only if both choose the same option (the original uses a 5\% numerical tolerance); it has no program-execution stream (the task has no computable quantity), judge, stopping signal or within-question episodic memory. On SciBench-chem both are run as in \S{}6.4.
 
 \section{Code and reports}
 

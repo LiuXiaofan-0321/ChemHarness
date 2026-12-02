@@ -153,7 +153,7 @@ Table 1 (§3) compares routings under one planner. ChemHarness's sequential conf
 
 ### 6.3 Measurements in the prompt versus solution memories
 
-This section compares a decision rule over the measured rows each question shows (DSD) with memories of the model's own past solutions, the design of ChemAgent and the dual-stream submission. A cross-question memory of *measurements* does not help on this benchmark (Appendix B), because papers rarely share conditions. Papers are streamed in publication order; solution memory is written after each question and retrieved by TF-IDF top-3 over question text. Table 4 gives GLM-4.5-Air on the 850 single / 310 all-varying precedent questions.
+We compare DSD, a rule over the measured rows each question shows, with memories of the model's own past solutions as in ChemAgent and the dual-stream submission; a cross-question memory of *measurements* does not help here because papers rarely share conditions (Appendix B). Papers are streamed in publication order; solution memory is written after each question and retrieved by TF-IDF top-3 (re-implementations: Appendix E). Table 4 gives GLM-4.5-Air on the 850 single / 310 all-varying precedent questions.
 
 Table: Solution memories versus DSD on the precedent stream (GLM-4.5-Air): accuracy on single- and all-varying questions and LLM calls per question.
 
@@ -164,17 +164,18 @@ Table: Solution memories versus DSD on the precedent stream (GLM-4.5-Air): accur
 | one CoT stream, no memory | 0.516 | 0.274 | 1 |
 | ChemAgent-style memory (self-judged admission) | 0.514 | 0.271 | 2 |
 | same pipeline, admit everything | 0.514 | 0.261 | 2 |
-| dual-stream agreement memory | 0.509 | 0.242 | 3 |
+| dual-stream agreement memory (symmetric) | 0.509 | 0.242 | 3 |
+| dual-stream memory, asymmetric (as in the original) | 0.532 | 0.303 | 2 |
 | oracle solution memory (admits only correct answers) | 0.532 | 0.316 | 1.5 |
 | **DSD (ours)** | **0.633** | **0.394** | 2 |
 
-**DSD versus memory.** Pooled over both subsets, DSD beats ChemAgent-style memory by +12.0 [+7.1, +17.0] points, dual-stream memory by +13.1 [+8.5, +17.6] and oracle memory by +9.5 [+4.9, +14.0], using half to a third of their tokens.
+**DSD versus memory.** Pooled over both subsets, DSD beats ChemAgent-style memory by +12.0 [+7.1, +17.0] points, the asymmetric dual-stream memory by +9.8 [+5.2, +14.3] and oracle memory by +9.5 [+4.9, +14.0], using half to a third of their tokens.
 
 **Where the memory gains come from.** On GLM-4.5-Air the memory arms gain 5–6 points over the prompt baseline, but not from what they store: self-judged admission equals admitting everything (+0.3 [−1.7, +2.3]) although more than half of the admitted solutions are wrong; one CoT call without memory reproduces the gain (ChemAgent − CoT: −0.3 [−4.2, +3.7]); gold-verified admission adds only +2.8 [+0.3, +5.2]; and the learning curve is flat while the memory triples in size.
 
-**Second vendor, full stream.** On GPT-6-Luna over all 1,160 questions, DSD reaches 0.584; the solution memories reach 0.471–0.493, one CoT call 0.510 and precedents in the prompt 0.482. DSD leads every memory by 9.1–11.3 points, with CIs excluding 0 on both subsets. The memories raise utility by 2.4–3.7 points (higher-yield wrong options) but not accuracy.
+**Second vendor, full stream.** On GPT-6-Luna over all 1,160 questions, DSD reaches 0.584; the five solution memories reach 0.471–0.493, one CoT call 0.510 and precedents in the prompt 0.482. DSD leads every memory by 9.1–11.3 points (asymmetric dual-stream: +9.7 [+6.0, +13.6]), with CIs excluding 0 on both subsets. The memories raise utility by 2.4–3.7 points (higher-yield wrong options) but not accuracy.
 
-**Stronger GLM backbone, full stream.** On GLM-4.7 the picture changes. Solution memory beats one CoT call (ChemAgent − CoT: +5.0 [+1.5, +8.5]), DSD's accuracy lead over the four memories shrinks to 0.8–2.2 points with every CI including 0, and the memories have higher utility (+2.4 to +2.7). Admission still does not matter (ChemAgent − admit everything: +0.7 [−1.0, +2.4]; oracle − ChemAgent: +0.7 [−1.7, +3.2]): the gain comes from re-using the model's reasoning, as Prop. 1 predicts, not from verified content. DSD still beats precedents in the prompt (+6.3 [+3.4, +9.2]) and CoT (+6.5 [+3.3, +9.7]).
+**Stronger GLM backbone, full stream.** On GLM-4.7 the picture changes. Solution memory beats one CoT call (ChemAgent − CoT: +5.0 [+1.5, +8.5]), DSD's accuracy lead over the five memories shrinks to 0.8–3.3 points with every CI including 0, and the memories have higher utility (+2.4 to +2.7). Admission still does not matter (ChemAgent − admit everything: +0.7 [−1.0, +2.4]; oracle − ChemAgent: +0.7 [−1.7, +3.2]): the gain comes from re-using the model's reasoning, as Prop. 1 predicts, not from verified content. DSD still beats precedents in the prompt (+6.3 [+3.4, +9.2]) and CoT (+6.5 [+3.3, +9.7]).
 
 ### 6.4 ChemAgent's benchmark: verified structure as a second view
 
@@ -273,6 +274,10 @@ Table: Structural roles in which the LLM never states a yield, the setting, and 
 | interacting factor pairs | 3 HTE tables, 1–4 source campaigns | −0.75 [−1.2, −0.3] experiments on Suzuki, but it misjudges the interaction order on amide coupling. Pooled: 0 |
 | most important factor for a first batch | cold start | Wrong on Buchwald–Hartwig (ligand vs additive). No better than a D-optimal batch |
 | per-factor routing | 3 HTE tables, few sources | Only DeepSeek-V4-Pro beats a flat-attribute prior, and its routing equals the textbook routing |
+
+## Baseline implementations
+
+*ChemAgent-style memory* keeps the original's admission rule (the same model judges its own answer; only answers judged correct are stored) and stores the question, the chosen option and a one-line rationale; it retrieves by online TF-IDF top-3 instead of Llama-3 embeddings, omits the planning and knowledge memories and the evaluate-and-refine loop, and writes memory online in date order instead of from a development set. *Dual-stream memory, asymmetric* keeps the original's asymmetry: the memory-reading answer stream is verified by a memory-free CoT stream, and an item is stored only if both choose the same option (the original uses a 5% numerical tolerance); it has no program-execution stream (the task has no computable quantity), judge, stopping signal or within-question episodic memory. On SciBench-chem both are run as in §6.4.
 
 ## Code and reports
 
