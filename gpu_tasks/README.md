@@ -75,16 +75,23 @@ $PY -c "import torch, made, orb_models, lmdb, openai; print(torch.__version__, t
 
 ### 1.4 填写密钥
 
-大模型（DeepSeek / 智谱）的密钥放在一个文件里，代码会自动读取，不会写进日志：
+大模型的密钥放在一个文件里，代码会自动读取，不会写进日志。只有 MADE 任务会调用大模型，OC20-Dense 不需要。
+
+**推荐用 GPT（2026-12-02 起 DeepSeek 和智谱账户都没有余额）**：
 
 ```bash
 mkdir -p ~/.config/chemharness
 cat > ~/.config/chemharness/secrets.env <<'EOF'
-DEEPSEEK_API_KEY=sk-在这里填
-ZHIPU_API_KEY=在这里填
+OPENAI_API_KEY=sk-在这里填（GPT 中转的 key，并发 20 的那个）
+OPENAI_BASE_URL=https://ikuntoken.xyz/v1
+OPENAI_EXTRA_HEADERS={"x-openai-actor-authorization": "local-image-extension"}
 EOF
 chmod 600 ~/.config/chemharness/secrets.env
 ```
+
+然后在下面所有 `run_made.py` 命令后面加上 `--model gpt-6-luna`（默认值是 `deepseek-flash`）。
+
+如果用 DeepSeek 或智谱，就换成 `DEEPSEEK_API_KEY=...` 或 `ZHIPU_API_KEY=...` 两行，并保持默认模型。
 
 MADE 还需要 Materials Project 的免费密钥（只在 2.2 节用一次）：到 https://next-gen.materialsproject.org/api 注册登录后复制 API key。
 
