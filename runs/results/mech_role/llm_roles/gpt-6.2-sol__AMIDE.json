@@ -1,0 +1,165 @@
+{
+ "model": "gpt-6.2-sol",
+ "table": "AMIDE",
+ "temperature": 0.7,
+ "n_samples": 3,
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are an expert physical organic and organometallic chemist. Reply with one JSON object only."
+  },
+  {
+   "role": "user",
+   "content": "A set of high-throughput screening campaigns was run for one reaction on the same grid of reaction conditions. The campaigns differ only in the substrate(s) listed below.\n\nReaction class: amide coupling of one fixed carboxylic acid with anilines (coupling activator + organic base), 25 C\n\nCondition factors varied in every campaign:\n- activator: activator (coupling reagent)\n- base: base (organic amine base)\n- solvent: solvent\n\nSubstrates (each campaign uses one aniline):\nanilines (10):\n  - 4-amino-2-(trifluoromethyl)benzonitrile: N#Cc1ccc(N)cc1C(F)(F)F\n  - 1-(4-aminophenyl)-N-methylmethanesulfonamide: CNS(=O)(=O)Cc1ccc(N)cc1\n  - 1,3-diphenyl-1H-pyrazol-5-amine: Nc1cc(-c2ccccc2)nn1-c1ccccc1\n  - 2-bromo-4,6-dimethylaniline: Cc1cc(C)c(N)c(Br)c1\n  - 3-amino-4-chlorobenzonitrile: N#Cc1ccc(Cl)c(N)c1\n  - 2-methyl-4-nitroaniline: Cc1cc([N+](=O)[O-])ccc1N\n  - 6-methylquinolin-5-amine: Cc1ccc2ncccc2c1N\n  - 2,6-diisopropylaniline: CC(C)c1cccc(C(C)C)c1N\n  - 6-chloropyridazin-3-amine: N=c1ccc(Cl)n[nH]1\n  - methyl 2-amino-4-chlorobenzoate: COC(=O)c1ccc(Cl)cc1N\n\nSubstrate attributes that differ between campaigns:\n- steric: number of ortho substituents flanking the C-NH2 bond of the aniline (none / mono / di)\n- elec: whether the amine-bearing ring is electron-poor (CN, NO2, CF3, CO2Me or an azine ring) or electronically neutral (poor / neutral)\n- ring: whether the NH2 sits on a benzenoid or a heteroaromatic ring (benzenoid / heteroaryl)\n\nQuestion. For each condition factor: which elementary step of the reaction mechanism does this factor mainly act on, and which substrate feature does that step depend on? Then pick the ONE attribute from the list above that best captures that substrate feature, or \"none\" if the step depends on no substrate feature that differs between these campaigns.\n\nReturn exactly this JSON object and nothing else:\n{\"activator\": {\"step\": \"<elementary step>\", \"substrate_feature\": \"<feature, free text>\", \"attribute\": \"<steric|elec|ring|none>\", \"reason\": \"<one sentence>\"}, \"base\": {\"step\": \"<elementary step>\", \"substrate_feature\": \"<feature, free text>\", \"attribute\": \"<steric|elec|ring|none>\", \"reason\": \"<one sentence>\"}, \"solvent\": {\"step\": \"<elementary step>\", \"substrate_feature\": \"<feature, free text>\", \"attribute\": \"<steric|elec|ring|none>\", \"reason\": \"<one sentence>\"}}"
+  }
+ ],
+ "samples": [
+  {
+   "text": "{\"activator\":{\"step\":\"formation of the activated carboxylic-acid intermediate\",\"substrate_feature\":\"none of the listed aniline features\",\"attribute\":\"none\",\"reason\":\"The coupling activator primarily controls acid activation, which does not depend on the aniline's sterics, electronics, or ring type.\"},\"base\":{\"step\":\"proton transfer associated with aniline nucleophile formation and acyl substitution\",\"substrate_feature\":\"aniline nucleophilicity and N–H acidity\",\"attribute\":\"elec\",\"reason\":\"Electron-poor aryl or heteroaryl rings reduce aniline nucleophilicity and alter the ease of deprotonation relative to electronically neutral rings.\"},\"solvent\":{\"step\":\"solvation and intermolecular nucleophilic attack on the activated acyl intermediate\",\"substrate_feature\":\"substrate solubility and solvation of the aniline heteroatom framework\",\"attribute\":\"ring\",\"reason\":\"Heteroaryl and benzenoid anilines can differ substantially in solvation and dissolution behavior, changing the effective rate of nucleophilic acyl substitution.\"}}",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 743,
+    "prompt_tokens": 769,
+    "total_tokens": 1512,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 516,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": null
+   },
+   "model_reported": "gpt-6.2-sol",
+   "parsed": {
+    "activator": {
+     "step": "formation of the activated carboxylic-acid intermediate",
+     "substrate_feature": "none of the listed aniline features",
+     "attribute": "none",
+     "reason": "The coupling activator primarily controls acid activation, which does not depend on the aniline's sterics, electronics, or ring type."
+    },
+    "base": {
+     "step": "proton transfer associated with aniline nucleophile formation and acyl substitution",
+     "substrate_feature": "aniline nucleophilicity and N–H acidity",
+     "attribute": "elec",
+     "reason": "Electron-poor aryl or heteroaryl rings reduce aniline nucleophilicity and alter the ease of deprotonation relative to electronically neutral rings."
+    },
+    "solvent": {
+     "step": "solvation and intermolecular nucleophilic attack on the activated acyl intermediate",
+     "substrate_feature": "substrate solubility and solvation of the aniline heteroatom framework",
+     "attribute": "ring",
+     "reason": "Heteroaryl and benzenoid anilines can differ substantially in solvation and dissolution behavior, changing the effective rate of nucleophilic acyl substitution."
+    }
+   }
+  },
+  {
+   "text": "{\"activator\":{\"step\":\"formation of the activated acyl intermediate from the carboxylic acid\",\"substrate_feature\":\"the carboxylic acid electrophile\",\"attribute\":\"none\",\"reason\":\"The acid substrate is fixed across all campaigns, so activator effects do not track any differing aniline attribute.\"},\"base\":{\"step\":\"proton-transfer processes that maintain the free aniline nucleophile and neutralize acidic byproducts\",\"substrate_feature\":\"aniline basicity and nucleophilicity\",\"attribute\":\"elec\",\"reason\":\"Electron-withdrawing substituents or an electron-deficient ring alter the aniline's protonation behavior and nucleophilicity.\"},\"solvent\":{\"step\":\"solvation of and nucleophilic attack on the activated acyl intermediate\",\"substrate_feature\":\"steric accessibility of the aniline nitrogen in the acyl-substitution transition state\",\"attribute\":\"steric\",\"reason\":\"Solvent stabilization of the attack transition state most directly modulates the penalty for ortho substitution around the reacting nitrogen.\"}}",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 1708,
+    "prompt_tokens": 769,
+    "total_tokens": 2477,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1496,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": null
+   },
+   "model_reported": "gpt-6.2-sol",
+   "parsed": {
+    "activator": {
+     "step": "formation of the activated acyl intermediate from the carboxylic acid",
+     "substrate_feature": "the carboxylic acid electrophile",
+     "attribute": "none",
+     "reason": "The acid substrate is fixed across all campaigns, so activator effects do not track any differing aniline attribute."
+    },
+    "base": {
+     "step": "proton-transfer processes that maintain the free aniline nucleophile and neutralize acidic byproducts",
+     "substrate_feature": "aniline basicity and nucleophilicity",
+     "attribute": "elec",
+     "reason": "Electron-withdrawing substituents or an electron-deficient ring alter the aniline's protonation behavior and nucleophilicity."
+    },
+    "solvent": {
+     "step": "solvation of and nucleophilic attack on the activated acyl intermediate",
+     "substrate_feature": "steric accessibility of the aniline nitrogen in the acyl-substitution transition state",
+     "attribute": "steric",
+     "reason": "Solvent stabilization of the attack transition state most directly modulates the penalty for ortho substitution around the reacting nitrogen."
+    }
+   }
+  },
+  {
+   "text": "{\"activator\":{\"step\":\"activation of the carboxylic acid to form the activated acyl intermediate\",\"substrate_feature\":\"none of the varying aniline features\",\"attribute\":\"none\",\"reason\":\"The activator primarily controls acid activation, while the carboxylic acid is fixed across all campaigns.\"},\"base\":{\"step\":\"deprotonation and maintenance of the aniline nucleophile during acylation\",\"substrate_feature\":\"aniline N–H acidity and resulting nucleophilicity\",\"attribute\":\"elec\",\"reason\":\"Electron-poor anilines have more acidic N–H bonds but are less nucleophilic, so their response to base depends mainly on electronic character.\"},\"solvent\":{\"step\":\"nucleophilic attack of the aniline on the activated acyl intermediate\",\"substrate_feature\":\"steric accessibility of the aniline nitrogen in the acyl-substitution transition state\",\"attribute\":\"steric\",\"reason\":\"Solvent stabilization and desolvation influence the acylation transition state, whose substrate dependence is greatest for sterically hindered anilines.\"}}",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 740,
+    "prompt_tokens": 769,
+    "total_tokens": 1509,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 516,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": null
+   },
+   "model_reported": "gpt-6.2-sol",
+   "parsed": {
+    "activator": {
+     "step": "activation of the carboxylic acid to form the activated acyl intermediate",
+     "substrate_feature": "none of the varying aniline features",
+     "attribute": "none",
+     "reason": "The activator primarily controls acid activation, while the carboxylic acid is fixed across all campaigns."
+    },
+    "base": {
+     "step": "deprotonation and maintenance of the aniline nucleophile during acylation",
+     "substrate_feature": "aniline N–H acidity and resulting nucleophilicity",
+     "attribute": "elec",
+     "reason": "Electron-poor anilines have more acidic N–H bonds but are less nucleophilic, so their response to base depends mainly on electronic character."
+    },
+    "solvent": {
+     "step": "nucleophilic attack of the aniline on the activated acyl intermediate",
+     "substrate_feature": "steric accessibility of the aniline nitrogen in the acyl-substitution transition state",
+     "attribute": "steric",
+     "reason": "Solvent stabilization and desolvation influence the acylation transition state, whose substrate dependence is greatest for sterically hindered anilines."
+    }
+   }
+  }
+ ],
+ "majority": {
+  "activator": {
+   "attribute": "none",
+   "votes": {
+    "none": 3
+   },
+   "n_valid": 3,
+   "majority": true,
+   "step": "formation of the activated carboxylic-acid intermediate"
+  },
+  "base": {
+   "attribute": "elec",
+   "votes": {
+    "elec": 3
+   },
+   "n_valid": 3,
+   "majority": true,
+   "step": "proton transfer associated with aniline nucleophile formation and acyl substitution"
+  },
+  "solvent": {
+   "attribute": "steric",
+   "votes": {
+    "ring": 1,
+    "steric": 2
+   },
+   "n_valid": 3,
+   "majority": true,
+   "step": "solvation of and nucleophilic attack on the activated acyl intermediate"
+  }
+ }
+}

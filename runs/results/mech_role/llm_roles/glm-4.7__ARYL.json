@@ -1,0 +1,43 @@
+{
+ "model": "glm-4.7",
+ "table": "ARYL",
+ "temperature": 0.7,
+ "n_samples": 3,
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are an expert physical organic and organometallic chemist. Reply with one JSON object only."
+  },
+  {
+   "role": "user",
+   "content": "A set of high-throughput screening campaigns was run for one reaction on the same grid of reaction conditions. The campaigns differ only in the substrate(s) listed below.\n\nReaction class: Pd-catalysed direct C-H arylation of imidazoles with (hetero)aryl bromides (phosphine ligand screen)\n\nCondition factors varied in every campaign:\n- ligand: phosphine ligand on Pd\n\nSubstrates (each campaign uses one aryl bromide and one imidazole; all 64 combinations were run):\naryl bromides (8):\n  - Ethyl 4-bromo-1-ethylpyrrole-2-carboxylate: CCOC(=O)c1cc(Br)cn1CC\n  - 3-Bromo-5-(trifluoromethyl)pyridine: FC(F)(F)c1cncc(Br)c1\n  - 2-Acetyl-5-bromothiophene: CC(=O)c1ccc(Br)s1\n  - 5-Bromobenzofuran: Brc1ccc2occc2c1\n  - 2-Bromobiphenyl: Brc1ccccc1-c1ccccc1\n  - 5-Bromo-N-tert-butylpyridine-3-sulfonamide: CC(C)(C)NS(=O)(=O)c1cncc(Br)c1\n  - 1-Bromo-2-fluorobenzene: Fc1ccccc1Br\n  - 1-Benzyl-5-bromo-1H-indole: Brc1ccc2c(ccn2Cc2ccccc2)c1\nimidazoles (8):\n  - 1-Methylimidazole: Cn1ccnc1\n  - 1-Isopropylimidazole: CC(C)n1ccnc1\n  - 1-Methyl-1H-imidazole-4-carbonitrile: Cn1cnc(C#N)c1\n  - 2-Isopropyl-1-methyl-1H-imidazole: CC(C)c1nccn1C\n  - 1-Benzyl-2,4-dimethyl-1H-imidazole: Cc1cn(Cc2ccccc2)c(C)n1\n  - 1-(Difluoromethyl)-2-phenyl-1H-imidazole: FC(F)n1ccnc1-c1ccccc1\n  - 4-(1H-Imidazol-1-yl)benzonitrile: N#Cc1ccc(-n2ccnc2)cc1\n  - 1-(4-Nitrophenyl)-2-phenylimidazole: O=[N+]([O-])c1ccc(-n2ccnc2-c2ccccc2)cc1\n\nSubstrate attributes that differ between campaigns:\n- imidazole: which imidazole (C-H coupling partner) the campaign uses (8 imidazoles)\n- imid_c2: whether the imidazole carries H or a substituent at C2 (C2-H / C2-substituted)\n- aryl_bromide: which aryl bromide the campaign uses (8 aryl bromides)\n- arbr_class: class of the aryl bromide (ortho-substituted phenyl / pyridyl / five-membered heteroaryl / benzo-fused bicyclic)\n\nQuestion. For each condition factor: which elementary step of the reaction mechanism does this factor mainly act on, and which substrate feature does that step depend on? Then pick the ONE attribute from the list above that best captures that substrate feature, or \"none\" if the step depends on no substrate feature that differs between these campaigns.\n\nReturn exactly this JSON object and nothing else:\n{\"ligand\": {\"step\": \"<elementary step>\", \"substrate_feature\": \"<feature, free text>\", \"attribute\": \"<imidazole|imid_c2|aryl_bromide|arbr_class|none>\", \"reason\": \"<one sentence>\"}}"
+  }
+ ],
+ "samples": [
+  {
+   "text": "",
+   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "cached": false,
+   "usage": {},
+   "model_reported": null,
+   "parsed": null
+  },
+  {
+   "text": "",
+   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "cached": false,
+   "usage": {},
+   "model_reported": null,
+   "parsed": null
+  },
+  {
+   "text": "",
+   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "cached": false,
+   "usage": {},
+   "model_reported": null,
+   "parsed": null
+  }
+ ],
+ "majority": {}
+}

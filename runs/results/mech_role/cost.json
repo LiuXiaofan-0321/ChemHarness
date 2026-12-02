@@ -1,0 +1,20 @@
+{
+ "glm-4.7": {
+  "calls": 15,
+  "ok": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0
+ },
+ "gpt-6.2-sol": {
+  "calls": 15,
+  "ok": 15,
+  "prompt_tokens": 14541,
+  "completion_tokens": 10156
+ },
+ "gpt-6-luna": {
+  "calls": 15,
+  "ok": 15,
+  "prompt_tokens": 14541,
+  "completion_tokens": 6976
+ }
+}

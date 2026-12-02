@@ -1,0 +1,5 @@
+DEOXYF fluoride: mean r +0.25; coef_a=+0.084 coef_b=+0.119 coef_c=-0.027 dR2_a_given_bc=+0.005 dR2_bc_given_a=+0.032
+DEOXYF base: mean r +0.32; coef_a=+0.210 coef_b=-0.015 coef_c=+0.041 dR2_a_given_bc=+0.035 dR2_bc_given_a=+0.004
+DEOXYF fluoridexbase: interaction share 0.07; combination mean r +0.28
+ARYL ligand: mean r +0.44; coef_a=-0.102 coef_b=+0.111 coef_c=-0.032 dR2_a_given_bc=+0.011 dR2_bc_given_a=+0.075
+STAGE kernel-done

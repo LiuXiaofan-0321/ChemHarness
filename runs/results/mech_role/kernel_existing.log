@@ -1,0 +1,19 @@
+SUZUKI ligand: mean r +0.41; coef_a=+0.683 coef_b=-0.375 coef_c=+0.375 dR2_a_given_bc=+0.212 dR2_bc_given_a=+0.170
+SUZUKI base: mean r +0.10; coef_a=+0.379 coef_b=-0.445 coef_c=+0.571 dR2_a_given_bc=+0.036 dR2_bc_given_a=+0.135
+SUZUKI solvent: mean r +0.18; coef_a=+0.043 coef_b=-0.104 coef_c=+0.286 dR2_a_given_bc=+0.001 dR2_bc_given_a=+0.073
+SUZUKI ligandxbase: interaction share 0.11; combination mean r +0.37
+SUZUKI ligandxsolvent: interaction share 0.19; combination mean r +0.29
+SUZUKI basexsolvent: interaction share 0.20; combination mean r +0.23
+BH ligand: mean r +0.68; coef_a=+0.205 coef_b=+0.045 coef_c=-0.036 dR2_a_given_bc=+0.079 dR2_bc_given_a=+0.005
+BH base: mean r +0.74; coef_b=+0.040 coef_c=-0.056
+BH additive: mean r +0.64; coef_a=-0.118 coef_b=+0.173 coef_c=-0.110 dR2_a_given_bc=+0.022 dR2_bc_given_a=+0.063
+BH ligandxbase: interaction share 0.10; combination mean r +0.64
+BH ligandxadditive: interaction share 0.08; combination mean r +0.59
+BH basexadditive: interaction share 0.22; combination mean r +0.59
+AMIDE activator: mean r +0.16; coef_b=+0.032 coef_c=-0.065
+AMIDE base: mean r +0.22; coef_a=+0.184 coef_b=-0.056 coef_c=+0.036 dR2_a_given_bc=+0.021 dR2_bc_given_a=+0.006
+AMIDE solvent: mean r +0.02; coef_b=+0.009 coef_c=+0.072
+AMIDE activatorxbase: interaction share 0.36; combination mean r +0.15
+AMIDE activatorxsolvent: interaction share 0.28; combination mean r +0.20
+AMIDE basexsolvent: interaction share 0.39; combination mean r +0.14
+STAGE kernel-done

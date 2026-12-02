@@ -1,0 +1,3080 @@
+{
+ "table": "BH",
+ "budget": 20,
+ "seeds": 5,
+ "n_campaigns": 15,
+ "arms": {
+  "random": {
+   "mean": 16.200000000000003,
+   "ci": [
+    14.559999999999999,
+    17.920333333333335
+   ],
+   "per_campaign": [
+    17.0,
+    15.0,
+    13.6,
+    18.0,
+    17.6,
+    20.6,
+    21.0,
+    19.0,
+    13.6,
+    14.8,
+    12.8,
+    9.2,
+    21.0,
+    13.8,
+    16.0
+   ],
+   "d_uniform": 9.2,
+   "d_uniform_ci": [
+    5.959666666666666,
+    12.319999999999999
+   ],
+   "d_flat": 11.133333333333333,
+   "d_flat_ci": [
+    8.386333333333331,
+    13.653666666666668
+   ],
+   "d_tanimoto": 11.266666666666667,
+   "d_tanimoto_ci": [
+    8.039,
+    14.226666666666667
+   ],
+   "d_text": 10.933333333333334,
+   "d_text_ci": [
+    7.4799999999999995,
+    13.946666666666667
+   ],
+   "d_chem_role": 11.266666666666667,
+   "d_chem_role_ci": [
+    8.92,
+    13.44
+   ]
+  },
+  "cold": {
+   "mean": 12.239999999999998,
+   "ci": [
+    9.986666666666666,
+    14.520000000000001
+   ],
+   "per_campaign": [
+    19.8,
+    6.2,
+    13.6,
+    12.0,
+    18.0,
+    18.4,
+    17.2,
+    14.4,
+    8.0,
+    11.0,
+    8.6,
+    6.2,
+    12.2,
+    9.2,
+    8.8
+   ],
+   "d_uniform": 5.239999999999999,
+   "d_uniform_ci": [
+    1.3593333333333333,
+    8.867
+   ],
+   "d_flat": 7.173333333333333,
+   "d_flat_ci": [
+    3.826666666666667,
+    10.200333333333333
+   ],
+   "d_tanimoto": 7.306666666666667,
+   "d_tanimoto_ci": [
+    3.4930000000000003,
+    10.946666666666665
+   ],
+   "d_text": 6.973333333333333,
+   "d_text_ci": [
+    2.906333333333333,
+    10.719999999999999
+   ],
+   "d_chem_role": 7.306666666666667,
+   "d_chem_role_ci": [
+    3.906666666666667,
+    10.28
+   ]
+  },
+  "uniform": {
+   "mean": 7.0,
+   "ci": [
+    3.8666666666666667,
+    10.668333333333338
+   ],
+   "per_campaign": [
+    4.0,
+    3.0,
+    17.0,
+    6.0,
+    1.0,
+    4.0,
+    21.0,
+    3.0,
+    12.0,
+    3.0,
+    4.0,
+    2.0,
+    21.0,
+    2.0,
+    2.0
+   ],
+   "d_uniform": 0.0,
+   "d_uniform_ci": [
+    0.0,
+    0.0
+   ],
+   "d_flat": 1.9333333333333333,
+   "d_flat_ci": [
+    0.4666666666666667,
+    3.668333333333339
+   ],
+   "d_tanimoto": 2.066666666666667,
+   "d_tanimoto_ci": [
+    0.06666666666666667,
+    4.333333333333333
+   ],
+   "d_text": 1.7333333333333334,
+   "d_text_ci": [
+    -0.26666666666666666,
+    4.2
+   ],
+   "d_chem_role": 2.066666666666667,
+   "d_chem_role_ci": [
+    0.3333333333333333,
+    4.266666666666667
+   ],
+   "forms": {
+    "main": 13,
+    "full": 2
+   }
+  },
+  "uniform|main": {
+   "mean": 6.666666666666667,
+   "ci": [
+    3.533333333333333,
+    10.466666666666667
+   ],
+   "per_campaign": [
+    3.0,
+    3.0,
+    17.0,
+    2.0,
+    1.0,
+    4.0,
+    21.0,
+    3.0,
+    12.0,
+    3.0,
+    4.0,
+    2.0,
+    21.0,
+    2.0,
+    2.0
+   ],
+   "d_uniform": -0.3333333333333333,
+   "d_uniform_ci": [
+    -0.9333333333333333,
+    0.0
+   ],
+   "d_flat": 1.6,
+   "d_flat_ci": [
+    0.06666666666666667,
+    3.3333333333333335
+   ],
+   "d_tanimoto": 1.7333333333333334,
+   "d_tanimoto_ci": [
+    -0.26666666666666666,
+    4.066666666666666
+   ],
+   "d_text": 1.4,
+   "d_text_ci": [
+    -0.5333333333333333,
+    3.933333333333333
+   ],
+   "d_chem_role": 1.7333333333333334,
+   "d_chem_role_ci": [
+    -0.06833333333333276,
+    4.0
+   ],
+   "forms": {
+    "main": 15
+   }
+  },
+  "flat": {
+   "mean": 5.066666666666666,
+   "ci": [
+    2.6666666666666665,
+    8.0
+   ],
+   "per_campaign": [
+    6.0,
+    3.0,
+    10.0,
+    2.0,
+    1.0,
+    2.0,
+    10.0,
+    3.0,
+    9.0,
+    4.0,
+    1.0,
+    2.0,
+    21.0,
+    1.0,
+    1.0
+   ],
+   "d_uniform": -1.9333333333333333,
+   "d_uniform_ci": [
+    -3.7333333333333334,
+    -0.4666666666666667
+   ],
+   "d_flat": 0.0,
+   "d_flat_ci": [
+    0.0,
+    0.0
+   ],
+   "d_tanimoto": 0.13333333333333333,
+   "d_tanimoto_ci": [
+    -1.4,
+    1.2
+   ],
+   "d_text": -0.2,
+   "d_text_ci": [
+    -1.6,
+    1.0
+   ],
+   "d_chem_role": 0.13333333333333333,
+   "d_chem_role_ci": [
+    -0.7333333333333333,
+    1.2
+   ],
+   "forms": {
+    "hybrid": 1,
+    "main": 9,
+    "full": 5
+   }
+  },
+  "flat|main": {
+   "mean": 5.933333333333334,
+   "ci": [
+    2.7333333333333334,
+    9.866666666666667
+   ],
+   "per_campaign": [
+    3.0,
+    3.0,
+    10.0,
+    1.0,
+    1.0,
+    2.0,
+    21.0,
+    3.0,
+    15.0,
+    4.0,
+    1.0,
+    2.0,
+    21.0,
+    1.0,
+    1.0
+   ],
+   "d_uniform": -1.0666666666666667,
+   "d_uniform_ci": [
+    -2.3333333333333335,
+    0.0
+   ],
+   "d_flat": 0.8666666666666667,
+   "d_flat_ci": [
+    -0.4666666666666667,
+    2.7333333333333334
+   ],
+   "d_tanimoto": 1.0,
+   "d_tanimoto_ci": [
+    -0.3333333333333333,
+    3.0
+   ],
+   "d_text": 0.6666666666666666,
+   "d_text_ci": [
+    -0.8,
+    3.066666666666667
+   ],
+   "d_chem_role": 1.0,
+   "d_chem_role_ci": [
+    -0.6,
+    2.8666666666666667
+   ],
+   "forms": {
+    "main": 15
+   }
+  },
+  "data": {
+   "mean": 7.266666666666667,
+   "ci": [
+    3.6666666666666665,
+    11.333333333333334
+   ],
+   "per_campaign": [
+    10.0,
+    3.0,
+    3.0,
+    5.0,
+    19.0,
+    21.0,
+    20.0,
+    2.0,
+    5.0,
+    1.0,
+    1.0,
+    1.0,
+    15.0,
+    2.0,
+    1.0
+   ],
+   "d_uniform": 0.26666666666666666,
+   "d_uniform_ci": [
+    -3.533333333333333,
+    4.6
+   ],
+   "d_flat": 2.2,
+   "d_flat_ci": [
+    -1.2,
+    6.2
+   ],
+   "d_tanimoto": 2.3333333333333335,
+   "d_tanimoto_ci": [
+    -1.7333333333333334,
+    6.601666666666673
+   ],
+   "d_text": 2.0,
+   "d_text_ci": [
+    -2.2666666666666666,
+    6.733333333333333
+   ],
+   "d_chem_role": 2.3333333333333335,
+   "d_chem_role_ci": [
+    -0.8,
+    6.333333333333333
+   ],
+   "forms": {
+    "hybrid": 5,
+    "main": 1,
+    "full": 9
+   }
+  },
+  "data|main": {
+   "mean": 5.8,
+   "ci": [
+    2.933333333333333,
+    9.133333333333333
+   ],
+   "per_campaign": [
+    6.0,
+    3.0,
+    7.0,
+    1.0,
+    11.0,
+    20.0,
+    21.0,
+    2.0,
+    1.0,
+    4.0,
+    1.0,
+    1.0,
+    3.0,
+    2.0,
+    4.0
+   ],
+   "d_uniform": -1.2,
+   "d_uniform_ci": [
+    -5.266666666666667,
+    2.8
+   ],
+   "d_flat": 0.7333333333333333,
+   "d_flat_ci": [
+    -3.2666666666666666,
+    4.733333333333333
+   ],
+   "d_tanimoto": 0.8666666666666667,
+   "d_tanimoto_ci": [
+    -3.933333333333333,
+    5.4
+   ],
+   "d_text": 0.5333333333333333,
+   "d_text_ci": [
+    -4.4,
+    5.201666666666673
+   ],
+   "d_chem_role": 0.8666666666666667,
+   "d_chem_role_ci": [
+    -3.1349999999999993,
+    4.733333333333333
+   ],
+   "forms": {
+    "main": 15
+   }
+  },
+  "chem_role": {
+   "mean": 4.933333333333334,
+   "ci": [
+    2.6666666666666665,
+    7.933333333333334
+   ],
+   "per_campaign": [
+    6.0,
+    4.0,
+    4.0,
+    4.0,
+    1.0,
+    2.0,
+    12.0,
+    3.0,
+    8.0,
+    2.0,
+    2.0,
+    1.0,
+    21.0,
+    1.0,
+    3.0
+   ],
+   "d_uniform": -2.066666666666667,
+   "d_uniform_ci": [
+    -4.266666666666667,
+    -0.4
+   ],
+   "d_flat": -0.13333333333333333,
+   "d_flat_ci": [
+    -1.2666666666666666,
+    0.7333333333333333
+   ],
+   "d_tanimoto": 0.0,
+   "d_tanimoto_ci": [
+    -1.8,
+    1.4666666666666666
+   ],
+   "d_text": -0.3333333333333333,
+   "d_text_ci": [
+    -2.3333333333333335,
+    1.4
+   ],
+   "d_chem_role": 0.0,
+   "d_chem_role_ci": [
+    0.0,
+    0.0
+   ],
+   "forms": {
+    "hybrid": 6,
+    "main": 1,
+    "full": 8
+   }
+  },
+  "chem_role|main": {
+   "mean": 5.2,
+   "ci": [
+    2.4,
+    8.8
+   ],
+   "per_campaign": [
+    3.0,
+    4.0,
+    6.0,
+    1.0,
+    1.0,
+    2.0,
+    21.0,
+    3.0,
+    6.0,
+    4.0,
+    1.0,
+    2.0,
+    21.0,
+    1.0,
+    2.0
+   ],
+   "d_uniform": -1.8,
+   "d_uniform_ci": [
+    -3.533333333333333,
+    -0.3333333333333333
+   ],
+   "d_flat": 0.13333333333333333,
+   "d_flat_ci": [
+    -1.2666666666666666,
+    2.0
+   ],
+   "d_tanimoto": 0.26666666666666666,
+   "d_tanimoto_ci": [
+    -2.1333333333333333,
+    2.6666666666666665
+   ],
+   "d_text": -0.06666666666666667,
+   "d_text_ci": [
+    -2.466666666666667,
+    2.933333333333333
+   ],
+   "d_chem_role": 0.26666666666666666,
+   "d_chem_role_ci": [
+    -0.9333333333333333,
+    1.8
+   ],
+   "forms": {
+    "main": 15
+   }
+  },
+  "hte3_rule": {
+   "mean": 5.733333333333333,
+   "ci": [
+    4.2,
+    7.533333333333333
+   ],
+   "per_campaign": [
+    6.0,
+    2.0,
+    6.0,
+    4.0,
+    7.0,
+    6.0,
+    12.0,
+    2.0,
+    6.0,
+    8.0,
+    3.0,
+    4.0,
+    13.0,
+    2.0,
+    5.0
+   ],
+   "d_uniform": -1.2666666666666666,
+   "d_uniform_ci": [
+    -3.8666666666666667,
+    1.135000000000006
+   ],
+   "d_flat": 0.6666666666666666,
+   "d_flat_ci": [
+    -1.2,
+    2.3333333333333335
+   ],
+   "d_tanimoto": 0.8,
+   "d_tanimoto_ci": [
+    -1.8666666666666667,
+    3.066666666666667
+   ],
+   "d_text": 0.4666666666666667,
+   "d_text_ci": [
+    -2.068333333333333,
+    2.8666666666666667
+   ],
+   "d_chem_role": 0.8,
+   "d_chem_role_ci": [
+    -1.0,
+    2.466666666666667
+   ],
+   "forms": {
+    "hybrid": 2,
+    "main": 9,
+    "full": 4
+   }
+  },
+  "hte3_rule|main": {
+   "mean": 4.866666666666666,
+   "ci": [
+    2.8666666666666667,
+    7.666666666666667
+   ],
+   "per_campaign": [
+    2.0,
+    2.0,
+    6.0,
+    2.0,
+    1.0,
+    2.0,
+    21.0,
+    2.0,
+    6.0,
+    8.0,
+    3.0,
+    4.0,
+    7.0,
+    2.0,
+    5.0
+   ],
+   "d_uniform": -2.1333333333333333,
+   "d_uniform_ci": [
+    -4.733333333333333,
+    0.13333333333333333
+   ],
+   "d_flat": -0.2,
+   "d_flat_ci": [
+    -2.8666666666666667,
+    2.4
+   ],
+   "d_tanimoto": -0.06666666666666667,
+   "d_tanimoto_ci": [
+    -3.466666666666667,
+    3.066666666666667
+   ],
+   "d_text": -0.4,
+   "d_text_ci": [
+    -3.6666666666666665,
+    2.8666666666666667
+   ],
+   "d_chem_role": -0.06666666666666667,
+   "d_chem_role_ci": [
+    -2.8,
+    2.2666666666666666
+   ],
+   "forms": {
+    "main": 15
+   }
+  },
+  "llm_role:gpt-6-luna": {
+   "mean": 4.933333333333334,
+   "ci": [
+    2.7333333333333334,
+    7.733333333333333
+   ],
+   "per_campaign": [
+    6.0,
+    4.0,
+    4.0,
+    4.0,
+    1.0,
+    2.0,
+    12.0,
+    3.0,
+    8.0,
+    2.0,
+    2.0,
+    1.0,
+    21.0,
+    1.0,
+    3.0
+   ],
+   "d_uniform": -2.066666666666667,
+   "d_uniform_ci": [
+    -4.135,
+    -0.3333333333333333
+   ],
+   "d_flat": -0.13333333333333333,
+   "d_flat_ci": [
+    -1.2,
+    0.7333333333333333
+   ],
+   "d_tanimoto": 0.0,
+   "d_tanimoto_ci": [
+    -1.8666666666666667,
+    1.4016666666666726
+   ],
+   "d_text": -0.3333333333333333,
+   "d_text_ci": [
+    -2.2666666666666666,
+    1.4
+   ],
+   "d_chem_role": 0.0,
+   "d_chem_role_ci": [
+    0.0,
+    0.0
+   ],
+   "forms": {
+    "hybrid": 6,
+    "main": 1,
+    "full": 8
+   }
+  },
+  "llm_role:gpt-6-luna|main": {
+   "mean": 5.2,
+   "ci": [
+    2.4650000000000007,
+    8.666666666666666
+   ],
+   "per_campaign": [
+    3.0,
+    4.0,
+    6.0,
+    1.0,
+    1.0,
+    2.0,
+    21.0,
+    3.0,
+    6.0,
+    4.0,
+    1.0,
+    2.0,
+    21.0,
+    1.0,
+    2.0
+   ],
+   "d_uniform": -1.8,
+   "d_uniform_ci": [
+    -3.6,
+    -0.4
+   ],
+   "d_flat": 0.13333333333333333,
+   "d_flat_ci": [
+    -1.2666666666666666,
+    2.066666666666667
+   ],
+   "d_tanimoto": 0.26666666666666666,
+   "d_tanimoto_ci": [
+    -2.1333333333333333,
+    2.7333333333333334
+   ],
+   "d_text": -0.06666666666666667,
+   "d_text_ci": [
+    -2.533333333333333,
+    3.0
+   ],
+   "d_chem_role": 0.26666666666666666,
+   "d_chem_role_ci": [
+    -0.9333333333333333,
+    1.7333333333333334
+   ],
+   "forms": {
+    "main": 15
+   }
+  },
+  "llm_role:gpt-6.2-sol": {
+   "mean": 4.933333333333334,
+   "ci": [
+    2.6666666666666665,
+    7.8
+   ],
+   "per_campaign": [
+    6.0,
+    4.0,
+    4.0,
+    4.0,
+    1.0,
+    2.0,
+    12.0,
+    3.0,
+    8.0,
+    2.0,
+    2.0,
+    1.0,
+    21.0,
+    1.0,
+    3.0
+   ],
+   "d_uniform": -2.066666666666667,
+   "d_uniform_ci": [
+    -4.133333333333334,
+    -0.26666666666666666
+   ],
+   "d_flat": -0.13333333333333333,
+   "d_flat_ci": [
+    -1.2,
+    0.7333333333333333
+   ],
+   "d_tanimoto": 0.0,
+   "d_tanimoto_ci": [
+    -1.8666666666666667,
+    1.4
+   ],
+   "d_text": -0.3333333333333333,
+   "d_text_ci": [
+    -2.2666666666666666,
+    1.4
+   ],
+   "d_chem_role": 0.0,
+   "d_chem_role_ci": [
+    0.0,
+    0.0
+   ],
+   "forms": {
+    "hybrid": 6,
+    "main": 1,
+    "full": 8
+   }
+  },
+  "llm_role:gpt-6.2-sol|main": {
+   "mean": 5.2,
+   "ci": [
+    2.4,
+    8.866666666666667
+   ],
+   "per_campaign": [
+    3.0,
+    4.0,
+    6.0,
+    1.0,
+    1.0,
+    2.0,
+    21.0,
+    3.0,
+    6.0,
+    4.0,
+    1.0,
+    2.0,
+    21.0,
+    1.0,
+    2.0
+   ],
+   "d_uniform": -1.8,
+   "d_uniform_ci": [
+    -3.6,
+    -0.4
+   ],
+   "d_flat": 0.13333333333333333,
+   "d_flat_ci": [
+    -1.2666666666666666,
+    1.9333333333333333
+   ],
+   "d_tanimoto": 0.26666666666666666,
+   "d_tanimoto_ci": [
+    -2.2666666666666666,
+    2.6666666666666665
+   ],
+   "d_text": -0.06666666666666667,
+   "d_text_ci": [
+    -2.5349999999999993,
+    2.8
+   ],
+   "d_chem_role": 0.26666666666666666,
+   "d_chem_role_ci": [
+    -0.9333333333333333,
+    1.8
+   ],
+   "forms": {
+    "main": 15
+   }
+  },
+  "tanimoto": {
+   "mean": 4.933333333333334,
+   "ci": [
+    2.1333333333333333,
+    8.4
+   ],
+   "per_campaign": [
+    4.0,
+    1.0,
+    8.0,
+    1.0,
+    1.0,
+    1.0,
+    8.0,
+    4.0,
+    18.0,
+    2.0,
+    2.0,
+    1.0,
+    21.0,
+    1.0,
+    1.0
+   ],
+   "d_uniform": -2.066666666666667,
+   "d_uniform_ci": [
+    -4.333333333333333,
+    0.0
+   ],
+   "d_flat": -0.13333333333333333,
+   "d_flat_ci": [
+    -1.2,
+    1.4
+   ],
+   "d_tanimoto": 0.0,
+   "d_tanimoto_ci": [
+    0.0,
+    0.0
+   ],
+   "d_text": -0.3333333333333333,
+   "d_text_ci": [
+    -0.9333333333333333,
+    0.3333333333333333
+   ],
+   "d_chem_role": 0.0,
+   "d_chem_role_ci": [
+    -1.4666666666666666,
+    1.8666666666666667
+   ],
+   "forms": {
+    "hybrid": 3,
+    "main": 1,
+    "full": 11
+   }
+  },
+  "tanimoto|main": {
+   "mean": 6.4,
+   "ci": [
+    3.0,
+    10.266666666666667
+   ],
+   "per_campaign": [
+    3.0,
+    2.0,
+    12.0,
+    1.0,
+    1.0,
+    2.0,
+    21.0,
+    3.0,
+    18.0,
+    4.0,
+    3.0,
+    2.0,
+    21.0,
+    2.0,
+    1.0
+   ],
+   "d_uniform": -0.6,
+   "d_uniform_ci": [
+    -1.7333333333333334,
+    0.6666666666666666
+   ],
+   "d_flat": 1.3333333333333333,
+   "d_flat_ci": [
+    -0.26666666666666666,
+    3.3333333333333335
+   ],
+   "d_tanimoto": 1.4666666666666666,
+   "d_tanimoto_ci": [
+    0.2,
+    3.3333333333333335
+   ],
+   "d_text": 1.1333333333333333,
+   "d_text_ci": [
+    -0.2,
+    3.335000000000006
+   ],
+   "d_chem_role": 1.4666666666666666,
+   "d_chem_role_ci": [
+    -0.5333333333333333,
+    3.6
+   ],
+   "forms": {
+    "main": 15
+   }
+  },
+  "dft": {
+   "mean": 4.466666666666667,
+   "ci": [
+    2.198333333333334,
+    7.666666666666667
+   ],
+   "per_campaign": [
+    2.0,
+    2.0,
+    13.0,
+    1.0,
+    1.0,
+    1.0,
+    6.0,
+    4.0,
+    7.0,
+    2.0,
+    2.0,
+    1.0,
+    21.0,
+    2.0,
+    2.0
+   ],
+   "d_uniform": -2.533333333333333,
+   "d_uniform_ci": [
+    -4.666666666666667,
+    -0.9333333333333333
+   ],
+   "d_flat": -0.6,
+   "d_flat_ci": [
+    -1.5333333333333334,
+    0.3333333333333333
+   ],
+   "d_tanimoto": -0.4666666666666667,
+   "d_tanimoto_ci": [
+    -2.2666666666666666,
+    0.9333333333333333
+   ],
+   "d_text": -0.8,
+   "d_text_ci": [
+    -2.3333333333333335,
+    0.2
+   ],
+   "d_chem_role": -0.4666666666666667,
+   "d_chem_role_ci": [
+    -1.9333333333333333,
+    1.2666666666666666
+   ],
+   "forms": {
+    "hybrid": 1,
+    "main": 4,
+    "full": 10
+   }
+  },
+  "dft|main": {
+   "mean": 6.333333333333333,
+   "ci": [
+    3.0,
+    10.066666666666666
+   ],
+   "per_campaign": [
+    1.0,
+    2.0,
+    13.0,
+    1.0,
+    1.0,
+    2.0,
+    21.0,
+    3.0,
+    15.0,
+    6.0,
+    3.0,
+    2.0,
+    21.0,
+    2.0,
+    2.0
+   ],
+   "d_uniform": -0.6666666666666666,
+   "d_uniform_ci": [
+    -1.7333333333333334,
+    0.4
+   ],
+   "d_flat": 1.2666666666666666,
+   "d_flat_ci": [
+    -0.4,
+    3.2
+   ],
+   "d_tanimoto": 1.4,
+   "d_tanimoto_ci": [
+    -0.2,
+    3.466666666666667
+   ],
+   "d_text": 1.0666666666666667,
+   "d_text_ci": [
+    -0.5333333333333333,
+    3.466666666666667
+   ],
+   "d_chem_role": 1.4,
+   "d_chem_role_ci": [
+    -0.4666666666666667,
+    3.533333333333333
+   ],
+   "forms": {
+    "main": 15
+   }
+  },
+  "text": {
+   "mean": 5.266666666666667,
+   "ci": [
+    2.6,
+    8.601666666666672
+   ],
+   "per_campaign": [
+    4.0,
+    2.0,
+    11.0,
+    1.0,
+    1.0,
+    1.0,
+    5.0,
+    4.0,
+    17.0,
+    3.0,
+    3.0,
+    2.0,
+    21.0,
+    2.0,
+    2.0
+   ],
+   "d_uniform": -1.7333333333333334,
+   "d_uniform_ci": [
+    -4.266666666666667,
+    0.2
+   ],
+   "d_flat": 0.2,
+   "d_flat_ci": [
+    -1.0666666666666667,
+    1.6
+   ],
+   "d_tanimoto": 0.3333333333333333,
+   "d_tanimoto_ci": [
+    -0.3333333333333333,
+    0.9333333333333333
+   ],
+   "d_text": 0.0,
+   "d_text_ci": [
+    0.0,
+    0.0
+   ],
+   "d_chem_role": 0.3333333333333333,
+   "d_chem_role_ci": [
+    -1.4,
+    2.3333333333333335
+   ],
+   "forms": {
+    "hybrid": 2,
+    "main": 8,
+    "full": 5
+   }
+  },
+  "text|main": {
+   "mean": 6.133333333333334,
+   "ci": [
+    2.933333333333333,
+    10.0
+   ],
+   "per_campaign": [
+    1.0,
+    2.0,
+    11.0,
+    1.0,
+    1.0,
+    2.0,
+    21.0,
+    3.0,
+    17.0,
+    3.0,
+    3.0,
+    2.0,
+    21.0,
+    2.0,
+    2.0
+   ],
+   "d_uniform": -0.8666666666666667,
+   "d_uniform_ci": [
+    -2.066666666666667,
+    0.3333333333333333
+   ],
+   "d_flat": 1.0666666666666667,
+   "d_flat_ci": [
+    -0.6,
+    3.066666666666667
+   ],
+   "d_tanimoto": 1.2,
+   "d_tanimoto_ci": [
+    -0.2,
+    3.1333333333333333
+   ],
+   "d_text": 0.8666666666666667,
+   "d_text_ci": [
+    -0.6,
+    3.2666666666666666
+   ],
+   "d_chem_role": 1.2,
+   "d_chem_role_ci": [
+    -0.6666666666666666,
+    3.335000000000006
+   ],
+   "forms": {
+    "main": 15
+   }
+  }
+ },
+ "gammas": {
+  "tanimoto": [
+   1.0,
+   1.0,
+   1.0,
+   2.0,
+   2.0,
+   1.0,
+   2.0,
+   1.0,
+   2.0,
+   1.0,
+   1.0,
+   1.0,
+   2.0,
+   1.0,
+   1.0
+  ],
+  "dft": [
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0
+  ],
+  "text": [
+   8.0,
+   4.0,
+   8.0,
+   8.0,
+   8.0,
+   8.0,
+   8.0,
+   8.0,
+   8.0,
+   8.0,
+   8.0,
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ]
+ },
+ "rows": [
+  {
+   "target": "1-chloro-4-(trifluoromethyl)benzene",
+   "res": {
+    "random": {
+     "steps": 17.0
+    },
+    "cold": {
+     "steps": 19.8
+    },
+    "uniform": {
+     "steps": 4.0,
+     "best3": 0.6662152500338454
+    },
+    "uniform|main": {
+     "steps": 3.0,
+     "best3": 0.999828008947653
+    },
+    "flat": {
+     "steps": 6.0,
+     "best3": 0.8230011311011431
+    },
+    "flat|main": {
+     "steps": 3.0,
+     "best3": 0.999828008947653
+    },
+    "data": {
+     "steps": 10.0,
+     "best3": 0.8230011311011431
+    },
+    "data|main": {
+     "steps": 6.0,
+     "best3": 0.8230011311011431
+    },
+    "chem_role": {
+     "steps": 6.0,
+     "best3": 0.8230011311011431
+    },
+    "chem_role|main": {
+     "steps": 3.0,
+     "best3": 0.999828008947653
+    },
+    "hte3_rule": {
+     "steps": 6.0,
+     "best3": 0.8230011311011431
+    },
+    "hte3_rule|main": {
+     "steps": 2.0,
+     "best3": 0.999828008947653
+    },
+    "llm_role:gpt-6-luna": {
+     "steps": 6.0,
+     "best3": 0.8230011311011431
+    },
+    "llm_role:gpt-6-luna|main": {
+     "steps": 3.0,
+     "best3": 0.999828008947653
+    },
+    "llm_role:gpt-6.2-sol": {
+     "steps": 6.0,
+     "best3": 0.8230011311011431
+    },
+    "llm_role:gpt-6.2-sol|main": {
+     "steps": 3.0,
+     "best3": 0.999828008947653
+    },
+    "tanimoto": {
+     "steps": 4.0,
+     "best3": 0.6662152500338454
+    },
+    "tanimoto|main": {
+     "steps": 3.0,
+     "best3": 0.999828008947653
+    },
+    "dft": {
+     "steps": 2.0,
+     "best3": 0.999828008947653
+    },
+    "dft|main": {
+     "steps": 1.0,
+     "best3": 0.999828008947653
+    },
+    "text": {
+     "steps": 4.0,
+     "best3": 0.6662152500338454
+    },
+    "text|main": {
+     "steps": 1.0,
+     "best3": 0.999828008947653
+    }
+   },
+   "form": {
+    "uniform": "full",
+    "uniform|main": "main",
+    "flat": "full",
+    "flat|main": "main",
+    "data": "full",
+    "data|main": "main",
+    "chem_role": "full",
+    "chem_role|main": "main",
+    "hte3_rule": "full",
+    "hte3_rule|main": "main",
+    "llm_role:gpt-6-luna": "full",
+    "llm_role:gpt-6-luna|main": "main",
+    "llm_role:gpt-6.2-sol": "full",
+    "llm_role:gpt-6.2-sol|main": "main",
+    "tanimoto": "full",
+    "tanimoto|main": "main",
+    "dft": "full",
+    "dft|main": "main",
+    "text": "full",
+    "text|main": "main"
+   },
+   "route": {
+    "tanimoto": {
+     "gamma": 1.0
+    },
+    "dft": {
+     "gamma": 2.0
+    },
+    "text": {
+     "gamma": 8.0
+    }
+   }
+  },
+  {
+   "target": "1-bromo-4-(trifluoromethyl)benzene",
+   "res": {
+    "random": {
+     "steps": 15.0
+    },
+    "cold": {
+     "steps": 6.2
+    },
+    "uniform": {
+     "steps": 3.0,
+     "best3": 0.9593390423617001
+    },
+    "uniform|main": {
+     "steps": 3.0,
+     "best3": 0.9593390423617001
+    },
+    "flat": {
+     "steps": 3.0,
+     "best3": 0.9593390423617001
+    },
+    "flat|main": {
+     "steps": 3.0,
+     "best3": 0.9593390423617001
+    },
+    "data": {
+     "steps": 3.0,
+     "best3": 0.9593390423617001
+    },
+    "data|main": {
+     "steps": 3.0,
+     "best3": 0.9593390423617001
+    },
+    "chem_role": {
+     "steps": 4.0,
+     "best3": 0.7357230513124281
+    },
+    "chem_role|main": {
+     "steps": 4.0,
+     "best3": 0.7357230513124281
+    },
+    "hte3_rule": {
+     "steps": 2.0,
+     "best3": 0.9593390423617001
+    },
+    "hte3_rule|main": {
+     "steps": 2.0,
+     "best3": 0.9593390423617001
+    },
+    "llm_role:gpt-6-luna": {
+     "steps": 4.0,
+     "best3": 0.7357230513124281
+    },
+    "llm_role:gpt-6-luna|main": {
+     "steps": 4.0,
+     "best3": 0.7357230513124281
+    },
+    "llm_role:gpt-6.2-sol": {
+     "steps": 4.0,
+     "best3": 0.7357230513124281
+    },
+    "llm_role:gpt-6.2-sol|main": {
+     "steps": 4.0,
+     "best3": 0.7357230513124281
+    },
+    "tanimoto": {
+     "steps": 1.0,
+     "best3": 0.9593390423617001
+    },
+    "tanimoto|main": {
+     "steps": 2.0,
+     "best3": 0.9593390423617001
+    },
+    "dft": {
+     "steps": 2.0,
+     "best3": 0.9593390423617001
+    },
+    "dft|main": {
+     "steps": 2.0,
+     "best3": 0.9593390423617001
+    },
+    "text": {
+     "steps": 2.0,
+     "best3": 0.9593390423617001
+    },
+    "text|main": {
+     "steps": 2.0,
+     "best3": 0.9593390423617001
+    }
+   },
+   "form": {
+    "uniform": "main",
+    "uniform|main": "main",
+    "flat": "main",
+    "flat|main": "main",
+    "data": "main",
+    "data|main": "main",
+    "chem_role": "hybrid",
+    "chem_role|main": "main",
+    "hte3_rule": "main",
+    "hte3_rule|main": "main",
+    "llm_role:gpt-6-luna": "hybrid",
+    "llm_role:gpt-6-luna|main": "main",
+    "llm_role:gpt-6.2-sol": "hybrid",
+    "llm_role:gpt-6.2-sol|main": "main",
+    "tanimoto": "full",
+    "tanimoto|main": "main",
+    "dft": "main",
+    "dft|main": "main",
+    "text": "main",
+    "text|main": "main"
+   },
+   "route": {
+    "tanimoto": {
+     "gamma": 1.0
+    },
+    "dft": {
+     "gamma": 2.0
+    },
+    "text": {
+     "gamma": 4.0
+    }
+   }
+  },
+  {
+   "target": "1-iodo-4-(trifluoromethyl)benzene",
+   "res": {
+    "random": {
+     "steps": 13.6
+    },
+    "cold": {
+     "steps": 13.6
+    },
+    "uniform": {
+     "steps": 17.0,
+     "best3": 0.9047160899558625
+    },
+    "uniform|main": {
+     "steps": 17.0,
+     "best3": 0.9047160899558625
+    },
+    "flat": {
+     "steps": 10.0,
+     "best3": 0.9047160899558625
+    },
+    "flat|main": {
+     "steps": 10.0,
+     "best3": 0.9047160899558625
+    },
+    "data": {
+     "steps": 3.0,
+     "best3": 0.9927641208462925
+    },
+    "data|main": {
+     "steps": 7.0,
+     "best3": 0.9314487115633245
+    },
+    "chem_role": {
+     "steps": 4.0,
+     "best3": 0.8041105179072667
+    },
+    "chem_role|main": {
+     "steps": 6.0,
+     "best3": 0.8041105179072667
+    },
+    "hte3_rule": {
+     "steps": 6.0,
+     "best3": 0.8041105179072667
+    },
+    "hte3_rule|main": {
+     "steps": 6.0,
+     "best3": 0.8041105179072667
+    },
+    "llm_role:gpt-6-luna": {
+     "steps": 4.0,
+     "best3": 0.8041105179072667
+    },
+    "llm_role:gpt-6-luna|main": {
+     "steps": 6.0,
+     "best3": 0.8041105179072667
+    },
+    "llm_role:gpt-6.2-sol": {
+     "steps": 4.0,
+     "best3": 0.8041105179072667
+    },
+    "llm_role:gpt-6.2-sol|main": {
+     "steps": 6.0,
+     "best3": 0.8041105179072667
+    },
+    "tanimoto": {
+     "steps": 8.0,
+     "best3": 0.9047160899558625
+    },
+    "tanimoto|main": {
+     "steps": 12.0,
+     "best3": 0.9047160899558625
+    },
+    "dft": {
+     "steps": 13.0,
+     "best3": 0.9047160899558625
+    },
+    "dft|main": {
+     "steps": 13.0,
+     "best3": 0.9047160899558625
+    },
+    "text": {
+     "steps": 11.0,
+     "best3": 0.9047160899558625
+    },
+    "text|main": {
+     "steps": 11.0,
+     "best3": 0.9047160899558625
+    }
+   },
+   "form": {
+    "uniform": "main",
+    "uniform|main": "main",
+    "flat": "main",
+    "flat|main": "main",
+    "data": "hybrid",
+    "data|main": "main",
+    "chem_role": "hybrid",
+    "chem_role|main": "main",
+    "hte3_rule": "main",
+    "hte3_rule|main": "main",
+    "llm_role:gpt-6-luna": "hybrid",
+    "llm_role:gpt-6-luna|main": "main",
+    "llm_role:gpt-6.2-sol": "hybrid",
+    "llm_role:gpt-6.2-sol|main": "main",
+    "tanimoto": "full",
+    "tanimoto|main": "main",
+    "dft": "main",
+    "dft|main": "main",
+    "text": "main",
+    "text|main": "main"
+   },
+   "route": {
+    "tanimoto": {
+     "gamma": 1.0
+    },
+    "dft": {
+     "gamma": 2.0
+    },
+    "text": {
+     "gamma": 8.0
+    }
+   }
+  },
+  {
+   "target": "4-chloroanisole",
+   "res": {
+    "random": {
+     "steps": 18.0
+    },
+    "cold": {
+     "steps": 12.0
+    },
+    "uniform": {
+     "steps": 6.0,
+     "best3": 0.07929199324897987
+    },
+    "uniform|main": {
+     "steps": 2.0,
+     "best3": 0.952803254091273
+    },
+    "flat": {
+     "steps": 2.0,
+     "best3": 0.9511221794117051
+    },
+    "flat|main": {
+     "steps": 1.0,
+     "best3": 0.952803254091273
+    },
+    "data": {
+     "steps": 5.0,
+     "best3": 0.07929199324897987
+    },
+    "data|main": {
+     "steps": 1.0,
+     "best3": 0.952803254091273
+    },
+    "chem_role": {
+     "steps": 4.0,
+     "best3": 0.07929199324897987
+    },
+    "chem_role|main": {
+     "steps": 1.0,
+     "best3": 0.952803254091273
+    },
+    "hte3_rule": {
+     "steps": 4.0,
+     "best3": 0.07929199324897987
+    },
+    "hte3_rule|main": {
+     "steps": 2.0,
+     "best3": 0.952803254091273
+    },
+    "llm_role:gpt-6-luna": {
+     "steps": 4.0,
+     "best3": 0.07929199324897987
+    },
+    "llm_role:gpt-6-luna|main": {
+     "steps": 1.0,
+     "best3": 0.952803254091273
+    },
+    "llm_role:gpt-6.2-sol": {
+     "steps": 4.0,
+     "best3": 0.07929199324897987
+    },
+    "llm_role:gpt-6.2-sol|main": {
+     "steps": 1.0,
+     "best3": 0.952803254091273
+    },
+    "tanimoto": {
+     "steps": 1.0,
+     "best3": 0.9511221794117051
+    },
+    "tanimoto|main": {
+     "steps": 1.0,
+     "best3": 0.952803254091273
+    },
+    "dft": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "dft|main": {
+     "steps": 1.0,
+     "best3": 0.952803254091273
+    },
+    "text": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "text|main": {
+     "steps": 1.0,
+     "best3": 0.952803254091273
+    }
+   },
+   "form": {
+    "uniform": "full",
+    "uniform|main": "main",
+    "flat": "hybrid",
+    "flat|main": "main",
+    "data": "full",
+    "data|main": "main",
+    "chem_role": "full",
+    "chem_role|main": "main",
+    "hte3_rule": "full",
+    "hte3_rule|main": "main",
+    "llm_role:gpt-6-luna": "full",
+    "llm_role:gpt-6-luna|main": "main",
+    "llm_role:gpt-6.2-sol": "full",
+    "llm_role:gpt-6.2-sol|main": "main",
+    "tanimoto": "full",
+    "tanimoto|main": "main",
+    "dft": "full",
+    "dft|main": "main",
+    "text": "full",
+    "text|main": "main"
+   },
+   "route": {
+    "tanimoto": {
+     "gamma": 2.0
+    },
+    "dft": {
+     "gamma": 2.0
+    },
+    "text": {
+     "gamma": 8.0
+    }
+   }
+  },
+  {
+   "target": "4-bromoanisole",
+   "res": {
+    "random": {
+     "steps": 17.6
+    },
+    "cold": {
+     "steps": 18.0
+    },
+    "uniform": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "uniform|main": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "flat": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "flat|main": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "data": {
+     "steps": 19.0,
+     "best3": 0.799787840333129
+    },
+    "data|main": {
+     "steps": 11.0,
+     "best3": 0.7458452699199322
+    },
+    "chem_role": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "chem_role|main": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "hte3_rule": {
+     "steps": 7.0,
+     "best3": 0.7458452699199322
+    },
+    "hte3_rule|main": {
+     "steps": 1.0,
+     "best3": 0.9771593024036299
+    },
+    "llm_role:gpt-6-luna": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "llm_role:gpt-6-luna|main": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "llm_role:gpt-6.2-sol": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "llm_role:gpt-6.2-sol|main": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "tanimoto": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "tanimoto|main": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "dft": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "dft|main": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "text": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "text|main": {
+     "steps": 1.0,
+     "best3": 1.0
+    }
+   },
+   "form": {
+    "uniform": "main",
+    "uniform|main": "main",
+    "flat": "full",
+    "flat|main": "main",
+    "data": "full",
+    "data|main": "main",
+    "chem_role": "hybrid",
+    "chem_role|main": "main",
+    "hte3_rule": "full",
+    "hte3_rule|main": "main",
+    "llm_role:gpt-6-luna": "hybrid",
+    "llm_role:gpt-6-luna|main": "main",
+    "llm_role:gpt-6.2-sol": "hybrid",
+    "llm_role:gpt-6.2-sol|main": "main",
+    "tanimoto": "full",
+    "tanimoto|main": "main",
+    "dft": "hybrid",
+    "dft|main": "main",
+    "text": "full",
+    "text|main": "main"
+   },
+   "route": {
+    "tanimoto": {
+     "gamma": 2.0
+    },
+    "dft": {
+     "gamma": 2.0
+    },
+    "text": {
+     "gamma": 8.0
+    }
+   }
+  },
+  {
+   "target": "4-iodoanisole",
+   "res": {
+    "random": {
+     "steps": 20.6
+    },
+    "cold": {
+     "steps": 18.4
+    },
+    "uniform": {
+     "steps": 4.0,
+     "best3": 0.8323484636694154
+    },
+    "uniform|main": {
+     "steps": 4.0,
+     "best3": 0.8323484636694154
+    },
+    "flat": {
+     "steps": 2.0,
+     "best3": 1.0
+    },
+    "flat|main": {
+     "steps": 2.0,
+     "best3": 1.0
+    },
+    "data": {
+     "steps": 21.0,
+     "best3": 0.8430986092217612
+    },
+    "data|main": {
+     "steps": 20.0,
+     "best3": 0.7864762929150036
+    },
+    "chem_role": {
+     "steps": 2.0,
+     "best3": 0.9662432455234364
+    },
+    "chem_role|main": {
+     "steps": 2.0,
+     "best3": 1.0
+    },
+    "hte3_rule": {
+     "steps": 6.0,
+     "best3": 0.8225141379740514
+    },
+    "hte3_rule|main": {
+     "steps": 2.0,
+     "best3": 0.9662432455234364
+    },
+    "llm_role:gpt-6-luna": {
+     "steps": 2.0,
+     "best3": 0.9662432455234364
+    },
+    "llm_role:gpt-6-luna|main": {
+     "steps": 2.0,
+     "best3": 1.0
+    },
+    "llm_role:gpt-6.2-sol": {
+     "steps": 2.0,
+     "best3": 0.9662432455234364
+    },
+    "llm_role:gpt-6.2-sol|main": {
+     "steps": 2.0,
+     "best3": 1.0
+    },
+    "tanimoto": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "tanimoto|main": {
+     "steps": 2.0,
+     "best3": 1.0
+    },
+    "dft": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "dft|main": {
+     "steps": 2.0,
+     "best3": 1.0
+    },
+    "text": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "text|main": {
+     "steps": 2.0,
+     "best3": 1.0
+    }
+   },
+   "form": {
+    "uniform": "main",
+    "uniform|main": "main",
+    "flat": "main",
+    "flat|main": "main",
+    "data": "hybrid",
+    "data|main": "main",
+    "chem_role": "full",
+    "chem_role|main": "main",
+    "hte3_rule": "full",
+    "hte3_rule|main": "main",
+    "llm_role:gpt-6-luna": "full",
+    "llm_role:gpt-6-luna|main": "main",
+    "llm_role:gpt-6.2-sol": "full",
+    "llm_role:gpt-6.2-sol|main": "main",
+    "tanimoto": "full",
+    "tanimoto|main": "main",
+    "dft": "full",
+    "dft|main": "main",
+    "text": "full",
+    "text|main": "main"
+   },
+   "route": {
+    "tanimoto": {
+     "gamma": 1.0
+    },
+    "dft": {
+     "gamma": 2.0
+    },
+    "text": {
+     "gamma": 8.0
+    }
+   }
+  },
+  {
+   "target": "1-chloro-4-ethylbenzene",
+   "res": {
+    "random": {
+     "steps": 21.0
+    },
+    "cold": {
+     "steps": 17.2
+    },
+    "uniform": {
+     "steps": 21.0,
+     "best3": 0.40565417408950755
+    },
+    "uniform|main": {
+     "steps": 21.0,
+     "best3": 0.40565417408950755
+    },
+    "flat": {
+     "steps": 10.0,
+     "best3": 0.7780437395625507
+    },
+    "flat|main": {
+     "steps": 21.0,
+     "best3": 0.7780437395625507
+    },
+    "data": {
+     "steps": 20.0,
+     "best3": 0.7780437395625507
+    },
+    "data|main": {
+     "steps": 21.0,
+     "best3": 0.6013790587410324
+    },
+    "chem_role": {
+     "steps": 12.0,
+     "best3": 0.7780437395625507
+    },
+    "chem_role|main": {
+     "steps": 21.0,
+     "best3": 0.40565417408950755
+    },
+    "hte3_rule": {
+     "steps": 12.0,
+     "best3": 0.40565417408950755
+    },
+    "hte3_rule|main": {
+     "steps": 21.0,
+     "best3": 0.40565417408950755
+    },
+    "llm_role:gpt-6-luna": {
+     "steps": 12.0,
+     "best3": 0.7780437395625507
+    },
+    "llm_role:gpt-6-luna|main": {
+     "steps": 21.0,
+     "best3": 0.40565417408950755
+    },
+    "llm_role:gpt-6.2-sol": {
+     "steps": 12.0,
+     "best3": 0.7780437395625507
+    },
+    "llm_role:gpt-6.2-sol|main": {
+     "steps": 21.0,
+     "best3": 0.40565417408950755
+    },
+    "tanimoto": {
+     "steps": 8.0,
+     "best3": 0.7780437395625507
+    },
+    "tanimoto|main": {
+     "steps": 21.0,
+     "best3": 0.7780437395625507
+    },
+    "dft": {
+     "steps": 6.0,
+     "best3": 0.7780437395625507
+    },
+    "dft|main": {
+     "steps": 21.0,
+     "best3": 0.40565417408950755
+    },
+    "text": {
+     "steps": 5.0,
+     "best3": 0.7780437395625507
+    },
+    "text|main": {
+     "steps": 21.0,
+     "best3": 0.7780437395625507
+    }
+   },
+   "form": {
+    "uniform": "main",
+    "uniform|main": "main",
+    "flat": "full",
+    "flat|main": "main",
+    "data": "hybrid",
+    "data|main": "main",
+    "chem_role": "hybrid",
+    "chem_role|main": "main",
+    "hte3_rule": "hybrid",
+    "hte3_rule|main": "main",
+    "llm_role:gpt-6-luna": "hybrid",
+    "llm_role:gpt-6-luna|main": "main",
+    "llm_role:gpt-6.2-sol": "hybrid",
+    "llm_role:gpt-6.2-sol|main": "main",
+    "tanimoto": "hybrid",
+    "tanimoto|main": "main",
+    "dft": "full",
+    "dft|main": "main",
+    "text": "hybrid",
+    "text|main": "main"
+   },
+   "route": {
+    "tanimoto": {
+     "gamma": 2.0
+    },
+    "dft": {
+     "gamma": 2.0
+    },
+    "text": {
+     "gamma": 8.0
+    }
+   }
+  },
+  {
+   "target": "1-bromo-4-ethylbenzene",
+   "res": {
+    "random": {
+     "steps": 19.0
+    },
+    "cold": {
+     "steps": 14.4
+    },
+    "uniform": {
+     "steps": 3.0,
+     "best3": 0.9595704132613789
+    },
+    "uniform|main": {
+     "steps": 3.0,
+     "best3": 0.9595704132613789
+    },
+    "flat": {
+     "steps": 3.0,
+     "best3": 0.9595704132613789
+    },
+    "flat|main": {
+     "steps": 3.0,
+     "best3": 0.9595704132613789
+    },
+    "data": {
+     "steps": 2.0,
+     "best3": 1.0
+    },
+    "data|main": {
+     "steps": 2.0,
+     "best3": 0.9595704132613789
+    },
+    "chem_role": {
+     "steps": 3.0,
+     "best3": 0.9595704132613789
+    },
+    "chem_role|main": {
+     "steps": 3.0,
+     "best3": 0.9595704132613789
+    },
+    "hte3_rule": {
+     "steps": 2.0,
+     "best3": 0.9595704132613789
+    },
+    "hte3_rule|main": {
+     "steps": 2.0,
+     "best3": 0.9595704132613789
+    },
+    "llm_role:gpt-6-luna": {
+     "steps": 3.0,
+     "best3": 0.9595704132613789
+    },
+    "llm_role:gpt-6-luna|main": {
+     "steps": 3.0,
+     "best3": 0.9595704132613789
+    },
+    "llm_role:gpt-6.2-sol": {
+     "steps": 3.0,
+     "best3": 0.9595704132613789
+    },
+    "llm_role:gpt-6.2-sol|main": {
+     "steps": 3.0,
+     "best3": 0.9595704132613789
+    },
+    "tanimoto": {
+     "steps": 4.0,
+     "best3": 0.9419366298301547
+    },
+    "tanimoto|main": {
+     "steps": 3.0,
+     "best3": 0.9595704132613789
+    },
+    "dft": {
+     "steps": 4.0,
+     "best3": 0.9419366298301547
+    },
+    "dft|main": {
+     "steps": 3.0,
+     "best3": 0.9595704132613789
+    },
+    "text": {
+     "steps": 4.0,
+     "best3": 0.9419366298301547
+    },
+    "text|main": {
+     "steps": 3.0,
+     "best3": 0.9595704132613789
+    }
+   },
+   "form": {
+    "uniform": "main",
+    "uniform|main": "main",
+    "flat": "main",
+    "flat|main": "main",
+    "data": "hybrid",
+    "data|main": "main",
+    "chem_role": "full",
+    "chem_role|main": "main",
+    "hte3_rule": "main",
+    "hte3_rule|main": "main",
+    "llm_role:gpt-6-luna": "full",
+    "llm_role:gpt-6-luna|main": "main",
+    "llm_role:gpt-6.2-sol": "full",
+    "llm_role:gpt-6.2-sol|main": "main",
+    "tanimoto": "full",
+    "tanimoto|main": "main",
+    "dft": "full",
+    "dft|main": "main",
+    "text": "full",
+    "text|main": "main"
+   },
+   "route": {
+    "tanimoto": {
+     "gamma": 1.0
+    },
+    "dft": {
+     "gamma": 2.0
+    },
+    "text": {
+     "gamma": 8.0
+    }
+   }
+  },
+  {
+   "target": "1-ethyl-4-iodobenzene",
+   "res": {
+    "random": {
+     "steps": 13.6
+    },
+    "cold": {
+     "steps": 8.0
+    },
+    "uniform": {
+     "steps": 12.0,
+     "best3": 0.9227760700651848
+    },
+    "uniform|main": {
+     "steps": 12.0,
+     "best3": 0.9227760700651848
+    },
+    "flat": {
+     "steps": 9.0,
+     "best3": 0.9447746299224493
+    },
+    "flat|main": {
+     "steps": 15.0,
+     "best3": 0.9227760700651848
+    },
+    "data": {
+     "steps": 5.0,
+     "best3": 0.9447746299224493
+    },
+    "data|main": {
+     "steps": 1.0,
+     "best3": 0.9883668881560101
+    },
+    "chem_role": {
+     "steps": 8.0,
+     "best3": 0.9447746299224493
+    },
+    "chem_role|main": {
+     "steps": 6.0,
+     "best3": 0.8738669261691661
+    },
+    "hte3_rule": {
+     "steps": 6.0,
+     "best3": 0.8738669261691661
+    },
+    "hte3_rule|main": {
+     "steps": 6.0,
+     "best3": 0.8738669261691661
+    },
+    "llm_role:gpt-6-luna": {
+     "steps": 8.0,
+     "best3": 0.9447746299224493
+    },
+    "llm_role:gpt-6-luna|main": {
+     "steps": 6.0,
+     "best3": 0.8738669261691661
+    },
+    "llm_role:gpt-6.2-sol": {
+     "steps": 8.0,
+     "best3": 0.9447746299224493
+    },
+    "llm_role:gpt-6.2-sol|main": {
+     "steps": 6.0,
+     "best3": 0.8738669261691661
+    },
+    "tanimoto": {
+     "steps": 18.0,
+     "best3": 0.9227760700651848
+    },
+    "tanimoto|main": {
+     "steps": 18.0,
+     "best3": 0.9227760700651848
+    },
+    "dft": {
+     "steps": 7.0,
+     "best3": 0.9447746299224493
+    },
+    "dft|main": {
+     "steps": 15.0,
+     "best3": 0.9227760700651848
+    },
+    "text": {
+     "steps": 17.0,
+     "best3": 0.9227760700651848
+    },
+    "text|main": {
+     "steps": 17.0,
+     "best3": 0.9227760700651848
+    }
+   },
+   "form": {
+    "uniform": "main",
+    "uniform|main": "main",
+    "flat": "full",
+    "flat|main": "main",
+    "data": "full",
+    "data|main": "main",
+    "chem_role": "full",
+    "chem_role|main": "main",
+    "hte3_rule": "main",
+    "hte3_rule|main": "main",
+    "llm_role:gpt-6-luna": "full",
+    "llm_role:gpt-6-luna|main": "main",
+    "llm_role:gpt-6.2-sol": "full",
+    "llm_role:gpt-6.2-sol|main": "main",
+    "tanimoto": "main",
+    "tanimoto|main": "main",
+    "dft": "full",
+    "dft|main": "main",
+    "text": "main",
+    "text|main": "main"
+   },
+   "route": {
+    "tanimoto": {
+     "gamma": 2.0
+    },
+    "dft": {
+     "gamma": 2.0
+    },
+    "text": {
+     "gamma": 8.0
+    }
+   }
+  },
+  {
+   "target": "2-chloropyridine",
+   "res": {
+    "random": {
+     "steps": 14.8
+    },
+    "cold": {
+     "steps": 11.0
+    },
+    "uniform": {
+     "steps": 3.0,
+     "best3": 0.995621698019088
+    },
+    "uniform|main": {
+     "steps": 3.0,
+     "best3": 0.995621698019088
+    },
+    "flat": {
+     "steps": 4.0,
+     "best3": 0.9431425048334201
+    },
+    "flat|main": {
+     "steps": 4.0,
+     "best3": 0.9431425048334201
+    },
+    "data": {
+     "steps": 1.0,
+     "best3": 0.995621698019088
+    },
+    "data|main": {
+     "steps": 4.0,
+     "best3": 0.928044534450134
+    },
+    "chem_role": {
+     "steps": 2.0,
+     "best3": 0.995621698019088
+    },
+    "chem_role|main": {
+     "steps": 4.0,
+     "best3": 0.9431425048334201
+    },
+    "hte3_rule": {
+     "steps": 8.0,
+     "best3": 0.9431425048334201
+    },
+    "hte3_rule|main": {
+     "steps": 8.0,
+     "best3": 0.9431425048334201
+    },
+    "llm_role:gpt-6-luna": {
+     "steps": 2.0,
+     "best3": 0.995621698019088
+    },
+    "llm_role:gpt-6-luna|main": {
+     "steps": 4.0,
+     "best3": 0.9431425048334201
+    },
+    "llm_role:gpt-6.2-sol": {
+     "steps": 2.0,
+     "best3": 0.995621698019088
+    },
+    "llm_role:gpt-6.2-sol|main": {
+     "steps": 4.0,
+     "best3": 0.9431425048334201
+    },
+    "tanimoto": {
+     "steps": 2.0,
+     "best3": 0.9677836951627288
+    },
+    "tanimoto|main": {
+     "steps": 4.0,
+     "best3": 0.9431425048334201
+    },
+    "dft": {
+     "steps": 2.0,
+     "best3": 0.9677836951627288
+    },
+    "dft|main": {
+     "steps": 6.0,
+     "best3": 0.9431425048334201
+    },
+    "text": {
+     "steps": 3.0,
+     "best3": 0.995621698019088
+    },
+    "text|main": {
+     "steps": 3.0,
+     "best3": 0.995621698019088
+    }
+   },
+   "form": {
+    "uniform": "main",
+    "uniform|main": "main",
+    "flat": "main",
+    "flat|main": "main",
+    "data": "full",
+    "data|main": "main",
+    "chem_role": "full",
+    "chem_role|main": "main",
+    "hte3_rule": "main",
+    "hte3_rule|main": "main",
+    "llm_role:gpt-6-luna": "full",
+    "llm_role:gpt-6-luna|main": "main",
+    "llm_role:gpt-6.2-sol": "full",
+    "llm_role:gpt-6.2-sol|main": "main",
+    "tanimoto": "hybrid",
+    "tanimoto|main": "main",
+    "dft": "full",
+    "dft|main": "main",
+    "text": "main",
+    "text|main": "main"
+   },
+   "route": {
+    "tanimoto": {
+     "gamma": 1.0
+    },
+    "dft": {
+     "gamma": 2.0
+    },
+    "text": {
+     "gamma": 8.0
+    }
+   }
+  },
+  {
+   "target": "2-bromopyridine",
+   "res": {
+    "random": {
+     "steps": 12.8
+    },
+    "cold": {
+     "steps": 8.6
+    },
+    "uniform": {
+     "steps": 4.0,
+     "best3": 0.9380634564136946
+    },
+    "uniform|main": {
+     "steps": 4.0,
+     "best3": 0.9380634564136946
+    },
+    "flat": {
+     "steps": 1.0,
+     "best3": 0.9590710408865885
+    },
+    "flat|main": {
+     "steps": 1.0,
+     "best3": 0.9590710408865885
+    },
+    "data": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "data|main": {
+     "steps": 1.0,
+     "best3": 0.9590710408865885
+    },
+    "chem_role": {
+     "steps": 2.0,
+     "best3": 0.9568989720181277
+    },
+    "chem_role|main": {
+     "steps": 1.0,
+     "best3": 0.9590710408865885
+    },
+    "hte3_rule": {
+     "steps": 3.0,
+     "best3": 0.9590710408865885
+    },
+    "hte3_rule|main": {
+     "steps": 3.0,
+     "best3": 0.9590710408865885
+    },
+    "llm_role:gpt-6-luna": {
+     "steps": 2.0,
+     "best3": 0.9568989720181277
+    },
+    "llm_role:gpt-6-luna|main": {
+     "steps": 1.0,
+     "best3": 0.9590710408865885
+    },
+    "llm_role:gpt-6.2-sol": {
+     "steps": 2.0,
+     "best3": 0.9568989720181277
+    },
+    "llm_role:gpt-6.2-sol|main": {
+     "steps": 1.0,
+     "best3": 0.9590710408865885
+    },
+    "tanimoto": {
+     "steps": 2.0,
+     "best3": 0.9568989720181277
+    },
+    "tanimoto|main": {
+     "steps": 3.0,
+     "best3": 0.9590710408865885
+    },
+    "dft": {
+     "steps": 2.0,
+     "best3": 0.9568989720181277
+    },
+    "dft|main": {
+     "steps": 3.0,
+     "best3": 0.9590710408865885
+    },
+    "text": {
+     "steps": 3.0,
+     "best3": 0.9590710408865885
+    },
+    "text|main": {
+     "steps": 3.0,
+     "best3": 0.9590710408865885
+    }
+   },
+   "form": {
+    "uniform": "main",
+    "uniform|main": "main",
+    "flat": "main",
+    "flat|main": "main",
+    "data": "full",
+    "data|main": "main",
+    "chem_role": "full",
+    "chem_role|main": "main",
+    "hte3_rule": "main",
+    "hte3_rule|main": "main",
+    "llm_role:gpt-6-luna": "full",
+    "llm_role:gpt-6-luna|main": "main",
+    "llm_role:gpt-6.2-sol": "full",
+    "llm_role:gpt-6.2-sol|main": "main",
+    "tanimoto": "hybrid",
+    "tanimoto|main": "main",
+    "dft": "full",
+    "dft|main": "main",
+    "text": "main",
+    "text|main": "main"
+   },
+   "route": {
+    "tanimoto": {
+     "gamma": 1.0
+    },
+    "dft": {
+     "gamma": 2.0
+    },
+    "text": {
+     "gamma": 8.0
+    }
+   }
+  },
+  {
+   "target": "2-iodopyridine",
+   "res": {
+    "random": {
+     "steps": 9.2
+    },
+    "cold": {
+     "steps": 6.2
+    },
+    "uniform": {
+     "steps": 2.0,
+     "best3": 0.9538649775864979
+    },
+    "uniform|main": {
+     "steps": 2.0,
+     "best3": 0.9538649775864979
+    },
+    "flat": {
+     "steps": 2.0,
+     "best3": 0.9538649775864979
+    },
+    "flat|main": {
+     "steps": 2.0,
+     "best3": 0.9538649775864979
+    },
+    "data": {
+     "steps": 1.0,
+     "best3": 0.9961911728191172
+    },
+    "data|main": {
+     "steps": 1.0,
+     "best3": 0.9961911728191172
+    },
+    "chem_role": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "chem_role|main": {
+     "steps": 2.0,
+     "best3": 0.9817714426771442
+    },
+    "hte3_rule": {
+     "steps": 4.0,
+     "best3": 0.9415174756517477
+    },
+    "hte3_rule|main": {
+     "steps": 4.0,
+     "best3": 0.9415174756517477
+    },
+    "llm_role:gpt-6-luna": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "llm_role:gpt-6-luna|main": {
+     "steps": 2.0,
+     "best3": 0.9817714426771442
+    },
+    "llm_role:gpt-6.2-sol": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "llm_role:gpt-6.2-sol|main": {
+     "steps": 2.0,
+     "best3": 0.9817714426771442
+    },
+    "tanimoto": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "tanimoto|main": {
+     "steps": 2.0,
+     "best3": 0.9538649775864979
+    },
+    "dft": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "dft|main": {
+     "steps": 2.0,
+     "best3": 0.9538649775864979
+    },
+    "text": {
+     "steps": 2.0,
+     "best3": 0.9538649775864979
+    },
+    "text|main": {
+     "steps": 2.0,
+     "best3": 0.9538649775864979
+    }
+   },
+   "form": {
+    "uniform": "main",
+    "uniform|main": "main",
+    "flat": "main",
+    "flat|main": "main",
+    "data": "hybrid",
+    "data|main": "main",
+    "chem_role": "full",
+    "chem_role|main": "main",
+    "hte3_rule": "main",
+    "hte3_rule|main": "main",
+    "llm_role:gpt-6-luna": "full",
+    "llm_role:gpt-6-luna|main": "main",
+    "llm_role:gpt-6.2-sol": "full",
+    "llm_role:gpt-6.2-sol|main": "main",
+    "tanimoto": "full",
+    "tanimoto|main": "main",
+    "dft": "full",
+    "dft|main": "main",
+    "text": "main",
+    "text|main": "main"
+   },
+   "route": {
+    "tanimoto": {
+     "gamma": 1.0
+    },
+    "dft": {
+     "gamma": 2.0
+    },
+    "text": {
+     "gamma": 8.0
+    }
+   }
+  },
+  {
+   "target": "3-chloropyridine",
+   "res": {
+    "random": {
+     "steps": 21.0
+    },
+    "cold": {
+     "steps": 12.2
+    },
+    "uniform": {
+     "steps": 21.0,
+     "best3": 0.920009889473894
+    },
+    "uniform|main": {
+     "steps": 21.0,
+     "best3": 0.920009889473894
+    },
+    "flat": {
+     "steps": 21.0,
+     "best3": 0.5365220826626141
+    },
+    "flat|main": {
+     "steps": 21.0,
+     "best3": 0.6572936004121626
+    },
+    "data": {
+     "steps": 15.0,
+     "best3": 0.6572936004121626
+    },
+    "data|main": {
+     "steps": 3.0,
+     "best3": 0.9501455679335755
+    },
+    "chem_role": {
+     "steps": 21.0,
+     "best3": 0.6402610921089182
+    },
+    "chem_role|main": {
+     "steps": 21.0,
+     "best3": 0.6402610921089182
+    },
+    "hte3_rule": {
+     "steps": 13.0,
+     "best3": 0.5365220826626141
+    },
+    "hte3_rule|main": {
+     "steps": 7.0,
+     "best3": 0.920009889473894
+    },
+    "llm_role:gpt-6-luna": {
+     "steps": 21.0,
+     "best3": 0.6402610921089182
+    },
+    "llm_role:gpt-6-luna|main": {
+     "steps": 21.0,
+     "best3": 0.6402610921089182
+    },
+    "llm_role:gpt-6.2-sol": {
+     "steps": 21.0,
+     "best3": 0.6402610921089182
+    },
+    "llm_role:gpt-6.2-sol|main": {
+     "steps": 21.0,
+     "best3": 0.6402610921089182
+    },
+    "tanimoto": {
+     "steps": 21.0,
+     "best3": 0.920009889473894
+    },
+    "tanimoto|main": {
+     "steps": 21.0,
+     "best3": 0.6572936004121626
+    },
+    "dft": {
+     "steps": 21.0,
+     "best3": 0.920009889473894
+    },
+    "dft|main": {
+     "steps": 21.0,
+     "best3": 0.920009889473894
+    },
+    "text": {
+     "steps": 21.0,
+     "best3": 0.5365220826626141
+    },
+    "text|main": {
+     "steps": 21.0,
+     "best3": 0.6572936004121626
+    }
+   },
+   "form": {
+    "uniform": "main",
+    "uniform|main": "main",
+    "flat": "full",
+    "flat|main": "main",
+    "data": "full",
+    "data|main": "main",
+    "chem_role": "main",
+    "chem_role|main": "main",
+    "hte3_rule": "hybrid",
+    "hte3_rule|main": "main",
+    "llm_role:gpt-6-luna": "main",
+    "llm_role:gpt-6-luna|main": "main",
+    "llm_role:gpt-6.2-sol": "main",
+    "llm_role:gpt-6.2-sol|main": "main",
+    "tanimoto": "full",
+    "tanimoto|main": "main",
+    "dft": "full",
+    "dft|main": "main",
+    "text": "hybrid",
+    "text|main": "main"
+   },
+   "route": {
+    "tanimoto": {
+     "gamma": 2.0
+    },
+    "dft": {
+     "gamma": 2.0
+    },
+    "text": {
+     "gamma": 8.0
+    }
+   }
+  },
+  {
+   "target": "3-bromopyridine",
+   "res": {
+    "random": {
+     "steps": 13.8
+    },
+    "cold": {
+     "steps": 9.2
+    },
+    "uniform": {
+     "steps": 2.0,
+     "best3": 0.9609913800535889
+    },
+    "uniform|main": {
+     "steps": 2.0,
+     "best3": 0.9609913800535889
+    },
+    "flat": {
+     "steps": 1.0,
+     "best3": 0.9609913800535889
+    },
+    "flat|main": {
+     "steps": 1.0,
+     "best3": 0.9609913800535889
+    },
+    "data": {
+     "steps": 2.0,
+     "best3": 0.96351368715197
+    },
+    "data|main": {
+     "steps": 2.0,
+     "best3": 0.9609913800535889
+    },
+    "chem_role": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "chem_role|main": {
+     "steps": 1.0,
+     "best3": 0.9609913800535889
+    },
+    "hte3_rule": {
+     "steps": 2.0,
+     "best3": 0.9609913800535889
+    },
+    "hte3_rule|main": {
+     "steps": 2.0,
+     "best3": 0.9609913800535889
+    },
+    "llm_role:gpt-6-luna": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "llm_role:gpt-6-luna|main": {
+     "steps": 1.0,
+     "best3": 0.9609913800535889
+    },
+    "llm_role:gpt-6.2-sol": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "llm_role:gpt-6.2-sol|main": {
+     "steps": 1.0,
+     "best3": 0.9609913800535889
+    },
+    "tanimoto": {
+     "steps": 1.0,
+     "best3": 0.9609913800535889
+    },
+    "tanimoto|main": {
+     "steps": 2.0,
+     "best3": 0.9609913800535889
+    },
+    "dft": {
+     "steps": 2.0,
+     "best3": 0.9609913800535889
+    },
+    "dft|main": {
+     "steps": 2.0,
+     "best3": 0.9609913800535889
+    },
+    "text": {
+     "steps": 2.0,
+     "best3": 0.9609913800535889
+    },
+    "text|main": {
+     "steps": 2.0,
+     "best3": 0.9609913800535889
+    }
+   },
+   "form": {
+    "uniform": "main",
+    "uniform|main": "main",
+    "flat": "main",
+    "flat|main": "main",
+    "data": "full",
+    "data|main": "main",
+    "chem_role": "hybrid",
+    "chem_role|main": "main",
+    "hte3_rule": "main",
+    "hte3_rule|main": "main",
+    "llm_role:gpt-6-luna": "hybrid",
+    "llm_role:gpt-6-luna|main": "main",
+    "llm_role:gpt-6.2-sol": "hybrid",
+    "llm_role:gpt-6.2-sol|main": "main",
+    "tanimoto": "full",
+    "tanimoto|main": "main",
+    "dft": "main",
+    "dft|main": "main",
+    "text": "main",
+    "text|main": "main"
+   },
+   "route": {
+    "tanimoto": {
+     "gamma": 1.0
+    },
+    "dft": {
+     "gamma": 2.0
+    },
+    "text": {
+     "gamma": 8.0
+    }
+   }
+  },
+  {
+   "target": "3-iodopyridine",
+   "res": {
+    "random": {
+     "steps": 16.0
+    },
+    "cold": {
+     "steps": 8.8
+    },
+    "uniform": {
+     "steps": 2.0,
+     "best3": 0.9504909065293001
+    },
+    "uniform|main": {
+     "steps": 2.0,
+     "best3": 0.9504909065293001
+    },
+    "flat": {
+     "steps": 1.0,
+     "best3": 0.9504909065293001
+    },
+    "flat|main": {
+     "steps": 1.0,
+     "best3": 0.9504909065293001
+    },
+    "data": {
+     "steps": 1.0,
+     "best3": 0.9504909065293001
+    },
+    "data|main": {
+     "steps": 4.0,
+     "best3": 0.9472357552450944
+    },
+    "chem_role": {
+     "steps": 3.0,
+     "best3": 0.9504909065293001
+    },
+    "chem_role|main": {
+     "steps": 2.0,
+     "best3": 0.9504909065293001
+    },
+    "hte3_rule": {
+     "steps": 5.0,
+     "best3": 0.8770031186195034
+    },
+    "hte3_rule|main": {
+     "steps": 5.0,
+     "best3": 0.8770031186195034
+    },
+    "llm_role:gpt-6-luna": {
+     "steps": 3.0,
+     "best3": 0.9504909065293001
+    },
+    "llm_role:gpt-6-luna|main": {
+     "steps": 2.0,
+     "best3": 0.9504909065293001
+    },
+    "llm_role:gpt-6.2-sol": {
+     "steps": 3.0,
+     "best3": 0.9504909065293001
+    },
+    "llm_role:gpt-6.2-sol|main": {
+     "steps": 2.0,
+     "best3": 0.9504909065293001
+    },
+    "tanimoto": {
+     "steps": 1.0,
+     "best3": 1.0
+    },
+    "tanimoto|main": {
+     "steps": 1.0,
+     "best3": 0.9504909065293001
+    },
+    "dft": {
+     "steps": 2.0,
+     "best3": 0.9504909065293001
+    },
+    "dft|main": {
+     "steps": 2.0,
+     "best3": 0.9504909065293001
+    },
+    "text": {
+     "steps": 2.0,
+     "best3": 0.9504909065293001
+    },
+    "text|main": {
+     "steps": 2.0,
+     "best3": 0.9504909065293001
+    }
+   },
+   "form": {
+    "uniform": "main",
+    "uniform|main": "main",
+    "flat": "main",
+    "flat|main": "main",
+    "data": "full",
+    "data|main": "main",
+    "chem_role": "hybrid",
+    "chem_role|main": "main",
+    "hte3_rule": "main",
+    "hte3_rule|main": "main",
+    "llm_role:gpt-6-luna": "hybrid",
+    "llm_role:gpt-6-luna|main": "main",
+    "llm_role:gpt-6.2-sol": "hybrid",
+    "llm_role:gpt-6.2-sol|main": "main",
+    "tanimoto": "full",
+    "tanimoto|main": "main",
+    "dft": "main",
+    "dft|main": "main",
+    "text": "main",
+    "text|main": "main"
+   },
+   "route": {
+    "tanimoto": {
+     "gamma": 1.0
+    },
+    "dft": {
+     "gamma": 2.0
+    },
+    "text": {
+     "gamma": 8.0
+    }
+   }
+  }
+ ]
+}

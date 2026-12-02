@@ -1,0 +1,138 @@
+{
+ "model": "gpt-6.2-sol",
+ "table": "DEOXYF",
+ "temperature": 0.7,
+ "n_samples": 3,
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are an expert physical organic and organometallic chemist. Reply with one JSON object only."
+  },
+  {
+   "role": "user",
+   "content": "A set of high-throughput screening campaigns was run for one reaction on the same grid of reaction conditions. The campaigns differ only in the substrate(s) listed below.\n\nReaction class: deoxyfluorination of alcohols with sulfonyl fluorides and an amidine, guanidine or phosphazene base\n\nCondition factors varied in every campaign:\n- fluoride: sulfonyl fluoride reagent\n- base: base (amidine / guanidine / phosphazene)\n\nSubstrates (each campaign uses one alcohol):\nalcohols (37):\n  - s1: OCCCCC1=CC=CC=C1\n  - s2: OC(C)CCC1=CC=CC=C1\n  - s3: CC(C)(O)CCC1=CC=CC=C1\n  - s4: OCCCC1=NC(C2=CC=CC=C2)=C(C3=CC=CC=C3)O1\n  - s5: O=C(N(C)C(N=CN1C)=C1C2=O)N2CCCCC(C)O\n  - s6: OC[C@H]1O[C@@H](N(C=N2)C3=C2C(N(C(C4=CC=CC=C4)=O)C(C5=CC=CC=C5)=O)=NC=N3)[C@H](OC(C6=CC=CC=C6)=O)[C@@H]1OC(C7=CC=CC=C7)=O\n  - s7: OCCN(CC)C(C=C1)=CC=C1/N=N/C2=CC=C([N+]([O-])=O)C=C2Cl\n  - s8: OCC1CCCCN1CCCC2=CC=CC=C2\n  - s9: O[C@@H]1C[C@@H](C1)OCC2=CC=CC=C2\n  - s10: O=C(OC)[C@H]1N(C(OC(C)(C)C)=O)C[C@H](O)C1\n  - s11: O=C(OC)[C@H]1N(C(OC(C)(C)C)=O)C[C@@H](O)C1\n  - s12: O[C@H]1[C@@H](O2)[C@@H](OC2(C)C)O[C@@H]1[C@@H](CO3)OC3(C)C\n  - s13: O[C@H]1[C@@]([H])(OC[C@@H]2OC(C)=O)[C@]2([H])OC1\n  - s14: O=C1C2=C(C=CC=C2)C(N1[C@H]3CC[C@H](O)CC3)=O\n  - s15: O=C1C2=C(C=CC=C2)C(N1[C@H]3CC[C@@H](O)CC3)=O\n  - s16: [H][C@](C1)(O)C[C@H]2CC[C@@H]1N2C(OC(C)(C)C)=O\n  - s17: OCC1=CC=C(C2=CC=CC=C2)C=C1\n  - s18: OCC1=CC=C(S(N(CCC)CCC)(=O)=O)C=C1\n  - s19: OCC1=C(N=C(N1CC2=CC=C(C3=C(C4=NN=NN4C(C5=CC=CC=C5)(C6=CC=CC=C6)C7=CC=CC=C7)C=CC=C3)C=C2)CCCC)Cl\n  - s20: OCN1C(C)=CC(C)=N1\n  - s21: O=C(OC)CCCOC1=CC([N+]([O-])=O)=C(C(C)O)C=C1OC\n  - s22: O[C@@H]([C@H](C)N1CCCC1)C2=CC=CC=C2\n  - s23: OC/C=C(CC/C=C(CC/C=C(C)\\C)\\C)\\C\n  - s24: C=CC(O)CCCCCCC\n  - s25: C=CC(O)(C)CC/C=C(C)\\C\n  - s26: OCCC(C1=C(N2C(C3=CC=C(Cl)C=C3)=O)C=CC(OC)=C1)=C2C\n  - s27: OCCN1C(C)=NC=C1[N+]([O-])=O\n  - s28: [H][C@]12CC[C@]3(C)C(C4=CC=CN=C4)=CC[C@@]3([H])[C@@]1(CC=C5C[C@@H](O)CC[C@]25C)[H]\n  - s29: O=C1C(O)CCO1\n  - s30: O=C(C=C1CC[C@@]2([H])[C@]3([H])CC[C@@](O)([C@]3(C4)C)C(CO)=O)C=C[C@]1(C)[C@@]2([H])C4=O\n  - s31: O=C([C@@H](NC(C1=CC=CC=C1)(C2=CC=CC=C2)C3=CC=CC=C3)CO)OC\n  - s32: [H][C@@]1(O2)O[C@@](CC[C@]34[H])(OO[C@]13C([C@H]([C@H]2O)C)CC[C@H]4C)C\n  - s33: OCCCC1=CN2C(N=C1)=NC=N2\n  - s34: OC1CC2=CC=CC=C2C1\n  - s35: FC(C=C1)=CC=C1C2=CC(CO)=NO2\n  - s36: CC(O)COC1=CC=CC=C1\n  - s37: ClC(C=C1)=CC=C1/C=C2C3=C(C(C(CN(CCCC)CCCC)O)=CC(Cl)=C3)C4=CC=C(Cl)C=C4\\2\n\nSubstrate attributes that differ between campaigns:\n- degree: substitution of the carbinol carbon (primary / secondary / tertiary)\n- activation: whether the carbinol carbon is activated: benzylic, allylic, alpha-carbonyl or alpha-heteroatom (activated / unactivated)\n- cyclic: whether the carbinol carbon is in a ring (ring / acyclic)\n\nQuestion. For each condition factor: which elementary step of the reaction mechanism does this factor mainly act on, and which substrate feature does that step depend on? Then pick the ONE attribute from the list above that best captures that substrate feature, or \"none\" if the step depends on no substrate feature that differs between these campaigns.\n\nReturn exactly this JSON object and nothing else:\n{\"fluoride\": {\"step\": \"<elementary step>\", \"substrate_feature\": \"<feature, free text>\", \"attribute\": \"<degree|activation|cyclic|none>\", \"reason\": \"<one sentence>\"}, \"base\": {\"step\": \"<elementary step>\", \"substrate_feature\": \"<feature, free text>\", \"attribute\": \"<degree|activation|cyclic|none>\", \"reason\": \"<one sentence>\"}}"
+  }
+ ],
+ "samples": [
+  {
+   "text": "{\n  \"fluoride\": {\n    \"step\": \"O-sulfonylation: attack of the alcohol oxygen at sulfur with loss of fluoride\",\n    \"substrate_feature\": \"Steric accessibility of the hydroxyl oxygen\",\n    \"attribute\": \"degree\",\n    \"reason\": \"The sulfonyl fluoride sets the electrophilicity of sulfur, while substitution at the carbinol carbon is the best listed proxy for steric crowding around the attacking oxygen.\"\n  },\n  \"base\": {\n    \"step\": \"Proton transfer from the alcohol to the base during O-sulfonylation\",\n    \"substrate_feature\": \"O–H acidity and stabilization of developing alkoxide character\",\n    \"attribute\": \"activation\",\n    \"reason\": \"The base accepts the hydroxyl proton, and activation is the closest listed proxy for nearby electronic effects on O–H acidity, although it does not directly rank alcohol pKa.\"\n  }\n}",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 1082,
+    "prompt_tokens": 1641,
+    "total_tokens": 2723,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 883,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": null
+   },
+   "model_reported": "gpt-6.2-sol",
+   "parsed": {
+    "fluoride": {
+     "step": "O-sulfonylation: attack of the alcohol oxygen at sulfur with loss of fluoride",
+     "substrate_feature": "Steric accessibility of the hydroxyl oxygen",
+     "attribute": "degree",
+     "reason": "The sulfonyl fluoride sets the electrophilicity of sulfur, while substitution at the carbinol carbon is the best listed proxy for steric crowding around the attacking oxygen."
+    },
+    "base": {
+     "step": "Proton transfer from the alcohol to the base during O-sulfonylation",
+     "substrate_feature": "O–H acidity and stabilization of developing alkoxide character",
+     "attribute": "activation",
+     "reason": "The base accepts the hydroxyl proton, and activation is the closest listed proxy for nearby electronic effects on O–H acidity, although it does not directly rank alcohol pKa."
+    }
+   }
+  },
+  {
+   "text": "{\n  \"fluoride\": {\n    \"step\": \"Sulfonylation of the alcohol oxygen by attack at sulfur\",\n    \"substrate_feature\": \"Steric accessibility of the alcohol oxygen\",\n    \"attribute\": \"degree\",\n    \"reason\": \"The sulfonyl fluoride substituent tunes electrophilicity at sulfur, while substitution at the carbinol carbon is the best listed proxy for crowding around the attacking oxygen.\"\n  },\n  \"base\": {\n    \"step\": \"Proton transfer from the alcohol to the base during sulfonylation\",\n    \"substrate_feature\": \"Acidity of the alcohol O–H bond\",\n    \"attribute\": \"none\",\n    \"reason\": \"The base accepts the hydroxyl proton, but none of the listed attributes consistently captures O–H acidity, and benzylic or allylic activation at carbon does not directly resonance-stabilize the alkoxide.\"\n  }\n}",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 874,
+    "prompt_tokens": 1641,
+    "total_tokens": 2515,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 680,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": null
+   },
+   "model_reported": "gpt-6.2-sol",
+   "parsed": {
+    "fluoride": {
+     "step": "Sulfonylation of the alcohol oxygen by attack at sulfur",
+     "substrate_feature": "Steric accessibility of the alcohol oxygen",
+     "attribute": "degree",
+     "reason": "The sulfonyl fluoride substituent tunes electrophilicity at sulfur, while substitution at the carbinol carbon is the best listed proxy for crowding around the attacking oxygen."
+    },
+    "base": {
+     "step": "Proton transfer from the alcohol to the base during sulfonylation",
+     "substrate_feature": "Acidity of the alcohol O–H bond",
+     "attribute": "none",
+     "reason": "The base accepts the hydroxyl proton, but none of the listed attributes consistently captures O–H acidity, and benzylic or allylic activation at carbon does not directly resonance-stabilize the alkoxide."
+    }
+   }
+  },
+  {
+   "text": "{\n  \"fluoride\": {\n    \"step\": \"Nucleophilic attack of the alcohol oxygen at sulfur(VI) to form the sulfonate ester\",\n    \"substrate_feature\": \"Steric accessibility of the alcohol oxygen\",\n    \"attribute\": \"degree\",\n    \"reason\": \"The sulfonyl fluoride controls electrophilicity at sulfur, while substitution at the carbinol carbon is the best listed proxy for crowding around the attacking oxygen.\"\n  },\n  \"base\": {\n    \"step\": \"Proton transfer from the alcohol oxygen to the base during sulfonate formation\",\n    \"substrate_feature\": \"Acidity of the O–H bond\",\n    \"attribute\": \"none\",\n    \"reason\": \"The base accepts the O–H proton, and none of the listed attributes consistently captures O–H acidity across these substrates.\"\n  }\n}",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 1171,
+    "prompt_tokens": 1641,
+    "total_tokens": 2812,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 987,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": null
+   },
+   "model_reported": "gpt-6.2-sol",
+   "parsed": {
+    "fluoride": {
+     "step": "Nucleophilic attack of the alcohol oxygen at sulfur(VI) to form the sulfonate ester",
+     "substrate_feature": "Steric accessibility of the alcohol oxygen",
+     "attribute": "degree",
+     "reason": "The sulfonyl fluoride controls electrophilicity at sulfur, while substitution at the carbinol carbon is the best listed proxy for crowding around the attacking oxygen."
+    },
+    "base": {
+     "step": "Proton transfer from the alcohol oxygen to the base during sulfonate formation",
+     "substrate_feature": "Acidity of the O–H bond",
+     "attribute": "none",
+     "reason": "The base accepts the O–H proton, and none of the listed attributes consistently captures O–H acidity across these substrates."
+    }
+   }
+  }
+ ],
+ "majority": {
+  "fluoride": {
+   "attribute": "degree",
+   "votes": {
+    "degree": 3
+   },
+   "n_valid": 3,
+   "majority": true,
+   "step": "O-sulfonylation: attack of the alcohol oxygen at sulfur with loss of fluoride"
+  },
+  "base": {
+   "attribute": "none",
+   "votes": {
+    "activation": 1,
+    "none": 2
+   },
+   "n_valid": 3,
+   "majority": true,
+   "step": "Proton transfer from the alcohol to the base during sulfonylation"
+  }
+ }
+}

@@ -1,0 +1,23 @@
+DEOXYF done in 39s: random 6.06, cold 4.86, uniform 2.68, uniform|main 3.24, flat 2.57, flat|main 2.32, data 2.81, data|main 2.95, chem_role 2.53, chem_role|main 2.56, llm_role:gpt-6-luna 2.76, llm_role:gpt-6-luna|main 2.70, llm_role:gpt-6.2-sol 2.76, llm_role:gpt-6.2-sol|main 2.70, tanimoto 2.78, tanimoto|main 2.86, text 2.68, text|main 2.78
+/home/dev/workspace/ChemHarness/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/home/dev/workspace/ChemHarness/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3038: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+/home/dev/workspace/ChemHarness/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/home/dev/workspace/ChemHarness/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3038: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+/home/dev/workspace/ChemHarness/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/home/dev/workspace/ChemHarness/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3038: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+/home/dev/workspace/ChemHarness/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/home/dev/workspace/ChemHarness/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3038: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+/home/dev/workspace/ChemHarness/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/home/dev/workspace/ChemHarness/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3038: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+ARYL done in 8s: random 5.75, cold 6.16, uniform 3.34, uniform|main 3.34, flat 3.25, flat|main 3.25, data 3.14, data|main 3.14, chem_role 2.95, chem_role|main 2.95, llm_role:gpt-6-luna 3.42, llm_role:gpt-6-luna|main 3.42, llm_role:gpt-6.2-sol 3.28, llm_role:gpt-6.2-sol|main 3.28, tanimoto 3.06, tanimoto|main 3.06, text 3.25, text|main 3.25
+STAGE seq-done

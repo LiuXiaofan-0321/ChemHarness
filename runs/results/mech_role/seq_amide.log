@@ -1,0 +1,2 @@
+AMIDE done in 2s: random 16.70, cold 15.91, uniform 9.40, uniform|main 14.40, flat 11.10, flat|main 14.60, data 8.40, data|main 14.20, chem_role 10.20, chem_role|main 13.80, hte3_rule 9.60, hte3_rule|main 14.70, llm_role:gpt-6-luna 9.40, llm_role:gpt-6-luna|main 13.80, llm_role:gpt-6.2-sol 9.40, llm_role:gpt-6.2-sol|main 13.80, tanimoto 8.10, tanimoto|main 11.30, text 10.80, text|main 14.30
+STAGE seq-done

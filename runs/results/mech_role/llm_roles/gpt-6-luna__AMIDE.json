@@ -1,0 +1,159 @@
+{
+ "model": "gpt-6-luna",
+ "table": "AMIDE",
+ "temperature": 0.7,
+ "n_samples": 3,
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are an expert physical organic and organometallic chemist. Reply with one JSON object only."
+  },
+  {
+   "role": "user",
+   "content": "A set of high-throughput screening campaigns was run for one reaction on the same grid of reaction conditions. The campaigns differ only in the substrate(s) listed below.\n\nReaction class: amide coupling of one fixed carboxylic acid with anilines (coupling activator + organic base), 25 C\n\nCondition factors varied in every campaign:\n- activator: activator (coupling reagent)\n- base: base (organic amine base)\n- solvent: solvent\n\nSubstrates (each campaign uses one aniline):\nanilines (10):\n  - 4-amino-2-(trifluoromethyl)benzonitrile: N#Cc1ccc(N)cc1C(F)(F)F\n  - 1-(4-aminophenyl)-N-methylmethanesulfonamide: CNS(=O)(=O)Cc1ccc(N)cc1\n  - 1,3-diphenyl-1H-pyrazol-5-amine: Nc1cc(-c2ccccc2)nn1-c1ccccc1\n  - 2-bromo-4,6-dimethylaniline: Cc1cc(C)c(N)c(Br)c1\n  - 3-amino-4-chlorobenzonitrile: N#Cc1ccc(Cl)c(N)c1\n  - 2-methyl-4-nitroaniline: Cc1cc([N+](=O)[O-])ccc1N\n  - 6-methylquinolin-5-amine: Cc1ccc2ncccc2c1N\n  - 2,6-diisopropylaniline: CC(C)c1cccc(C(C)C)c1N\n  - 6-chloropyridazin-3-amine: N=c1ccc(Cl)n[nH]1\n  - methyl 2-amino-4-chlorobenzoate: COC(=O)c1ccc(Cl)cc1N\n\nSubstrate attributes that differ between campaigns:\n- steric: number of ortho substituents flanking the C-NH2 bond of the aniline (none / mono / di)\n- elec: whether the amine-bearing ring is electron-poor (CN, NO2, CF3, CO2Me or an azine ring) or electronically neutral (poor / neutral)\n- ring: whether the NH2 sits on a benzenoid or a heteroaromatic ring (benzenoid / heteroaryl)\n\nQuestion. For each condition factor: which elementary step of the reaction mechanism does this factor mainly act on, and which substrate feature does that step depend on? Then pick the ONE attribute from the list above that best captures that substrate feature, or \"none\" if the step depends on no substrate feature that differs between these campaigns.\n\nReturn exactly this JSON object and nothing else:\n{\"activator\": {\"step\": \"<elementary step>\", \"substrate_feature\": \"<feature, free text>\", \"attribute\": \"<steric|elec|ring|none>\", \"reason\": \"<one sentence>\"}, \"base\": {\"step\": \"<elementary step>\", \"substrate_feature\": \"<feature, free text>\", \"attribute\": \"<steric|elec|ring|none>\", \"reason\": \"<one sentence>\"}, \"solvent\": {\"step\": \"<elementary step>\", \"substrate_feature\": \"<feature, free text>\", \"attribute\": \"<steric|elec|ring|none>\", \"reason\": \"<one sentence>\"}}"
+  }
+ ],
+ "samples": [
+  {
+   "text": "{\"activator\":{\"step\":\"carboxylic-acid activation to form an activated acyl species\",\"substrate_feature\":\"the fixed carboxylic acid, which does not vary across campaigns\",\"attribute\":\"none\",\"reason\":\"The activator primarily converts the same carboxylic acid into an acylating species, so this step has no dependence on a varying aniline attribute.\"},\"base\":{\"step\":\"proton transfer during amine addition and acyl substitution\",\"substrate_feature\":\"aniline N–H acidity and amine basicity\",\"attribute\":\"elec\",\"reason\":\"Electron-withdrawing substituents alter aniline basicity and N–H acidity, affecting proton-transfer steps assisted by the base.\"},\"solvent\":{\"step\":\"aniline attack on the activated acyl species\",\"substrate_feature\":\"steric accessibility of the amino nitrogen\",\"attribute\":\"steric\",\"reason\":\"Solvent-dependent solvation influences nucleophilic acyl addition, whose accessibility is especially sensitive to ortho crowding around the aniline nitrogen.\"}}",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 839,
+    "prompt_tokens": 769,
+    "total_tokens": 1608,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 624,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": null
+   },
+   "model_reported": "gpt-6-luna",
+   "parsed": {
+    "activator": {
+     "step": "carboxylic-acid activation to form an activated acyl species",
+     "substrate_feature": "the fixed carboxylic acid, which does not vary across campaigns",
+     "attribute": "none",
+     "reason": "The activator primarily converts the same carboxylic acid into an acylating species, so this step has no dependence on a varying aniline attribute."
+    },
+    "base": {
+     "step": "proton transfer during amine addition and acyl substitution",
+     "substrate_feature": "aniline N–H acidity and amine basicity",
+     "attribute": "elec",
+     "reason": "Electron-withdrawing substituents alter aniline basicity and N–H acidity, affecting proton-transfer steps assisted by the base."
+    },
+    "solvent": {
+     "step": "aniline attack on the activated acyl species",
+     "substrate_feature": "steric accessibility of the amino nitrogen",
+     "attribute": "steric",
+     "reason": "Solvent-dependent solvation influences nucleophilic acyl addition, whose accessibility is especially sensitive to ortho crowding around the aniline nitrogen."
+    }
+   }
+  },
+  {
+   "text": "{\"activator\":{\"step\":\"carboxylic-acid activation to a reactive acylating intermediate\",\"substrate_feature\":\"none; this step acts on the fixed carboxylic acid\",\"attribute\":\"none\",\"reason\":\"The activator primarily controls formation of the activated acyl donor, whose acid substrate is unchanged across campaigns.\"},\"base\":{\"step\":\"aniline attack on the activated acyl donor, including nucleophile availability\",\"substrate_feature\":\"aniline nucleophilicity\",\"attribute\":\"elec\",\"reason\":\"The base can affect amine availability and the rate of acylation, which is most directly sensitive here to the electronic character of the amine-bearing ring.\"},\"solvent\":{\"step\":\"aniline attack on the activated acyl donor and associated charge development\",\"substrate_feature\":\"aniline nucleophilicity and stabilization of charge in the acylation transition state\",\"attribute\":\"elec\",\"reason\":\"Solvent effects on this bond-forming step depend substantially on nucleophile electronics, best represented by whether the amine-bearing ring is electron-poor.\"}}",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 220,
+    "prompt_tokens": 769,
+    "total_tokens": 989,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": null
+   },
+   "model_reported": "gpt-6-luna",
+   "parsed": {
+    "activator": {
+     "step": "carboxylic-acid activation to a reactive acylating intermediate",
+     "substrate_feature": "none; this step acts on the fixed carboxylic acid",
+     "attribute": "none",
+     "reason": "The activator primarily controls formation of the activated acyl donor, whose acid substrate is unchanged across campaigns."
+    },
+    "base": {
+     "step": "aniline attack on the activated acyl donor, including nucleophile availability",
+     "substrate_feature": "aniline nucleophilicity",
+     "attribute": "elec",
+     "reason": "The base can affect amine availability and the rate of acylation, which is most directly sensitive here to the electronic character of the amine-bearing ring."
+    },
+    "solvent": {
+     "step": "aniline attack on the activated acyl donor and associated charge development",
+     "substrate_feature": "aniline nucleophilicity and stabilization of charge in the acylation transition state",
+     "attribute": "elec",
+     "reason": "Solvent effects on this bond-forming step depend substantially on nucleophile electronics, best represented by whether the amine-bearing ring is electron-poor."
+    }
+   }
+  },
+  {
+   "text": "{\"activator\":{\"step\":\"Carboxylic-acid activation to form an activated acyl intermediate\",\"substrate_feature\":\"The fixed carboxylic acid, rather than a feature that differs among the anilines\",\"attribute\":\"none\",\"reason\":\"The activator primarily converts the fixed acid into an acylating species, so its defining step does not depend on the varying aniline attributes.\"},\"base\":{\"step\":\"Proton transfer during aminolysis of the activated acyl intermediate\",\"substrate_feature\":\"The aniline nitrogen’s basicity and proton-transfer propensity\",\"attribute\":\"elec\",\"reason\":\"Electronic withdrawal changes the aniline nitrogen’s basicity and thus most directly affects proton transfer involving the amine.\"},\"solvent\":{\"step\":\"Nucleophilic attack of the aniline on the activated acyl intermediate\",\"substrate_feature\":\"Steric accessibility of the aniline nitrogen\",\"attribute\":\"steric\",\"reason\":\"Solvent can influence the rate of amine attack, whose accessibility varies most directly with ortho substitution around the amino group.\"}}",
+   "error": null,
+   "cached": false,
+   "usage": {
+    "completion_tokens": 544,
+    "prompt_tokens": 769,
+    "total_tokens": 1313,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 326,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": null
+   },
+   "model_reported": "gpt-6-luna",
+   "parsed": {
+    "activator": {
+     "step": "Carboxylic-acid activation to form an activated acyl intermediate",
+     "substrate_feature": "The fixed carboxylic acid, rather than a feature that differs among the anilines",
+     "attribute": "none",
+     "reason": "The activator primarily converts the fixed acid into an acylating species, so its defining step does not depend on the varying aniline attributes."
+    },
+    "base": {
+     "step": "Proton transfer during aminolysis of the activated acyl intermediate",
+     "substrate_feature": "The aniline nitrogen’s basicity and proton-transfer propensity",
+     "attribute": "elec",
+     "reason": "Electronic withdrawal changes the aniline nitrogen’s basicity and thus most directly affects proton transfer involving the amine."
+    },
+    "solvent": {
+     "step": "Nucleophilic attack of the aniline on the activated acyl intermediate",
+     "substrate_feature": "Steric accessibility of the aniline nitrogen",
+     "attribute": "steric",
+     "reason": "Solvent can influence the rate of amine attack, whose accessibility varies most directly with ortho substitution around the amino group."
+    }
+   }
+  }
+ ],
+ "majority": {
+  "activator": {
+   "attribute": "none",
+   "votes": {
+    "none": 3
+   },
+   "n_valid": 3,
+   "majority": true,
+   "step": "carboxylic-acid activation to form an activated acyl species"
+  },
+  "base": {
+   "attribute": "elec",
+   "votes": {
+    "elec": 3
+   },
+   "n_valid": 3,
+   "majority": true,
+   "step": "proton transfer during amine addition and acyl substitution"
+  },
+  "solvent": {
+   "attribute": "steric",
+   "votes": {
+    "steric": 2,
+    "elec": 1
+   },
+   "n_valid": 3,
+   "majority": true,
+   "step": "aniline attack on the activated acyl species"
+  }
+ }
+}
