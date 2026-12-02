@@ -213,6 +213,9 @@ def latex_unit_to_pint(s: str) -> str:
 SIGN_KINDS = {
     "work_on_system": 1, "work_by_system": -1,
     "heat_absorbed": 1, "heat_released": -1,
+    # v3 kinds: the sign rule is restricted to pressure-volume (expansion) work, so that "maximum non-expansion
+    # work obtained" or "work needed" questions, whose sign the textbook reports as a positive amount, are not flipped
+    "pV_work_on_system": 1, "pV_work_by_system": -1,
     "other": 1,
 }
 
@@ -262,7 +265,8 @@ class Structure:
 _NS_NAMES = {"np", "math", "pi", "e_math", "Q", "u", "exp", "log", "ln", "log10", "log2", "sqrt", "sin", "cos", "tan",
              "asin", "acos", "atan", "arcsin", "arccos", "arctan", "atan2", "sinh", "cosh", "tanh", "abs", "min", "max",
              "sum", "factorial", "floor", "ceil", "round", "pow", "range", "len", "float", "int", "to", "magnitude", "m",
-             "degrees", "radians"}
+             "degrees", "radians", "inf", "erf", "erfc", "gamma", "expm1", "sorted", "list", "integrate", "nsolve", "nsum",
+             "deriv", "eigvals", "minimize", "maximize", "x", "n", "r", "t", "y", "theta", "phi"}
 
 
 def autofill_constants(st: Structure) -> list[str]:
@@ -332,7 +336,107 @@ ns = {"np": np, "math": math, "pi": math.pi, "e_math": math.e, "Q": Q, "u": u,
       "sinh": np.sinh, "cosh": np.cosh, "tanh": np.tanh, "abs": abs, "min": min, "max": max, "sum": sum,
       "factorial": _factorial, "floor": math.floor, "ceil": math.ceil, "round": round, "pow": pow,
       "degrees": (lambda x: Q(float(np.degrees(getattr(x, "magnitude", x))), "degree")), "radians": np.radians,
-      "range": range, "len": len, "float": float, "int": int}
+      "range": range, "len": len, "float": float, "int": int, "inf": math.inf, "sorted": sorted, "list": list,
+      "expm1": np.expm1}
+import scipy.special as _sps, scipy.integrate as _spi, scipy.optimize as _spo
+def _dimless(f):
+    def g(x):
+        x = getattr(x, "magnitude", x) if getattr(x, "dimensionless", True) else x.to("dimensionless").magnitude
+        return float(f(x))
+    return g
+ns.update({"erf": _dimless(_sps.erf), "erfc": _dimless(_sps.erfc), "gamma": _dimless(_sps.gamma)})
+# ---- typed numeric operators: the integrand / equation is an expression string over the structure's symbols plus
+# ---- one bound variable; units are carried by evaluating the expression once with pint and then stripping to that unit.
+def _asq(v):
+    return v if isinstance(v, Q) else Q(float(v), "dimensionless")
+def _var_unit(*bounds):
+    for b in bounds:
+        if isinstance(b, Q) and not b.dimensionless:
+            return b.units
+    return u.dimensionless
+def _fn(expr, var, unit_x):
+    code = compile(str(expr).replace("^", "**"), "<%%s>" %% var, "eval")
+    def f(xm):
+        loc = dict(ns); loc[var] = Q(float(xm), unit_x)
+        return eval(code, {"__builtins__": {}}, loc)
+    return f
+def _mag_in(val, unit_f):
+    val = _asq(val)
+    return float(val.to(unit_f).magnitude)
+def integrate(expr, var, lo, hi):
+    """Definite integral of expr over var from lo to hi (bounds carry the variable's unit; inf allowed)."""
+    unit_x = _var_unit(lo, hi); f = _fn(expr, var, unit_x)
+    a = float(_asq(lo).to(unit_x).magnitude) if isinstance(lo, Q) else float(lo)
+    b = float(_asq(hi).to(unit_x).magnitude) if isinstance(hi, Q) else float(hi)
+    probe = a + 0.37 * (b - a) if math.isfinite(a) and math.isfinite(b) else (a + 1.0 if math.isfinite(a) else (b - 1.0 if math.isfinite(b) else 0.5))
+    unit_f = _asq(f(probe)).units
+    val, _err = _spi.quad(lambda xm: _mag_in(f(xm), unit_f), a, b, limit=200)
+    return Q(val, unit_f) * Q(1.0, unit_x)
+def nsolve(expr, var, x0, x1=None):
+    """Root of expr == 0 (or 'lhs = rhs') in var, starting at x0 (or bracketed by x0, x1); the unit of var is x0's."""
+    e = str(expr)
+    if "=" in e and "==" not in e and "<=" not in e and ">=" not in e:
+        lhs, rhs = e.split("=", 1); e = "(%%s) - (%%s)" %% (lhs, rhs)
+    unit_x = _var_unit(x0, x1); f = _fn(e, var, unit_x)
+    a = float(_asq(x0).to(unit_x).magnitude) if isinstance(x0, Q) else float(x0)
+    unit_f = _asq(f(a)).units
+    g = lambda xm: _mag_in(f(xm), unit_f)
+    if x1 is not None:
+        b = float(_asq(x1).to(unit_x).magnitude) if isinstance(x1, Q) else float(x1)
+        root = _spo.brentq(g, a, b, maxiter=500)
+    else:
+        sol = _spo.fsolve(lambda v: g(v[0]), [a], xtol=1e-12, full_output=True)
+        if sol[2] != 1:
+            raise ValueError("nsolve did not converge: %%s" %% sol[3])
+        root = float(sol[0][0])
+    return Q(root, unit_x)
+def nsum(expr, var, n0, n1):
+    """Sum of expr over integer var from n0 to n1 (n1 may be inf: stops when 1e4 consecutive terms are below 1e-14 relative)."""
+    f = _fn(expr, var, u.dimensionless)
+    n0 = int(round(float(getattr(n0, "magnitude", n0)))); hi = float(getattr(n1, "magnitude", n1))
+    total = None; k = n0; small = 0
+    while k <= hi and k - n0 < 2_000_000:
+        try:
+            term = _asq(f(k))
+        except (OverflowError, ZeroDivisionError, FloatingPointError):
+            if total is not None and small > 0:
+                break
+            raise
+        total = term if total is None else total + term
+        if not math.isfinite(hi):
+            if abs(float(term.magnitude)) <= 1e-15 * max(abs(float(total.magnitude)), 1e-300):
+                small += 1
+                if small >= 50:
+                    break
+            else:
+                small = 0
+        k += 1
+    return total
+def deriv(expr, var, at):
+    """Numerical derivative d(expr)/d(var) at the point `at` (central difference)."""
+    unit_x = _var_unit(at); f = _fn(expr, var, unit_x)
+    a = float(_asq(at).to(unit_x).magnitude) if isinstance(at, Q) else float(at)
+    h = 1e-6 * max(abs(a), 1.0); unit_f = _asq(f(a)).units
+    d = (_mag_in(f(a + h), unit_f) - _mag_in(f(a - h), unit_f)) / (2 * h)
+    return Q(d, unit_f) / Q(1.0, unit_x)
+def eigvals(M):
+    """Eigenvalues (ascending) of a square matrix given as nested lists of numbers or quantities of one unit."""
+    rows = [list(r) for r in M]
+    unit_m = next((x.units for r in rows for x in r if isinstance(x, Q) and not x.dimensionless), u.dimensionless)
+    A = np.array([[_mag_in(x, unit_m) for x in r] for r in rows], dtype=float)
+    w = np.linalg.eigvalsh(A) if np.allclose(A, A.T) else np.sort_complex(np.linalg.eigvals(A)).real
+    return [Q(float(x), unit_m) for x in np.sort(w)]
+def minimize(expr, var, x0):
+    """Location of a local minimum of expr in var, starting at x0."""
+    unit_x = _var_unit(x0); f = _fn(expr, var, unit_x)
+    a = float(_asq(x0).to(unit_x).magnitude) if isinstance(x0, Q) else float(x0)
+    unit_f = _asq(f(a)).units
+    r = _spo.minimize_scalar(lambda xm: _mag_in(f(xm), unit_f), bracket=(a * 0.5 if a else -1.0, a if a else 0.0, a * 1.5 if a else 1.0))
+    return Q(float(r.x), unit_x)
+def maximize(expr, var, x0):
+    return minimize("-(%%s)" %% expr, var, x0)
+ns.update({"integrate": integrate, "nsolve": nsolve, "nsum": nsum, "deriv": deriv, "eigvals": eigvals,
+           "minimize": minimize, "maximize": maximize})
 out = {"ok": False}
 def fail(kind, msg):
     out["error"] = kind; out["message"] = str(msg)[:400]

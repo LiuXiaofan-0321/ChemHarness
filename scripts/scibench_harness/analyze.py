@@ -75,8 +75,12 @@ def arm_sc(model: str, n: int, seeds_per_run: list[list[int]]) -> dict[int, dict
 
 
 def arm_stream(model: str, fname: str) -> dict[int, dict]:
+    """Records from <fname> plus any per-seed files <stem>_s*.jsonl (runs produced in parallel processes)."""
     out = {}
-    for r in read_jsonl(RAW / model / fname):
+    recs = list(read_jsonl(RAW / model / fname))
+    for extra in sorted((RAW / model).glob(fname.replace(".jsonl", "_s*.jsonl"))):
+        recs.extend(read_jsonl(extra))
+    for r in recs:
         if any(c.get("error") for c in r["calls"]):
             continue  # API failures (account outage) are not model failures
         out.setdefault(r["seed"], {})[r["key"]] = {

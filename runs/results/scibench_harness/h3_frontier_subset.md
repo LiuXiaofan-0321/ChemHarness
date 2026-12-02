@@ -1,0 +1,2 @@
+- gpt-6.2-sol, v229 subset n=56: H3 83.9 (calls/item 2.14) vs direct CoT 83.9: +0.0 [-7.1, +7.1]; structure-only view 83.9
+- gpt-6.2-sol, v223 subset n=53: H3 90.6 (calls/item 2.09) vs direct CoT 88.7: +1.9 [-3.8, +7.5]; structure-only view 90.6

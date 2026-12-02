@@ -123,3 +123,27 @@ def usage_of(r) -> dict:
 def mt(model: str, default: int) -> int:
     """max_tokens: GPT models count hidden reasoning tokens, so give them at least 8000."""
     return max(default, 8000) if model.startswith(("gpt-", "o1", "o3", "o4", "openrouter/")) else default
+
+
+# ---------------------------------------------------------------------------- dev split (SciBench *_sol.json)
+DEV_BRANCH = "main"
+
+
+def load_dev() -> list:
+    """The 43 SciBench chemistry dev items (`*_sol.json`, with worked solutions). They are disjoint from the 229/223
+    test prompts (checked: 0 shared prompt keys) and are the only items used for design decisions. Items carry the
+    same fields as test items (`Item`) plus `.solution`; `key` is prefixed 'dev/' so it can never collide."""
+    from pathlib import Path as _P
+    out = []
+    for s in _e6.SUBSETS:
+        for i, x in enumerate(json.loads((_e6.DATA / DEV_BRANCH / f"{s}_sol.json").read_text())):
+            k, phys = split_unit(x["unit"])
+            it = Item("dev", s, i, x["problemid"].strip(), "dev/" + _e6.text_key(s, x["problem_text"]), x["problem_text"],
+                      x["unit"], phys, k, float(str(x["answer_number"]).replace(",", "").strip()))
+            it.solution = x.get("solution", "")
+            out.append(it)
+    return out
+
+
+def dev_prompts() -> dict[str, dict]:
+    return {it.key: {"subset": it.subset, "text": it.text, "unit_phys": it.unit_phys} for it in load_dev()}

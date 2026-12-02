@@ -4,7 +4,7 @@
 
 ## Abstract
 
-Self-improving chemistry agents store their own solutions and retrieve them by similarity. We ask what such agents should store and how it should be indexed. Memories built from a model's own samples carry no information about experimental outcomes (Prop. 1). On a reasoning-bound benchmark used by prior chemistry agents, such memories stay within the compute budget of chain-of-thought. On an information-bound task — choosing conditions for newly published reactions — eleven LLMs from three vendors stall at 0.39–0.47 accuracy, and a memory of design-organised measurements beats solution memories by 9.5–14 points. We then test whether condition knowledge transfers between substrates along a factor's mechanistic role rather than along structural or text similarity. Across five public high-throughput datasets, two of them pre-registered, it does in cross-couplings: role routing reaches 95% of the best yield in 2.9 experiments versus 9.2 for similarity routing. Outside textbook chemistry, roles assigned by chemists and frontier LLMs are often wrong. ChemHarness therefore stores only measurements, indexes them by design factor and mechanistic role, and accepts LLM-proposed roles only after completed campaigns confirm them.
+Self-improving chemistry agents store their own solutions and retrieve them by similarity. We ask what such agents should store and how it should be indexed. Memories built from a model's own samples carry no information about experimental outcomes (Prop. 1). On a reasoning-bound benchmark used by prior chemistry agents, such memories stay within the compute budget of chain-of-thought, while executing the model's own structure as a second view beats them narrowly at fewer calls. On an information-bound task — choosing conditions for newly published reactions — eleven LLMs from three vendors stall at 0.39–0.47 accuracy, and a memory of design-organised measurements beats solution memories by 9.5–14 points. We then test whether condition knowledge transfers between substrates along a factor's mechanistic role rather than along structural or text similarity. Across five public high-throughput datasets, two of them pre-registered, it does in cross-couplings: role routing reaches 95% of the best yield in 2.9 experiments versus 9.2 for similarity routing. Outside textbook chemistry, roles assigned by chemists and frontier LLMs are often wrong. ChemHarness therefore stores only measurements, indexes them by design factor and mechanistic role, and accepts LLM-proposed roles only after completed campaigns confirm them.
 
 ## 1. Introduction
 
@@ -33,7 +33,7 @@ Both retrieve past solutions by text similarity, both are evaluated on SciBench-
    - Static condition selection: +5.6 to +19.4 points across four LLMs, shrinking to +2.5 / +5.3 on a frontier model.
    - Competitor memories: we beat ChemAgent-style, dual-stream and gold-verified solution memories by 9.5–14 points.
    - Sequential optimisation: on five HTE tables, transfer needs about half as many experiments as naive transfer, and role routing needs a third as many as similarity routing on Suzuki.
-   - On the competitors' own reasoning-bound benchmark, our verified-structure harness is compared against both competitors at matched compute.
+   - On the competitors' own reasoning-bound benchmark, executing the model's structure as a second view beats a ChemAgent-style memory (+3.5 [+0.2, +6.8] points) with 2.3 instead of 3 calls per item. The margin is narrow and vanishes on a frontier model.
 5. *What the LLM contributes* (§7). It is indispensable as a reasoner on reasoning-bound tasks. On information-bound tasks it is a proposer of structural hypotheses — roles, identities, interactions — whose value depends on gating.
 
 ## 2. Related work
@@ -239,30 +239,42 @@ Papers are streamed in publication order; memory is written after each question 
 
 Across the three backbones, the gain of solution memory ranges from +6 to −3 points and never exceeds a single CoT call.
 
-### 6.4 ChemAgent's benchmark: a reasoning-bound control
+### 6.4 ChemAgent's benchmark: verified structure as a second view
 
-SciBench-chem has 229 items (paper version; the 223-item release is also scored). We use GLM-4.7 with thinking off and 3 runs, and report paired item-level CIs against direct CoT. Full report: `runs/results/scibench_harness/REPORT.md`.
+SciBench-chem [@wang2024scibench] has 229 test items in the paper version; the 223-item release is also scored. All design choices were frozen on the 43 disjoint development items with worked solutions, and the test items were run once. Every LLM call counts towards the calls per item, cache hits included. Full report: `runs/results/scibench_harness/REPORT_H3.md`.
 
-The harness applies our principle here as follows: the LLM writes a typed solution structure (quantities with units, equations, sign convention) after a short derivation; CODATA constants [@mohr2025codata], IUPAC atomic weights [@prohaska2022atomic], unit conversion with pint [@grecco2026pint] and sandboxed arithmetic with SciPy [@virtanen2020scipy] supply the values; exact checks verify dimensions, sign convention and order of magnitude.
+**H3.** The LLM writes a typed, unit-annotated solution structure. Values come from trusted sources: CODATA constants [@mohr2025codata], IUPAC atomic weights [@prohaska2022atomic], pint units [@grecco2026pint], and typed numerical operators (integration, root finding, eigenvalues) evaluated with SciPy [@virtanen2020scipy] in a sandbox. Exact checks verify dimensions, a pV-work sign convention and the order of magnitude. A direct CoT [@wei2022cot] answer is the second view. If the executed structure and the CoT answer agree within 5%, that value is returned (2 calls). Otherwise a second structure and then a second CoT sample are drawn and a majority vote decides.
 
-| Method | GLM-4.7 (229, 3 runs) | GPT-6-Luna (229, 1 run) | Calls / item |
+| Method | GPT-6-Luna | GPT-6-Sol | Calls / item |
 |---|---|---|---|
-| direct CoT [@wei2022cot] | 75.0 | 77.3 | 1 |
-| program-of-thought [@chen2023pot] | 70.0 (−4.9 [−8.9, −1.2]) | 77.3 (+0.0) | 1 |
-| self-consistency @2 | — | 78.2 (+0.9 [−2.2, +3.9]) | 2 |
-| self-consistency @3 [@wang2023selfconsistency] | 76.4 (+1.5 [−2.0, +5.0]) | 79.5 (+2.2 [−0.4, +5.2]) | 3 |
-| dual-stream memory (ICLR'27 re-implementation) | 76.4 vs 76.6 direct (174 items) | 79.9 (+2.6 [−0.4, +6.1]) | 2 |
-| ChemAgent-style memory (ICLR'25 re-implementation) | — | 79.5 (+2.2 [−0.9, +5.2]) | 3 |
-| harness: structure + checks + repair | 69.7 (−5.2 [−9.5, −1.0]) | 76.9 (−0.4 [−4.4, +3.5]) | 1.1 |
-| harness + CoT cross-check + fallback | 76.6 (+1.6 [−1.5, +4.7]) | 79.5 (+2.2 [−0.9, +5.2]) | 1.2 |
+| direct CoT | 77.5 | 80.8 | 1 |
+| self-consistency @3 [@wang2023selfconsistency] | 79.0 | 80.3 | 3 |
+| dual-stream memory (ICLR'27 re-impl., 1 run) | 79.9 | — | 2 |
+| ChemAgent-style memory (ICLR'25 re-impl.) | 77.9 | 80.3 | 3 |
+| ChemAgent-style, library seeded from the dev items (1 run) | 79.5 | — | 3 |
+| **H3 (ours)** | **81.4** | **82.8** | **2.3 / 2.2** |
 
-Paired item-level CIs are against direct CoT.
+Accuracy on the 229-item version, mean over 2 runs unless noted.
 
-**The LLM is indispensable here.** Removing its structure leaves 1.7%, and deriving before writing the structure is worth +6.5 points.
+**Paired item-level CIs for H3 on GPT-6-Luna.**
+- vs direct: +3.9 [+1.1, +7.0].
+- vs ChemAgent-style memory: +3.5 [+0.2, +6.8].
+- vs SC@3: +2.4 [−0.2, +5.2].
+- vs the dev-seeded ChemAgent: +2.0 [−1.3, +5.2].
 
-**Trusted values add nothing.** Constants taken from the model instead of CODATA [@mohr2025codata] give 69.4 vs 69.7. The errors are wrong physics (36 per run) and recalled table data (12 per run), which no exact check can repair.
+**On GPT-6-Sol.**
+- vs SC@3: +2.4 [+0.2, +4.8].
+- vs ChemAgent: +2.4 [−0.4, +5.5].
+- vs direct: +2.0 [+0.0, +4.1].
 
-On both vendors every method, including both competitors' memories, lands within the confidence interval of direct CoT and within compute of self-consistency. Our harness reaches the accuracy of ChemAgent-style memory and SC@3 at 1.2 instead of 3 calls per item, but this is an efficiency gain, not an accuracy gain. This is what Prop. 1 predicts for a reasoning-bound benchmark: there is little outcome information to store, so the self-improving memories that ChemAgent and the concurrent submission evaluate here mostly amortise compute. We therefore treat this benchmark as a boundary result.
+**Frontier check.** A one-in-four subset on GPT-6.2-Sol shows no gain (83.9 vs 83.9, n = 56).
+
+**H3 therefore matches or exceeds the 3-call competitors with fewer calls, but the margin is narrow.** Where the gain comes from:
+- A second view that executes the model's own structure, combined with adaptive escalation on disagreement: sign errors fall from 5 to 1 per run.
+- Not memory: a dev-verified equation-template memory adds nothing (80.8), and ChemAgent's memory adds +0.4 over direct.
+- Not trusted values: values taken from the model give 78.2 vs 77.9.
+
+**Why the margin cannot grow much.** About 12% of items are answered wrongly by both views in the same way: textbook conventions and gold-label noise. No method that only re-uses the model's own knowledge can fix these. This is Prop. 1 on a reasoning-bound benchmark.
 
 ### 6.5 Structure elucidation
 
