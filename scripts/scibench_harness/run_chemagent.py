@@ -22,7 +22,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from sbh import (MAX_WORKERS, RAW, Retriever, parse_nl_answer, prompt_units, stream_keys, usage_of,  # noqa: E402
+from sbh import (MAX_WORKERS, mt, RAW, Retriever, parse_nl_answer, prompt_units, stream_keys, usage_of,  # noqa: E402
                  user_msg, write_jsonl)
 from prompts import CA_EVAL_SYS, CA_PLAN_MEMORY, CA_PLAN_SYS, CA_SOLVE_MEMORY, CA_SOLVE_SYS  # noqa: E402
 
@@ -36,7 +36,7 @@ def solve(llm, model, key, p, seed, plans: list[tuple[str, str]], sols: list[tup
     rec = {"key": key, "seed": seed, "n_plans": len(plans), "n_sols": len(sols), "n_knowledge": len(knowledge), "calls": []}
     pm = CA_PLAN_MEMORY.format(examples="\n\n".join(f"Problem: {q}\nPlan:\n{a}" for q, a in plans)) if plans else ""
     r1 = llm.chat(model, [{"role": "system", "content": CA_PLAN_SYS}, {"role": "user", "content": pm + "Problem: " + base}],
-                  tag="sb_ca_plan", max_tokens=600, temperature=0.0, seed=seed)
+                  tag="sb_ca_plan", max_tokens=mt(model, 600), temperature=0.0, seed=seed)
     rec["calls"].append({"stage": "plan", "usage": usage_of(r1), "cached": r1.cached, "error": r1.error})
     plan = r1.text if not r1.error else ""
     mem = ""
@@ -47,12 +47,12 @@ def solve(llm, model, key, p, seed, plans: list[tuple[str, str]], sols: list[tup
         mem = CA_SOLVE_MEMORY.format(examples=ex)
     r2 = llm.chat(model, [{"role": "system", "content": CA_SOLVE_SYS},
                           {"role": "user", "content": mem + "Problem: " + base + "\n\nPlan:\n" + plan}],
-                  tag="sb_ca_solve", max_tokens=3000, temperature=0.0, seed=seed)
+                  tag="sb_ca_solve", max_tokens=mt(model, 3000), temperature=0.0, seed=seed)
     rec["calls"].append({"stage": "solve", "usage": usage_of(r2), "cached": r2.cached, "error": r2.error})
     sol = r2.text if not r2.error else ""
     r3 = llm.chat(model, [{"role": "system", "content": CA_EVAL_SYS},
                           {"role": "user", "content": "Problem: " + base + "\n\nSolution:\n" + sol[-6000:]}],
-                  tag="sb_ca_eval", max_tokens=200, temperature=0.0, seed=seed)
+                  tag="sb_ca_eval", max_tokens=mt(model, 200), temperature=0.0, seed=seed)
     rec["calls"].append({"stage": "eval", "usage": usage_of(r3), "cached": r3.cached, "error": r3.error})
     m = re.search(r"SCORE\s*[:：]\s*(\d+(?:\.\d+)?)", r3.text or "", flags=re.I)
     sc = float(m.group(1)) if m else None

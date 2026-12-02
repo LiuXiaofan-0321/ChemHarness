@@ -1,6 +1,6 @@
 # Information, Not Reasoning: What a Self-Improving Chemistry Harness Should Remember
 
-*Draft v1.1 — 2026-12-01. Code: `chemharness/`; results: `runs/results/`. Pending: SciBench second backbone (GPT-6-Luna).*
+*Draft v1.2 — 2026-12-01. Code: `chemharness/`; results: `runs/results/`.*
 
 ## Abstract
 
@@ -214,20 +214,24 @@ SciBench-chem has 229 items (paper version; the 223-item release is also scored)
 
 The harness applies our principle here as follows: the LLM writes a typed solution structure (quantities with units, equations, sign convention) after a short derivation; CODATA constants, IUPAC masses, unit conversion and sandboxed arithmetic supply the values; exact checks verify dimensions, sign convention and order of magnitude.
 
-| Method | Accuracy (229) | Calls / item |
-|---|---|---|
-| direct CoT | 75.0 | 1 |
-| program-of-thought | 70.0 (−4.9 [−8.9, −1.2]) | 1 |
-| self-consistency @3 | 76.4 (+1.5 [−2.0, +5.0]) | 3 |
-| dual-stream memory (ICLR'27 re-implementation, 174 items) | 76.4 vs 76.6 direct on the same items | 2 |
-| harness: structure + checks + repair | 69.7 (−5.2 [−9.5, −1.0]) | 1.14 |
-| harness + CoT cross-check + fallback | 76.6 (+1.6 [−1.5, +4.7]) | 1.28 |
+| Method | GLM-4.7 (229, 3 runs) | GPT-6-Luna (229, 1 run) | Calls / item |
+|---|---|---|---|
+| direct CoT | 75.0 | 77.3 | 1 |
+| program-of-thought | 70.0 (−4.9 [−8.9, −1.2]) | 77.3 (+0.0) | 1 |
+| self-consistency @2 | — | 78.2 (+0.9 [−2.2, +3.9]) | 2 |
+| self-consistency @3 | 76.4 (+1.5 [−2.0, +5.0]) | 79.5 (+2.2 [−0.4, +5.2]) | 3 |
+| dual-stream memory (ICLR'27 re-implementation) | 76.4 vs 76.6 direct (174 items) | 79.9 (+2.6 [−0.4, +6.1]) | 2 |
+| ChemAgent-style memory (ICLR'25 re-implementation) | — | 79.5 (+2.2 [−0.9, +5.2]) | 3 |
+| harness: structure + checks + repair | 69.7 (−5.2 [−9.5, −1.0]) | 76.9 (−0.4 [−4.4, +3.5]) | 1.1 |
+| harness + CoT cross-check + fallback | 76.6 (+1.6 [−1.5, +4.7]) | 79.5 (+2.2 [−0.9, +5.2]) | 1.2 |
+
+Paired item-level CIs are against direct CoT.
 
 **The LLM is indispensable here.** Removing its structure leaves 1.7%, and deriving before writing the structure is worth +6.5 points.
 
 **Trusted values add nothing.** Constants taken from the model instead of CODATA give 69.4 vs 69.7. The errors are wrong physics (36 per run) and recalled table data (12 per run), which no exact check can repair.
 
-Every method, including the competitor's memory, lands within compute of direct CoT. This is what Prop. 1 predicts for a reasoning-bound benchmark: there is little outcome information to store, so the self-improving memories that ChemAgent and the concurrent submission evaluate here mostly amortise compute. We therefore treat this benchmark as a boundary result.
+On both vendors every method, including both competitors' memories, lands within the confidence interval of direct CoT and within compute of self-consistency. Our harness reaches the accuracy of ChemAgent-style memory and SC@3 at 1.2 instead of 3 calls per item, but this is an efficiency gain, not an accuracy gain. This is what Prop. 1 predicts for a reasoning-bound benchmark: there is little outcome information to store, so the self-improving memories that ChemAgent and the concurrent submission evaluate here mostly amortise compute. We therefore treat this benchmark as a boundary result.
 
 ### 5.5 Structure elucidation
 

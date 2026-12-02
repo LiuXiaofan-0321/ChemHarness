@@ -25,7 +25,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from sbh import (MAX_WORKERS, RAW, Retriever, load_direct, prompt_units, run_code, stream_keys,  # noqa: E402
+from sbh import (MAX_WORKERS, mt, RAW, Retriever, load_direct, prompt_units, run_code, stream_keys,  # noqa: E402
                     usage_of, user_msg, write_jsonl)
 from prompts import REPAIR_HINT, REPAIR_USER, STRUCT_SYS, STRUCT_SYS_V2, TEMPLATE_HINT  # noqa: E402
 import re  # noqa: E402
@@ -98,6 +98,7 @@ PROMPT_VERSION = "v2"
 
 def solve_one(llm: LLM, model: str, key: str, p: dict, seed: int, direct: dict, templates: list[str]) -> dict:
     sys_prompt, max_tokens = PROMPTS[PROMPT_VERSION]
+    max_tokens = mt(model, max_tokens)
     unit_pint = latex_unit_to_pint(p["unit_phys"])
     dr = direct.get((key, seed))
     ind = dr.get("pred") if dr else None

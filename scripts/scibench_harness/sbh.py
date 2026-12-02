@@ -118,3 +118,8 @@ class Retriever:
 
 def usage_of(r) -> dict:
     return {"in": r.usage.get("prompt_tokens") or 0, "out": r.usage.get("completion_tokens") or 0}
+
+
+def mt(model: str, default: int) -> int:
+    """max_tokens: GPT models count hidden reasoning tokens, so give them at least 8000."""
+    return max(default, 8000) if model.startswith(("gpt-", "o1", "o3", "o4", "openrouter/")) else default

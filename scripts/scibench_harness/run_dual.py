@@ -22,7 +22,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from sbh import (MAX_WORKERS, RAW, Retriever, extract_code, isclose, parse_nl_answer, parse_number,  # noqa: E402
+from sbh import (MAX_WORKERS, mt, RAW, Retriever, extract_code, isclose, parse_nl_answer, parse_number,  # noqa: E402
                  program_answer, prompt_units, run_code, stream_keys, usage_of, user_msg, write_jsonl)
 from prompts import DUAL_MEMORY_PREFIX, DUAL_NL_SYS, DUAL_POT_SYS  # noqa: E402
 
@@ -38,10 +38,10 @@ def solve(llm, model, key, p, seed, examples: list[tuple[str, str]]) -> dict:
         umsg = base
     rec = {"key": key, "seed": seed, "n_retrieved": len(examples), "calls": []}
     r_nl = llm.chat(model, [{"role": "system", "content": DUAL_NL_SYS}, {"role": "user", "content": umsg}],
-                    tag="sb_dual_nl", max_tokens=3000, temperature=0.0, seed=seed)
+                    tag="sb_dual_nl", max_tokens=mt(model, 3000), temperature=0.0, seed=seed)
     rec["calls"].append({"stage": "nl", "usage": usage_of(r_nl), "cached": r_nl.cached, "error": r_nl.error})
     r_pot = llm.chat(model, [{"role": "system", "content": DUAL_POT_SYS}, {"role": "user", "content": umsg}],
-                     tag="sb_dual_pot", max_tokens=2500, temperature=0.0, seed=seed)
+                     tag="sb_dual_pot", max_tokens=mt(model, 2500), temperature=0.0, seed=seed)
     rec["calls"].append({"stage": "pot", "usage": usage_of(r_pot), "cached": r_pot.cached, "error": r_pot.error})
     nl_pred = parse_nl_answer(r_nl.text) if not r_nl.error else None
     code = extract_code(r_pot.text) if not r_pot.error else None

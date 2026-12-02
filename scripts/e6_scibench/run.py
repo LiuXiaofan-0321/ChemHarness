@@ -66,6 +66,8 @@ def main():
     ap.add_argument("--workers", type=int, default=0)
     ap.add_argument("--sc-samples", type=int, default=15)
     ap.add_argument("--cache-only", action="store_true")
+    ap.add_argument("--seeds", type=int, nargs="*", default=None, help="restrict the cache seeds (runs) of each arm, e.g. --seeds 0")
+    ap.add_argument("--max-tokens", type=int, default=0, help="override per-arm max_tokens (GPT models count hidden reasoning tokens)")
     args = ap.parse_args()
 
     prompts = prompt_units()
@@ -82,11 +84,13 @@ def main():
         sys_p, temp, seeds = ARMS[arm]
         if arm == "sc":
             seeds = seeds[: args.sc_samples]
+        if args.seeds is not None:
+            seeds = [x for x in seeds if x in args.seeds]
         jobs, meta = [], []
         for k in keys:
             msgs = [{"role": "system", "content": sys_p}, {"role": "user", "content": user_msg(prompts[k])}]
             for s in seeds:
-                jobs.append(dict(messages=msgs, tag=f"e6_{arm}", max_tokens=MAX_TOKENS[arm],
+                jobs.append(dict(messages=msgs, tag=f"e6_{arm}", max_tokens=args.max_tokens or MAX_TOKENS[arm],
                                  temperature=temp, seed=s))
                 meta.append((k, s))
         t0 = time.time()

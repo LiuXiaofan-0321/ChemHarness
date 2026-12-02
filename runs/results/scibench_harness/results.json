@@ -91,6 +91,47 @@
     "cny_per_item": 0.004535743801652893,
     "total_cny": 3.2929500000000003
    },
+   "self-consistency @2 (T=0.7; tie -> first sample)": {
+    "arm": "self-consistency @2 (T=0.7; tie -> first sample)",
+    "runs": 1,
+    "v229": {
+     "acc_mean": 74.67248908296943,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      74.67248908296943
+     ],
+     "coverage": 1.0,
+     "n": 229,
+     "n_covered": 229,
+     "delta_vs_direct": -0.29112081513828136,
+     "direct_on_covered": 74.9636098981077,
+     "ci95": [
+      -4.512372634643377,
+      4.075691411935954
+     ]
+    },
+    "v223": {
+     "acc_mean": 74.43946188340807,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      74.43946188340807
+     ],
+     "coverage": 1.0,
+     "n": 223,
+     "n_covered": 223,
+     "delta_vs_direct": -2.840059790732436,
+     "direct_on_covered": 77.2795216741405,
+     "ci95": [
+      -6.87593423019432,
+      1.1958146487294474
+     ]
+    },
+    "calls_per_item": 2.0,
+    "tokens_in_per_item": 396.24793388429754,
+    "tokens_out_per_item": 1368.1446280991736,
+    "cny_per_item": 0.020342768595041326,
+    "total_cny": 4.922950000000001
+   },
    "self-consistency @3 (T=0.7)": {
     "arm": "self-consistency @3 (T=0.7)",
     "runs": 1,
@@ -680,6 +721,13 @@
     "genuine": 36.333333333333336,
     "none": 10.0
    },
+   "self-consistency @2 (T=0.7; tie -> first sample)": {
+    "sign": 6.0,
+    "pow10": 8.0,
+    "5-15%": 10.0,
+    "genuine": 34.0,
+    "none": 0.0
+   },
    "self-consistency @3 (T=0.7)": {
     "sign": 7.0,
     "pow10": 8.0,
@@ -816,6 +864,863 @@
     "acc_v1_no_derivation": 71.5625,
     "acc_v2_derivation_first": 79.6875
    }
+  }
+ },
+ "gpt-6-luna": {
+  "arms": {
+   "direct CoT (T=0)": {
+    "arm": "direct CoT (T=0)",
+    "runs": 1,
+    "v229": {
+     "acc_mean": 77.29257641921397,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      77.29257641921397
+     ],
+     "coverage": 1.0,
+     "n": 229,
+     "n_covered": 229,
+     "delta_vs_direct": 0.0,
+     "direct_on_covered": 77.29257641921397,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "v223": {
+     "acc_mean": 78.9237668161435,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      78.9237668161435
+     ],
+     "coverage": 1.0,
+     "n": 223,
+     "n_covered": 223,
+     "delta_vs_direct": 0.0,
+     "direct_on_covered": 78.9237668161435,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "calls_per_item": 1.0,
+    "tokens_in_per_item": 199.71900826446281,
+    "tokens_out_per_item": 423.5330578512397,
+    "cny_per_item": 0.0,
+    "total_cny": 0.0
+   },
+   "PoT (T=0, sandbox)": {
+    "arm": "PoT (T=0, sandbox)",
+    "runs": 1,
+    "v229": {
+     "acc_mean": 77.29257641921397,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      77.29257641921397
+     ],
+     "coverage": 1.0,
+     "n": 229,
+     "n_covered": 229,
+     "delta_vs_direct": 0.0,
+     "direct_on_covered": 77.29257641921397,
+     "ci95": [
+      -2.6200873362445414,
+      2.6200873362445414
+     ]
+    },
+    "v223": {
+     "acc_mean": 78.9237668161435,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      78.9237668161435
+     ],
+     "coverage": 1.0,
+     "n": 223,
+     "n_covered": 223,
+     "delta_vs_direct": 0.0,
+     "direct_on_covered": 78.9237668161435,
+     "ci95": [
+      -3.1390134529147984,
+      3.1390134529147984
+     ]
+    },
+    "calls_per_item": 1.0,
+    "tokens_in_per_item": 237.71900826446281,
+    "tokens_out_per_item": 384.91735537190084,
+    "cny_per_item": 0.0,
+    "total_cny": 0.0
+   },
+   "self-consistency @2 (T=0.7; tie -> first sample)": {
+    "arm": "self-consistency @2 (T=0.7; tie -> first sample)",
+    "runs": 1,
+    "v229": {
+     "acc_mean": 78.16593886462883,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      78.16593886462883
+     ],
+     "coverage": 1.0,
+     "n": 229,
+     "n_covered": 229,
+     "delta_vs_direct": 0.8733624454148471,
+     "direct_on_covered": 77.29257641921397,
+     "ci95": [
+      -2.1834061135371177,
+      3.9301310043668125
+     ]
+    },
+    "v223": {
+     "acc_mean": 78.47533632286996,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      78.47533632286996
+     ],
+     "coverage": 1.0,
+     "n": 223,
+     "n_covered": 223,
+     "delta_vs_direct": -0.4484304932735426,
+     "direct_on_covered": 78.9237668161435,
+     "ci95": [
+      -3.587443946188341,
+      2.242152466367713
+     ]
+    },
+    "calls_per_item": 2.0,
+    "tokens_in_per_item": 399.43801652892563,
+    "tokens_out_per_item": 1030.3677685950413,
+    "cny_per_item": 0.0,
+    "total_cny": 0.0
+   },
+   "self-consistency @3 (T=0.7)": {
+    "arm": "self-consistency @3 (T=0.7)",
+    "runs": 1,
+    "v229": {
+     "acc_mean": 79.47598253275109,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      79.47598253275109
+     ],
+     "coverage": 1.0,
+     "n": 229,
+     "n_covered": 229,
+     "delta_vs_direct": 2.1834061135371177,
+     "direct_on_covered": 77.29257641921397,
+     "ci95": [
+      -0.43668122270742354,
+      5.240174672489083
+     ]
+    },
+    "v223": {
+     "acc_mean": 80.26905829596413,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      80.26905829596413
+     ],
+     "coverage": 1.0,
+     "n": 223,
+     "n_covered": 223,
+     "delta_vs_direct": 1.345291479820628,
+     "direct_on_covered": 78.9237668161435,
+     "ci95": [
+      -1.345291479820628,
+      4.0358744394618835
+     ]
+    },
+    "calls_per_item": 3.0,
+    "tokens_in_per_item": 599.1570247933885,
+    "tokens_out_per_item": 1530.6652892561983,
+    "cny_per_item": 0.0,
+    "total_cny": 0.0
+   },
+   "dual-stream memory (ICLR'27 re-impl.)": {
+    "arm": "dual-stream memory (ICLR'27 re-impl.)",
+    "runs": 1,
+    "v229": {
+     "acc_mean": 79.91266375545851,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      79.91266375545851
+     ],
+     "coverage": 1.0,
+     "n": 229,
+     "n_covered": 229,
+     "delta_vs_direct": 2.6200873362445414,
+     "direct_on_covered": 77.29257641921397,
+     "ci95": [
+      -0.43668122270742354,
+      6.11353711790393
+     ]
+    },
+    "v223": {
+     "acc_mean": 80.71748878923766,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      80.71748878923766
+     ],
+     "coverage": 1.0,
+     "n": 223,
+     "n_covered": 223,
+     "delta_vs_direct": 1.7937219730941705,
+     "direct_on_covered": 78.9237668161435,
+     "ci95": [
+      -1.345291479820628,
+      4.932735426008969
+     ]
+    },
+    "calls_per_item": 2.0,
+    "tokens_in_per_item": 1872.8595041322315,
+    "tokens_out_per_item": 731.702479338843,
+    "cny_per_item": 0.0,
+    "total_cny": 0.0
+   },
+   "ChemAgent-style memory (ICLR'25 re-impl.)": {
+    "arm": "ChemAgent-style memory (ICLR'25 re-impl.)",
+    "runs": 1,
+    "v229": {
+     "acc_mean": 79.47598253275109,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      79.47598253275109
+     ],
+     "coverage": 1.0,
+     "n": 229,
+     "n_covered": 229,
+     "delta_vs_direct": 2.1834061135371177,
+     "direct_on_covered": 77.29257641921397,
+     "ci95": [
+      -0.8733624454148471,
+      5.240174672489083
+     ]
+    },
+    "v223": {
+     "acc_mean": 81.16591928251121,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      81.16591928251121
+     ],
+     "coverage": 1.0,
+     "n": 223,
+     "n_covered": 223,
+     "delta_vs_direct": 2.242152466367713,
+     "direct_on_covered": 78.9237668161435,
+     "ci95": [
+      -0.8968609865470852,
+      5.829596412556054
+     ]
+    },
+    "calls_per_item": 3.0,
+    "tokens_in_per_item": 2300.896694214876,
+    "tokens_out_per_item": 832.4297520661157,
+    "cny_per_item": 0.0,
+    "total_cny": 0.0
+   },
+   "H1 structure+checks+repair": {
+    "arm": "H1 structure+checks+repair",
+    "runs": 1,
+    "v229": {
+     "acc_mean": 76.85589519650655,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      76.85589519650655
+     ],
+     "coverage": 1.0,
+     "n": 229,
+     "n_covered": 229,
+     "delta_vs_direct": -0.43668122270742354,
+     "direct_on_covered": 77.29257641921397,
+     "ci95": [
+      -4.366812227074235,
+      3.4934497816593884
+     ]
+    },
+    "v223": {
+     "acc_mean": 78.02690582959642,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      78.02690582959642
+     ],
+     "coverage": 1.0,
+     "n": 223,
+     "n_covered": 223,
+     "delta_vs_direct": -0.8968609865470852,
+     "direct_on_covered": 78.9237668161435,
+     "ci95": [
+      -5.381165919282512,
+      3.587443946188341
+     ]
+    },
+    "calls_per_item": 1.0743801652892562,
+    "tokens_in_per_item": 1516.6487603305786,
+    "tokens_out_per_item": 832.2231404958678,
+    "cny_per_item": 0.0,
+    "total_cny": 0.0
+   },
+   "H1 + fallback to CoT": {
+    "arm": "H1 + fallback to CoT",
+    "runs": 1,
+    "v229": {
+     "acc_mean": 77.29257641921397,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      77.29257641921397
+     ],
+     "coverage": 1.0,
+     "n": 229,
+     "n_covered": 229,
+     "delta_vs_direct": 0.0,
+     "direct_on_covered": 77.29257641921397,
+     "ci95": [
+      -3.9301310043668125,
+      3.4934497816593884
+     ]
+    },
+    "v223": {
+     "acc_mean": 78.47533632286996,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      78.47533632286996
+     ],
+     "coverage": 1.0,
+     "n": 223,
+     "n_covered": 223,
+     "delta_vs_direct": -0.4484304932735426,
+     "direct_on_covered": 78.9237668161435,
+     "ci95": [
+      -4.932735426008969,
+      3.587443946188341
+     ]
+    },
+    "calls_per_item": 1.0743801652892562,
+    "tokens_in_per_item": 1516.6487603305786,
+    "tokens_out_per_item": 832.2231404958678,
+    "cny_per_item": 0.0,
+    "total_cny": 0.0
+   },
+   "H2 = H1 + CoT cross-check": {
+    "arm": "H2 = H1 + CoT cross-check",
+    "runs": 1,
+    "v229": {
+     "acc_mean": 79.03930131004367,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      79.03930131004367
+     ],
+     "coverage": 1.0,
+     "n": 229,
+     "n_covered": 229,
+     "delta_vs_direct": 1.7467248908296942,
+     "direct_on_covered": 77.29257641921397,
+     "ci95": [
+      -1.3100436681222707,
+      4.8034934497816595
+     ]
+    },
+    "v223": {
+     "acc_mean": 80.71748878923766,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      80.71748878923766
+     ],
+     "coverage": 1.0,
+     "n": 223,
+     "n_covered": 223,
+     "delta_vs_direct": 1.7937219730941705,
+     "direct_on_covered": 78.9237668161435,
+     "ci95": [
+      -1.7937219730941705,
+      5.381165919282512
+     ]
+    },
+    "calls_per_item": 1.1818181818181819,
+    "tokens_in_per_item": 1750.4421487603306,
+    "tokens_out_per_item": 916.7809917355372,
+    "cny_per_item": 0.0,
+    "total_cny": 0.0
+   },
+   "H2 + fallback to CoT": {
+    "arm": "H2 + fallback to CoT",
+    "runs": 1,
+    "v229": {
+     "acc_mean": 79.47598253275109,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      79.47598253275109
+     ],
+     "coverage": 1.0,
+     "n": 229,
+     "n_covered": 229,
+     "delta_vs_direct": 2.1834061135371177,
+     "direct_on_covered": 77.29257641921397,
+     "ci95": [
+      -0.8733624454148471,
+      5.240174672489083
+     ]
+    },
+    "v223": {
+     "acc_mean": 81.16591928251121,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      81.16591928251121
+     ],
+     "coverage": 1.0,
+     "n": 223,
+     "n_covered": 223,
+     "delta_vs_direct": 2.242152466367713,
+     "direct_on_covered": 78.9237668161435,
+     "ci95": [
+      -0.8968609865470852,
+      5.829596412556054
+     ]
+    },
+    "calls_per_item": 1.1818181818181819,
+    "tokens_in_per_item": 1750.4421487603306,
+    "tokens_out_per_item": 916.7809917355372,
+    "cny_per_item": 0.0,
+    "total_cny": 0.0
+   },
+   "abl: no repair (attempt0 only)": {
+    "arm": "abl: no repair (attempt0 only)",
+    "runs": 1,
+    "v229": {
+     "acc_mean": 72.92576419213974,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      72.92576419213974
+     ],
+     "coverage": 1.0,
+     "n": 229,
+     "n_covered": 229,
+     "delta_vs_direct": -4.366812227074235,
+     "direct_on_covered": 77.29257641921397,
+     "ci95": [
+      -8.73362445414847,
+      0.0
+     ]
+    },
+    "v223": {
+     "acc_mean": 74.43946188340807,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      74.43946188340807
+     ],
+     "coverage": 1.0,
+     "n": 223,
+     "n_covered": 223,
+     "delta_vs_direct": -4.484304932735426,
+     "direct_on_covered": 78.9237668161435,
+     "ci95": [
+      -9.417040358744394,
+      0.0
+     ]
+    },
+    "calls_per_item": 1.0,
+    "tokens_in_per_item": 1337.719008264463,
+    "tokens_out_per_item": 779.1074380165289,
+    "cny_per_item": 0.0,
+    "total_cny": 0.0
+   },
+   "abl: no sign rule": {
+    "arm": "abl: no sign rule",
+    "runs": 1,
+    "v229": {
+     "acc_mean": 74.67248908296943,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      74.67248908296943
+     ],
+     "coverage": 1.0,
+     "n": 229,
+     "n_covered": 229,
+     "delta_vs_direct": -2.6200873362445414,
+     "direct_on_covered": 77.29257641921397,
+     "ci95": [
+      -6.11353711790393,
+      0.8733624454148471
+     ]
+    },
+    "v223": {
+     "acc_mean": 75.7847533632287,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      75.7847533632287
+     ],
+     "coverage": 1.0,
+     "n": 223,
+     "n_covered": 223,
+     "delta_vs_direct": -3.1390134529147984,
+     "direct_on_covered": 78.9237668161435,
+     "ci95": [
+      -7.174887892376682,
+      0.4484304932735426
+     ]
+    },
+    "calls_per_item": 1.0743801652892562,
+    "tokens_in_per_item": 1516.6487603305786,
+    "tokens_out_per_item": 832.2231404958678,
+    "cny_per_item": 0.0,
+    "total_cny": 0.0
+   },
+   "abl: no magnitude check": {
+    "arm": "abl: no magnitude check",
+    "runs": 1,
+    "v229": {
+     "acc_mean": 76.41921397379913,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      76.41921397379913
+     ],
+     "coverage": 1.0,
+     "n": 229,
+     "n_covered": 229,
+     "delta_vs_direct": -0.8733624454148471,
+     "direct_on_covered": 77.29257641921397,
+     "ci95": [
+      -4.8034934497816595,
+      3.056768558951965
+     ]
+    },
+    "v223": {
+     "acc_mean": 77.57847533632287,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      77.57847533632287
+     ],
+     "coverage": 1.0,
+     "n": 223,
+     "n_covered": 223,
+     "delta_vs_direct": -1.345291479820628,
+     "direct_on_covered": 78.9237668161435,
+     "ci95": [
+      -5.829596412556054,
+      3.1390134529147984
+     ]
+    },
+    "calls_per_item": 1.06198347107438,
+    "tokens_in_per_item": 1486.9173553719008,
+    "tokens_out_per_item": 823.7644628099174,
+    "cny_per_item": 0.0,
+    "total_cny": 0.0
+   },
+   "abl: values from the model": {
+    "arm": "abl: values from the model",
+    "runs": 1,
+    "v229": {
+     "acc_mean": 77.29257641921397,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      77.29257641921397
+     ],
+     "coverage": 1.0,
+     "n": 229,
+     "n_covered": 229,
+     "delta_vs_direct": 0.0,
+     "direct_on_covered": 77.29257641921397,
+     "ci95": [
+      -3.9301310043668125,
+      3.4934497816593884
+     ]
+    },
+    "v223": {
+     "acc_mean": 78.47533632286996,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      78.47533632286996
+     ],
+     "coverage": 1.0,
+     "n": 223,
+     "n_covered": 223,
+     "delta_vs_direct": -0.4484304932735426,
+     "direct_on_covered": 78.9237668161435,
+     "ci95": [
+      -4.932735426008969,
+      3.587443946188341
+     ]
+    },
+    "calls_per_item": 1.0743801652892562,
+    "tokens_in_per_item": 1516.6487603305786,
+    "tokens_out_per_item": 832.2231404958678,
+    "cny_per_item": 0.0,
+    "total_cny": 0.0
+   },
+   "abl: model's own estimate (no evaluation)": {
+    "arm": "abl: model's own estimate (no evaluation)",
+    "runs": 1,
+    "v229": {
+     "acc_mean": 75.10917030567686,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      75.10917030567686
+     ],
+     "coverage": 1.0,
+     "n": 229,
+     "n_covered": 229,
+     "delta_vs_direct": -2.1834061135371177,
+     "direct_on_covered": 77.29257641921397,
+     "ci95": [
+      -6.11353711790393,
+      1.7467248908296942
+     ]
+    },
+    "v223": {
+     "acc_mean": 76.68161434977578,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      76.68161434977578
+     ],
+     "coverage": 1.0,
+     "n": 223,
+     "n_covered": 223,
+     "delta_vs_direct": -2.242152466367713,
+     "direct_on_covered": 78.9237668161435,
+     "ci95": [
+      -5.829596412556054,
+      1.345291479820628
+     ]
+    },
+    "calls_per_item": 1.0743801652892562,
+    "tokens_in_per_item": 1516.6487603305786,
+    "tokens_out_per_item": 832.2231404958678,
+    "cny_per_item": 0.0,
+    "total_cny": 0.0
+   },
+   "abl: no sign rule + values from model": {
+    "arm": "abl: no sign rule + values from model",
+    "runs": 1,
+    "v229": {
+     "acc_mean": 75.10917030567686,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      75.10917030567686
+     ],
+     "coverage": 1.0,
+     "n": 229,
+     "n_covered": 229,
+     "delta_vs_direct": -2.1834061135371177,
+     "direct_on_covered": 77.29257641921397,
+     "ci95": [
+      -5.676855895196507,
+      1.3100436681222707
+     ]
+    },
+    "v223": {
+     "acc_mean": 76.23318385650224,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      76.23318385650224
+     ],
+     "coverage": 1.0,
+     "n": 223,
+     "n_covered": 223,
+     "delta_vs_direct": -2.690582959641256,
+     "direct_on_covered": 78.9237668161435,
+     "ci95": [
+      -6.278026905829597,
+      0.8968609865470852
+     ]
+    },
+    "calls_per_item": 1.0743801652892562,
+    "tokens_in_per_item": 1516.6487603305786,
+    "tokens_out_per_item": 832.2231404958678,
+    "cny_per_item": 0.0,
+    "total_cny": 0.0
+   },
+   "abl: no LLM structure (last number in text)": {
+    "arm": "abl: no LLM structure (last number in text)",
+    "runs": 1,
+    "v229": {
+     "acc_mean": 1.7467248908296942,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      1.7467248908296942
+     ],
+     "coverage": 1.0,
+     "n": 229,
+     "n_covered": 229,
+     "delta_vs_direct": -75.54585152838428,
+     "direct_on_covered": 77.29257641921397,
+     "ci95": [
+      -80.78602620087337,
+      -69.43231441048034
+     ]
+    },
+    "v223": {
+     "acc_mean": 1.345291479820628,
+     "acc_sd": 0.0,
+     "acc_runs": [
+      1.345291479820628
+     ],
+     "coverage": 1.0,
+     "n": 223,
+     "n_covered": 223,
+     "delta_vs_direct": -77.57847533632287,
+     "direct_on_covered": 78.9237668161435,
+     "ci95": [
+      -82.95964125560538,
+      -72.19730941704036
+     ]
+    },
+    "calls_per_item": 0.0,
+    "tokens_in_per_item": 0.0,
+    "tokens_out_per_item": 0.0,
+    "cny_per_item": 0.0,
+    "total_cny": 0.0
+   }
+  },
+  "error_classes_v229": {
+   "direct CoT (T=0)": {
+    "sign": 5.0,
+    "pow10": 5.0,
+    "5-15%": 9.0,
+    "genuine": 31.0,
+    "none": 2.0
+   },
+   "PoT (T=0, sandbox)": {
+    "sign": 7.0,
+    "pow10": 4.0,
+    "5-15%": 10.0,
+    "genuine": 31.0,
+    "none": 0.0
+   },
+   "self-consistency @2 (T=0.7; tie -> first sample)": {
+    "sign": 6.0,
+    "pow10": 4.0,
+    "5-15%": 11.0,
+    "genuine": 29.0,
+    "none": 0.0
+   },
+   "self-consistency @3 (T=0.7)": {
+    "sign": 5.0,
+    "pow10": 4.0,
+    "5-15%": 10.0,
+    "genuine": 28.0,
+    "none": 0.0
+   },
+   "dual-stream memory (ICLR'27 re-impl.)": {
+    "sign": 5.0,
+    "pow10": 5.0,
+    "5-15%": 11.0,
+    "genuine": 24.0,
+    "none": 1.0
+   },
+   "ChemAgent-style memory (ICLR'25 re-impl.)": {
+    "sign": 5.0,
+    "pow10": 3.0,
+    "5-15%": 9.0,
+    "genuine": 28.0,
+    "none": 2.0
+   },
+   "H1 structure+checks+repair": {
+    "sign": 1.0,
+    "pow10": 5.0,
+    "5-15%": 10.0,
+    "genuine": 36.0,
+    "none": 1.0
+   },
+   "H1 + fallback to CoT": {
+    "sign": 1.0,
+    "pow10": 5.0,
+    "5-15%": 10.0,
+    "genuine": 36.0,
+    "none": 0.0
+   },
+   "H2 = H1 + CoT cross-check": {
+    "sign": 1.0,
+    "pow10": 4.0,
+    "5-15%": 7.0,
+    "genuine": 35.0,
+    "none": 1.0
+   },
+   "H2 + fallback to CoT": {
+    "sign": 1.0,
+    "pow10": 4.0,
+    "5-15%": 7.0,
+    "genuine": 35.0,
+    "none": 0.0
+   },
+   "abl: no repair (attempt0 only)": {
+    "sign": 1.0,
+    "pow10": 5.0,
+    "5-15%": 10.0,
+    "genuine": 32.0,
+    "none": 14.0
+   },
+   "abl: no sign rule": {
+    "sign": 6.0,
+    "pow10": 5.0,
+    "5-15%": 10.0,
+    "genuine": 36.0,
+    "none": 1.0
+   },
+   "abl: no magnitude check": {
+    "sign": 1.0,
+    "pow10": 5.0,
+    "5-15%": 10.0,
+    "genuine": 37.0,
+    "none": 1.0
+   },
+   "abl: values from the model": {
+    "sign": 1.0,
+    "pow10": 5.0,
+    "5-15%": 10.0,
+    "genuine": 35.0,
+    "none": 1.0
+   },
+   "abl: model's own estimate (no evaluation)": {
+    "sign": 8.0,
+    "pow10": 7.0,
+    "5-15%": 11.0,
+    "genuine": 30.0,
+    "none": 1.0
+   },
+   "abl: no sign rule + values from model": {
+    "sign": 6.0,
+    "pow10": 5.0,
+    "5-15%": 10.0,
+    "genuine": 35.0,
+    "none": 1.0
+   },
+   "abl: no LLM structure (last number in text)": {
+    "sign": 1.0,
+    "pow10": 9.0,
+    "5-15%": 4.0,
+    "genuine": 201.0,
+    "none": 10.0
+   }
+  },
+  "harness_diagnostics": {
+   "records": 224,
+   "attempt0_failures_per_record": {
+    "cross": 0.11607142857142858,
+    "dimension_mismatch": 0.017857142857142856,
+    "undefined_symbol": 0.013392857142857142,
+    "eval_error": 0.013392857142857142,
+    "magnitude": 0.008928571428571428,
+    "unknown_unit": 0.008928571428571428,
+    "requested_unit_inconsistent": 0.004464285714285714,
+    "internal": 0.004464285714285714,
+    "bad_formula": 0.004464285714285714
+   },
+   "attempt0_has_value": 0.9375,
+   "repair1_called": 0.07142857142857142,
+   "repair1_recovered": 0.9375,
+   "sign_rule_applied": 0.026785714285714284,
+   "uses_tabulated_data": 0.19196428571428573,
+   "constants_autofilled": 0.0,
+   "requested_unit_inconsistent": 0.004464285714285714,
+   "kinds": {
+    "other": 0.9375,
+    "heat_absorbed": 0.008928571428571428,
+    "work_on_system": 0.017857142857142856,
+    "work_by_system": 0.03571428571428571
+   }
+  },
+  "dual_admission": {
+   "admitted_frac": 0.8864628820960698,
+   "admitted_precision": 0.8325123152709359
+  },
+  "chemagent_admission": {
+   "admitted_frac": 0.9475982532751092,
+   "admitted_precision": 0.8294930875576036
   }
  }
 }

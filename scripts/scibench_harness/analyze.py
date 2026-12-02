@@ -272,6 +272,9 @@ def main():
         arms: dict[str, dict[int, dict]] = {}
         arms["direct CoT (T=0)"] = arm_e6(model, "direct")
         arms["PoT (T=0, sandbox)"] = arm_e6(model, "pot")
+        sc2 = arm_sc(model, 2, [[100, 101]])
+        if sc2:
+            arms["self-consistency @2 (T=0.7; tie -> first sample)"] = sc2
         sc = arm_sc(model, 3, [[100, 101, 102], [103, 104, 105]])
         if sc:
             arms["self-consistency @3 (T=0.7)"] = sc
