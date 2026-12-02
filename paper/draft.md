@@ -86,7 +86,7 @@ Presentation order is the largest shared non-chemical error. Shuffling options c
 
 ### 4.1 Principles
 
-| | Principle | Evidence |
+| # | Principle | Evidence |
 |---|---|---|
 | P1 | Values come from experiments, not from the model | Asking the LLM for per-condition scores needs 17.5–20.5 experiments to reach 95% of the best yield in Suzuki campaigns — worse than random (15.3) |
 | P2 | Memory admits measurements only | Prop. 1; self-verified admission stores 83% known and about 17% wrong items (§6.3) |
