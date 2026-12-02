@@ -7,7 +7,7 @@
 Self-improving chemistry agents grow a memory from their own solutions and retrieve it by similarity. We ask two questions about this design, both answered with experiments on public data.
 
 **What should be stored?** A memory whose contents are functions of the model's own samples carries no information about experimental outcomes (Prop. 1).
-- On a reasoning-bound benchmark (SciBench-chem, used by ChemAgent and a concurrent ICLR 2027 submission), such memories land within the compute budget of direct chain-of-thought.
+- On a reasoning-bound benchmark (SciBench-chem [@wang2024scibench], used by ChemAgent [@tang2025chemagent] and a concurrent ICLR 2027 submission [@anonymous2026chemharness]), such memories land within the compute budget of direct chain-of-thought.
 - On an information-bound task (choosing conditions for newly published reactions), eleven distinct LLMs from three vendors stall at 0.39–0.47 accuracy (random 0.30). 22.6% of questions defeat all of them.
 - Here a memory of *measurements*, organised by the experimental design, beats ChemAgent-style, dual-stream and even gold-verified solution memories by 9.5–14 points.
 
@@ -20,14 +20,14 @@ Self-improving chemistry agents grow a memory from their own solutions and retri
 ## 1. Introduction
 
 **Self-improving agents and their memories.** Recent chemistry agents improve themselves by writing experience to memory:
-- ChemAgent (ICLR 2025) stores self-judged solutions;
-- a concurrent ICLR 2027 submission stores solutions on which a natural-language stream and a program stream agree.
+- ChemAgent [@tang2025chemagent] stores self-judged solutions;
+- a concurrent ICLR 2027 submission [@anonymous2026chemharness] stores solutions on which a natural-language stream and a program stream agree.
 
-Both retrieve past solutions by text similarity, both are evaluated on SciBench-chem (a set of textbook calculations), and both inherit an assumption from mathematics and coding: correctness can be verified by the model, so memory can be grown from the model's own outputs.
+Both retrieve past solutions by text similarity, both are evaluated on SciBench-chem [@wang2024scibench] (a set of textbook calculations), and both inherit an assumption from mathematics and coding: correctness can be verified by the model [@cobbe2021verifiers; @lightman2024verify; @chen2023codet], so memory can be grown from the model's own outputs.
 
 **Two questions a chemist would ask.**
 1. *What is worth remembering?* A textbook calculation is reasoning-bound: everything needed is in the problem and in the model. Choosing conditions for a newly published reaction is information-bound: whether it gives 80% or 8% is decided by the flask. A memory built from the model's own samples carries no information about such outcomes (Prop. 1), so for information-bound tasks memory must store measurements.
-2. *What makes past experience relevant?* A chemist does not reuse a ligand screen because two reactions *look* alike, but because the ligand acts on the same step for the same kind of substrate. If condition knowledge transfers along mechanistic roles, memory keyed by reaction or text similarity — the default in every agent memory we know — retrieves the wrong experience.
+2. *What makes past experience relevant?* A chemist does not reuse a ligand screen because two reactions *look* alike, but because the ligand acts on the same step for the same kind of substrate. If condition knowledge transfers along mechanistic roles, memory keyed by reaction or text similarity — the default in every agent memory we know [@ouyang2026reasoningbank; @zhang2026ace; @wang2025awm; @wei2025evomemory] — retrieves the wrong experience.
 
 **Contributions.**
 1. *Measurement of the information bottleneck* (§3). Eleven distinct LLMs from three vendors give nearly flat accuracy and shared failures on condition selection. Their successes come mostly from recovering the design centre of the authors' screening table.
@@ -49,10 +49,10 @@ Both retrieve past solutions by text similarity, both are evaluated on SciBench-
 
 ## 2. Related work
 
-- **Self-improving agents and memory.** ReasoningBank, ACE, AWM, Evo-Memory; in chemistry, ChemAgent, the ICLR'27 dual-stream submission, InternAgent-1.5, MolMem, CASCADE.
-- **Reaction-condition prediction and optimisation.** RxnOptBench, EDBO, multi-task and transfer BO (Swersky 2013; RGPE, Feurer 2018), LLM-as-optimiser (LLAMBO), Iron Mind.
-- **Design of experiments.** One-factor-at-a-time designs, main-effects models.
-- **Verified test-time search.** Math and code verifiers; NMR elucidation agents.
+- **Self-improving agents and memory.** ReasoningBank [@ouyang2026reasoningbank], ACE [@zhang2026ace], AWM [@wang2025awm], Evo-Memory [@wei2025evomemory]; in chemistry, ChemAgent [@tang2025chemagent], the ICLR'27 dual-stream submission [@anonymous2026chemharness], InternAgent-1.5 [@feng2026internagent], MolMem [@wang2026molmem], CASCADE [@huang2025cascade].
+- **Reaction-condition prediction and optimisation.** RxnOptBench [@ge2026rxnoptbench], EDBO [@shields2021edbo], multi-task and transfer BO [@swersky2013multitask; @feurer2018rgpe; @taylor2023mtbo], LLM-as-optimiser [@liu2024llambo], Iron Mind [@macknight2025ironmind].
+- **Design of experiments.** One-factor-at-a-time designs and main-effects models [@montgomery2020design; @czitrom1999ofat].
+- **Verified test-time search.** Math and code verifiers [@cobbe2021verifiers; @lightman2024verify; @chen2023codet]; NMR elucidation agents [@morales2026nmr].
 
 We differ in *what* memory stores (measurements only), *how* it is keyed (experimental design, routed per factor), and in treating the LLM as a source of structure that is itself tested against data.
 
@@ -60,8 +60,8 @@ We differ in *what* memory stores (measurements only), *how* it is keyed (experi
 
 ### 3.1 Accuracy does not move with model generation
 
-RxnOptBench v0.2.6 (NeurIPS 2026): 1,587 multiple-choice questions from 235 papers published 2025-01 to 2026-03; choose the highest-yield condition set. Accuracy on a fixed subset of 499 questions is shown in Fig. 1 (`runs/results/gen/fig_gen_axis.png`):
-- GLM-4.5-Air 0.385, GLM-4.5 0.409, GLM-4.7 0.405, DeepSeek-V4-Pro 0.399, GLM-5.3 (thinking) 0.401, GLM-5.3-Flash (thinking) 0.433, DeepSeek-V4.1-Flash 0.417; random 0.303.
+RxnOptBench v0.2.6 [@ge2026rxnoptbench]: 1,587 multiple-choice questions (after removing biocatalysis tables) from 235 source papers in the distributed version (the benchmark paper reports 232), published 2025-01 to 2026-03; choose the highest-yield condition set. Accuracy on a fixed subset of 499 questions is shown in Fig. 1 (`runs/results/gen/fig_gen_axis.png`):
+- GLM-4.5-Air 0.385, GLM-4.5 0.409 [@glm2025glm45], GLM-4.7 0.405, DeepSeek-V4-Pro 0.399 [@deepseek2026v4], GLM-5.3 (thinking) 0.401, GLM-5.3-Flash (thinking) 0.433, DeepSeek-V4.1-Flash 0.417; random 0.303.
 - Four GPT models: GPT-5.6-Luna 0.437, GPT-6-Luna 0.431, GPT-6.1-Sol 0.470, GPT-6.2-Sol 0.442. They are 3–5 points above the others, but the newest is not better than its predecessor.
 - Release dates span 2025-07 to 2026-10.
 - Across eleven distinct models from three vendors, 22.6% of questions are wrong for all of them (0.3% expected under independence).
@@ -71,34 +71,34 @@ RxnOptBench v0.2.6 (NeurIPS 2026): 1,587 multiple-choice questions from 235 pape
 
 ### 3.2 What the models get right: reading the table
 
-Screening tables in methodology papers are one-factor-at-a-time designs around the authors' optimised conditions. The *design centre* — the candidate sharing the most factor levels with the others — is therefore usually the optimum (Prop. 4).
+Screening tables in methodology papers are one-factor-at-a-time designs around the authors' optimised conditions [@czitrom1999ofat]. The *design centre* — the candidate sharing the most factor levels with the others — is therefore usually the optimum (Prop. 4).
 
 On the 549 all-varying questions:
 - a model-free design-centre rule scores 0.357 versus 0.362 for the best LLM (random 0.177);
 - LLM accuracy is 0.50–0.59 when the model picks the centre and 0.15–0.27 otherwise;
 - across four LLMs, the accuracy ranking equals the centre-recovery ranking (Fig. 1, right).
 
-Presentation order is the largest shared non-chemical error. Shuffling options changes DeepSeek-V4.1-Flash's choice on 37% of questions. In pairwise elicitation, swapping the order of A and B preserves the judgement only 25–31% of the time.
+Presentation order is the largest shared non-chemical error, as reported for multiple-choice LLM evaluation generally [@zheng2024robust; @pezeshkpour2023order]. Shuffling options changes DeepSeek-V4.1-Flash's choice on 37% of questions. In pairwise elicitation, swapping the order of A and B preserves the judgement only 25–31% of the time.
 
 ## 4. Does condition knowledge transfer along mechanistic roles?
 
 **Hypothesis.** For a condition factor f (ligand, base, solvent, additive, activator), the agreement between two substrates' effect profiles of f is predicted by whether they share the substrate feature tied to f's mechanistic role, and not by their overall structural or text similarity. Where factors interact strongly, the unit of transfer is the factor combination.
 
 **Data.** We use five public HTE tables in which several substrates are screened on one condition grid:
-- Suzuki–Miyaura: 12 substrate pairs × 308 conditions;
-- Buchwald–Hartwig: 15 aryl halides × 264;
-- amide coupling: 10 anilines × 96;
-- deoxyfluorination: 37 alcohols × 20;
-- imidazole C–H arylation: 64 substrate pairs × 24 ligands.
+- Suzuki–Miyaura [@perera2018platform; @shields2021edbo]: 12 substrate pairs × 308 conditions;
+- Buchwald–Hartwig [@ahneman2018predicting]: 15 aryl halides × 264;
+- amide coupling [@wang2024bandit]: 10 anilines × 96;
+- deoxyfluorination [@nielsen2018deoxyfluorination]: 37 alcohols × 20;
+- imidazole C–H arylation [@wang2024bandit]: 64 substrate pairs × 24 ligands.
 
-The last two were analysed only after their chemist and LLM role predictions and the analysis code were frozen (pre-registration with sha256 hashes).
+The last two were analysed only after their chemist and LLM role predictions and the analysis code were frozen (pre-registration with sha256 hashes; [@nosek2018preregistration]).
 
 **Transfer kernel.** For every factor and pair of campaigns, the outcome is the Pearson agreement of the factor's main-effect profiles. We regress it on three similarities:
 - (a) sharing the role feature;
-- (b) Tanimoto similarity of the varying substrates;
+- (b) Tanimoto similarity of Morgan fingerprints [@rogers2010ecfp; @landrum2026rdkit] of the varying substrates;
 - (c) text similarity of their descriptions.
 
-CIs come from a campaign bootstrap, together with a role-label permutation test (`runs/results/mech_role/`). Results:
+CIs come from a campaign bootstrap [@efron1979bootstrap], together with a role-label permutation test (`runs/results/mech_role/`). Results:
 - **Suzuki.** Ligand agreement rises with a shared leaving group: +0.68 [0.18, 1.19], permutation p = 0.001. Base agreement rises with a shared boron species: +0.73 [0.20, 1.16]. Tanimoto similarity has no positive partial association. Text similarity partly mimics the role, because names encode the boron species.
 - **Buchwald–Hartwig.** Ligand follows the halogen (+0.21 [−0.01, 0.46], p = 0.005). The base, whose role feature (the amine) is constant in the table, transfers across all substrates (r = 0.74).
 - **Amide coupling.** No similarity predicts single-factor transfer. Interactions carry 28–39% of the variance.
@@ -144,7 +144,7 @@ The harness is a pipeline of layers (`docs/ARCHITECTURE.md`); Fig. 2 (`paper/fig
 - **L1 Design compiler.** Identity resolution maps names and SMILES to InChIKey blocks, parses temperature, time, wavelength and pressure, and marks absences. The resulting design graph uses Hamming distance over factors and defines the design centre.
 - **L2 Experimental memory.** An append-only ledger refuses non-measurements. Within a campaign it stores main effects. Across campaigns it performs factor-routed transfer, with per-factor source weights supplied by a structure oracle. Six oracles share one interface: uniform, flat-attribute, attribute routing (chemist- or LLM-declared), elicited pairwise relevance, data-learned routing, and the structure gate.
 - **L3 Decision.** For static questions, design-structured decoding (DSD): main-effect transfer from the best measured level (with a 5-point margin) or the design centre, falling back to the LLM. For campaigns, sequential acquisition: the prior plus an online ridge correction, shared by every compared method.
-- **L4 Gates.** Hedge/EXP3 over the correction strength, and agreement-based selective prediction.
+- **L4 Gates.** Hedge [@freund1997hedge] / EXP3 [@auer2002exp3] over the correction strength, and agreement-based selective prediction [@geifman2017selective].
 - **L5 Verification.** Exact spectral constraints — formula, symmetry-based bounds on the number of distinct carbon environments, and ¹H integration packing — inside a propose–verify–refine–rank loop.
 - **Audit.** Every decision is attributed to design, data, structure or the LLM.
 
@@ -199,7 +199,7 @@ On Suzuki (brainstorm B protocol):
 
 | Suzuki arm | Steps to 95% |
 |---|---|
-| single-task GP-BO (DFT descriptors) | 13.3 |
+| single-task GP-BO with DFT descriptors [@shields2021edbo] | 13.3 |
 | DFT similarity (one weight per source) | 10.2 |
 | the same similarity routed per factor | 4.0 |
 | LLM-declared routing (DeepSeek-V4-Pro / Flash / GLM-4.7) | 4.4 / 4.8 / 5.8 |
@@ -254,14 +254,14 @@ Across the three backbones, the gain of solution memory ranges from +6 to −3 p
 
 SciBench-chem has 229 items (paper version; the 223-item release is also scored). We use GLM-4.7 with thinking off and 3 runs, and report paired item-level CIs against direct CoT. Full report: `runs/results/scibench_harness/REPORT.md`.
 
-The harness applies our principle here as follows: the LLM writes a typed solution structure (quantities with units, equations, sign convention) after a short derivation; CODATA constants, IUPAC masses, unit conversion and sandboxed arithmetic supply the values; exact checks verify dimensions, sign convention and order of magnitude.
+The harness applies our principle here as follows: the LLM writes a typed solution structure (quantities with units, equations, sign convention) after a short derivation; CODATA constants [@mohr2025codata], IUPAC atomic weights [@prohaska2022atomic], unit conversion with pint [@grecco2026pint] and sandboxed arithmetic with SciPy [@virtanen2020scipy] supply the values; exact checks verify dimensions, sign convention and order of magnitude.
 
 | Method | GLM-4.7 (229, 3 runs) | GPT-6-Luna (229, 1 run) | Calls / item |
 |---|---|---|---|
-| direct CoT | 75.0 | 77.3 | 1 |
-| program-of-thought | 70.0 (−4.9 [−8.9, −1.2]) | 77.3 (+0.0) | 1 |
+| direct CoT [@wei2022cot] | 75.0 | 77.3 | 1 |
+| program-of-thought [@chen2023pot] | 70.0 (−4.9 [−8.9, −1.2]) | 77.3 (+0.0) | 1 |
 | self-consistency @2 | — | 78.2 (+0.9 [−2.2, +3.9]) | 2 |
-| self-consistency @3 | 76.4 (+1.5 [−2.0, +5.0]) | 79.5 (+2.2 [−0.4, +5.2]) | 3 |
+| self-consistency @3 [@wang2023selfconsistency] | 76.4 (+1.5 [−2.0, +5.0]) | 79.5 (+2.2 [−0.4, +5.2]) | 3 |
 | dual-stream memory (ICLR'27 re-implementation) | 76.4 vs 76.6 direct (174 items) | 79.9 (+2.6 [−0.4, +6.1]) | 2 |
 | ChemAgent-style memory (ICLR'25 re-implementation) | — | 79.5 (+2.2 [−0.9, +5.2]) | 3 |
 | harness: structure + checks + repair | 69.7 (−5.2 [−9.5, −1.0]) | 76.9 (−0.4 [−4.4, +3.5]) | 1.1 |
@@ -271,13 +271,13 @@ Paired item-level CIs are against direct CoT.
 
 **The LLM is indispensable here.** Removing its structure leaves 1.7%, and deriving before writing the structure is worth +6.5 points.
 
-**Trusted values add nothing.** Constants taken from the model instead of CODATA give 69.4 vs 69.7. The errors are wrong physics (36 per run) and recalled table data (12 per run), which no exact check can repair.
+**Trusted values add nothing.** Constants taken from the model instead of CODATA [@mohr2025codata] give 69.4 vs 69.7. The errors are wrong physics (36 per run) and recalled table data (12 per run), which no exact check can repair.
 
 On both vendors every method, including both competitors' memories, lands within the confidence interval of direct CoT and within compute of self-consistency. Our harness reaches the accuracy of ChemAgent-style memory and SC@3 at 1.2 instead of 3 calls per item, but this is an efficiency gain, not an accuracy gain. This is what Prop. 1 predicts for a reasoning-bound benchmark: there is little outcome information to store, so the self-improving memories that ChemAgent and the concurrent submission evaluate here mostly amortise compute. We therefore treat this benchmark as a boundary result.
 
 ### 6.5 Structure elucidation
 
-On MolQuest (70 real-data items, DeepSeek-V4.1-Flash), exact verification is sound on 95.7% of real gold structures. Of wrong answers, 62% violate an exact constraint (100% for GLM-4.5-Air). An LLM asked to check the same constraints rejects the true structure 44% of the time.
+On MolQuest [@han2026molquest] (70 real-data items, DeepSeek-V4.1-Flash), exact verification is sound on 95.7% of real gold structures. Of wrong answers, 62% violate an exact constraint (100% for GLM-4.5-Air). An LLM asked to check the same constraints rejects the true structure 44% of the time.
 
 Filtering 8 samples with the verifier lifts accuracy from 24.3% to 38.6%. LLM self-ranking of the same 8 samples also reaches 38.6%, and a formula check alone captures the gain. The bottleneck is proposal recall: the right structure appears among 8 samples only 51% of the time. We therefore use the verifier as a sound admission and diagnosis tool rather than claim it as a gain.
 
@@ -308,7 +308,7 @@ We tested every structural role we could think of in which the LLM never states 
 
 1. **Cross-paper residual memory.** Δacc between −1.3 and +1.4 points across 48 configurations, and every CI includes 0.
 2. **Alternative elicitation.**
-   - Pairwise HodgeRank / Bradley–Terry: no gain at 7–10× the tokens.
+   - Pairwise HodgeRank [@jiang2011hodgerank] / Bradley–Terry [@bradley1952rank]: no gain at 7–10× the tokens.
    - Reference-anchored contrasts: −10.1 points.
    - Reasoning mode: no gain.
 3. **Exact-verifier filtering in structure elucidation.** It lifts 24.3% to 38.6%, but LLM self-ranking gives the same, and recall bounds both.

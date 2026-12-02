@@ -100,6 +100,7 @@ def build_pdf(md: str) -> Path:
         return (f'<div class="fig"><img src="{src}" width="480"/></div>'
                 f'<p class="cap">{cap}</p>')
 
+    md = re.sub(r"\[@([^\]]+)\]", lambda m: "[" + ", ".join(k.strip().lstrip("@") for k in m.group(1).split(";")) + "]", md)
     body = markdown.markdown(md, extensions=["tables", "sane_lists"])
     body = re.sub(r"<p>@@FIG (.+?)\|(.+?)@@</p>", fig_html, body)
     html = f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{body}</body></html>"
@@ -142,9 +143,13 @@ def tex_escape(s: str) -> str:
 
 
 def inline(s: str) -> str:
-    parts = re.split(r"(`[^`]+`)", s)
+    parts = re.split(r"(`[^`]+`|\[@[^\]]+\])", s)
     res = []
     for p in parts:
+        if p.startswith("[@") and p.endswith("]"):
+            keys = [k.strip().lstrip("@") for k in p[1:-1].split(";")]
+            res.append("~\\citep{" + ",".join(keys) + "}")
+            continue
         if p.startswith("`") and p.endswith("`"):
             res.append("\\texttt{" + tex_escape(p[1:-1]) + "}")
             continue
@@ -297,7 +302,9 @@ def build_icml(md: str) -> Path:
     # drop the draft-status line under the title
     body = re.sub(r"^(\\emph\{|\*)Draft v.*$", "", body, flags=re.M)
     running = "Remember Measurements, Index by Mechanism"
-    out = ICML_PREAMBLE % {"title": title, "running": running} + body + "\n\\end{document}\n"
+    shutil.copy(PAPER / "refs.bib", ICML_DIR / "refs.bib")
+    out = (ICML_PREAMBLE % {"title": title, "running": running} + body
+           + "\n\\bibliography{refs}\n\\bibliographystyle{icml2026}\n\\end{document}\n")
     path = ICML_DIR / "main.tex"
     path.write_text(out)
     return path
