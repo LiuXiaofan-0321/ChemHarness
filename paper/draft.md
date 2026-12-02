@@ -1,40 +1,42 @@
-# Remember Measurements, Index by Mechanism: What a Self-Improving Chemistry Agent Should Store
+# Does Reaction-Condition Knowledge Transfer Along Mechanistic Roles or Along Similarity? A Measurement-Grounded Memory for Chemistry Agents
 
-*Draft v2 — 2026-12-02. Code: `chemharness/`; results: `runs/results/`.*
+*Draft v3 — 2026-12-02. Code: `chemharness/`; results: `runs/results/`.*
 
 ## Abstract
 
-Self-improving chemistry agents store their own solutions and retrieve them by similarity. We ask what such agents should store and how it should be indexed. Memories built from a model's own samples carry no information about experimental outcomes (Prop. 1). On a reasoning-bound benchmark used by prior chemistry agents, such memories stay within the compute budget of chain-of-thought, while executing the model's own structure as a second view beats them narrowly at fewer calls. On an information-bound task — choosing conditions for newly published reactions — eleven LLMs from three vendors stall at 0.39–0.47 accuracy, and a memory of design-organised measurements beats solution memories by 9.5–14 points. We then test whether condition knowledge transfers between substrates along a factor's mechanistic role rather than along structural or text similarity. Across five public high-throughput datasets, two of them pre-registered, it does in cross-couplings: role routing reaches 95% of the best yield in 2.9 experiments versus 9.2 for similarity routing. Outside textbook chemistry, roles assigned by chemists and frontier LLMs are often wrong. ChemHarness therefore stores only measurements, indexes them by design factor and mechanistic role, and accepts LLM-proposed roles only after completed campaigns confirm them.
+When a chemist reuses a ligand screen for a new substrate, the reason is rarely that the two reactions look alike: it is that the ligand acts on the same elementary step for the same kind of substrate. Agent memories, in contrast, retrieve past experience by reaction or text similarity. We ask whether the transferability of a reaction-condition factor is determined by its mechanistic role rather than by overall reaction or text similarity. Across five public high-throughput datasets, two of them pre-registered, the answer is split. In cross-couplings, ligand and base effects follow the substrate feature of their role, while Tanimoto and text similarity carry no signal, and routing transfer by role reaches 95% of the best yield in 2.9 experiments versus 9.2 for similarity. Outside textbook chemistry, roles assigned by chemists and frontier LLMs are often wrong. Because a model's self-verified solutions carry no outcome information (Prop. 1), we build ChemHarness on measurements: memory stores outcomes, indexes them by design factor and mechanistic role, and accepts LLM-proposed roles only after completed campaigns confirm them. It beats ChemAgent-style and dual-stream solution memories by 9.1–14 points on condition selection across two vendors.
 
 ## 1. Introduction
 
-**Self-improving agents and their memories.** Recent chemistry agents improve themselves by writing experience to memory:
+**The question.** A chemist does not reuse a ligand screen because two reactions *look* alike, but because the ligand acts on the same step — oxidative addition, say — for the same kind of substrate. If condition knowledge transfers along mechanistic roles, then every agent memory we know is keyed the wrong way: they retrieve past experience by reaction or text similarity [@ouyang2026reasoningbank; @zhang2026ace; @wang2025awm; @wei2025evomemory; @tang2025chemagent]. We test this directly.
+
+> *Is the transferability of a reaction-condition factor determined by its mechanistic role — the elementary step it acts on, and hence the substrate feature it depends on — rather than by overall reaction or text similarity?*
+
+**Why it matters for agents.** Recent chemistry agents improve themselves by writing their own solutions to memory:
 - ChemAgent [@tang2025chemagent] stores self-judged solutions;
 - a concurrent ICLR 2027 submission [@anonymous2026chemharness] stores solutions on which a natural-language stream and a program stream agree.
 
-Both retrieve past solutions by text similarity, both are evaluated on SciBench-chem [@wang2024scibench] (a set of textbook calculations), and both inherit an assumption from mathematics and coding: correctness can be verified by the model [@cobbe2021verifiers; @lightman2024verify; @chen2023codet], so memory can be grown from the model's own outputs.
+Both are evaluated on SciBench-chem [@wang2024scibench], a set of textbook calculations, and both assume that correctness can be verified by the model [@cobbe2021verifiers; @lightman2024verify; @chen2023codet].
 
-**Two questions a chemist would ask.**
-1. *What is worth remembering?* A textbook calculation is reasoning-bound: everything needed is in the problem and in the model. Choosing conditions for a newly published reaction is information-bound: whether it gives 80% or 8% is decided by the flask. A memory built from the model's own samples carries no information about such outcomes (Prop. 1), so for information-bound tasks memory must store measurements.
-2. *What makes past experience relevant?* A chemist does not reuse a ligand screen because two reactions *look* alike, but because the ligand acts on the same step for the same kind of substrate. If condition knowledge transfers along mechanistic roles, memory keyed by reaction or text similarity — the default in every agent memory we know [@ouyang2026reasoningbank; @zhang2026ace; @wang2025awm; @wei2025evomemory] — retrieves the wrong experience.
+For choosing conditions for a new reaction, the relevant knowledge is the outcome of experiments, which no model can verify. A memory built from the model's own samples carries no information about such outcomes (Prop. 1). Memory must therefore store measurements — and then the question above decides how those measurements should be indexed.
 
 **Contributions.**
-1. *Measurement of the information bottleneck* (§3). Eleven distinct LLMs from three vendors give nearly flat accuracy and shared failures on condition selection. Their successes come mostly from recovering the design centre of the authors' screening table.
-2. *A test of mechanistic-role transfer* (§4). We run a transfer-kernel analysis on five public HTE tables, compare chemist- and LLM-assigned roles against the data, and run pre-registered out-of-sample tests.
-   - The hypothesis holds where the role feature is discrete and correctly identified (cross-couplings).
-   - It fails, or the roles are mis-assigned, elsewhere.
-   - Roles are therefore hypotheses to gate, not facts.
-3. *ChemHarness* (§5). A harness built on these findings, with six principles each backed by an experiment.
-   - Memory admits measurements only.
-   - Memory is keyed by design factors and routed per factor by role.
-   - Role claims from an LLM pass a leave-one-campaign-out gate.
-   - Every decision carries a no-harm gate and a provenance record.
-4. *Head-to-head results* (§6).
+1. *A test of mechanistic-role transfer* (§3).
+   - Method: a transfer-kernel analysis on five public HTE tables, chemist and LLM role annotations compared against data, and pre-registered out-of-sample tests.
+   - Where it holds: transfer follows the role feature when that feature is discrete and correctly identified (cross-couplings).
+   - Where it fails: elsewhere, roles are often mis-assigned. Roles are therefore hypotheses to gate, not facts.
+2. *Why memory must store measurements* (§4). Eleven distinct LLMs from three vendors give nearly flat accuracy (0.39–0.47) and shared failures on condition selection. Their successes come mostly from recovering the design centre of the authors' screening table.
+3. *ChemHarness* (§5). A harness built on these findings:
+   - memory admits measurements only;
+   - memory is keyed by design factors and routed per factor by mechanistic role;
+   - LLM-proposed roles pass a leave-one-campaign-out gate;
+   - every decision carries a no-harm gate and a provenance record.
+4. *Results* (§6).
    - Static condition selection: +5.6 to +19.4 points across four LLMs, shrinking to +2.5 / +5.3 on a frontier model.
-   - Competitor memories: we beat ChemAgent-style, dual-stream and gold-verified solution memories by 9.5–14 points.
-   - Sequential optimisation: on five HTE tables, transfer needs about half as many experiments as naive transfer, and role routing needs a third as many as similarity routing on Suzuki.
-   - On the competitors' own reasoning-bound benchmark, executing the model's structure as a second view beats a ChemAgent-style memory (+3.5 [+0.2, +6.8] points) with 2.3 instead of 3 calls per item. The margin is narrow and vanishes on a frontier model.
-5. *What the LLM contributes* (§7). It is indispensable as a reasoner on reasoning-bound tasks. On information-bound tasks it is a proposer of structural hypotheses — roles, identities, interactions — whose value depends on gating.
+   - Competing memories: DSD beats ChemAgent-style, dual-stream and gold-verified solution memories by 9.1–13 points on two vendors.
+   - Sequential optimisation: role routing needs a third as many experiments as similarity routing on Suzuki.
+   - SciBench-chem (the competitors' reasoning-bound benchmark): executing the model's structure as a second view beats a ChemAgent-style memory by +3.5 [+0.2, +6.8] points with fewer calls. The margin is narrow.
+5. *What the LLM contributes* (§7). It is indispensable as a reasoner on reasoning-bound tasks and a proposer of testable structural hypotheses (roles, identities, interactions) on information-bound ones.
 
 ## 2. Related work
 
@@ -45,31 +47,7 @@ Both retrieve past solutions by text similarity, both are evaluated on SciBench-
 
 We differ in *what* memory stores (measurements only), *how* it is keyed (experimental design, routed per factor), and in treating the LLM as a source of structure that is itself tested against data.
 
-## 3. The information bottleneck
-
-### 3.1 Accuracy does not move with model generation
-
-RxnOptBench v0.2.6 [@ge2026rxnoptbench]: 1,587 multiple-choice questions (after removing biocatalysis tables) from 235 source papers in the distributed version (the benchmark paper reports 232), published 2025-01 to 2026-03; choose the highest-yield condition set. Accuracy on a fixed subset of 499 questions is shown in Fig. 1 (`runs/results/gen/fig_gen_axis.png`):
-- GLM-4.5-Air 0.385, GLM-4.5 0.409 [@glm2025glm45], GLM-4.7 0.405, DeepSeek-V4-Pro 0.399 [@deepseek2026v4], GLM-5.3 (thinking) 0.401, GLM-5.3-Flash (thinking) 0.433, DeepSeek-V4.1-Flash 0.417; random 0.303.
-- Four GPT models: GPT-5.6-Luna 0.437, GPT-6-Luna 0.431, GPT-6.1-Sol 0.470, GPT-6.2-Sol 0.442. They are 3–5 points above the others, but the newest is not better than its predecessor.
-- Release dates span 2025-07 to 2026-10.
-- Across eleven distinct models from three vendors, 22.6% of questions are wrong for all of them (0.3% expected under independence).
-- When two models are both wrong, they choose the same wrong option 63% of the time (chance 41%).
-
-*Note on model identity.* Several GLM model names on our provider (4.6, 5, 5.1, 5.2, 5-Turbo) return byte-identical text to GLM-4.5 for fixed prompts. We therefore report only models verified to be distinct — a check we recommend for any "generation" study run through an API.
-
-### 3.2 What the models get right: reading the table
-
-Screening tables in methodology papers are one-factor-at-a-time designs around the authors' optimised conditions [@czitrom1999ofat]. The *design centre* — the candidate sharing the most factor levels with the others — is therefore usually the optimum (Prop. 4).
-
-On the 549 all-varying questions:
-- a model-free design-centre rule scores 0.357 versus 0.362 for the best LLM (random 0.177);
-- LLM accuracy is 0.50–0.59 when the model picks the centre and 0.15–0.27 otherwise;
-- across four LLMs, the accuracy ranking equals the centre-recovery ranking (Fig. 1, right).
-
-Presentation order is the largest shared non-chemical error, as reported for multiple-choice LLM evaluation generally [@zheng2024robust; @pezeshkpour2023order]. Shuffling options changes DeepSeek-V4.1-Flash's choice on 37% of questions. In pairwise elicitation, swapping the order of A and B preserves the judgement only 25–31% of the time.
-
-## 4. Does condition knowledge transfer along mechanistic roles?
+## 3. Does condition knowledge transfer along mechanistic roles?
 
 **Hypothesis.** For a condition factor f (ligand, base, solvent, additive, activator), the agreement between two substrates' effect profiles of f is predicted by whether they share the substrate feature tied to f's mechanistic role, and not by their overall structural or text similarity. Where factors interact strongly, the unit of transfer is the factor combination.
 
@@ -113,6 +91,30 @@ All three fail on the Buchwald–Hartwig additive, which follows the halogen rat
 
 **Conclusion.** Mechanistic roles provide testable transfer hypotheses. When the role feature is discrete and correctly identified, transfer follows it rather than global similarity. Role assignments by chemists and LLMs are often wrong outside textbook couplings, however. A harness should therefore propose roles (an LLM can) and accept them only when completed campaigns confirm them.
 
+## 4. Why memory must store measurements: the information bottleneck
+
+### 4.1 Accuracy does not move with model generation
+
+RxnOptBench v0.2.6 [@ge2026rxnoptbench]: 1,587 multiple-choice questions (after removing biocatalysis tables) from 235 source papers in the distributed version (the benchmark paper reports 232), published 2025-01 to 2026-03; choose the highest-yield condition set. Accuracy on a fixed subset of 499 questions is shown in Fig. 2:
+- GLM-4.5-Air 0.385, GLM-4.5 0.409 [@glm2025glm45], GLM-4.7 0.405, DeepSeek-V4-Pro 0.399 [@deepseek2026v4], GLM-5.3 (thinking) 0.401, GLM-5.3-Flash (thinking) 0.433, DeepSeek-V4.1-Flash 0.417; random 0.303.
+- Four GPT models: GPT-5.6-Luna 0.437, GPT-6-Luna 0.431, GPT-6.1-Sol 0.470, GPT-6.2-Sol 0.442. They are 3–5 points above the others, but the newest is not better than its predecessor.
+- Release dates span 2025-07 to 2026-10.
+- Across eleven distinct models from three vendors, 22.6% of questions are wrong for all of them (0.3% expected under independence).
+- When two models are both wrong, they choose the same wrong option 63% of the time (chance 41%).
+
+*Note on model identity.* Several GLM model names on our provider (4.6, 5, 5.1, 5.2, 5-Turbo) return byte-identical text to GLM-4.5 for fixed prompts. We therefore report only models verified to be distinct — a check we recommend for any "generation" study run through an API.
+
+### 4.2 What the models get right: reading the table
+
+Screening tables in methodology papers are one-factor-at-a-time designs around the authors' optimised conditions [@czitrom1999ofat]. The *design centre* — the candidate sharing the most factor levels with the others — is therefore usually the optimum (Prop. 4).
+
+On the 549 all-varying questions:
+- a model-free design-centre rule scores 0.357 versus 0.362 for the best LLM (random 0.177);
+- LLM accuracy is 0.50–0.59 when the model picks the centre and 0.15–0.27 otherwise;
+- across four LLMs, the accuracy ranking equals the centre-recovery ranking (Fig. 2, right).
+
+Presentation order is the largest shared non-chemical error, as reported for multiple-choice LLM evaluation generally [@zheng2024robust; @pezeshkpour2023order]. Shuffling options changes DeepSeek-V4.1-Flash's choice on 37% of questions. In pairwise elicitation, swapping the order of A and B preserves the judgement only 25–31% of the time.
+
 ## 5. ChemHarness
 
 ### 5.1 Principles
@@ -128,7 +130,7 @@ All three fail on the Buchwald–Hartwig additive, which follows the halogen rat
 
 ### 5.2 Layers
 
-The harness is a pipeline of layers (`docs/ARCHITECTURE.md`); Fig. 2 (`paper/fig_architecture.pdf`) shows the flow.
+The harness is a pipeline of layers (`docs/ARCHITECTURE.md`); Fig. 3 shows the flow.
 
 - **L1 Design compiler.** Identity resolution maps names and SMILES to InChIKey blocks, parses temperature, time, wavelength and pressure, and marks absences. The resulting design graph uses Hamming distance over factors and defines the design centre.
 - **L2 Experimental memory.** An append-only ledger refuses non-measurements. Within a campaign it stores main effects. Across campaigns it performs factor-routed transfer, with per-factor source weights supplied by a structure oracle. Six oracles share one interface: uniform, flat-attribute, attribute routing (chemist- or LLM-declared), elicited pairwise relevance, data-learned routing, and the structure gate.

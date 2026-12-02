@@ -24,12 +24,12 @@ MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 
 # figure -> (inserted after the line that starts with this heading, caption)
 FIGURES = [
-    ("fig_gen_axis.png", ROOT / "runs/results/gen/fig_gen_axis.png", "### 3.1",
-     "Figure 1. Accuracy of distinct LLMs on a fixed 32% subset of RxnOptBench (left; GPT models omitted from the "
+    ("fig_gen_axis.png", ROOT / "runs/results/gen/fig_gen_axis.png", "### 4.1",
+     "Figure 2. Accuracy of distinct LLMs on a fixed 32% subset of RxnOptBench (left; GPT models omitted from the "
      "date axis because their release dates are unverified), share of choices that are option 1 (middle), and "
      "accuracy on all-varying questions versus design-centre recovery (right)."),
-    ("fig_kernel_partial.png", ROOT / "runs/results/mech_role/fig_kernel_partial.png", "## 4. Does",
-     "Figure 2. Transfer kernel. For each factor (role feature in parentheses), partial correlation of between-campaign "
+    ("fig_kernel_partial.png", ROOT / "runs/results/mech_role/fig_kernel_partial.png", "## 3. Does",
+     "Figure 1. Transfer kernel. For each factor (role feature in parentheses), partial correlation of between-campaign "
      "profile agreement with sharing the role feature (circles), Tanimoto similarity (squares) and text similarity "
      "(triangles), each controlling for the other two; 95% campaign-bootstrap CIs. * pre-registered tables."),
     ("fig_architecture.png", PAPER / "fig_architecture.png", "### 5.2",
@@ -301,7 +301,7 @@ def build_icml(md: str) -> Path:
         body = body.replace(m.group(0), "\\begin{abstract}\n" + abs_txt + "\n\\end{abstract}\n")
     # drop the draft-status line under the title
     body = re.sub(r"^(\\emph\{|\*)Draft v.*$", "", body, flags=re.M)
-    running = "Remember Measurements, Index by Mechanism"
+    running = "Mechanistic Roles or Similarity?"
     shutil.copy(PAPER / "refs.bib", ICML_DIR / "refs.bib")
     out = (ICML_PREAMBLE % {"title": title, "running": running} + body
            + "\n\\bibliography{refs}\n\\bibliographystyle{icml2026}\n\\end{document}\n")
