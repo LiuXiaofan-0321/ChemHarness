@@ -24,7 +24,7 @@ Chemists reuse a ligand screen on a new substrate not because the two reactions 
 
 \begin{itemize}
 \item ChemAgent ~\citep{tang2025chemagent} stores self-judged solutions;
-\item a concurrent ICLR 2027 submission ~\citep{anonymous2026chemharness} stores solutions on which a natural-language stream and a program stream agree.
+\item a concurrent ICLR 2027 submission ~\citep{anonymous2026chemharness}, which shares our system's name by coincidence and which we call \emph{dual-stream memory}, stores solutions on which a natural-language stream and a program stream agree.
 \end{itemize}
 
 Both are evaluated on SciBench-chem ~\citep{wang2024scibench}, a set of textbook calculations, and both assume that correctness can be verified by the model ~\citep{cobbe2021verifiers,chen2023codet,lightman2024verify}.
@@ -34,28 +34,17 @@ For choosing conditions for a new reaction, the relevant knowledge is the outcom
 \textbf{Contributions.}
 
 \begin{enumerate}
-\item \emph{A test of mechanistic-role transfer} (\S{}3).
-\begin{itemize}
-\item Method: a transfer-kernel analysis on five public HTE tables, chemist and LLM role annotations compared against data, and pre-registered out-of-sample tests.
-\item Where it holds: transfer follows the role feature when that feature is discrete and correctly identified (cross-couplings).
-\item Where it fails: elsewhere, roles are often mis-assigned. Roles are therefore hypotheses to gate, not facts.
-\end{itemize}
-\item \emph{Why memory must store measurements} (\S{}4). Eleven distinct LLMs from three vendors give nearly flat accuracy (0.39--0.47) and shared failures on condition selection. Their successes come mostly from recovering the design centre of the authors' screening table.
-\item \emph{ChemHarness} (\S{}5). A harness built on these findings:
-\begin{itemize}
-\item memory admits measurements only;
-\item memory is keyed by design factors and routed per factor by mechanistic role;
-\item LLM-proposed roles pass a leave-one-campaign-out gate;
-\item every decision carries a no-harm gate and a provenance record.
-\end{itemize}
+\item \emph{A test of mechanistic-role transfer} (\S{}3): a transfer-kernel analysis on five public HTE tables, with chemist and LLM role annotations and pre-registered out-of-sample tests. Transfer follows the role feature when it is discrete and correctly identified (cross-couplings); elsewhere roles are often mis-assigned, so they are hypotheses to gate, not facts.
+\item \emph{Why memory must store measurements} (\S{}4). Eleven distinct LLMs from three vendors give nearly flat accuracy (0.39--0.47) and shared failures on condition selection; their successes come mostly from recovering the design centre of the authors' screening table.
+\item \emph{ChemHarness} (\S{}5): memory admits measurements only, is keyed by design factors and routed per factor by mechanistic role; LLM-proposed roles pass a leave-one-campaign-out gate; every decision carries a no-harm gate and a provenance record.
 \item \emph{Results} (\S{}6).
 \begin{itemize}
-\item Static condition selection: +5.6 to +19.4 points across four LLMs, shrinking to +2.5 / +5.3 on a frontier model.
-\item Competing memories: DSD beats ChemAgent-style, dual-stream and gold-verified solution memories by 9.1--13 points on two vendors.
-\item Sequential optimisation: role routing needs a third as many experiments as similarity routing on Suzuki.
-\item SciBench-chem (the competitors' reasoning-bound benchmark): executing the model's structure as a second view beats a ChemAgent-style memory by +3.5 [+0.2, +6.8] points with fewer calls. The margin is narrow.
+\item Static condition selection: +5.6 to +19.4 points across four LLMs, +2.5 / +5.3 on a frontier model.
+\item DSD beats ChemAgent-style, dual-stream and gold-verified solution memories by 9.1--13 points on two vendors.
+\item Role routing needs a third as many experiments as similarity routing on Suzuki.
+\item On SciBench-chem, executing the model's structure as a second view beats a ChemAgent-style memory by +3.5 [+0.2, +6.8] points with fewer calls; the margin is narrow.
 \end{itemize}
-\item \emph{What the LLM contributes} (\S{}7). It is indispensable as a reasoner on reasoning-bound tasks and a proposer of testable structural hypotheses (roles, identities, interactions) on information-bound ones.
+\item \emph{What the LLM contributes} (\S{}7): a reasoner on reasoning-bound tasks and a proposer of testable structural hypotheses on information-bound ones.
 \end{enumerate}
 
 \section{Related work}

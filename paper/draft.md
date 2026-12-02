@@ -14,29 +14,22 @@ Chemists reuse a ligand screen on a new substrate not because the two reactions 
 
 **Why it matters for agents.** Recent chemistry agents improve themselves by writing their own solutions to memory:
 - ChemAgent [@tang2025chemagent] stores self-judged solutions;
-- a concurrent ICLR 2027 submission [@anonymous2026chemharness] stores solutions on which a natural-language stream and a program stream agree.
+- a concurrent ICLR 2027 submission [@anonymous2026chemharness], which shares our system's name by coincidence and which we call *dual-stream memory*, stores solutions on which a natural-language stream and a program stream agree.
 
 Both are evaluated on SciBench-chem [@wang2024scibench], a set of textbook calculations, and both assume that correctness can be verified by the model [@cobbe2021verifiers; @lightman2024verify; @chen2023codet].
 
 For choosing conditions for a new reaction, the relevant knowledge is the outcome of experiments, which no model can verify. A memory built from the model's own samples carries no information about such outcomes (Prop. 1). Memory must therefore store measurements — and then the question above decides how those measurements should be indexed.
 
 **Contributions.**
-1. *A test of mechanistic-role transfer* (§3).
-   - Method: a transfer-kernel analysis on five public HTE tables, chemist and LLM role annotations compared against data, and pre-registered out-of-sample tests.
-   - Where it holds: transfer follows the role feature when that feature is discrete and correctly identified (cross-couplings).
-   - Where it fails: elsewhere, roles are often mis-assigned. Roles are therefore hypotheses to gate, not facts.
-2. *Why memory must store measurements* (§4). Eleven distinct LLMs from three vendors give nearly flat accuracy (0.39–0.47) and shared failures on condition selection. Their successes come mostly from recovering the design centre of the authors' screening table.
-3. *ChemHarness* (§5). A harness built on these findings:
-   - memory admits measurements only;
-   - memory is keyed by design factors and routed per factor by mechanistic role;
-   - LLM-proposed roles pass a leave-one-campaign-out gate;
-   - every decision carries a no-harm gate and a provenance record.
+1. *A test of mechanistic-role transfer* (§3): a transfer-kernel analysis on five public HTE tables, with chemist and LLM role annotations and pre-registered out-of-sample tests. Transfer follows the role feature when it is discrete and correctly identified (cross-couplings); elsewhere roles are often mis-assigned, so they are hypotheses to gate, not facts.
+2. *Why memory must store measurements* (§4). Eleven distinct LLMs from three vendors give nearly flat accuracy (0.39–0.47) and shared failures on condition selection; their successes come mostly from recovering the design centre of the authors' screening table.
+3. *ChemHarness* (§5): memory admits measurements only, is keyed by design factors and routed per factor by mechanistic role; LLM-proposed roles pass a leave-one-campaign-out gate; every decision carries a no-harm gate and a provenance record.
 4. *Results* (§6).
-   - Static condition selection: +5.6 to +19.4 points across four LLMs, shrinking to +2.5 / +5.3 on a frontier model.
-   - Competing memories: DSD beats ChemAgent-style, dual-stream and gold-verified solution memories by 9.1–13 points on two vendors.
-   - Sequential optimisation: role routing needs a third as many experiments as similarity routing on Suzuki.
-   - SciBench-chem (the competitors' reasoning-bound benchmark): executing the model's structure as a second view beats a ChemAgent-style memory by +3.5 [+0.2, +6.8] points with fewer calls. The margin is narrow.
-5. *What the LLM contributes* (§7). It is indispensable as a reasoner on reasoning-bound tasks and a proposer of testable structural hypotheses (roles, identities, interactions) on information-bound ones.
+   - Static condition selection: +5.6 to +19.4 points across four LLMs, +2.5 / +5.3 on a frontier model.
+   - DSD beats ChemAgent-style, dual-stream and gold-verified solution memories by 9.1–13 points on two vendors.
+   - Role routing needs a third as many experiments as similarity routing on Suzuki.
+   - On SciBench-chem, executing the model's structure as a second view beats a ChemAgent-style memory by +3.5 [+0.2, +6.8] points with fewer calls; the margin is narrow.
+5. *What the LLM contributes* (§7): a reasoner on reasoning-bound tasks and a proposer of testable structural hypotheses on information-bound ones.
 
 ## 2. Related work
 
