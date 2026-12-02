@@ -229,6 +229,9 @@ def build_tex(md: str, write: bool = True):
         elif re.match(r"^\s*\d+\. ", ln):
             indent = len(ln) - len(ln.lstrip(" "))
             list_item("enumerate", indent, re.sub(r"^\s*\d+\. ", "", ln))
+        elif ln.startswith("> "):
+            close_list()
+            out.append("\\begin{quote}" + inline(ln[2:]) + "\\end{quote}")
         elif ln.strip() == "":
             close_list()
             out.append("")
