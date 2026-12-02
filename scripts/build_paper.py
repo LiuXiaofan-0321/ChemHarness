@@ -114,7 +114,7 @@ def build_pdf(md: str) -> Path:
 
 
 # ----------------------------------------------------------------------------- LaTeX
-UNI = {
+UNI = {"§": "\\S{}", 
     "−": "$-$", "×": "$\\times$", "≥": "$\\geq$", "≤": "$\\leq$", "→": "$\\rightarrow$", "←": "$\\leftarrow$",
     "Δ": "$\\Delta$", "κ": "$\\kappa$", "ρ": "$\\rho$", "τ": "$\\tau$", "γ": "$\\gamma$", "±": "$\\pm$",
     "≈": "$\\approx$", "·": "$\\cdot$", "°": "$^\\circ$", "…": "\\ldots{}", "—": "---", "–": "--",
@@ -291,14 +291,7 @@ ICML_PREAMBLE = r"""\documentclass{article}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{enumitem}
 \setlist{nosep,leftmargin=*}
-\usepackage{iftex}
-\ifXeTeX  %% tectonic/XeTeX: Times-compatible OpenType fonts with real bold/italic
-\usepackage{fontspec}
-\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
-\else     %% pdfLaTeX (e.g. Overleaf): Type-1 Times from icml2027.sty, as ICML requires
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\fi
+\usepackage[T1]{fontenc}  %% Type-1 Times (Nimbus) from icml2027.sty under XeTeX and pdfLaTeX alike, as ICML requires
 \icmltitlerunning{%(running)s}
 \begin{document}
 \twocolumn[

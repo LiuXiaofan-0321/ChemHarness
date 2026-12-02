@@ -58,7 +58,7 @@ We differ in *what* memory stores (measurements only), *how* it is keyed (experi
 - deoxyfluorination [@nielsen2018deoxyfluorination]: 37 alcohols × 20;
 - imidazole C–H arylation [@wang2024bandit]: 64 substrate pairs × 24 ligands.
 
-The last two were analysed only after their chemist and LLM role predictions and the analysis code were frozen (pre-registration with sha256 hashes; [@nosek2018preregistration]).
+The last two were analysed only after their chemist and LLM role predictions and the analysis code were frozen (sha256-hashed pre-registration) [@nosek2018preregistration].
 
 **Transfer kernel.** For every factor and pair of campaigns, the outcome is the Pearson agreement of the factor's main-effect profiles. We regress it on three similarities:
 - (a) sharing the role feature;
@@ -228,7 +228,7 @@ Table: Competing memories on the precedent stream (GLM-4.5-Air): accuracy on sin
 
 ### 6.4 ChemAgent's benchmark: verified structure as a second view
 
-SciBench-chem [@wang2024scibench] has 229 test items in the paper version; the 223-item release is also scored. All design choices were frozen on the 43 disjoint development items with worked solutions, and the test items were run once. Every LLM call counts towards the calls per item, cache hits included. Full report: `runs/results/scibench_harness/REPORT_H3.md`.
+SciBench-chem [@wang2024scibench] has 229 test items in the paper version; the 223-item release is also scored. All design choices were frozen on the 43 disjoint development items with worked solutions, and the test items were run once. Every LLM call counts towards the calls per item, cache hits included.
 
 **H3.** The LLM writes a typed, unit-annotated solution structure. Values come from trusted sources: CODATA constants [@mohr2025codata], IUPAC atomic weights [@prohaska2022atomic], pint units [@grecco2026pint], and typed numerical operators (integration, root finding, eigenvalues) evaluated with SciPy [@virtanen2020scipy] in a sandbox. Exact checks verify dimensions, a pV-work sign convention and the order of magnitude. A direct CoT [@wei2022cot] answer is the second view. If the executed structure and the CoT answer agree within 5%, that value is returned (2 calls). Otherwise a second structure and then a second CoT sample are drawn and a majority vote decides.
 
@@ -266,7 +266,7 @@ Table: SciBench-chem accuracy (%) on the 229-item version, mean of 2 runs unless
 
 ### 7.1 Reasoning-bound: indispensable
 
-On SciBench-chem, removing the LLM's structure leaves 1.7%. Letting it derive before writing the structure is worth +6.5 points. Trusted constants and units add nothing, because its errors are wrong physics, not wrong numbers (§6.4).
+On SciBench-chem, removing the LLM's structure leaves 1.7% accuracy and letting it derive first adds +6.5 points; trusted values add nothing, because its errors are wrong physics, not wrong numbers (§6.4).
 
 ### 7.2 Information-bound: structure that rules and data already supply
 
@@ -276,7 +276,7 @@ We tested every structural role in which the LLM never states a yield (Appendix 
 
 ## 8. Limitations
 
-Static gains partly reflect how screening tables are published (the design centre); the method's share is the main-effect transfer. HTE evidence covers 10–64 campaigns per table. GPT models were reached through a third-party relay with unverified release dates.
+Static gains partly reflect the design centre of published screening tables; the method's share is the main-effect transfer. HTE evidence covers 10–64 campaigns per table. GPT models were reached through a third-party relay with unverified release dates.
 
 ## AI Use Statement
 

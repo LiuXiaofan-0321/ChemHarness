@@ -9,14 +9,7 @@
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{enumitem}
 \setlist{nosep,leftmargin=*}
-\usepackage{iftex}
-\ifXeTeX  % tectonic/XeTeX: Times-compatible OpenType fonts with real bold/italic
-\usepackage{fontspec}
-\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
-\else     % pdfLaTeX (e.g. Overleaf): Type-1 Times from icml2027.sty, as ICML requires
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\fi
+\usepackage[T1]{fontenc}  % Type-1 Times (Nimbus) from icml2027.sty under XeTeX and pdfLaTeX alike, as ICML requires
 \icmltitlerunning{Mechanistic Roles or Similarity?}
 \begin{document}
 \twocolumn[
@@ -57,28 +50,28 @@ For choosing conditions for a new reaction, the relevant knowledge is the outcom
 \textbf{Contributions.}
 
 \begin{enumerate}
-\item \emph{A test of mechanistic-role transfer} (§3).
+\item \emph{A test of mechanistic-role transfer} (\S{}3).
 \begin{itemize}
 \item Method: a transfer-kernel analysis on five public HTE tables, chemist and LLM role annotations compared against data, and pre-registered out-of-sample tests.
 \item Where it holds: transfer follows the role feature when that feature is discrete and correctly identified (cross-couplings).
 \item Where it fails: elsewhere, roles are often mis-assigned. Roles are therefore hypotheses to gate, not facts.
 \end{itemize}
-\item \emph{Why memory must store measurements} (§4). Eleven distinct LLMs from three vendors give nearly flat accuracy (0.39--0.47) and shared failures on condition selection. Their successes come mostly from recovering the design centre of the authors' screening table.
-\item \emph{ChemHarness} (§5). A harness built on these findings:
+\item \emph{Why memory must store measurements} (\S{}4). Eleven distinct LLMs from three vendors give nearly flat accuracy (0.39--0.47) and shared failures on condition selection. Their successes come mostly from recovering the design centre of the authors' screening table.
+\item \emph{ChemHarness} (\S{}5). A harness built on these findings:
 \begin{itemize}
 \item memory admits measurements only;
 \item memory is keyed by design factors and routed per factor by mechanistic role;
 \item LLM-proposed roles pass a leave-one-campaign-out gate;
 \item every decision carries a no-harm gate and a provenance record.
 \end{itemize}
-\item \emph{Results} (§6).
+\item \emph{Results} (\S{}6).
 \begin{itemize}
 \item Static condition selection: +5.6 to +19.4 points across four LLMs, shrinking to +2.5 / +5.3 on a frontier model.
 \item Competing memories: DSD beats ChemAgent-style, dual-stream and gold-verified solution memories by 9.1--13 points on two vendors.
 \item Sequential optimisation: role routing needs a third as many experiments as similarity routing on Suzuki.
 \item SciBench-chem (the competitors' reasoning-bound benchmark): executing the model's structure as a second view beats a ChemAgent-style memory by +3.5 [+0.2, +6.8] points with fewer calls. The margin is narrow.
 \end{itemize}
-\item \emph{What the LLM contributes} (§7). It is indispensable as a reasoner on reasoning-bound tasks and a proposer of testable structural hypotheses (roles, identities, interactions) on information-bound ones.
+\item \emph{What the LLM contributes} (\S{}7). It is indispensable as a reasoner on reasoning-bound tasks and a proposer of testable structural hypotheses (roles, identities, interactions) on information-bound ones.
 \end{enumerate}
 
 \section{Related work}
@@ -109,7 +102,7 @@ We differ in \emph{what} memory stores (measurements only), \emph{how} it is key
 \item imidazole C--H arylation ~\citep{wang2024bandit}: 64 substrate pairs $\times$ 24 ligands.
 \end{itemize}
 
-The last two were analysed only after their chemist and LLM role predictions and the analysis code were frozen (pre-registration with sha256 hashes; ~\citep{nosek2018preregistration}).
+The last two were analysed only after their chemist and LLM role predictions and the analysis code were frozen (sha256-hashed pre-registration) ~\citep{nosek2018preregistration}.
 
 \textbf{Transfer kernel.} For every factor and pair of campaigns, the outcome is the Pearson agreement of the factor's main-effect profiles. We regress it on three similarities:
 
@@ -322,7 +315,7 @@ Papers are streamed in publication order; memory is written after each question 
 
 \subsection{ChemAgent's benchmark: verified structure as a second view}
 
-SciBench-chem ~\citep{wang2024scibench} has 229 test items in the paper version; the 223-item release is also scored. All design choices were frozen on the 43 disjoint development items with worked solutions, and the test items were run once. Every LLM call counts towards the calls per item, cache hits included. Full report: \texttt{runs/results/scibench\_harness/REPORT\_H3.md}.
+SciBench-chem ~\citep{wang2024scibench} has 229 test items in the paper version; the 223-item release is also scored. All design choices were frozen on the 43 disjoint development items with worked solutions, and the test items were run once. Every LLM call counts towards the calls per item, cache hits included.
 
 \textbf{H3.} The LLM writes a typed, unit-annotated solution structure. Values come from trusted sources: CODATA constants ~\citep{mohr2025codata}, IUPAC atomic weights ~\citep{prohaska2022atomic}, pint units ~\citep{grecco2026pint}, and typed numerical operators (integration, root finding, eigenvalues) evaluated with SciPy ~\citep{virtanen2020scipy} in a sandbox. Exact checks verify dimensions, a pV-work sign convention and the order of magnitude. A direct CoT ~\citep{wei2022cot} answer is the second view. If the executed structure and the CoT answer agree within 5\%, that value is returned (2 calls). Otherwise a second structure and then a second CoT sample are drawn and a majority vote decides.
 
@@ -369,7 +362,7 @@ SciBench-chem ~\citep{wang2024scibench} has 229 test items in the paper version;
 
 \subsection{Reasoning-bound: indispensable}
 
-On SciBench-chem, removing the LLM's structure leaves 1.7\%. Letting it derive before writing the structure is worth +6.5 points. Trusted constants and units add nothing, because its errors are wrong physics, not wrong numbers (§6.4).
+On SciBench-chem, removing the LLM's structure leaves 1.7\% accuracy and letting it derive first adds +6.5 points; trusted values add nothing, because its errors are wrong physics, not wrong numbers (\S{}6.4).
 
 \subsection{Information-bound: structure that rules and data already supply}
 
@@ -379,11 +372,11 @@ We tested every structural role in which the LLM never states a yield (Appendix 
 
 \section{Limitations}
 
-Static gains partly reflect how screening tables are published (the design centre); the method's share is the main-effect transfer. HTE evidence covers 10--64 campaigns per table. GPT models were reached through a third-party relay with unverified release dates.
+Static gains partly reflect the design centre of published screening tables; the method's share is the main-effect transfer. HTE evidence covers 10--64 campaigns per table. GPT models were reached through a third-party relay with unverified release dates.
 
 \section*{AI Use Statement}
 
-The LLMs studied in this paper (GLM, DeepSeek and GPT models) are the experimental subjects and were called through provider APIs as described in §4 and §6. In addition, Claude models (Anthropic) were used as coding and research assistants under the authors' direction: they wrote and ran experiment code, drafted and edited text, and checked bibliography entries against primary records. The authors are responsible for all content.
+The LLMs studied in this paper (GLM, DeepSeek and GPT models) are the experimental subjects and were called through provider APIs as described in \S{}4 and \S{}6. In addition, Claude models (Anthropic) were used as coding and research assistants under the authors' direction: they wrote and ran experiment code, drafted and edited text, and checked bibliography entries against primary records. The authors are responsible for all content.
 
 \section*{Impact Statement}
 
