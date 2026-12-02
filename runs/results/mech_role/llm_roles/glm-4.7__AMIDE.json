@@ -15,29 +15,171 @@
  ],
  "samples": [
   {
-   "text": "",
-   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "text": "```json\n{\"activator\": {\"step\": \"formation of the activated acyl intermediate (O-acylisourea / acyl halide / active ester)\", \"substrate_feature\": \"none — depends on the carboxylic acid, not the aniline\", \"attribute\": \"none\", \"reason\": \"The activator reacts with the fixed carboxylic acid to generate the electrophilic acyl species before the aniline is involved, so no differing aniline attribute matters.\"}, \"base\": {\"step\": \"deprotonation of the anilinium ion / proton transfer during amide bond formation\", \"substrate_feature\": \"nucleophilicity / basicity of the aniline nitrogen\", \"attribute\": \"elec\", \"reason\": \"The base must shuttle protons during C–N bond formation, and the rate and equilibrium of proton transfer depend on aniline basicity, which is governed by whether the ring is electron-poor or neutral.\"}, \"solvent\": {\"step\": \"nucleophilic attack of the aniline on the activated acyl intermediate\", \"substrate_feature\": \"steric accessibility of the aniline NH2 and solvation/desolvation of the nucleophile\", \"attribute\": \"steric\", \"reason\": \"Solvent modulates nucleophile desolvation and the steric approach of the aniline to the acyl intermediate, which is most sensitive to the number of ortho substituents flanking the NH2 group.\"}}\n```",
+   "error": null,
    "cached": false,
-   "usage": {},
-   "model_reported": null,
-   "parsed": null
+   "usage": {
+    "completion_tokens": 311,
+    "prompt_tokens": 766,
+    "total_tokens": 1077,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 0,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_reported": "glm-4.7",
+   "parsed": {
+    "activator": {
+     "step": "formation of the activated acyl intermediate (O-acylisourea / acyl halide / active ester)",
+     "substrate_feature": "none — depends on the carboxylic acid, not the aniline",
+     "attribute": "none",
+     "reason": "The activator reacts with the fixed carboxylic acid to generate the electrophilic acyl species before the aniline is involved, so no differing aniline attribute matters."
+    },
+    "base": {
+     "step": "deprotonation of the anilinium ion / proton transfer during amide bond formation",
+     "substrate_feature": "nucleophilicity / basicity of the aniline nitrogen",
+     "attribute": "elec",
+     "reason": "The base must shuttle protons during C–N bond formation, and the rate and equilibrium of proton transfer depend on aniline basicity, which is governed by whether the ring is electron-poor or neutral."
+    },
+    "solvent": {
+     "step": "nucleophilic attack of the aniline on the activated acyl intermediate",
+     "substrate_feature": "steric accessibility of the aniline NH2 and solvation/desolvation of the nucleophile",
+     "attribute": "steric",
+     "reason": "Solvent modulates nucleophile desolvation and the steric approach of the aniline to the acyl intermediate, which is most sensitive to the number of ortho substituents flanking the NH2 group."
+    }
+   }
   },
   {
-   "text": "",
-   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "text": "```json\n{\"activator\": {\"step\": \"formation of the activated acyl intermediate (O-acylisourea / acyloxyphosphonium / ester)\", \"substrate_feature\": \"nucleophilicity of the carboxylate oxygen that attacks the activator\", \"attribute\": \"none\", \"reason\": \"The carboxylic acid is fixed across all campaigns, so activator-dependent formation of the acyl intermediate depends on the acid and activator chemistry, not on any aniline feature that varies.\"}, \"base\": {\"step\": \"deprotonation of the aniline N–H and general-base-assisted nucleophilic attack / proton transfer during amide bond formation\", \"substrate_feature\": \"N–H acidity and nucleophilicity of the aniline\", \"attribute\": \"elec\", \"reason\": \"Electron-poor anilines have more acidic but less nucleophilic N–H bonds, so the base's ability to deprotonate and assist attack is governed mainly by the electronic character of the amine-bearing ring.\"}, \"solvent\": {\"step\": \"nucleophilic addition of the aniline to the activated acyl intermediate\", \"substrate_feature\": \"steric accessibility of the aniline nitrogen and solvation/desolvation of the nucleophile\", \"attribute\": \"steric\", \"reason\": \"Solvent effects on the rate-determining amine attack are dominated by how well the solvent stabilizes the transition state and desolvates the nucleophile, which is most strongly modulated by ortho substitution that shields the nitrogen.\"}}\n```",
+   "error": null,
    "cached": false,
-   "usage": {},
-   "model_reported": null,
-   "parsed": null
+   "usage": {
+    "completion_tokens": 334,
+    "prompt_tokens": 766,
+    "total_tokens": 1100,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 0,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_reported": "glm-4.7",
+   "parsed": {
+    "activator": {
+     "step": "formation of the activated acyl intermediate (O-acylisourea / acyloxyphosphonium / ester)",
+     "substrate_feature": "nucleophilicity of the carboxylate oxygen that attacks the activator",
+     "attribute": "none",
+     "reason": "The carboxylic acid is fixed across all campaigns, so activator-dependent formation of the acyl intermediate depends on the acid and activator chemistry, not on any aniline feature that varies."
+    },
+    "base": {
+     "step": "deprotonation of the aniline N–H and general-base-assisted nucleophilic attack / proton transfer during amide bond formation",
+     "substrate_feature": "N–H acidity and nucleophilicity of the aniline",
+     "attribute": "elec",
+     "reason": "Electron-poor anilines have more acidic but less nucleophilic N–H bonds, so the base's ability to deprotonate and assist attack is governed mainly by the electronic character of the amine-bearing ring."
+    },
+    "solvent": {
+     "step": "nucleophilic addition of the aniline to the activated acyl intermediate",
+     "substrate_feature": "steric accessibility of the aniline nitrogen and solvation/desolvation of the nucleophile",
+     "attribute": "steric",
+     "reason": "Solvent effects on the rate-determining amine attack are dominated by how well the solvent stabilizes the transition state and desolvates the nucleophile, which is most strongly modulated by ortho substitution that shields the nitrogen."
+    }
+   }
   },
   {
-   "text": "",
-   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "text": "```json\n{\"activator\": {\"step\": \"formation of the activated acyl intermediate (O-acylisourea / acylating species)\", \"substrate_feature\": \"nucleophilicity of the aniline nitrogen\", \"attribute\": \"elec\", \"reason\": \"The activator controls generation and reactivity of the electrophilic acyl species, whose rate-limiting consumption depends on aniline nucleophilicity, which varies with electron-rich/poor character across these substrates.\"}, \"base\": {\"step\": \"deprotonation of the anilinium / protonated amine and turnover of the coupling byproducts\", \"substrate_feature\": \"basicity and steric accessibility of the aniline nitrogen\", \"attribute\": \"steric\", \"reason\": \"The organic base must deprotonate and access the amine during coupling, so ortho substitution that hinders the nitrogen most directly governs how effectively different bases perform.\"}, \"solvent\": {\"step\": \"nucleophilic attack of the aniline on the activated acyl intermediate\", \"substrate_feature\": \"solvation and stabilization of the aniline nucleophile and developing charge in the tetrahedral intermediate\", \"attribute\": \"elec\", \"reason\": \"Solvent polarity and hydrogen-bonding ability most strongly modulate the transition state for nucleophilic addition, whose charge development depends on the electronic character of the aniline ring.\"}}\n```",
+   "error": null,
    "cached": false,
-   "usage": {},
-   "model_reported": null,
-   "parsed": null
+   "usage": {
+    "completion_tokens": 297,
+    "prompt_tokens": 766,
+    "total_tokens": 1063,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 0,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_reported": "glm-4.7",
+   "parsed": {
+    "activator": {
+     "step": "formation of the activated acyl intermediate (O-acylisourea / acylating species)",
+     "substrate_feature": "nucleophilicity of the aniline nitrogen",
+     "attribute": "elec",
+     "reason": "The activator controls generation and reactivity of the electrophilic acyl species, whose rate-limiting consumption depends on aniline nucleophilicity, which varies with electron-rich/poor character across these substrates."
+    },
+    "base": {
+     "step": "deprotonation of the anilinium / protonated amine and turnover of the coupling byproducts",
+     "substrate_feature": "basicity and steric accessibility of the aniline nitrogen",
+     "attribute": "steric",
+     "reason": "The organic base must deprotonate and access the amine during coupling, so ortho substitution that hinders the nitrogen most directly governs how effectively different bases perform."
+    },
+    "solvent": {
+     "step": "nucleophilic attack of the aniline on the activated acyl intermediate",
+     "substrate_feature": "solvation and stabilization of the aniline nucleophile and developing charge in the tetrahedral intermediate",
+     "attribute": "elec",
+     "reason": "Solvent polarity and hydrogen-bonding ability most strongly modulate the transition state for nucleophilic addition, whose charge development depends on the electronic character of the aniline ring."
+    }
+   }
   }
  ],
- "majority": {}
+ "majority": {
+  "activator": {
+   "attribute": "none",
+   "votes": {
+    "none": 2,
+    "elec": 1
+   },
+   "n_valid": 3,
+   "majority": true,
+   "step": "formation of the activated acyl intermediate (O-acylisourea / acyl halide / active ester)"
+  },
+  "base": {
+   "attribute": "elec",
+   "votes": {
+    "elec": 2,
+    "steric": 1
+   },
+   "n_valid": 3,
+   "majority": true,
+   "step": "deprotonation of the anilinium ion / proton transfer during amide bond formation"
+  },
+  "solvent": {
+   "attribute": "steric",
+   "votes": {
+    "steric": 2,
+    "elec": 1
+   },
+   "n_valid": 3,
+   "majority": true,
+   "step": "nucleophilic attack of the aniline on the activated acyl intermediate"
+  }
+ }
 }

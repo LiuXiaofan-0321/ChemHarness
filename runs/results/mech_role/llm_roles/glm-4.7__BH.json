@@ -15,29 +15,169 @@
  ],
  "samples": [
   {
-   "text": "",
-   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "text": "```json\n{\n  \"ligand\": {\n    \"step\": \"oxidative addition\",\n    \"substrate_feature\": \"C–X bond strength and leaving group ability of the aryl halide\",\n    \"attribute\": \"halogen\",\n    \"reason\": \"Biaryl phosphine ligands modulate the electron density and steric environment at Pd, directly affecting the rate of C–X oxidative addition, which depends primarily on the halide identity (I > Br > Cl).\"\n  },\n  \"base\": {\n    \"step\": \"reductive elimination\",\n    \"substrate_feature\": \"none\",\n    \"attribute\": \"none\",\n    \"reason\": \"The organic superbase deprotonates the Pd-bound amine to generate the active Pd-amido species preceding reductive elimination, but this step depends on the amine (p-toluidine, constant across all campaigns) rather than on any varying aryl halide feature.\"\n  },\n  \"additive\": {\n    \"step\": \"catalyst activation / Pd(0) generation\",\n    \"substrate_feature\": \"none\",\n    \"attribute\": \"none\",\n    \"reason\": \"The isoxazole additive likely assists in generating or stabilizing the active Pd(0) catalyst or modulating the ligand–Pd pre-catalyst, which is upstream of substrate engagement and thus independent of the varying aryl halide attributes.\"\n  }\n}\n```",
+   "error": null,
    "cached": false,
-   "usage": {},
-   "model_reported": null,
-   "parsed": null
+   "usage": {
+    "completion_tokens": 299,
+    "prompt_tokens": 850,
+    "total_tokens": 1149,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 0,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_reported": "glm-4.7",
+   "parsed": {
+    "ligand": {
+     "step": "oxidative addition",
+     "substrate_feature": "C–X bond strength and leaving group ability of the aryl halide",
+     "attribute": "halogen",
+     "reason": "Biaryl phosphine ligands modulate the electron density and steric environment at Pd, directly affecting the rate of C–X oxidative addition, which depends primarily on the halide identity (I > Br > Cl)."
+    },
+    "base": {
+     "step": "reductive elimination",
+     "substrate_feature": "none",
+     "attribute": "none",
+     "reason": "The organic superbase deprotonates the Pd-bound amine to generate the active Pd-amido species preceding reductive elimination, but this step depends on the amine (p-toluidine, constant across all campaigns) rather than on any varying aryl halide feature."
+    },
+    "additive": {
+     "step": "catalyst activation / Pd(0) generation",
+     "substrate_feature": "none",
+     "attribute": "none",
+     "reason": "The isoxazole additive likely assists in generating or stabilizing the active Pd(0) catalyst or modulating the ligand–Pd pre-catalyst, which is upstream of substrate engagement and thus independent of the varying aryl halide attributes."
+    }
+   }
   },
   {
-   "text": "",
-   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "text": "```json\n{\"ligand\": {\"step\": \"oxidative addition\", \"substrate_feature\": \"C–X bond strength and leaving group ability of the aryl halide\", \"attribute\": \"halogen\", \"reason\": \"Biaryl phosphine ligands control the electron density and coordination geometry at Pd, which governs the rate of oxidative addition, and this step's barrier depends primarily on the C–X bond being activated.\"}, \"base\": {\"step\": \"reductive elimination\", \"substrate_feature\": \"none\", \"attribute\": \"none\", \"reason\": \"The organic superbase deprotonates the Pd-bound amine to generate the Pd-amido intermediate required for reductive elimination, and this deprotonation/reductive-elimination sequence depends on the amine (p-toluidine, constant across campaigns) rather than on the aryl halide.\"}, \"additive\": {\"step\": \"catalyst activation / turnover\", \"substrate_feature\": \"coordination environment and heteroatom-mediated binding of the substrate to the Pd center\", \"attribute\": \"ring\", \"reason\": \"The isoxazole additive likely modulates Pd speciation or displaces inhibiting substrate coordination, an effect most sensitive to whether the aryl halide is a pyridine (which can strongly N-coordinate to Pd) versus a benzene.\"}}\n```",
+   "error": null,
    "cached": false,
-   "usage": {},
-   "model_reported": null,
-   "parsed": null
+   "usage": {
+    "completion_tokens": 288,
+    "prompt_tokens": 850,
+    "total_tokens": 1138,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 0,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_reported": "glm-4.7",
+   "parsed": {
+    "ligand": {
+     "step": "oxidative addition",
+     "substrate_feature": "C–X bond strength and leaving group ability of the aryl halide",
+     "attribute": "halogen",
+     "reason": "Biaryl phosphine ligands control the electron density and coordination geometry at Pd, which governs the rate of oxidative addition, and this step's barrier depends primarily on the C–X bond being activated."
+    },
+    "base": {
+     "step": "reductive elimination",
+     "substrate_feature": "none",
+     "attribute": "none",
+     "reason": "The organic superbase deprotonates the Pd-bound amine to generate the Pd-amido intermediate required for reductive elimination, and this deprotonation/reductive-elimination sequence depends on the amine (p-toluidine, constant across campaigns) rather than on the aryl halide."
+    },
+    "additive": {
+     "step": "catalyst activation / turnover",
+     "substrate_feature": "coordination environment and heteroatom-mediated binding of the substrate to the Pd center",
+     "attribute": "ring",
+     "reason": "The isoxazole additive likely modulates Pd speciation or displaces inhibiting substrate coordination, an effect most sensitive to whether the aryl halide is a pyridine (which can strongly N-coordinate to Pd) versus a benzene."
+    }
+   }
   },
   {
-   "text": "",
-   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "text": "```json\n{\"ligand\": {\"step\": \"oxidative addition\", \"substrate_feature\": \"C–X bond strength and leaving group ability of the aryl halide\", \"attribute\": \"halogen\", \"reason\": \"Biaryl phosphine ligands control the electron density and coordination geometry at Pd, directly governing the rate of oxidative addition into the C–X bond, which varies strongly with halide identity (Cl > Br > I in bond strength).\"}, \"base\": {\"step\": \"reductive elimination\", \"substrate_feature\": \"none\", \"attribute\": \"none\", \"reason\": \"The organic superbase deprotonates the Pd-bound amine to generate the Pd–amido intermediate preceding reductive elimination, and this step depends on the amine (p-toluidine, constant across campaigns) rather than on any varying aryl halide feature.\"}, \"additive\": {\"step\": \"catalyst turnover / Pd redox cycling\", \"substrate_feature\": \"coordination of heteroatom to Pd and electronic properties of the aryl group\", \"attribute\": \"ring\", \"reason\": \"The isoxazole additive likely assists catalyst turnover or stabilization of Pd intermediates whose speciation is most disrupted by pyridyl substrates that coordinate to Pd through the ring nitrogen, making ring type (phenyl vs pyridyl) the dominant differing substrate feature.\"}}\n```",
+   "error": null,
    "cached": false,
-   "usage": {},
-   "model_reported": null,
-   "parsed": null
+   "usage": {
+    "completion_tokens": 295,
+    "prompt_tokens": 850,
+    "total_tokens": 1145,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 0,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_reported": "glm-4.7",
+   "parsed": {
+    "ligand": {
+     "step": "oxidative addition",
+     "substrate_feature": "C–X bond strength and leaving group ability of the aryl halide",
+     "attribute": "halogen",
+     "reason": "Biaryl phosphine ligands control the electron density and coordination geometry at Pd, directly governing the rate of oxidative addition into the C–X bond, which varies strongly with halide identity (Cl > Br > I in bond strength)."
+    },
+    "base": {
+     "step": "reductive elimination",
+     "substrate_feature": "none",
+     "attribute": "none",
+     "reason": "The organic superbase deprotonates the Pd-bound amine to generate the Pd–amido intermediate preceding reductive elimination, and this step depends on the amine (p-toluidine, constant across campaigns) rather than on any varying aryl halide feature."
+    },
+    "additive": {
+     "step": "catalyst turnover / Pd redox cycling",
+     "substrate_feature": "coordination of heteroatom to Pd and electronic properties of the aryl group",
+     "attribute": "ring",
+     "reason": "The isoxazole additive likely assists catalyst turnover or stabilization of Pd intermediates whose speciation is most disrupted by pyridyl substrates that coordinate to Pd through the ring nitrogen, making ring type (phenyl vs pyridyl) the dominant differing substrate feature."
+    }
+   }
   }
  ],
- "majority": {}
+ "majority": {
+  "ligand": {
+   "attribute": "halogen",
+   "votes": {
+    "halogen": 3
+   },
+   "n_valid": 3,
+   "majority": true,
+   "step": "oxidative addition"
+  },
+  "base": {
+   "attribute": "none",
+   "votes": {
+    "none": 3
+   },
+   "n_valid": 3,
+   "majority": true,
+   "step": "reductive elimination"
+  },
+  "additive": {
+   "attribute": "ring",
+   "votes": {
+    "none": 1,
+    "ring": 2
+   },
+   "n_valid": 3,
+   "majority": true,
+   "step": "catalyst activation / turnover"
+  }
+ }
 }

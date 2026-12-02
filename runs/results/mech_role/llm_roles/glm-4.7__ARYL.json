@@ -15,29 +15,115 @@
  ],
  "samples": [
   {
-   "text": "",
-   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "text": "```json\n{\"ligand\": {\"step\": \"C-H activation of imidazole at C2\", \"substrate_feature\": \"presence or absence of an accessible C2-H bond on the imidazole\", \"attribute\": \"imid_c2\", \"reason\": \"Phosphine ligands control the rate of the concerted metalation-deprotonation C-H activation step, which requires an available C2-H on the imidazole and is blocked or altered when C2 is substituted.\"}}\n```",
+   "error": null,
    "cached": false,
-   "usage": {},
-   "model_reported": null,
-   "parsed": null
+   "usage": {
+    "completion_tokens": 103,
+    "prompt_tokens": 895,
+    "total_tokens": 998,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 0,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_reported": "glm-4.7",
+   "parsed": {
+    "ligand": {
+     "step": "C-H activation of imidazole at C2",
+     "substrate_feature": "presence or absence of an accessible C2-H bond on the imidazole",
+     "attribute": "imid_c2",
+     "reason": "Phosphine ligands control the rate of the concerted metalation-deprotonation C-H activation step, which requires an available C2-H on the imidazole and is blocked or altered when C2 is substituted."
+    }
+   }
   },
   {
-   "text": "",
-   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "text": "```json\n{\"ligand\": {\"step\": \"oxidative addition\", \"substrate_feature\": \"C-Br bond accessibility and electronic character of aryl bromide\", \"attribute\": \"arbr_class\", \"reason\": \"Phosphine ligands control Pd electron density and coordination geometry, which primarily governs the rate of oxidative addition of the aryl bromide, and this step's sensitivity to steric/electronic class is captured by arbr_class.\"}}\n```",
+   "error": null,
    "cached": false,
-   "usage": {},
-   "model_reported": null,
-   "parsed": null
+   "usage": {
+    "completion_tokens": 98,
+    "prompt_tokens": 895,
+    "total_tokens": 993,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 0,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_reported": "glm-4.7",
+   "parsed": {
+    "ligand": {
+     "step": "oxidative addition",
+     "substrate_feature": "C-Br bond accessibility and electronic character of aryl bromide",
+     "attribute": "arbr_class",
+     "reason": "Phosphine ligands control Pd electron density and coordination geometry, which primarily governs the rate of oxidative addition of the aryl bromide, and this step's sensitivity to steric/electronic class is captured by arbr_class."
+    }
+   }
   },
   {
-   "text": "",
-   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "text": "```json\n{\"ligand\": {\"step\": \"C-H activation / oxidative addition\", \"substrate_feature\": \"electronic and steric environment of both coupling partners affecting rate of palladacycle formation and aryl bromide oxidative addition\", \"attribute\": \"imid_c2\", \"reason\": \"C2-substitution on the imidazole most strongly modulates steric accessibility for C-H activation and the facility of the overall coupling, making imid_c2 the dominant differentiating substrate feature across this ligand screen.\"}}\n```",
+   "error": null,
    "cached": false,
-   "usage": {},
-   "model_reported": null,
-   "parsed": null
+   "usage": {
+    "completion_tokens": 109,
+    "prompt_tokens": 895,
+    "total_tokens": 1004,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 0,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_reported": "glm-4.7",
+   "parsed": {
+    "ligand": {
+     "step": "C-H activation / oxidative addition",
+     "substrate_feature": "electronic and steric environment of both coupling partners affecting rate of palladacycle formation and aryl bromide oxidative addition",
+     "attribute": "imid_c2",
+     "reason": "C2-substitution on the imidazole most strongly modulates steric accessibility for C-H activation and the facility of the overall coupling, making imid_c2 the dominant differentiating substrate feature across this ligand screen."
+    }
+   }
   }
  ],
- "majority": {}
+ "majority": {
+  "ligand": {
+   "attribute": "imid_c2",
+   "votes": {
+    "imid_c2": 2,
+    "arbr_class": 1
+   },
+   "n_valid": 3,
+   "majority": true,
+   "step": "C-H activation of imidazole at C2"
+  }
+ }
 }

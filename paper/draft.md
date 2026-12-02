@@ -50,7 +50,7 @@ We differ in *what* memory stores (measurements only), *how* it is keyed (experi
 - deoxyfluorination [@nielsen2018deoxyfluorination]: 37 alcohols × 20;
 - imidazole C–H arylation [@wang2024bandit]: 64 substrate pairs × 24 ligands.
 
-**Role annotations.** A *textbook role* assigns each factor the elementary step it mainly acts on and the substrate feature that step depends on (ligand → oxidative addition → leaving group). These annotations were written by the authors' LLM assistant from textbook mechanisms, not by a bench chemist. For the first three tables they were written after those tables had been analysed (post hoc). For the last two, the role predictions and the analysis code were hashed (sha256) and time-stamped before any outcome statistic was computed; this pre-registration is internal, not an external registry. *LLM roles* were elicited from GPT-6.2-Sol and GPT-6-Luna (majority of 3 samples) from the reaction class, factor names, substrates and a list of candidate attributes.
+**Role annotations.** A *textbook role* assigns each factor the elementary step it mainly acts on and the substrate feature that step depends on (ligand → oxidative addition → leaving group). These annotations were written by the authors' LLM assistant from textbook mechanisms, not by a bench chemist. For the first three tables they were written after those tables had been analysed (post hoc). For the last two, the role predictions and the analysis code were hashed (sha256) and time-stamped before any outcome statistic was computed; this pre-registration is internal, not an external registry. *LLM roles* were elicited (majority of 3 samples) from the reaction class, factor names, substrates and a list of candidate attributes, never outcomes: from GPT-6.2-Sol and GPT-6-Luna before the pre-registered analysis, and from GLM-4.7 after it.
 
 **Transfer kernel.** For every factor and pair of campaigns, the outcome is the Pearson agreement of the factor's main-effect profiles. We regress it on (a) sharing the role feature, (b) Tanimoto similarity of Morgan fingerprints [@rogers2010ecfp; @landrum2026rdkit] of the varying substrates and (c) text similarity of their descriptions, with a campaign bootstrap [@efron1979bootstrap] and a role-label permutation test (Fig. 1):
 - **Suzuki.** Ligand agreement rises with a shared leaving group: +0.68 [0.18, 1.19], permutation p = 0.001, with no positive partial association for Tanimoto similarity. For the base, the marginal same-nucleophile effect (+0.73 [0.20, 1.16]) shrinks to +0.38 [−0.47, 1.12] once similarities are controlled, because text similarity encodes the boron species (correlation 0.69); base transfer cannot be attributed to the role.
@@ -58,19 +58,19 @@ We differ in *what* memory stores (measurements only), *how* it is keyed (experi
 - **Amide coupling.** No similarity predicts single-factor transfer; interactions carry 28–39% of the variance.
 - **Pre-registered tables.** The textbook roles fail: 0 of 5 hypotheses pass on C–H arylation and one sub-test on deoxyfluorination. On C–H arylation the ligand transfers along the aryl bromide (oxidative addition, +0.19 [0.13, 0.25]), not along the pre-registered imidazole; GPT-6.2-Sol had pre-registered the aryl-bromide class.
 
-**Who assigns roles correctly?** We count annotated features whose attribute shows a significant marginal agreement gap (attribute permutation, p < 0.05; a test added after the pre-registration). On the nine post-hoc features, textbook roles are supported for 7, GPT-6.2-Sol for 6 and GPT-6-Luna for 6; the two GPT models largely restate the textbook roles. On the three pre-registered features the counts are 3, 2 and 1, but no textbook role names the attribute with the largest gap. All fail on the Buchwald–Hartwig additive, which follows the halogen rather than the heteroarene.
+**Who assigns roles correctly?** We count annotated features whose attribute shows a significant marginal agreement gap (attribute permutation, p < 0.05; a test added after the pre-registration). On the nine post-hoc features, textbook roles are supported for 7, GPT-6.2-Sol for 6, GPT-6-Luna for 6 and GLM-4.7 for 6; the LLMs largely restate the textbook roles. On the three pre-registered features the counts are 3, 2, 1 and 1, but no annotator names the attribute with the largest gap. All fail on the Buchwald–Hartwig additive, which follows the halogen rather than the heteroarene.
 
 **Consequence for optimisation.** We run one sequential planner with a transfer-form gate (§5) and vary only the routing of source campaigns (Table 1).
 
-Table: Experiments to reach 95% of the campaign maximum, leave-one-campaign-out (budget 20; 8 for the pre-registered tables marked *; lower is better). Only the routing of source campaigns differs: none (uniform), flat attributes, data-learned, textbook roles, roles proposed by GPT-6.2-Sol / GPT-6-Luna, or substrate similarity.
+Table: Experiments to reach 95% of the campaign maximum, leave-one-campaign-out (budget 20; 8 for the pre-registered tables marked *; lower is better). Only the routing of source campaigns differs: none (uniform), flat attributes, data-learned, textbook roles, roles proposed by GPT-6.2-Sol / GPT-6-Luna / GLM-4.7, or substrate similarity.
 
-| Table | Random | Uniform | Flat | Data | Textbook | LLM (Sol / Luna) | Tanimoto | DFT | Text |
+| Table | Random | Uniform | Flat | Data | Textbook | LLM (Sol / Luna / GLM) | Tanimoto | DFT | Text |
 |---|---|---|---|---|---|---|---|---|---|
-| Suzuki | 15.2 | 10.1 | 8.2 | 3.4 | **2.9** | **2.9 / 2.9** | 9.2 | 10.8 | 9.3 |
-| Buchwald–Hartwig | 16.2 | 7.0 | 5.1 | 7.3 | 4.9 | 4.9 / 4.9 | 4.9 | **4.5** | 5.3 |
-| Amide coupling | 16.7 | 9.4 | 11.1 | 8.4 | 10.2 | 9.4 / 9.4 | **8.1** | — | 10.8 |
-| Deoxyfluorination* | 6.1 | 2.7 | 2.6 | 2.8 | **2.5** | 2.8 / 2.8 | 2.8 | — | 2.7 |
-| C–H arylation* | 5.8 | 3.3 | 3.3 | 3.1 | **3.0** | 3.3 / 3.4 | 3.1 | — | 3.3 |
+| Suzuki | 15.2 | 10.1 | 8.2 | 3.4 | **2.9** | **2.9 / 2.9 / 2.9** | 9.2 | 10.8 | 9.3 |
+| Buchwald–Hartwig | 16.2 | 7.0 | 5.1 | 7.3 | 4.9 | 4.9 / 4.9 / 4.9 | 4.9 | **4.5** | 5.3 |
+| Amide coupling | 16.7 | 9.4 | 11.1 | 8.4 | 10.2 | 9.4 / 9.4 / 9.4 | **8.1** | — | 10.8 |
+| Deoxyfluorination* | 6.1 | 2.7 | 2.6 | 2.8 | **2.5** | 2.8 / 2.8 / 2.6 | 2.8 | — | 2.7 |
+| C–H arylation* | 5.8 | 3.3 | 3.3 | 3.1 | **3.0** | 3.3 / 3.4 / 3.4 | 3.1 | — | 3.3 |
 
 On Suzuki, role routing beats Tanimoto by −6.25 [−10.0, −2.9] experiments and text by −6.4 [−10.3, −2.8]. On Buchwald–Hartwig it ties with Tanimoto (0.0 [−1.8, +1.5]) and beats uniform transfer (−2.1 [−4.3, −0.4]). On amide coupling and the two pre-registered tables no routing differs from uniform or from Tanimoto (all CIs include 0); the small tables are at the floor.
 

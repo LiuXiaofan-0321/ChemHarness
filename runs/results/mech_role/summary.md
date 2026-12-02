@@ -97,24 +97,24 @@ Interaction share = SS(interaction) / (SS(f) + SS(g) + SS(interaction)) of the t
 
 ## 3. Role agreement: chemist vs LLM vs data
 
-LLM = majority of 3 samples (T = 0.7); votes in brackets. glm-4.7: all calls failed (HTTP 429, insufficient balance), so it is absent. Each annotation is shown with the marginal agreement gap of its attribute and the attribute-permutation p (gap_perm.py, 2000 permutations; supplementary, added after the pre-registration). Data column: attributes with permutation p < 0.05, largest gap first. 'supported' = annotated attribute has p < 0.05 (or annotation 'none' and no attribute has p < 0.05); 'top' = annotated attribute is the largest significant gap (or both are none).
+LLM = majority of 3 samples (T = 0.7); votes in brackets. glm-4.7 was elicited on 2026-12-02 after the analysis (same prompt, no outcomes shown; its first attempt failed for lack of API balance). Each annotation is shown with the marginal agreement gap of its attribute and the attribute-permutation p (gap_perm.py, 2000 permutations; supplementary, added after the pre-registration). Data column: attributes with permutation p < 0.05, largest gap first. 'supported' = annotated attribute has p < 0.05 (or annotation 'none' and no attribute has p < 0.05); 'top' = annotated attribute is the largest significant gap (or both are none).
 
-| table | factor | chemist | gpt-6.2-sol | gpt-6-luna | data (perm p < 0.05) | supported: chem / sol / luna | top: chem / sol / luna |
-|---|---|---|---|---|---|---|---|
-| SUZUKI | ligand | leaving_group (+0.38, p=0.001) | leaving_group (+0.38, p=0.001) {'leaving_group': 3} | leaving_group (+0.38, p=0.001) {'leaving_group': 3} | leaving_group +0.38 (p=0.001) | yes / yes / yes | yes / yes / yes |
-| SUZUKI | base | boron_species (+0.75, p=0.005) | boron_species (+0.75, p=0.005) {'boron_species': 3} | boron_species (+0.75, p=0.005) {'boron_species': 3} | boron_species +0.75 (p=0.005) | yes / yes / yes | yes / yes / yes |
-| SUZUKI | solvent | boron_species (+0.37, p=0.017) | boron_species (+0.37, p=0.017) {'boron_species': 3} | boron_species (+0.37, p=0.017) {'boron_species': 3} | boron_species +0.37 (p=0.017) | yes / yes / yes | yes / yes / yes |
-| BH | ligand | halogen (+0.21, p=<0.001) | halogen (+0.21, p=<0.001) {'halogen': 3} | halogen (+0.21, p=<0.001) {'halogen': 3} | halogen +0.21 (p=<0.001) | yes / yes / yes | yes / yes / yes |
-| BH | base | none | none {'none': 3} | none {'none': 3} | none | yes / yes / yes | yes / yes / yes |
-| BH | additive | ring (-0.02, p=0.564) | ring (-0.02, p=0.564) {'ring': 3} | ring (-0.02, p=0.564) {'ring': 2, 'none': 1} | halogen +0.15 (p=0.008) | no / no / no | no / no / no |
-| AMIDE | activator | none | none {'none': 3} | none {'none': 3} | none | yes / yes / yes | yes / yes / yes |
-| AMIDE | base | elec (+0.18, p=0.096) | elec (+0.18, p=0.096) {'elec': 3} | elec (+0.18, p=0.096) {'elec': 3} | none | no / no / no | no / no / no |
-| AMIDE | solvent | none | steric (-0.13, p=0.612) {'ring': 1, 'steric': 2} | steric (-0.13, p=0.612) {'steric': 2, 'elec': 1} | none | yes / no / no | yes / no / no |
-| DEOXYF (prereg) | fluoride | degree (+0.13, p=0.017) | degree (+0.13, p=0.017) {'degree': 3} | degree (+0.13, p=0.017) {'degree': 2, 'activation': 1} | activation +0.18 (p=0.012); degree +0.13 (p=0.017) | yes / yes / yes | no / no / no |
-| DEOXYF (prereg) | base | degree (+0.21, p=0.003) | none {'activation': 1, 'none': 2} | none {'activation': 1, 'none': 2} | cyclic +0.25 (p=0.003); degree +0.21 (p=0.003) | yes / no / no | no / no / no |
-| ARYL (prereg) | ligand | imidazole (+0.07, p=<0.001) | arbr_class (+0.12, p=<0.001) {'arbr_class': 3} | imid_c2 (+0.01, p=0.170) {'imid_c2': 3} | aryl_bromide +0.18 (p=<0.001); arbr_class +0.12 (p=<0.001); imidazole +0.07 (p=<0.001) | yes / yes / no | no / no / no |
+| table | factor | textbook (chemist) | gpt-6.2-sol | gpt-6-luna | glm-4.7 | data (perm p < 0.05) | supported: tb / sol / luna / glm | top: tb / sol / luna / glm |
+|---|---|---|---|---|---|---|---|---|
+| SUZUKI | ligand | leaving_group (+0.38, p=0.001) | leaving_group (+0.38, p=0.001) {'leaving_group': 3} | leaving_group (+0.38, p=0.001) {'leaving_group': 3} | leaving_group (+0.38, p=0.001) {'leaving_group': 3} | leaving_group +0.38 (p=0.001) | yes / yes / yes / yes | yes / yes / yes / yes |
+| SUZUKI | base | boron_species (+0.75, p=0.005) | boron_species (+0.75, p=0.005) {'boron_species': 3} | boron_species (+0.75, p=0.005) {'boron_species': 3} | boron_species (+0.75, p=0.005) {'boron_species': 3} | boron_species +0.75 (p=0.005) | yes / yes / yes / yes | yes / yes / yes / yes |
+| SUZUKI | solvent | boron_species (+0.37, p=0.017) | boron_species (+0.37, p=0.017) {'boron_species': 3} | boron_species (+0.37, p=0.017) {'boron_species': 3} | boron_species (+0.37, p=0.017) {'boron_species': 2, 'none': 1} | boron_species +0.37 (p=0.017) | yes / yes / yes / yes | yes / yes / yes / yes |
+| BH | ligand | halogen (+0.21, p=<0.001) | halogen (+0.21, p=<0.001) {'halogen': 3} | halogen (+0.21, p=<0.001) {'halogen': 3} | halogen (+0.21, p=<0.001) {'halogen': 3} | halogen +0.21 (p=<0.001) | yes / yes / yes / yes | yes / yes / yes / yes |
+| BH | base | none | none {'none': 3} | none {'none': 3} | none {'none': 3} | none | yes / yes / yes / yes | yes / yes / yes / yes |
+| BH | additive | ring (-0.02, p=0.564) | ring (-0.02, p=0.564) {'ring': 3} | ring (-0.02, p=0.564) {'ring': 2, 'none': 1} | ring (-0.02, p=0.564) {'none': 1, 'ring': 2} | halogen +0.15 (p=0.008) | no / no / no / no | no / no / no / no |
+| AMIDE | activator | none | none {'none': 3} | none {'none': 3} | none {'none': 2, 'elec': 1} | none | yes / yes / yes / yes | yes / yes / yes / yes |
+| AMIDE | base | elec (+0.18, p=0.096) | elec (+0.18, p=0.096) {'elec': 3} | elec (+0.18, p=0.096) {'elec': 3} | elec (+0.18, p=0.096) {'elec': 2, 'steric': 1} | none | no / no / no / no | no / no / no / no |
+| AMIDE | solvent | none | steric (-0.13, p=0.612) {'ring': 1, 'steric': 2} | steric (-0.13, p=0.612) {'steric': 2, 'elec': 1} | steric (-0.13, p=0.612) {'steric': 2, 'elec': 1} | none | yes / no / no / no | yes / no / no / no |
+| DEOXYF (prereg) | fluoride | degree (+0.13, p=0.017) | degree (+0.13, p=0.017) {'degree': 3} | degree (+0.13, p=0.017) {'degree': 2, 'activation': 1} | degree (+0.13, p=0.017) {'degree': 3} | activation +0.18 (p=0.012); degree +0.13 (p=0.017) | yes / yes / yes / yes | no / no / no / no |
+| DEOXYF (prereg) | base | degree (+0.21, p=0.003) | none {'activation': 1, 'none': 2} | none {'activation': 1, 'none': 2} | activation (+0.00, p=0.376) {'activation': 2, 'degree': 1} | cyclic +0.25 (p=0.003); degree +0.21 (p=0.003) | yes / no / no / no | no / no / no / no |
+| ARYL (prereg) | ligand | imidazole (+0.07, p=<0.001) | arbr_class (+0.12, p=<0.001) {'arbr_class': 3} | imid_c2 (+0.01, p=0.170) {'imid_c2': 3} | imid_c2 (+0.01, p=0.170) {'imid_c2': 2, 'arbr_class': 1} | aryl_bromide +0.18 (p=<0.001); arbr_class +0.12 (p=<0.001); imidazole +0.07 (p=<0.001) | yes / yes / no / no | no / no / no / no |
 
-Totals (supported, top, n): chemist 10/12 supported, 7/12 top; gpt-6.2-sol 8/12 supported, 6/12 top; gpt-6-luna 7/12 supported, 6/12 top
+Totals (supported, top, n): chemist 10/12 supported, 7/12 top; gpt-6.2-sol 8/12 supported, 6/12 top; gpt-6-luna 7/12 supported, 6/12 top; glm-4.7 7/12 supported, 6/12 top
 
 ## 4. Sequential evaluation (packaged harness, transfer-form gate, leave-one-campaign-out)
 
@@ -126,15 +126,16 @@ Steps to >= 95% of the campaign maximum (budget + 1 = not reached); mean [95% ca
 |---|---|---|---|---|---|---|---|
 | random | 15.15 [13.0, 17.3] | +5.07 [+1.4, +8.4] | +6.98 [+3.9, +9.9] | +5.98 [+2.1, +9.4] | +5.82 [+3.1, +8.5] | +12.23 [+10.3, +14.3] |  |
 | cold | 14.72 [12.5, 16.6] | +4.63 [+0.9, +8.4] | +6.55 [+3.4, +9.7] | +5.55 [+2.1, +8.8] | +5.38 [+2.0, +8.7] | +11.80 [+9.8, +13.7] |  |
-| uniform | 10.08 [5.9, 14.6] | +0.00 [+0.0, +0.0] | +1.92 [+0.7, +3.4] | +0.92 [-0.3, +2.2] | +0.75 [-2.6, +5.1] | +7.17 [+3.5, +11.0] | {'main': 11, 'full': 1} |
-| flat | 8.17 [4.8, 11.8] | -1.92 [-3.3, -0.7] | +0.00 [+0.0, +0.0] | -1.00 [-3.1, +0.9] | -1.17 [-4.4, +2.8] | +5.25 [+2.4, +8.2] | {'main': 11, 'full': 1} |
-| data | 3.42 [2.1, 5.0] | -6.67 [-10.6, -2.8] | -4.75 [-7.8, -1.7] | -5.75 [-9.5, -2.5] | -5.92 [-9.8, -2.4] | +0.50 [-0.4, +1.6] | {'main': 4, 'hybrid': 8} |
-| chem_role | 2.92 [2.0, 3.9] | -7.17 [-11.0, -3.5] | -5.25 [-8.2, -2.5] | -6.25 [-10.0, -2.9] | -6.42 [-10.2, -2.8] | +0.00 [+0.0, +0.0] | {'main': 9, 'hybrid': 3} |
-| llm_role:gpt-6-luna | 2.92 [2.0, 3.9] | -7.17 [-11.0, -3.5] | -5.25 [-8.2, -2.5] | -6.25 [-9.9, -3.0] | -6.42 [-10.1, -2.8] | +0.00 [+0.0, +0.0] | {'main': 9, 'hybrid': 3} |
-| llm_role:gpt-6.2-sol | 2.92 [2.0, 3.9] | -7.17 [-11.0, -3.5] | -5.25 [-8.2, -2.6] | -6.25 [-10.0, -3.1] | -6.42 [-10.2, -2.7] | +0.00 [+0.0, +0.0] | {'main': 9, 'hybrid': 3} |
-| tanimoto | 9.17 [5.2, 13.5] | -0.92 [-2.3, +0.3] | +1.00 [-0.9, +2.9] | +0.00 [+0.0, +0.0] | -0.17 [-3.9, +4.4] | +6.25 [+2.8, +9.9] | {'main': 8, 'full': 4} |
-| dft | 10.83 [6.3, 15.2] | +0.75 [-3.2, +5.2] | +2.67 [-1.2, +6.9] | +1.67 [-2.5, +6.2] | +1.50 [-0.6, +3.8] | +7.92 [+3.8, +12.2] | {'full': 12} |
-| text | 9.33 [5.6, 13.3] | -0.75 [-4.9, +2.6] | +1.17 [-2.8, +4.4] | +0.17 [-4.6, +4.1] | +0.00 [+0.0, +0.0] | +6.42 [+2.9, +10.1] | {'main': 3, 'full': 9} |
+| uniform | 10.08 [5.9, 14.6] | +0.00 [+0.0, +0.0] | +1.92 [+0.7, +3.4] | +0.92 [-0.3, +2.2] | +0.75 [-2.6, +5.1] | +7.17 [+3.5, +11.0] | {'full': 1, 'main': 11} |
+| flat | 8.17 [4.8, 11.8] | -1.92 [-3.3, -0.7] | +0.00 [+0.0, +0.0] | -1.00 [-3.1, +0.9] | -1.17 [-4.4, +2.8] | +5.25 [+2.4, +8.2] | {'full': 1, 'main': 11} |
+| data | 3.42 [2.1, 5.0] | -6.67 [-10.6, -2.8] | -4.75 [-7.8, -1.7] | -5.75 [-9.5, -2.5] | -5.92 [-9.8, -2.4] | +0.50 [-0.4, +1.6] | {'hybrid': 8, 'main': 4} |
+| chem_role | 2.92 [2.0, 3.9] | -7.17 [-11.0, -3.5] | -5.25 [-8.2, -2.5] | -6.25 [-10.0, -2.9] | -6.42 [-10.2, -2.8] | +0.00 [+0.0, +0.0] | {'hybrid': 3, 'main': 9} |
+| llm_role:glm-4.7 | 2.92 [2.0, 3.9] | -7.17 [-11.0, -3.5] | -5.25 [-8.2, -2.5] | -6.25 [-9.9, -3.0] | -6.42 [-10.1, -2.8] | +0.00 [+0.0, +0.0] | {'hybrid': 3, 'main': 9} |
+| llm_role:gpt-6-luna | 2.92 [2.0, 3.9] | -7.17 [-11.0, -3.5] | -5.25 [-8.2, -2.6] | -6.25 [-10.0, -3.1] | -6.42 [-10.2, -2.7] | +0.00 [+0.0, +0.0] | {'hybrid': 3, 'main': 9} |
+| llm_role:gpt-6.2-sol | 2.92 [2.0, 3.9] | -7.17 [-11.1, -3.7] | -5.25 [-8.2, -2.5] | -6.25 [-10.1, -3.0] | -6.42 [-10.1, -2.8] | +0.00 [+0.0, +0.0] | {'hybrid': 3, 'main': 9} |
+| tanimoto | 9.17 [5.2, 13.4] | -0.92 [-2.3, +0.3] | +1.00 [-0.9, +3.0] | +0.00 [+0.0, +0.0] | -0.17 [-4.1, +4.3] | +6.25 [+2.9, +9.8] | {'main': 8, 'full': 4} |
+| dft | 10.83 [6.5, 15.2] | +0.75 [-3.0, +4.8] | +2.67 [-1.1, +6.8] | +1.67 [-2.7, +6.2] | +1.50 [-0.5, +3.8] | +7.92 [+3.9, +12.2] | {'full': 12} |
+| text | 9.33 [5.6, 13.3] | -0.75 [-5.2, +2.6] | +1.17 [-2.9, +4.6] | +0.17 [-4.4, +4.1] | +0.00 [+0.0, +0.0] | +6.42 [+2.8, +10.1] | {'full': 9, 'main': 3} |
 
 ### BH (15 campaigns, budget 20, 5 seeds)
 
@@ -147,11 +148,12 @@ Steps to >= 95% of the campaign maximum (budget + 1 = not reached); mean [95% ca
 | data | 7.27 [3.7, 11.3] | +0.27 [-3.5, +4.6] | +2.20 [-1.2, +6.2] | +2.33 [-1.7, +6.6] | +2.00 [-2.3, +6.7] | +2.33 [-0.8, +6.3] | {'hybrid': 5, 'main': 1, 'full': 9} |
 | chem_role | 4.93 [2.7, 7.9] | -2.07 [-4.3, -0.4] | -0.13 [-1.3, +0.7] | +0.00 [-1.8, +1.5] | -0.33 [-2.3, +1.4] | +0.00 [+0.0, +0.0] | {'hybrid': 6, 'main': 1, 'full': 8} |
 | hte3_rule | 5.73 [4.2, 7.5] | -1.27 [-3.9, +1.1] | +0.67 [-1.2, +2.3] | +0.80 [-1.9, +3.1] | +0.47 [-2.1, +2.9] | +0.80 [-1.0, +2.5] | {'hybrid': 2, 'main': 9, 'full': 4} |
-| llm_role:gpt-6-luna | 4.93 [2.7, 7.7] | -2.07 [-4.1, -0.3] | -0.13 [-1.2, +0.7] | +0.00 [-1.9, +1.4] | -0.33 [-2.3, +1.4] | +0.00 [+0.0, +0.0] | {'hybrid': 6, 'main': 1, 'full': 8} |
-| llm_role:gpt-6.2-sol | 4.93 [2.7, 7.8] | -2.07 [-4.1, -0.3] | -0.13 [-1.2, +0.7] | +0.00 [-1.9, +1.4] | -0.33 [-2.3, +1.4] | +0.00 [+0.0, +0.0] | {'hybrid': 6, 'main': 1, 'full': 8} |
-| tanimoto | 4.93 [2.1, 8.4] | -2.07 [-4.3, +0.0] | -0.13 [-1.2, +1.4] | +0.00 [+0.0, +0.0] | -0.33 [-0.9, +0.3] | +0.00 [-1.5, +1.9] | {'hybrid': 3, 'main': 1, 'full': 11} |
-| dft | 4.47 [2.2, 7.7] | -2.53 [-4.7, -0.9] | -0.60 [-1.5, +0.3] | -0.47 [-2.3, +0.9] | -0.80 [-2.3, +0.2] | -0.47 [-1.9, +1.3] | {'hybrid': 1, 'main': 4, 'full': 10} |
-| text | 5.27 [2.6, 8.6] | -1.73 [-4.3, +0.2] | +0.20 [-1.1, +1.6] | +0.33 [-0.3, +0.9] | +0.00 [+0.0, +0.0] | +0.33 [-1.4, +2.3] | {'hybrid': 2, 'main': 8, 'full': 5} |
+| llm_role:glm-4.7 | 4.93 [2.7, 7.7] | -2.07 [-4.1, -0.3] | -0.13 [-1.2, +0.7] | +0.00 [-1.9, +1.4] | -0.33 [-2.3, +1.4] | +0.00 [+0.0, +0.0] | {'hybrid': 6, 'main': 1, 'full': 8} |
+| llm_role:gpt-6-luna | 4.93 [2.7, 7.8] | -2.07 [-4.1, -0.3] | -0.13 [-1.2, +0.7] | +0.00 [-1.9, +1.4] | -0.33 [-2.3, +1.4] | +0.00 [+0.0, +0.0] | {'hybrid': 6, 'main': 1, 'full': 8} |
+| llm_role:gpt-6.2-sol | 4.93 [2.7, 7.8] | -2.07 [-4.1, -0.3] | -0.13 [-1.2, +0.7] | +0.00 [-1.8, +1.5] | -0.33 [-2.3, +1.5] | +0.00 [+0.0, +0.0] | {'hybrid': 6, 'main': 1, 'full': 8} |
+| tanimoto | 4.93 [2.2, 8.3] | -2.07 [-4.3, -0.1] | -0.13 [-1.2, +1.4] | +0.00 [+0.0, +0.0] | -0.33 [-0.9, +0.3] | +0.00 [-1.5, +1.8] | {'hybrid': 3, 'main': 1, 'full': 11} |
+| dft | 4.47 [2.1, 7.7] | -2.53 [-4.7, -0.9] | -0.60 [-1.5, +0.3] | -0.47 [-2.3, +0.9] | -0.80 [-2.3, +0.2] | -0.47 [-1.9, +1.3] | {'hybrid': 1, 'main': 4, 'full': 10} |
+| text | 5.27 [2.6, 8.6] | -1.73 [-4.3, +0.3] | +0.20 [-1.1, +1.7] | +0.33 [-0.3, +0.9] | +0.00 [+0.0, +0.0] | +0.33 [-1.5, +2.2] | {'hybrid': 2, 'main': 8, 'full': 5} |
 
 ### AMIDE (10 campaigns, budget 20, 10 seeds)
 
@@ -160,14 +162,15 @@ Steps to >= 95% of the campaign maximum (budget + 1 = not reached); mean [95% ca
 | random | 16.70 [14.9, 18.3] | +7.30 [+1.4, +12.9] | +5.60 [-0.2, +11.4] | +8.60 [+4.5, +12.9] | +5.90 [+0.3, +11.5] | +6.50 [+0.7, +12.5] |  |
 | cold | 15.91 [13.7, 18.0] | +6.51 [+0.7, +12.2] | +4.81 [-1.3, +10.7] | +7.81 [+3.5, +12.2] | +5.11 [-0.8, +11.1] | +5.71 [-0.3, +12.0] |  |
 | uniform | 9.40 [4.4, 14.7] | +0.00 [+0.0, +0.0] | -1.70 [-6.8, +2.2] | +1.30 [-3.8, +5.7] | -1.40 [-3.8, +0.5] | -0.80 [-2.3, +0.3] | {'full': 10} |
-| flat | 11.10 [6.0, 16.1] | +1.70 [-2.2, +6.6] | +0.00 [+0.0, +0.0] | +3.00 [+0.4, +6.2] | +0.30 [-4.0, +5.5] | +0.90 [-2.9, +6.0] | {'full': 9, 'main': 1} |
-| data | 8.40 [3.9, 13.3] | -1.00 [-2.3, +0.2] | -2.70 [-7.1, +0.4] | +0.30 [-4.3, +4.4] | -2.40 [-5.0, -0.2] | -1.80 [-4.0, -0.2] | {'full': 8, 'hybrid': 2} |
-| chem_role | 10.20 [5.3, 15.1] | +0.80 [-0.3, +2.4] | -0.90 [-5.9, +2.9] | +2.10 [-3.0, +6.7] | -0.60 [-2.3, +0.7] | +0.00 [+0.0, +0.0] | {'full': 4, 'main': 1, 'hybrid': 5} |
-| hte3_rule | 9.60 [4.5, 14.7] | +0.20 [-1.8, +2.4] | -1.50 [-5.8, +0.9] | +1.50 [-3.4, +5.9] | -1.20 [-3.8, +1.7] | -0.60 [-2.6, +1.5] | {'full': 7, 'hybrid': 3} |
-| llm_role:gpt-6-luna | 9.40 [4.8, 14.5] | +0.00 [-4.3, +5.4] | -1.70 [-7.5, +4.2] | +1.30 [-4.2, +7.1] | -1.40 [-6.1, +4.3] | -0.80 [-5.3, +4.8] | {'full': 5, 'main': 1, 'hybrid': 4} |
-| llm_role:gpt-6.2-sol | 9.40 [4.7, 14.2] | +0.00 [-4.5, +5.5] | -1.70 [-7.4, +4.6] | +1.30 [-4.2, +7.2] | -1.40 [-6.1, +4.4] | -0.80 [-5.5, +4.8] | {'full': 5, 'main': 1, 'hybrid': 4} |
-| tanimoto | 8.10 [4.5, 12.0] | -1.30 [-6.0, +3.7] | -3.00 [-5.9, -0.5] | +0.00 [+0.0, +0.0] | -2.70 [-7.1, +2.5] | -2.10 [-6.5, +3.1] | {'full': 10} |
-| text | 10.80 [6.1, 15.5] | +1.40 [-0.5, +3.7] | -0.30 [-5.8, +4.0] | +2.70 [-2.5, +6.9] | +0.00 [+0.0, +0.0] | +0.60 [-0.7, +2.3] | {'full': 10} |
+| flat | 11.10 [6.0, 16.1] | +1.70 [-2.2, +6.6] | +0.00 [+0.0, +0.0] | +3.00 [+0.4, +6.2] | +0.30 [-4.0, +5.5] | +0.90 [-2.9, +6.0] | {'main': 1, 'full': 9} |
+| data | 8.40 [3.9, 13.3] | -1.00 [-2.3, +0.2] | -2.70 [-7.1, +0.4] | +0.30 [-4.3, +4.4] | -2.40 [-5.0, -0.2] | -1.80 [-4.0, -0.2] | {'hybrid': 2, 'full': 8} |
+| chem_role | 10.20 [5.3, 15.1] | +0.80 [-0.3, +2.4] | -0.90 [-5.9, +2.9] | +2.10 [-3.0, +6.7] | -0.60 [-2.3, +0.7] | +0.00 [+0.0, +0.0] | {'hybrid': 5, 'main': 1, 'full': 4} |
+| hte3_rule | 9.60 [4.5, 14.7] | +0.20 [-1.8, +2.4] | -1.50 [-5.8, +0.9] | +1.50 [-3.4, +5.9] | -1.20 [-3.8, +1.7] | -0.60 [-2.6, +1.5] | {'hybrid': 3, 'full': 7} |
+| llm_role:glm-4.7 | 9.40 [4.8, 14.5] | +0.00 [-4.3, +5.4] | -1.70 [-7.5, +4.2] | +1.30 [-4.2, +7.1] | -1.40 [-6.1, +4.3] | -0.80 [-5.3, +4.8] | {'hybrid': 4, 'main': 1, 'full': 5} |
+| llm_role:gpt-6-luna | 9.40 [4.7, 14.2] | +0.00 [-4.5, +5.5] | -1.70 [-7.4, +4.6] | +1.30 [-4.2, +7.2] | -1.40 [-6.1, +4.4] | -0.80 [-5.5, +4.8] | {'hybrid': 4, 'main': 1, 'full': 5} |
+| llm_role:gpt-6.2-sol | 9.40 [4.7, 14.6] | +0.00 [-4.3, +5.2] | -1.70 [-7.5, +4.6] | +1.30 [-4.2, +7.2] | -1.40 [-6.0, +4.3] | -0.80 [-5.4, +4.8] | {'hybrid': 4, 'main': 1, 'full': 5} |
+| tanimoto | 8.10 [4.4, 12.2] | -1.30 [-5.8, +3.8] | -3.00 [-6.0, -0.5] | +0.00 [+0.0, +0.0] | -2.70 [-7.1, +2.4] | -2.10 [-6.7, +2.9] | {'full': 10} |
+| text | 10.80 [6.2, 15.5] | +1.40 [-0.5, +3.8] | -0.30 [-5.7, +4.1] | +2.70 [-2.2, +7.0] | +0.00 [+0.0, +0.0] | +0.60 [-0.7, +2.3] | {'full': 10} |
 
 ### DEOXYF (37 campaigns, budget 8, 10 seeds, pre-registered)
 
@@ -179,10 +182,11 @@ Steps to >= 95% of the campaign maximum (budget + 1 = not reached); mean [95% ca
 | flat | 2.57 [2.0, 3.2] | -0.11 [-0.5, +0.2] | +0.00 [+0.0, +0.0] | -0.22 [-0.7, +0.3] | -0.11 [-0.5, +0.3] | +0.04 [-0.6, +0.6] | {'main': 16, 'full': 21} |
 | data | 2.81 [2.2, 3.5] | +0.14 [-0.4, +0.6] | +0.24 [-0.1, +0.6] | +0.03 [-0.6, +0.6] | +0.14 [-0.4, +0.6] | +0.28 [-0.2, +0.8] | {'hybrid': 2, 'main': 1, 'full': 34} |
 | chem_role | 2.53 [1.9, 3.3] | -0.15 [-0.8, +0.6] | -0.04 [-0.6, +0.5] | -0.25 [-1.0, +0.4] | -0.15 [-0.8, +0.6] | +0.00 [+0.0, +0.0] | {'main': 33, 'full': 4} |
+| llm_role:glm-4.7 | 2.62 [2.1, 3.3] | -0.05 [-0.6, +0.5] | +0.05 [-0.4, +0.5] | -0.16 [-0.9, +0.5] | -0.05 [-0.6, +0.5] | +0.09 [-0.4, +0.6] | {'hybrid': 24, 'full': 13} |
 | llm_role:gpt-6-luna | 2.76 [2.1, 3.5] | +0.08 [-0.4, +0.6] | +0.19 [-0.2, +0.6] | -0.03 [-0.6, +0.6] | +0.08 [-0.5, +0.6] | +0.23 [-0.2, +0.6] | {'hybrid': 22, 'main': 10, 'full': 5} |
 | llm_role:gpt-6.2-sol | 2.76 [2.1, 3.5] | +0.08 [-0.4, +0.6] | +0.19 [-0.2, +0.6] | -0.03 [-0.6, +0.6] | +0.08 [-0.5, +0.6] | +0.23 [-0.2, +0.6] | {'hybrid': 22, 'main': 10, 'full': 5} |
-| tanimoto | 2.78 [2.1, 3.5] | +0.11 [-0.2, +0.5] | +0.22 [-0.3, +0.8] | +0.00 [+0.0, +0.0] | +0.11 [-0.1, +0.3] | +0.25 [-0.5, +1.0] | {'main': 11, 'full': 26} |
-| text | 2.68 [2.1, 3.3] | +0.00 [-0.2, +0.2] | +0.11 [-0.3, +0.5] | -0.11 [-0.3, +0.1] | +0.00 [+0.0, +0.0] | +0.15 [-0.6, +0.8] | {'main': 7, 'full': 30} |
+| tanimoto | 2.78 [2.1, 3.5] | +0.11 [-0.2, +0.5] | +0.22 [-0.3, +0.7] | +0.00 [+0.0, +0.0] | +0.11 [-0.1, +0.3] | +0.25 [-0.5, +1.0] | {'main': 11, 'full': 26} |
+| text | 2.68 [2.1, 3.3] | +0.00 [-0.2, +0.2] | +0.11 [-0.3, +0.5] | -0.11 [-0.3, +0.1] | +0.00 [+0.0, +0.0] | +0.15 [-0.5, +0.8] | {'main': 7, 'full': 30} |
 
 ### ARYL (64 campaigns, budget 8, 5 seeds, pre-registered)
 
@@ -194,10 +198,11 @@ Steps to >= 95% of the campaign maximum (budget + 1 = not reached); mean [95% ca
 | flat | 3.25 [2.6, 4.0] | -0.09 [-0.3, +0.1] | +0.00 [+0.0, +0.0] | +0.19 [-0.1, +0.5] | +0.00 [-0.3, +0.2] | +0.30 [-0.3, +0.9] | {'main': 64} |
 | data | 3.14 [2.5, 3.8] | -0.20 [-0.7, +0.3] | -0.11 [-0.5, +0.3] | +0.08 [-0.2, +0.4] | -0.11 [-0.5, +0.3] | +0.19 [-0.5, +0.9] | {'main': 64} |
 | chem_role | 2.95 [2.3, 3.7] | -0.39 [-0.9, +0.2] | -0.30 [-0.9, +0.3] | -0.11 [-0.8, +0.5] | -0.30 [-0.9, +0.3] | +0.00 [+0.0, +0.0] | {'main': 64} |
-| llm_role:gpt-6-luna | 3.42 [2.7, 4.2] | +0.08 [-0.1, +0.3] | +0.17 [-0.0, +0.4] | +0.36 [-0.0, +0.8] | +0.17 [-0.2, +0.5] | +0.47 [-0.0, +1.0] | {'main': 64} |
-| llm_role:gpt-6.2-sol | 3.28 [2.6, 4.0] | -0.06 [-0.5, +0.4] | +0.03 [-0.3, +0.3] | +0.22 [-0.1, +0.6] | +0.03 [-0.3, +0.4] | +0.33 [-0.4, +1.0] | {'main': 64} |
-| tanimoto | 3.06 [2.4, 3.8] | -0.28 [-0.7, +0.1] | -0.19 [-0.5, +0.1] | +0.00 [+0.0, +0.0] | -0.19 [-0.4, +0.0] | +0.11 [-0.5, +0.8] | {'main': 64} |
-| text | 3.25 [2.6, 4.0] | -0.09 [-0.4, +0.2] | +0.00 [-0.2, +0.3] | +0.19 [-0.0, +0.4] | +0.00 [+0.0, +0.0] | +0.30 [-0.3, +0.9] | {'main': 64} |
+| llm_role:glm-4.7 | 3.42 [2.7, 4.2] | +0.08 [-0.1, +0.3] | +0.17 [-0.0, +0.4] | +0.36 [-0.0, +0.8] | +0.17 [-0.2, +0.5] | +0.47 [-0.0, +1.0] | {'main': 64} |
+| llm_role:gpt-6-luna | 3.42 [2.7, 4.1] | +0.08 [-0.1, +0.3] | +0.17 [-0.0, +0.4] | +0.36 [-0.0, +0.8] | +0.17 [-0.2, +0.5] | +0.47 [-0.0, +1.0] | {'main': 64} |
+| llm_role:gpt-6.2-sol | 3.28 [2.6, 4.0] | -0.06 [-0.5, +0.4] | +0.03 [-0.3, +0.3] | +0.22 [-0.1, +0.6] | +0.03 [-0.3, +0.4] | +0.33 [-0.4, +1.1] | {'main': 64} |
+| tanimoto | 3.06 [2.4, 3.8] | -0.28 [-0.7, +0.1] | -0.19 [-0.5, +0.1] | +0.00 [+0.0, +0.0] | -0.19 [-0.4, +0.0] | +0.11 [-0.5, +0.7] | {'main': 64} |
+| text | 3.25 [2.5, 4.0] | -0.09 [-0.4, +0.3] | +0.00 [-0.2, +0.2] | +0.19 [+0.0, +0.4] | +0.00 [+0.0, +0.0] | +0.30 [-0.3, +0.9] | {'main': 64} |
 
 ## 5. Transfer-form gate vs main-effect-only transfer (same structure; paired delta = gate - main)
 
@@ -207,34 +212,38 @@ Steps to >= 95% of the campaign maximum (budget + 1 = not reached); mean [95% ca
 | SUZUKI | flat | 8.17 | 8.08 | +0.08 [+0.0, +0.2] |
 | SUZUKI | data | 3.42 | 3.50 | -0.08 [-1.8, +1.4] |
 | SUZUKI | chem_role | 2.92 | 3.50 | -0.58 [-2.0, +0.2] |
+| SUZUKI | llm_role:glm-4.7 | 2.92 | 3.50 | -0.58 [-2.0, +0.2] |
 | SUZUKI | llm_role:gpt-6-luna | 2.92 | 3.50 | -0.58 [-2.0, +0.2] |
 | SUZUKI | llm_role:gpt-6.2-sol | 2.92 | 3.50 | -0.58 [-2.0, +0.2] |
-| SUZUKI | tanimoto | 9.17 | 7.00 | +2.17 [+0.5, +4.0] |
-| SUZUKI | dft | 10.83 | 10.58 | +0.25 [-3.4, +4.4] |
-| SUZUKI | text | 9.33 | 10.50 | -1.17 [-5.5, +2.4] |
+| SUZUKI | tanimoto | 9.17 | 7.00 | +2.17 [+0.5, +4.1] |
+| SUZUKI | dft | 10.83 | 10.58 | +0.25 [-3.6, +4.3] |
+| SUZUKI | text | 9.33 | 10.50 | -1.17 [-5.4, +2.5] |
 | BH | uniform | 7.00 | 6.67 | +0.33 [+0.0, +0.9] |
-| BH | flat | 5.07 | 5.93 | -0.87 [-2.7, +0.5] |
-| BH | data | 7.27 | 5.80 | +1.47 [-0.5, +3.7] |
+| BH | flat | 5.07 | 5.93 | -0.87 [-2.6, +0.5] |
+| BH | data | 7.27 | 5.80 | +1.47 [-0.5, +3.8] |
 | BH | chem_role | 4.93 | 5.20 | -0.27 [-1.9, +0.9] |
 | BH | hte3_rule | 5.73 | 4.87 | +0.87 [-1.0, +2.5] |
-| BH | llm_role:gpt-6-luna | 4.93 | 5.20 | -0.27 [-1.9, +0.9] |
+| BH | llm_role:glm-4.7 | 4.93 | 5.20 | -0.27 [-1.8, +0.9] |
+| BH | llm_role:gpt-6-luna | 4.93 | 5.20 | -0.27 [-1.8, +0.9] |
 | BH | llm_role:gpt-6.2-sol | 4.93 | 5.20 | -0.27 [-1.8, +0.9] |
 | BH | tanimoto | 4.93 | 6.40 | -1.47 [-3.4, -0.2] |
-| BH | dft | 4.47 | 6.33 | -1.87 [-4.2, -0.1] |
+| BH | dft | 4.47 | 6.33 | -1.87 [-4.1, -0.1] |
 | BH | text | 5.27 | 6.13 | -0.87 [-3.2, +0.6] |
-| AMIDE | uniform | 9.40 | 14.40 | -5.00 [-11.7, +0.9] |
-| AMIDE | flat | 11.10 | 14.60 | -3.50 [-10.2, +3.1] |
-| AMIDE | data | 8.40 | 14.20 | -5.80 [-12.2, +0.3] |
-| AMIDE | chem_role | 10.20 | 13.80 | -3.60 [-11.0, +3.4] |
-| AMIDE | hte3_rule | 9.60 | 14.70 | -5.10 [-12.5, +2.9] |
-| AMIDE | llm_role:gpt-6-luna | 9.40 | 13.80 | -4.40 [-10.6, +1.4] |
-| AMIDE | llm_role:gpt-6.2-sol | 9.40 | 13.80 | -4.40 [-10.6, +1.8] |
-| AMIDE | tanimoto | 8.10 | 11.30 | -3.20 [-9.2, +2.3] |
-| AMIDE | text | 10.80 | 14.30 | -3.50 [-10.8, +3.5] |
+| AMIDE | uniform | 9.40 | 14.40 | -5.00 [-11.6, +1.1] |
+| AMIDE | flat | 11.10 | 14.60 | -3.50 [-9.8, +2.9] |
+| AMIDE | data | 8.40 | 14.20 | -5.80 [-12.1, -0.1] |
+| AMIDE | chem_role | 10.20 | 13.80 | -3.60 [-11.0, +3.9] |
+| AMIDE | hte3_rule | 9.60 | 14.70 | -5.10 [-12.8, +2.9] |
+| AMIDE | llm_role:glm-4.7 | 9.40 | 13.80 | -4.40 [-10.7, +1.5] |
+| AMIDE | llm_role:gpt-6-luna | 9.40 | 13.80 | -4.40 [-10.5, +1.5] |
+| AMIDE | llm_role:gpt-6.2-sol | 9.40 | 13.80 | -4.40 [-10.7, +1.7] |
+| AMIDE | tanimoto | 8.10 | 11.30 | -3.20 [-9.4, +1.9] |
+| AMIDE | text | 10.80 | 14.30 | -3.50 [-11.0, +3.8] |
 | DEOXYF | uniform | 2.68 | 3.24 | -0.57 [-0.9, -0.3] |
-| DEOXYF | flat | 2.57 | 2.32 | +0.24 [+0.1, +0.5] |
+| DEOXYF | flat | 2.57 | 2.32 | +0.24 [+0.0, +0.5] |
 | DEOXYF | data | 2.81 | 2.95 | -0.14 [-0.5, +0.3] |
 | DEOXYF | chem_role | 2.53 | 2.56 | -0.03 [-0.1, +0.0] |
+| DEOXYF | llm_role:glm-4.7 | 2.62 | 2.78 | -0.16 [-0.6, +0.2] |
 | DEOXYF | llm_role:gpt-6-luna | 2.76 | 2.70 | +0.05 [-0.1, +0.2] |
 | DEOXYF | llm_role:gpt-6.2-sol | 2.76 | 2.70 | +0.05 [-0.1, +0.2] |
 | DEOXYF | tanimoto | 2.78 | 2.86 | -0.08 [-0.3, +0.1] |

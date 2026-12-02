@@ -116,15 +116,15 @@ def main():
         dd = json.loads(p.read_text())
         raw[(dd["model"], dd["table"])] = dd
     L += ["", "## 3. Role agreement: chemist vs LLM vs data", "",
-          "LLM = majority of 3 samples (T = 0.7); votes in brackets. glm-4.7: all calls failed (HTTP 429, insufficient "
-          "balance), so it is absent. Each annotation is shown with the marginal agreement gap of its attribute and the "
+          "LLM = majority of 3 samples (T = 0.7); votes in brackets. glm-4.7 was elicited on 2026-12-02 after the analysis "
+          "(same prompt, no outcomes shown; its first attempt failed for lack of API balance). Each annotation is shown with the marginal agreement gap of its attribute and the "
           "attribute-permutation p (gap_perm.py, 2000 permutations; supplementary, added after the pre-registration). "
           "Data column: attributes with permutation p < 0.05, largest gap first. 'supported' = annotated attribute has "
           "p < 0.05 (or annotation 'none' and no attribute has p < 0.05); 'top' = annotated attribute is the largest "
           "significant gap (or both are none).", "",
-          "| table | factor | chemist | gpt-6.2-sol | gpt-6-luna | data (perm p < 0.05) | supported: chem / sol / luna | top: chem / sol / luna |",
-          "|---|---|---|---|---|---|---|---|"]
-    cnt = {m: [0, 0, 0] for m in ("chemist", "gpt-6.2-sol", "gpt-6-luna")}
+          "| table | factor | textbook (chemist) | gpt-6.2-sol | gpt-6-luna | glm-4.7 | data (perm p < 0.05) | supported: tb / sol / luna / glm | top: tb / sol / luna / glm |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    cnt = {m: [0, 0, 0] for m in ("chemist", "gpt-6.2-sol", "gpt-6-luna", "glm-4.7")}
     for tb, d in kern.items():
         for f in d["factor"]:
             g = gp[f"{tb}:{f}"]
@@ -132,7 +132,7 @@ def main():
             top = sig[0][0] if sig else "none"
             ann = {"chemist": T.CHEM_ROLES[tb][f][1] or "none"}
             votes = {}
-            for m in ("gpt-6.2-sol", "gpt-6-luna"):
+            for m in ("gpt-6.2-sol", "gpt-6-luna", "glm-4.7"):
                 rr = raw.get((m, tb))
                 if rr and rr.get("majority"):
                     ann[m] = rr["majority"][f]["attribute"]
@@ -162,7 +162,7 @@ def main():
                 tp.append("yes" if ok2 else "no")
             data = "; ".join(f"{k} {v['gap']:+.2f} (p={pv(v['perm_p'])})" for k, v in sig) or "none"
             L.append(f"| {tb}{' (prereg)' if tb in PRE else ''} | {f} | {cell('chemist')} | {cell('gpt-6.2-sol')} | "
-                     f"{cell('gpt-6-luna')} | {data} | {' / '.join(sup)} | {' / '.join(tp)} |")
+                     f"{cell('gpt-6-luna')} | {cell('glm-4.7')} | {data} | {' / '.join(sup)} | {' / '.join(tp)} |")
     L.append("")
     L.append("Totals (supported, top, n): " + "; ".join(f"{m} {v[0]}/{v[2]} supported, {v[1]}/{v[2]} top" for m, v in cnt.items()))
     # sequential

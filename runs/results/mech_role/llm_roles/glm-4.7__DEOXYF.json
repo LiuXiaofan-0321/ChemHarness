@@ -15,29 +15,142 @@
  ],
  "samples": [
   {
-   "text": "",
-   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "text": "```json\n{\"fluoride\": {\"step\": \"nucleophilic fluoride attack on the activated alcohol intermediate (sulfonate/alkoxysulfonium species)\", \"substrate_feature\": \"steric accessibility and electrophilicity of the carbinol carbon undergoing C–F bond formation\", \"attribute\": \"degree\", \"reason\": \"The sulfonyl fluoride reagent generates the nucleophilic fluoride that displaces the leaving group, and the rate of this S_N2-type step depends primarily on the substitution (primary/secondary/tertiary) at the carbinol carbon, which controls steric hindrance.\"}, \"base\": {\"step\": \"deprotonation of the alcohol and/or activation of the sulfonyl fluoride reagent to generate the reactive alkoxide/leaving group\", \"substrate_feature\": \"acidity and steric environment of the O–H bond\", \"attribute\": \"activation\", \"reason\": \"The base must deprotonate the alcohol and facilitate formation of the reactive sulfonate intermediate, and the ease of this step depends on whether the alcohol is activated (benzylic, allylic, alpha-carbonyl, alpha-heteroatom), which modulates O–H acidity and the subsequent leaving-group formation.\"}}\n```",
+   "error": null,
    "cached": false,
-   "usage": {},
-   "model_reported": null,
-   "parsed": null
+   "usage": {
+    "completion_tokens": 266,
+    "prompt_tokens": 1639,
+    "total_tokens": 1905,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 0,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_reported": "glm-4.7",
+   "parsed": {
+    "fluoride": {
+     "step": "nucleophilic fluoride attack on the activated alcohol intermediate (sulfonate/alkoxysulfonium species)",
+     "substrate_feature": "steric accessibility and electrophilicity of the carbinol carbon undergoing C–F bond formation",
+     "attribute": "degree",
+     "reason": "The sulfonyl fluoride reagent generates the nucleophilic fluoride that displaces the leaving group, and the rate of this S_N2-type step depends primarily on the substitution (primary/secondary/tertiary) at the carbinol carbon, which controls steric hindrance."
+    },
+    "base": {
+     "step": "deprotonation of the alcohol and/or activation of the sulfonyl fluoride reagent to generate the reactive alkoxide/leaving group",
+     "substrate_feature": "acidity and steric environment of the O–H bond",
+     "attribute": "activation",
+     "reason": "The base must deprotonate the alcohol and facilitate formation of the reactive sulfonate intermediate, and the ease of this step depends on whether the alcohol is activated (benzylic, allylic, alpha-carbonyl, alpha-heteroatom), which modulates O–H acidity and the subsequent leaving-group formation."
+    }
+   }
   },
   {
-   "text": "",
-   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "text": "```json\n{\"fluoride\": {\"step\": \"nucleophilic fluoride attack on the activated alcohol intermediate\", \"substrate_feature\": \"steric accessibility and electrophilicity of the carbinol carbon\", \"attribute\": \"degree\", \"reason\": \"The sulfonyl fluoride reagent determines the nature of the fluoride source and its ability to deliver fluoride to the carbinol carbon, whose steric environment is governed by the degree of substitution.\"}, \"base\": {\"step\": \"deprotonation of the alcohol to form the alkoxide nucleophile\", \"substrate_feature\": \"acidity of the O–H bond\", \"attribute\": \"activation\", \"reason\": \"The base must deprotonate the alcohol, whose acidity is most strongly influenced by whether the carbinol carbon is activated (benzylic, allylic, alpha-carbonyl, or alpha-heteroatom).\"}}\n```",
+   "error": null,
    "cached": false,
-   "usage": {},
-   "model_reported": null,
-   "parsed": null
+   "usage": {
+    "completion_tokens": 190,
+    "prompt_tokens": 1639,
+    "total_tokens": 1829,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 0,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_reported": "glm-4.7",
+   "parsed": {
+    "fluoride": {
+     "step": "nucleophilic fluoride attack on the activated alcohol intermediate",
+     "substrate_feature": "steric accessibility and electrophilicity of the carbinol carbon",
+     "attribute": "degree",
+     "reason": "The sulfonyl fluoride reagent determines the nature of the fluoride source and its ability to deliver fluoride to the carbinol carbon, whose steric environment is governed by the degree of substitution."
+    },
+    "base": {
+     "step": "deprotonation of the alcohol to form the alkoxide nucleophile",
+     "substrate_feature": "acidity of the O–H bond",
+     "attribute": "activation",
+     "reason": "The base must deprotonate the alcohol, whose acidity is most strongly influenced by whether the carbinol carbon is activated (benzylic, allylic, alpha-carbonyl, or alpha-heteroatom)."
+    }
+   }
   },
   {
-   "text": "",
-   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "text": "```json\n{\"fluoride\": {\"step\": \"nucleophilic fluoride attack on the activated alcohol intermediate (sulfonate/alkoxysulfonium species)\", \"substrate_feature\": \"steric accessibility and electrophilicity of the carbinol carbon\", \"attribute\": \"degree\", \"reason\": \"The sulfonyl fluoride reagent generates the nucleophilic fluoride that must access the carbinol carbon, whose steric congestion is directly governed by primary/secondary/tertiary substitution.\"}, \"base\": {\"step\": \"deprotonation of the alcohol and activation of the sulfonyl fluoride reagent to generate the reactive electrophilic intermediate\", \"substrate_feature\": \"acidity of the O–H bond and steric environment around the hydroxyl group\", \"attribute\": \"degree\", \"reason\": \"The base must deprotonate the alcohol and/or activate the sulfonyl fluoride, and both the acidity and steric accessibility of the hydroxyl are primarily controlled by the degree of substitution at the carbinol carbon.\"}}\n```",
+   "error": null,
    "cached": false,
-   "usage": {},
-   "model_reported": null,
-   "parsed": null
+   "usage": {
+    "completion_tokens": 224,
+    "prompt_tokens": 1639,
+    "total_tokens": 1863,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 0,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_reported": "glm-4.7",
+   "parsed": {
+    "fluoride": {
+     "step": "nucleophilic fluoride attack on the activated alcohol intermediate (sulfonate/alkoxysulfonium species)",
+     "substrate_feature": "steric accessibility and electrophilicity of the carbinol carbon",
+     "attribute": "degree",
+     "reason": "The sulfonyl fluoride reagent generates the nucleophilic fluoride that must access the carbinol carbon, whose steric congestion is directly governed by primary/secondary/tertiary substitution."
+    },
+    "base": {
+     "step": "deprotonation of the alcohol and activation of the sulfonyl fluoride reagent to generate the reactive electrophilic intermediate",
+     "substrate_feature": "acidity of the O–H bond and steric environment around the hydroxyl group",
+     "attribute": "degree",
+     "reason": "The base must deprotonate the alcohol and/or activate the sulfonyl fluoride, and both the acidity and steric accessibility of the hydroxyl are primarily controlled by the degree of substitution at the carbinol carbon."
+    }
+   }
   }
  ],
- "majority": {}
+ "majority": {
+  "fluoride": {
+   "attribute": "degree",
+   "votes": {
+    "degree": 3
+   },
+   "n_valid": 3,
+   "majority": true,
+   "step": "nucleophilic fluoride attack on the activated alcohol intermediate (sulfonate/alkoxysulfonium species)"
+  },
+  "base": {
+   "attribute": "activation",
+   "votes": {
+    "activation": 2,
+    "degree": 1
+   },
+   "n_valid": 3,
+   "majority": true,
+   "step": "deprotonation of the alcohol and/or activation of the sulfonyl fluoride reagent to generate the reactive alkoxide/leaving group"
+  }
+ }
 }

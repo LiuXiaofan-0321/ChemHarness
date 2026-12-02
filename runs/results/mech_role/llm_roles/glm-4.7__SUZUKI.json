@@ -15,29 +15,169 @@
  ],
  "samples": [
   {
-   "text": "",
-   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "text": "```json\n{\"ligand\": {\"step\": \"oxidative addition\", \"substrate_feature\": \"C–X bond strength and leaving group ability of the electrophile\", \"attribute\": \"leaving_group\", \"reason\": \"The ligand controls electron density and coordination geometry at Pd, directly governing the rate of oxidative addition into the C–X bond, which varies with the leaving group.\"}, \"base\": {\"step\": \"transmetalation\", \"substrate_feature\": \"boron center activation and formation of the Pd–O–B transfer species\", \"attribute\": \"boron_species\", \"reason\": \"The base converts the boron nucleophile into a more reactive boronate or hydroxyboronate intermediate, and the ease of this activation depends on whether the boron is B(OH)2, Bpin, or BF3K.\"}, \"solvent\": {\"step\": \"transmetalation\", \"substrate_feature\": \"solubility and ion-pairing of the boron nucleophile and base-derived intermediates\", \"attribute\": \"boron_species\", \"reason\": \"Solvent polarity and coordinating ability govern dissolution and ion-pairing of the boron species (especially the ionic BF3K salt versus neutral Bpin/B(OH)2), directly affecting transmetalation.\"}}\n```",
+   "error": null,
    "cached": false,
-   "usage": {},
-   "model_reported": null,
-   "parsed": null
+   "usage": {
+    "completion_tokens": 275,
+    "prompt_tokens": 712,
+    "total_tokens": 987,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 128,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_reported": "glm-4.7",
+   "parsed": {
+    "ligand": {
+     "step": "oxidative addition",
+     "substrate_feature": "C–X bond strength and leaving group ability of the electrophile",
+     "attribute": "leaving_group",
+     "reason": "The ligand controls electron density and coordination geometry at Pd, directly governing the rate of oxidative addition into the C–X bond, which varies with the leaving group."
+    },
+    "base": {
+     "step": "transmetalation",
+     "substrate_feature": "boron center activation and formation of the Pd–O–B transfer species",
+     "attribute": "boron_species",
+     "reason": "The base converts the boron nucleophile into a more reactive boronate or hydroxyboronate intermediate, and the ease of this activation depends on whether the boron is B(OH)2, Bpin, or BF3K."
+    },
+    "solvent": {
+     "step": "transmetalation",
+     "substrate_feature": "solubility and ion-pairing of the boron nucleophile and base-derived intermediates",
+     "attribute": "boron_species",
+     "reason": "Solvent polarity and coordinating ability govern dissolution and ion-pairing of the boron species (especially the ionic BF3K salt versus neutral Bpin/B(OH)2), directly affecting transmetalation."
+    }
+   }
   },
   {
-   "text": "",
-   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "text": "```json\n{\n  \"ligand\": {\n    \"step\": \"oxidative addition\",\n    \"substrate_feature\": \"C–X bond strength and electrophilicity of the aryl halide/triflate\",\n    \"attribute\": \"leaving_group\",\n    \"reason\": \"The ligand controls electron density and coordination geometry at Pd, governing the rate of oxidative addition into the C–X bond, which differs across Cl, Br, I, and OTf electrophiles.\"\n  },\n  \"base\": {\n    \"step\": \"transmetalation\",\n    \"substrate_feature\": \"ease of generating the active boronate nucleophile from the boron species\",\n    \"attribute\": \"boron_species\",\n    \"reason\": \"The base converts the boron reagent (B(OH)2, Bpin, or BF3K) into the nucleophilic boronate required for transmetalation, and the rate and extent of this activation differ among the three boron species.\"\n  },\n  \"solvent\": {\n    \"step\": \"transmetalation\",\n    \"substrate_feature\": \"boronate solvation, ion pairing, and nucleophile activation equilibria\",\n    \"attribute\": \"boron_species\",\n    \"reason\": \"Solvent polarity and coordinating ability modulate boronate formation, ion-pairing (especially for KBF3K), and solubility of the nucleophile, all of which differ across B(OH)2, Bpin, and BF3K species.\"\n  }\n}\n```",
+   "error": null,
    "cached": false,
-   "usage": {},
-   "model_reported": null,
-   "parsed": null
+   "usage": {
+    "completion_tokens": 320,
+    "prompt_tokens": 712,
+    "total_tokens": 1032,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 0,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_reported": "glm-4.7",
+   "parsed": {
+    "ligand": {
+     "step": "oxidative addition",
+     "substrate_feature": "C–X bond strength and electrophilicity of the aryl halide/triflate",
+     "attribute": "leaving_group",
+     "reason": "The ligand controls electron density and coordination geometry at Pd, governing the rate of oxidative addition into the C–X bond, which differs across Cl, Br, I, and OTf electrophiles."
+    },
+    "base": {
+     "step": "transmetalation",
+     "substrate_feature": "ease of generating the active boronate nucleophile from the boron species",
+     "attribute": "boron_species",
+     "reason": "The base converts the boron reagent (B(OH)2, Bpin, or BF3K) into the nucleophilic boronate required for transmetalation, and the rate and extent of this activation differ among the three boron species."
+    },
+    "solvent": {
+     "step": "transmetalation",
+     "substrate_feature": "boronate solvation, ion pairing, and nucleophile activation equilibria",
+     "attribute": "boron_species",
+     "reason": "Solvent polarity and coordinating ability modulate boronate formation, ion-pairing (especially for KBF3K), and solubility of the nucleophile, all of which differ across B(OH)2, Bpin, and BF3K species."
+    }
+   }
   },
   {
-   "text": "",
-   "error": "RateLimitError: Error code: 429 - 余额不足或无可用资源包,请充值。",
+   "text": "```json\n{\n  \"ligand\": {\n    \"step\": \"oxidative addition\",\n    \"substrate_feature\": \"C–X bond strength and electrophilicity of the aryl halide/pseudohalide\",\n    \"attribute\": \"leaving_group\",\n    \"reason\": \"The ligand controls electron density and coordination geometry at Pd, directly governing the rate and feasibility of oxidative addition into the C–X bond, which varies with the leaving group.\"\n  },\n  \"base\": {\n    \"step\": \"transmetalation\",\n    \"substrate_feature\": \"boron center electrophilicity and ease of forming the active Pd–O–B intermediate\",\n    \"attribute\": \"boron_species\",\n    \"reason\": \"The base activates the boron nucleophile by forming a boronate or Pd–O–B species, and the required base strength and mechanism differ substantially among B(OH)₂, Bpin, and BF₃K.\"\n  },\n  \"solvent\": {\n    \"step\": \"transmetalation\",\n    \"substrate_feature\": \"solvation of ionic base and boronate intermediates and coordination to Pd\",\n    \"attribute\": \"none\",\n    \"reason\": \"Solvent modulates transmetalation primarily through general polarity, ion-solvation, and catalyst coordination effects that do not map exclusively to either substrate attribute varied here.\"\n  }\n}\n```",
+   "error": null,
    "cached": false,
-   "usage": {},
-   "model_reported": null,
-   "parsed": null
+   "usage": {
+    "completion_tokens": 296,
+    "prompt_tokens": 712,
+    "total_tokens": 1008,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null,
+     "text_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 0,
+     "image_tokens": null,
+     "text_tokens": null
+    }
+   },
+   "model_reported": "glm-4.7",
+   "parsed": {
+    "ligand": {
+     "step": "oxidative addition",
+     "substrate_feature": "C–X bond strength and electrophilicity of the aryl halide/pseudohalide",
+     "attribute": "leaving_group",
+     "reason": "The ligand controls electron density and coordination geometry at Pd, directly governing the rate and feasibility of oxidative addition into the C–X bond, which varies with the leaving group."
+    },
+    "base": {
+     "step": "transmetalation",
+     "substrate_feature": "boron center electrophilicity and ease of forming the active Pd–O–B intermediate",
+     "attribute": "boron_species",
+     "reason": "The base activates the boron nucleophile by forming a boronate or Pd–O–B species, and the required base strength and mechanism differ substantially among B(OH)₂, Bpin, and BF₃K."
+    },
+    "solvent": {
+     "step": "transmetalation",
+     "substrate_feature": "solvation of ionic base and boronate intermediates and coordination to Pd",
+     "attribute": "none",
+     "reason": "Solvent modulates transmetalation primarily through general polarity, ion-solvation, and catalyst coordination effects that do not map exclusively to either substrate attribute varied here."
+    }
+   }
   }
  ],
- "majority": {}
+ "majority": {
+  "ligand": {
+   "attribute": "leaving_group",
+   "votes": {
+    "leaving_group": 3
+   },
+   "n_valid": 3,
+   "majority": true,
+   "step": "oxidative addition"
+  },
+  "base": {
+   "attribute": "boron_species",
+   "votes": {
+    "boron_species": 3
+   },
+   "n_valid": 3,
+   "majority": true,
+   "step": "transmetalation"
+  },
+  "solvent": {
+   "attribute": "boron_species",
+   "votes": {
+    "boron_species": 2,
+    "none": 1
+   },
+   "n_valid": 3,
+   "majority": true,
+   "step": "transmetalation"
+  }
+ }
 }
