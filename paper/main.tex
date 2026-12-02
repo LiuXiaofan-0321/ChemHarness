@@ -41,7 +41,7 @@ For choosing conditions for a new reaction, the relevant knowledge is the outcom
 \begin{itemize}
 \item Static condition selection: +5.6 to +19.4 points over precedents in the prompt on four LLMs (+2.5 / +5.3 on a frontier model); most of this is a model-free design rule, which the LLM improves by 0--3 points.
 \item DSD beats ChemAgent-style, dual-stream and gold-verified solution memories by 9--13 points on GLM-4.5-Air and GPT-6-Luna and ties with them on GLM-4.7, where re-using past reasoning helps but admission quality still does not matter.
-\item On SciBench-chem, executing the model's structure as a second view beats a ChemAgent-style memory by +3.5 [+0.2, +6.8] points with fewer calls; the margin is narrow.
+\item On SciBench-chem, executing the model's structure as a second view beats every ChemAgent variant and self-consistency by 2.6--4.4 points (CIs exclude 0) with fewer calls; the margin over dual-stream memory is not significant.
 \end{itemize}
 \item \emph{What the LLM contributes} (\S{}7): a reasoner on reasoning-bound tasks and a proposer of testable structural hypotheses on information-bound ones.
 \end{enumerate}
@@ -239,19 +239,17 @@ SciBench-chem ~\citep{wang2024scibench} has 229 test items in the paper version.
 \textbf{H3.} The LLM writes a typed, unit-annotated solution structure. Values come from trusted sources: CODATA constants ~\citep{mohr2025codata}, IUPAC atomic weights ~\citep{prohaska2022atomic}, pint units ~\citep{grecco2026pint}, and typed numerical operators (integration, root finding, eigenvalues) evaluated with SciPy ~\citep{virtanen2020scipy} in a sandbox. Exact checks verify dimensions, a pV-work sign convention and the order of magnitude. A direct CoT ~\citep{wei2022cot} answer is the second view. If the executed structure and the CoT answer agree within 5\%, that value is returned (2 calls). Otherwise a second structure and then a second CoT sample are drawn and a majority vote decides.
 
 
-\begin{table}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{SciBench-chem accuracy (\%) on the 229-item version, mean of 2 runs unless noted, and LLM calls per item.}\begin{tabular}{p{0.419\columnwidth}p{0.113\columnwidth}p{0.102\columnwidth}p{0.147\columnwidth}}\toprule
+\begin{table}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{SciBench-chem accuracy (\%) on the 229-item version and LLM calls per item; mean of 3 runs on GPT-6-Luna (dual-stream: 2) and 2 runs on GPT-6-Sol.}\begin{tabular}{p{0.372\columnwidth}p{0.128\columnwidth}p{0.115\columnwidth}p{0.167\columnwidth}}\toprule
 \raggedright Method & \raggedright GPT-6-Luna & \raggedright GPT-6-Sol & \raggedright Calls / item \tabularnewline \midrule
-\raggedright direct CoT & \raggedright 77.5 & \raggedright 80.8 & \raggedright 1 \tabularnewline
+\raggedright direct CoT & \raggedright 77.4 & \raggedright 80.8 & \raggedright 1 \tabularnewline
 \raggedright self-consistency @3 & \raggedright 79.0 & \raggedright 80.3 & \raggedright 3 \tabularnewline
-\raggedright dual-stream memory (1 run) & \raggedright 79.9 & \raggedright --- & \raggedright 2 \tabularnewline
+\raggedright dual-stream memory & \raggedright 79.9 & \raggedright --- & \raggedright 2 \tabularnewline
 \raggedright ChemAgent-style memory & \raggedright 77.9 & \raggedright 80.3 & \raggedright 3 \tabularnewline
-\raggedright ChemAgent, dev-seeded library (1 run) & \raggedright 79.5 & \raggedright --- & \raggedright 3 \tabularnewline
-\raggedright \textbf{H3 (ours)} & \raggedright \textbf{81.4} & \raggedright \textbf{82.8} & \raggedright \textbf{2.3 / 2.2} \tabularnewline
+\raggedright ChemAgent, dev-seeded library & \raggedright 77.3 & \raggedright --- & \raggedright 3 \tabularnewline
+\raggedright \textbf{H3 (ours)} & \raggedright \textbf{81.7} & \raggedright \textbf{82.8} & \raggedright \textbf{2.3 / 2.2} \tabularnewline
 \bottomrule\end{tabular}\end{table}
 
-\textbf{Paired item-level CIs.} On GPT-6-Luna, H3 beats direct CoT by +3.9 [+1.1, +7.0], ChemAgent-style memory by +3.5 [+0.2, +6.8], SC@3 by +2.4 [$-$0.2, +5.2] and the dev-seeded ChemAgent by +2.0 [$-$1.3, +5.2]. On GPT-6-Sol it beats SC@3 by +2.4 [+0.2, +4.8], ChemAgent by +2.4 [$-$0.4, +5.5] and direct by +2.0 [+0.0, +4.1]. On a one-in-four subset of frontier GPT-6.2-Sol there is no gain (83.9 vs 83.9, n = 56).
-
-\textbf{H3 has the highest accuracy of all arms and uses fewer calls than every 3-call arm, but the margin is narrow;} dual-stream memory uses fewer calls (2) and scores 1.5 points lower in its single run. The gain comes from a second view that executes the model's own structure, with escalation on disagreement (sign errors fall from 5 to 1 per run), not from memory (a dev-verified equation-template memory adds nothing; ChemAgent's memory adds +0.4 over direct) and not from trusted values (values taken from the model give 78.2 vs 77.9).
+\textbf{Paired item-level CIs} (run-averaged per-item correctness). On GPT-6-Luna, H3 beats direct CoT by +4.2 [+1.5, +7.1], SC@3 by +2.6 [+0.3, +5.2], ChemAgent-style memory by +3.8 [+0.9, +7.0] and the dev-seeded ChemAgent by +4.4 [+1.9, +7.0], and it is ahead in all 9 run pairs against each; against dual-stream memory, which uses 2 calls, the gain is +1.7 [$-$1.3, +4.7] (6/6 run pairs positive). On GPT-6-Sol it beats SC@3 by +2.4 [+0.2, +4.8], ChemAgent by +2.4 [$-$0.4, +5.5] and direct by +2.0 [+0.0, +4.1]. On a one-in-four subset of frontier GPT-6.2-Sol there is no gain (83.9 vs 83.9, n = 56). H3 thus has the highest accuracy of all arms with fewer calls than every 3-call arm, but the margin is modest. The gain comes from a second view that executes the model's own structure, with escalation on disagreement (sign errors fall from 5 to 1 per run), not from memory (a dev-verified equation-template memory adds nothing; ChemAgent's memory adds +0.4 over direct) and not from trusted values (values taken from the model give 78.2 vs 77.9).
 
 \textbf{Why the margin cannot grow much.} About 12\% of items are answered wrongly by both views in the same way: textbook conventions and gold-label noise. No method that only re-uses the model's own knowledge can fix these (Prop. 1).
 

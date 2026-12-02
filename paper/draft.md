@@ -27,7 +27,7 @@ For choosing conditions for a new reaction, the relevant knowledge is the outcom
 4. *Results* (§6).
    - Static condition selection: +5.6 to +19.4 points over precedents in the prompt on four LLMs (+2.5 / +5.3 on a frontier model); most of this is a model-free design rule, which the LLM improves by 0–3 points.
    - DSD beats ChemAgent-style, dual-stream and gold-verified solution memories by 9–13 points on GLM-4.5-Air and GPT-6-Luna and ties with them on GLM-4.7, where re-using past reasoning helps but admission quality still does not matter.
-   - On SciBench-chem, executing the model's structure as a second view beats a ChemAgent-style memory by +3.5 [+0.2, +6.8] points with fewer calls; the margin is narrow.
+   - On SciBench-chem, executing the model's structure as a second view beats every ChemAgent variant and self-consistency by 2.6–4.4 points (CIs exclude 0) with fewer calls; the margin over dual-stream memory is not significant.
 5. *What the LLM contributes* (§7): a reasoner on reasoning-bound tasks and a proposer of testable structural hypotheses on information-bound ones.
 
 ## 2. Related work
@@ -187,20 +187,18 @@ SciBench-chem [@wang2024scibench] has 229 test items in the paper version. All d
 
 **H3.** The LLM writes a typed, unit-annotated solution structure. Values come from trusted sources: CODATA constants [@mohr2025codata], IUPAC atomic weights [@prohaska2022atomic], pint units [@grecco2026pint], and typed numerical operators (integration, root finding, eigenvalues) evaluated with SciPy [@virtanen2020scipy] in a sandbox. Exact checks verify dimensions, a pV-work sign convention and the order of magnitude. A direct CoT [@wei2022cot] answer is the second view. If the executed structure and the CoT answer agree within 5%, that value is returned (2 calls). Otherwise a second structure and then a second CoT sample are drawn and a majority vote decides.
 
-Table: SciBench-chem accuracy (%) on the 229-item version, mean of 2 runs unless noted, and LLM calls per item.
+Table: SciBench-chem accuracy (%) on the 229-item version and LLM calls per item; mean of 3 runs on GPT-6-Luna (dual-stream: 2) and 2 runs on GPT-6-Sol.
 
 | Method | GPT-6-Luna | GPT-6-Sol | Calls / item |
 |---|---|---|---|
-| direct CoT | 77.5 | 80.8 | 1 |
+| direct CoT | 77.4 | 80.8 | 1 |
 | self-consistency @3 | 79.0 | 80.3 | 3 |
-| dual-stream memory (1 run) | 79.9 | — | 2 |
+| dual-stream memory | 79.9 | — | 2 |
 | ChemAgent-style memory | 77.9 | 80.3 | 3 |
-| ChemAgent, dev-seeded library (1 run) | 79.5 | — | 3 |
-| **H3 (ours)** | **81.4** | **82.8** | **2.3 / 2.2** |
+| ChemAgent, dev-seeded library | 77.3 | — | 3 |
+| **H3 (ours)** | **81.7** | **82.8** | **2.3 / 2.2** |
 
-**Paired item-level CIs.** On GPT-6-Luna, H3 beats direct CoT by +3.9 [+1.1, +7.0], ChemAgent-style memory by +3.5 [+0.2, +6.8], SC@3 by +2.4 [−0.2, +5.2] and the dev-seeded ChemAgent by +2.0 [−1.3, +5.2]. On GPT-6-Sol it beats SC@3 by +2.4 [+0.2, +4.8], ChemAgent by +2.4 [−0.4, +5.5] and direct by +2.0 [+0.0, +4.1]. On a one-in-four subset of frontier GPT-6.2-Sol there is no gain (83.9 vs 83.9, n = 56).
-
-**H3 has the highest accuracy of all arms and uses fewer calls than every 3-call arm, but the margin is narrow;** dual-stream memory uses fewer calls (2) and scores 1.5 points lower in its single run. The gain comes from a second view that executes the model's own structure, with escalation on disagreement (sign errors fall from 5 to 1 per run), not from memory (a dev-verified equation-template memory adds nothing; ChemAgent's memory adds +0.4 over direct) and not from trusted values (values taken from the model give 78.2 vs 77.9).
+**Paired item-level CIs** (run-averaged per-item correctness). On GPT-6-Luna, H3 beats direct CoT by +4.2 [+1.5, +7.1], SC@3 by +2.6 [+0.3, +5.2], ChemAgent-style memory by +3.8 [+0.9, +7.0] and the dev-seeded ChemAgent by +4.4 [+1.9, +7.0], and it is ahead in all 9 run pairs against each; against dual-stream memory, which uses 2 calls, the gain is +1.7 [−1.3, +4.7] (6/6 run pairs positive). On GPT-6-Sol it beats SC@3 by +2.4 [+0.2, +4.8], ChemAgent by +2.4 [−0.4, +5.5] and direct by +2.0 [+0.0, +4.1]. On a one-in-four subset of frontier GPT-6.2-Sol there is no gain (83.9 vs 83.9, n = 56). H3 thus has the highest accuracy of all arms with fewer calls than every 3-call arm, but the margin is modest. The gain comes from a second view that executes the model's own structure, with escalation on disagreement (sign errors fall from 5 to 1 per run), not from memory (a dev-verified equation-template memory adds nothing; ChemAgent's memory adds +0.4 over direct) and not from trusted values (values taken from the model give 78.2 vs 77.9).
 
 **Why the margin cannot grow much.** About 12% of items are answered wrongly by both views in the same way: textbook conventions and gold-label noise. No method that only re-uses the model's own knowledge can fix these (Prop. 1).
 

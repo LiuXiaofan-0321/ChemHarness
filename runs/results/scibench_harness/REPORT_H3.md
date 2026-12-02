@@ -68,3 +68,20 @@ H3 vs ChemAgent+dev 库：+2.0 [−1.3, +5.2]。不增调用的子臂与消融�
 - 结果：`runs/results/scibench_harness/h3_tables.md`、`h3_results.json`（两骨干全部臂、CI、错误类别、子集、路由）、`h3_dev_summary.txt`（dev 决策）、`h3_frontier_subset.md`（GPT-6.2-Sol 抽查）。
 - 原始（含题面，不发布）：`runs/raw/scibench_harness/gpt-6-luna/{h3_dev,h3_test,h3_test_tmpl,chemagent,chemagent_devlib,sc}.jsonl`、`runs/raw/scibench_harness/gpt-6-sol/{h3_test,chemagent,chemagent_s1,sc}.jsonl`、`runs/raw/scibench_harness/gpt-6.2-sol/h3_test_every4.jsonl`、`runs/raw/e6/{gpt-6-luna,gpt-6-sol}/direct.jsonl`（seeds 0,1）、`runs/raw/e6/gpt-6-sol/pot.jsonl`；日志 `runs/raw/scibench_harness/logs/`。
 - 代码：`chemharness/quantities.py`（算子 + pV kind）、`scripts/scibench_harness/{run_harness2,prompts2,analyze2}.py`，以及 `sbh.py`、`run_chemagent.py`、`analyze.py` 的增量修改。未做任何 git 操作。
+
+## 附录 A：加跑后的多 run 结果（GPT-6-Luna，229 版，2026-12-02）
+按协调者要求加跑：H3、direct、SC@3、ChemAgent 式记忆各到 3 runs，dev 库种子 ChemAgent 到 3 runs，双流记忆到 2 runs。H3 与各基线均未改动（种子 2 / SC 样本 106–108 走原机制），所有调用含缓存命中一律计数。配对 item-level bootstrap（10,000 次，per-item 正确率按 run 平均）与此前程序相同。数字出自 `h3_tables.md` / `h3_results.json`（`analyze2.py` 重算）。
+
+| 方法 | runs | 229 版 | 调用/题 | H3 − 该方法 [95% CI] | H3_i − ref_j 为正的 run 对 |
+|---|---|---|---|---|---|
+| direct CoT | 3 | 77.4 ± 0.3 | 1.00 | +4.2 [+1.5, +7.1] | 9/9（最小 +3.5） |
+| SC@3 | 3 | 79.0 ± 0.4 | 3.00 | +2.6 [+0.3, +5.2] | 9/9（最小 +1.7） |
+| ChemAgent 式记忆 | 3 | 77.9 ± 0.7 | 3.00 | +3.8 [+0.9, +7.0] | 9/9（最小 +2.6） |
+| ChemAgent + dev 库种子 | 3 | 77.3 ± 1.9 | 3.00 | +4.4 [+1.9, +7.0] | 9/9（最小 +1.7） |
+| 双流记忆（ICLR'27） | 2 | 79.9 ± 0.6 | 2.00 | +1.7 [−1.3, +4.7] | 6/6（最小 +0.9） |
+| **H3** | 3 | **81.7 ± 0.4**（各 run 81.2 / 81.7 / 82.1） | 2.33 | — | — |
+
+- 结论：**H3 对两个 ChemAgent 变体（原版 3 runs、dev 库种子 3 runs）的配对 CI 都排除 0，且对 direct 与 SC@3 也排除 0**；跨 run 符号检验 9/9 为正（精确双侧 p = 0.004，run 对不独立，仅作方差参考）。dev 库种子版第 2、3 run 为 76.4 / 76.0，首 run 的 79.5 是偏高的单次结果。
+- 未排除 0 的只有双流记忆（非 ChemAgent 变体，2 runs，+1.7 [−1.3, +4.7]），但 6/6 run 对均为正。双流记忆 seed 0 重放时窗口内记忆状态略有不同，第 1 run 由 79.9 变为 80.3。
+- 223 版：H3 83.6 ± 0.3，对 direct +4.6 [+1.9, +7.6]。
+- 原始文件：`runs/raw/scibench_harness/gpt-6-luna/{h3_test,sc,dual,chemagent,chemagent_s2,chemagent_devlib,chemagent_devlib_s1,chemagent_devlib_s2}.jsonl`、`runs/raw/e6/gpt-6-luna/direct.jsonl`（seeds 0–2）。

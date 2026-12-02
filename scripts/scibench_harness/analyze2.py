@@ -87,7 +87,7 @@ def dev_summary(model: str, tag: str) -> None:
     print("  wrong under frozen policy:")
     for r in wrong:
         it = items[r["key"]]
-        print(f"    {it.subset}/{it.idx} gold={it.gold:.4g} pred={decide(r)['pred']} route={decide(r)['route']} A={r['struct0'].get('value')} B={r['cot0'].get('value')} ops={(r['struct0'].get('attempt0') or {}).get('operators')} :: {it.text[:100]}")
+        print(f"    {it.subset}/{it.idx} gold={it.gold:.4g} pred={decide(r)['pred']} route={decide(r)['route']} A={r['struct0'].get('value')} B={r['cot0'].get('value')} ops={(r['struct0'].get('attempt0') or {}).get('operators')}")
 
 
 # ------------------------------------------------------------------ test arms
@@ -242,10 +242,10 @@ def test_tables(models: list[str]) -> None:
         pot = arm_e6(model, "pot")
         if pot:
             arms["PoT (T=0, sandbox)"] = pot
-        sc2 = arm_sc(model, 2, [[100, 101], [103, 104]])
+        sc2 = arm_sc(model, 2, [[100, 101], [103, 104], [106, 107]])
         if sc2:
             arms["self-consistency @2 (T=0.7)"] = sc2
-        sc3 = arm_sc(model, 3, [[100, 101, 102], [103, 104, 105]])
+        sc3 = arm_sc(model, 3, [[100, 101, 102], [103, 104, 105], [106, 107, 108]])
         if sc3:
             arms["self-consistency @3 (T=0.7)"] = sc3
         sc5 = arm_sc(model, 5, [[100, 101, 102, 103, 104]])
@@ -275,6 +275,8 @@ def test_tables(models: list[str]) -> None:
             refs["ChemAgent"] = ca
         if cad:
             refs["ChemAgent+devlib"] = cad
+        if dual:
+            refs["dual-stream"] = dual
         summ = {name: summarize(a, items_by_v, refs) for name, a in arms.items() if a}
         res_m = {"arms": summ, "error_classes_v229": {name: error_classes(a, items_by_v["v229"]) for name, a in arms.items() if a}}
         if h3:
@@ -300,6 +302,22 @@ def test_tables(models: list[str]) -> None:
                     for op in r["extra"]["ops"]:
                         ops[op] = ops.get(op, 0) + 1
             res_m["h3_operator_use"] = ops
+        # run-to-run variance: per-run accuracies (229) and all run-pair differences H3_i - ref_j with an exact sign test
+        if h3:
+            from math import comb
+            def per_run(arm):
+                M = acc_matrix(arm, items_by_v["v229"])
+                return [float(np.nanmean(M[i]) * 100) for i in range(M.shape[0])]
+            runvar = {"H3": per_run(h3)}
+            for rname, ref in refs.items():
+                hr, rr = per_run(h3), per_run(ref)
+                diffs = [a - b for a in hr for b in rr]
+                pos = sum(1 for d in diffs if d > 0); neg = sum(1 for d in diffs if d < 0); n = pos + neg
+                k = min(pos, neg)
+                p = min(1.0, 2 * sum(comb(n, i) for i in range(k + 1)) / 2 ** n) if n else 1.0
+                runvar[rname] = {"runs": rr, "pair_diffs": diffs, "pos": pos, "neg": neg, "sign_test_p_two_sided": p,
+                                 "min_diff": min(diffs), "max_diff": max(diffs)}
+            res_m["h3_run_variance_v229"] = runvar
         # discordant items between H3 and each reference (229 version; item accuracies averaged over runs)
         if h3:
             disc = {}
@@ -328,6 +346,13 @@ def test_tables(models: list[str]) -> None:
             md.append("- route frequency: " + ", ".join(f"{k} {v*100:.1f}%" for k, v in res_m["h3_routes_v229"].items()))
             md.append("- route accuracy (n): " + ", ".join(f"{k} {v[0]*100:.1f}% ({v[1]})" for k, v in res_m["h3_route_accuracy_v229"].items()))
             md.append("- numeric operators used in structure A: " + (", ".join(f"{k} {v}" for k, v in res_m["h3_operator_use"].items()) or "none"))
+            md.append("\n### Run-to-run variance (229 items): per-run accuracies and all run-pair differences H3_i − ref_j\n")
+            md.append(f"- H3 per run: {', '.join(f'{x:.1f}' for x in res_m['h3_run_variance_v229']['H3'])}")
+            for rname, rv in res_m["h3_run_variance_v229"].items():
+                if rname == "H3":
+                    continue
+                md.append(f"- {rname} per run: {', '.join(f'{x:.1f}' for x in rv['runs'])}; H3_i − ref_j over {len(rv['pair_diffs'])} run pairs: "
+                          f"min {rv['min_diff']:+.1f}, max {rv['max_diff']:+.1f}, positive {rv['pos']}/{rv['pos']+rv['neg']} (exact two-sided sign test p = {rv['sign_test_p_two_sided']:.3f}; run pairs are not independent)")
             md.append("- discordant items (229, run-averaged): " + "; ".join(
                 f"vs {k}: H3 better on {v['h3_better']} items (+{v['h3_better_sum']:.1f}), {k} better on {v['ref_better']} (+{v['ref_better_sum']:.1f})"
                 for k, v in res_m["h3_discordant_v229"].items()))

@@ -1,0 +1,27 @@
+# dev split, gpt-6-luna, h3_dev.jsonl: 43 records, seeds [0]
+  struct0 (A)                   83.7
+  cot0 (B)                      86.0
+  struct1 (C, T=0.7)            81.4
+  cot1 (D, T=0.7)               93.0
+  struct0 no sign rule          83.7
+  struct0 model values          83.7
+  struct0 attempt0 only         76.7
+  A else B (fallback)           83.7
+  oracle A|B                  88.4
+  oracle A|B|C|D              95.3
+  policy fallback=struct_clean_else_cot  acc  88.4  adaptive calls/item 2.26  routes {'agree': 39, 'vote3': 2, 'vote4': 1, 'fallback': 1}
+  policy fallback=cot                    acc  88.4  adaptive calls/item 2.26  routes {'agree': 39, 'vote3': 2, 'vote4': 1, 'fallback': 1}
+  policy fallback=struct                 acc  88.4  adaptive calls/item 2.26  routes {'agree': 39, 'vote3': 2, 'vote4': 1, 'fallback': 1}
+  A,B both have a value: 43/43; agree: 39; agreement precision 89.7%
+  disagreements: 4; A right 1, B right 2, C right 2, D right 4
+  struct0: attempt0 has value 39/43; repaired 4; operators used {'integrate(': 3, 'nsolve(': 2}
+    quan/3 gold=4.979e-06 A=4.978208999291887e-06 B=9.956418e-06 C=4.978208999291887e-06 D=4.9782e-06 fails=[] route=vote3:struct0
+    matter/7 gold=6 A=6.828750931433499 B=5.96 C=5.959512313180888 D=5.96 fails=[] route=vote3:struct1
+    chemmc/4 gold=0.7071 A=1.0 B=0.70710678 C=-1.0 D=0.70710678 fails=[] route=vote4:cot0
+    atkins/5 gold=8.7 A=0.04735797706394154 B=0.0199 C=0.03417176287568715 D=8.7 fails=[] route=fallback:struct0
+  wrong under frozen policy:
+    atkins/7 gold=226 pred=130.25707997193462 route=agree A=130.25707997193462 B=130.2 ops=[]
+    chemmc/5 gold=0 pred=0.7071067811865495 route=agree A=0.7071067811865495 B=0.70710678 ops=['integrate(']
+    atkins/6 gold=0.23 pred=4.25906866806593 route=agree A=4.25906866806593 B=4.26 ops=[]
+    atkins/11 gold=120 pred=127.4985849598674 route=agree A=127.4985849598674 B=127.7 ops=[]
+    atkins/5 gold=8.7 pred=0.04735797706394154 route=fallback:struct0 A=0.04735797706394154 B=0.0199 ops=[]
