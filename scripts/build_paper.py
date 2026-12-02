@@ -2,8 +2,8 @@
 
 Outputs
   paper/draft.pdf   readable PDF (pure Python: markdown -> HTML -> xhtml2pdf, DejaVu Serif), figures embedded
-  paper/main.tex    LaTeX source (article class; swap the preamble for the ICML 2027 style file when it is
-                    available, e.g. on Overleaf), figures referenced from paper/figs/
+  paper/main.tex    LaTeX source (article class), figures referenced from paper/figs/
+  paper/icml/       ICML 2027 submission source and PDF (official icml2027.sty / .bst; compile with tectonic)
 No TeX installation is needed for the PDF. Usage: .venv/bin/python scripts/build_paper.py
 """
 from __future__ import annotations
@@ -100,6 +100,7 @@ def build_pdf(md: str) -> Path:
         return (f'<div class="fig"><img src="{src}" width="480"/></div>'
                 f'<p class="cap">{cap}</p>')
 
+    md = re.sub(r"^Table: (.+)$", r"*\1*", md, flags=re.M)
     md = re.sub(r"\[@([^\]]+)\]", lambda m: "[" + ", ".join(k.strip().lstrip("@") for k in m.group(1).split(";")) + "]", md)
     body = markdown.markdown(md, extensions=["tables", "sane_lists"])
     body = re.sub(r"<p>@@FIG (.+?)\|(.+?)@@</p>", fig_html, body)
@@ -142,12 +143,25 @@ def tex_escape(s: str) -> str:
     return s
 
 
+_YEARS: dict[str, int] = {}
+
+
+def _year(key: str) -> int:
+    if not _YEARS:
+        bib = (PAPER / "refs.bib").read_text()
+        for m in re.finditer(r"@\w+\{([^,\s]+),(.*?)\n\}", bib, re.S):
+            y = re.search(r"\byear\s*=\s*\{?(\d{4})", m.group(2))
+            _YEARS[m.group(1)] = int(y.group(1)) if y else 9999
+    return _YEARS.get(key, 9999)
+
+
 def inline(s: str) -> str:
     parts = re.split(r"(`[^`]+`|\[@[^\]]+\])", s)
     res = []
     for p in parts:
         if p.startswith("[@") and p.endswith("]"):
             keys = [k.strip().lstrip("@") for k in p[1:-1].split(";")]
+            keys = sorted(keys, key=_year)          # stable: same-year keys keep their order
             res.append("~\\citep{" + ",".join(keys) + "}")
             continue
         if p.startswith("`") and p.endswith("`"):
@@ -187,10 +201,15 @@ def build_tex(md: str, write: bool = True):
         out.append("\\item " + inline(text))
 
     in_app = False                                   # appendix tables stay in place, one column
+    caption = None                                   # from a "Table: ..." line, placed above the table
     while i < len(lines):
         ln = lines[i]
         if ln.startswith("## Appendix"):
             in_app = True
+        if ln.startswith("Table: "):
+            caption = ln[7:].strip()
+            i += 1
+            continue
         if ln.startswith("@@FIG "):
             close_list()
             name, cap = ln[6:-2].split("|", 1)
@@ -201,7 +220,7 @@ def build_tex(md: str, write: bool = True):
         elif ln.startswith("## "):
             close_list()
             t = re.sub(r"^\d+(\.\d+)*\.?\s*", "", ln[3:])
-            out.append("\\section*{%s}" % inline(t) if ln[3:].startswith(("Abstract", "Appendix")) else "\\section{%s}" % inline(t))
+            out.append("\\section*{%s}" % inline(t) if ln[3:].startswith(("Abstract", "Appendix", "AI Use Statement", "Impact Statement")) else "\\section{%s}" % inline(t))
         elif ln.startswith("### "):
             close_list()
             out.append("\\subsection{%s}" % inline(re.sub(r"^\d+(\.\d+)*\.?\s*", "", ln[4:])))
@@ -222,7 +241,9 @@ def build_tex(md: str, write: bool = True):
             widths = [max(0.08 if narrow else 0.035, (0.99 - 0.052 * ncol if narrow else 0.99 - 0.025 * ncol) * l / tot) for l in lens]
             spec = "".join("p{%.3f%s}" % (w, unit) for w in widths)
             out.append("\\begin{%s}[%s]\\centering\\footnotesize\\renewcommand{\\arraystretch}{1.1}"
-                       "\\begin{tabular}{%s}\\toprule" % (env, "H" if in_app else "t", spec))
+                       "%s\\begin{tabular}{%s}\\toprule"
+                       % (env, "H" if in_app else "t", ("\\caption{%s}" % inline(caption)) if caption else "", spec))
+            caption = None
             for k, r in enumerate(rows):
                 cells = [("\\raggedright " + inline(c)) for c in r]
                 out.append(" & ".join(cells) + " \\tabularnewline" + (" \\midrule" if k == 0 else ""))
@@ -258,7 +279,7 @@ def build_tex(md: str, write: bool = True):
 
 # ----------------------------------------------------------------------------- ICML version
 ICML_DIR = PAPER / "icml"
-ICML_SRC = Path.home() / ".local" / "icml-template" / "icml2026"   # ICML 2027 style not yet published
+ICML_SRC = Path.home() / ".local" / "icml-template" / "icml2027_dl" / "extracted"   # official, 2026-10-30 version
 ICML_PREAMBLE = r"""\documentclass{article}
 \usepackage{microtype}
 \usepackage{graphicx}
@@ -266,12 +287,18 @@ ICML_PREAMBLE = r"""\documentclass{article}
 \usepackage{float}
 \usepackage{hyperref}
 \newcommand{\theHalgorithm}{\arabic{algorithm}}
-\usepackage{icml2026}  %% swap for icml2027 when the official style is released
+\usepackage{icml2027}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{enumitem}
 \setlist{nosep,leftmargin=*}
-\usepackage{fontspec}  %% compiled with XeTeX (tectonic): Times-compatible fonts with real bold/italic
+\usepackage{iftex}
+\ifXeTeX  %% tectonic/XeTeX: Times-compatible OpenType fonts with real bold/italic
+\usepackage{fontspec}
 \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\else     %% pdfLaTeX (e.g. Overleaf): Type-1 Times from icml2027.sty, as ICML requires
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\fi
 \icmltitlerunning{%(running)s}
 \begin{document}
 \twocolumn[
@@ -317,7 +344,7 @@ def build_icml(md: str) -> Path:
         body, appendix = body.split("\\section*{Appendix}", 1)
         appendix = "\n\\clearpage\n\\appendix\n\\raggedbottom\n" + appendix
     out = (ICML_PREAMBLE % {"title": title, "running": running} + body
-           + "\n\\bibliography{refs}\n\\bibliographystyle{icml2026}\n" + appendix + "\n\\end{document}\n")
+           + "\n\\bibliography{refs}\n\\bibliographystyle{icml2027}\n" + appendix + "\n\\end{document}\n")
     path = ICML_DIR / "main.tex"
     path.write_text(out)
     return path

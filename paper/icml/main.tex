@@ -5,12 +5,18 @@
 \usepackage{float}
 \usepackage{hyperref}
 \newcommand{\theHalgorithm}{\arabic{algorithm}}
-\usepackage{icml2026}  % swap for icml2027 when the official style is released
+\usepackage{icml2027}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{enumitem}
 \setlist{nosep,leftmargin=*}
-\usepackage{fontspec}  % compiled with XeTeX (tectonic): Times-compatible fonts with real bold/italic
+\usepackage{iftex}
+\ifXeTeX  % tectonic/XeTeX: Times-compatible OpenType fonts with real bold/italic
+\usepackage{fontspec}
 \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\else     % pdfLaTeX (e.g. Overleaf): Type-1 Times from icml2027.sty, as ICML requires
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\fi
 \icmltitlerunning{Mechanistic Roles or Similarity?}
 \begin{document}
 \twocolumn[
@@ -29,11 +35,11 @@
 
 
 \begin{abstract}
-When a chemist reuses a ligand screen for a new substrate, the reason is rarely that the two reactions look alike: it is that the ligand acts on the same elementary step for the same kind of substrate. Agent memories, in contrast, retrieve past experience by reaction or text similarity. We ask whether the transferability of a reaction-condition factor is determined by its mechanistic role rather than by overall reaction or text similarity. Across five public high-throughput datasets, two of them pre-registered, the answer is split. In cross-couplings, ligand and base effects follow the substrate feature of their role, while Tanimoto and text similarity carry no signal, and routing transfer by role reaches 95\% of the best yield in 2.9 experiments versus 9.2 for similarity. Outside textbook chemistry, roles assigned by chemists and frontier LLMs are often wrong. Because a model's self-verified solutions carry no outcome information (Prop. 1), we build ChemHarness on measurements: memory stores outcomes, indexes them by design factor and mechanistic role, and accepts LLM-proposed roles only after completed campaigns confirm them. It beats ChemAgent-style and dual-stream solution memories by 9.1--14 points on condition selection across two vendors.
+Chemists reuse a ligand screen on a new substrate not because the two reactions look alike but because the ligand acts on the same elementary step, whereas agent memories retrieve past experience by reaction or text similarity. We ask whether the transferability of a reaction-condition factor is determined by its mechanistic role rather than by overall reaction or text similarity, and test this on five public high-throughput datasets, two of them pre-registered. In cross-couplings it is: ligand and base effects follow the substrate feature of their role, similarity adds nothing once the role is known, and routing transfer by role reaches 95\% of the best yield in 2.9 experiments versus 9.2 for similarity; outside textbook chemistry, however, roles assigned by chemists and frontier LLMs are often wrong. Because a model's self-verified solutions carry no outcome information, we build ChemHarness on measurements: its memory stores outcomes, indexes them by design factor and mechanistic role, and accepts LLM-proposed roles only after completed campaigns confirm them. On reaction-condition selection it beats ChemAgent-style and dual-stream solution memories by 9.1--14 points across two LLM vendors.
 \end{abstract}
 \section{Introduction}
 
-\textbf{The question.} A chemist does not reuse a ligand screen because two reactions \emph{look} alike, but because the ligand acts on the same step --- oxidative addition, say --- for the same kind of substrate. If condition knowledge transfers along mechanistic roles, then every agent memory we know is keyed the wrong way: they retrieve past experience by reaction or text similarity ~\citep{ouyang2026reasoningbank,zhang2026ace,wang2025awm,wei2025evomemory,tang2025chemagent}. We test this directly.
+\textbf{The question.} A chemist does not reuse a ligand screen because two reactions \emph{look} alike, but because the ligand acts on the same step --- oxidative addition, say --- for the same kind of substrate. If condition knowledge transfers along mechanistic roles, then every agent memory we know is keyed the wrong way: they retrieve past experience by reaction or text similarity ~\citep{wang2025awm,wei2025evomemory,tang2025chemagent,ouyang2026reasoningbank,zhang2026ace}. We test this directly.
 
 \begin{quote}\emph{Is the transferability of a reaction-condition factor determined by its mechanistic role --- the elementary step it acts on, and hence the substrate feature it depends on --- rather than by overall reaction or text similarity?}\end{quote}
 
@@ -44,7 +50,7 @@ When a chemist reuses a ligand screen for a new substrate, the reason is rarely 
 \item a concurrent ICLR 2027 submission ~\citep{anonymous2026chemharness} stores solutions on which a natural-language stream and a program stream agree.
 \end{itemize}
 
-Both are evaluated on SciBench-chem ~\citep{wang2024scibench}, a set of textbook calculations, and both assume that correctness can be verified by the model ~\citep{cobbe2021verifiers,lightman2024verify,chen2023codet}.
+Both are evaluated on SciBench-chem ~\citep{wang2024scibench}, a set of textbook calculations, and both assume that correctness can be verified by the model ~\citep{cobbe2021verifiers,chen2023codet,lightman2024verify}.
 
 For choosing conditions for a new reaction, the relevant knowledge is the outcome of experiments, which no model can verify. A memory built from the model's own samples carries no information about such outcomes (Prop. 1). Memory must therefore store measurements --- and then the question above decides how those measurements should be indexed.
 
@@ -80,8 +86,8 @@ For choosing conditions for a new reaction, the relevant knowledge is the outcom
 \begin{itemize}
 \item \textbf{Self-improving agents and memory.} ReasoningBank ~\citep{ouyang2026reasoningbank}, ACE ~\citep{zhang2026ace}, AWM ~\citep{wang2025awm}, Evo-Memory ~\citep{wei2025evomemory}; in chemistry, ChemAgent ~\citep{tang2025chemagent}, the ICLR'27 dual-stream submission ~\citep{anonymous2026chemharness}, InternAgent-1.5 ~\citep{feng2026internagent}, MolMem ~\citep{wang2026molmem}, CASCADE ~\citep{huang2025cascade}. MemEvolve ~\citep{zhang2026memevolve} evolves memory architectures and Dynamic Cheatsheet ~\citep{suzgun2026cheatsheet} curates strategies without labels. A minimal similarity-keyed memory often matches both ~\citep{liu2026trenchcoat}, which makes it the baseline a factor- and role-indexed memory must beat. MEMIG ~\citep{jang2026memig} stores oracle-measured effects under domain identifiers; we index by mechanistic role and gate LLM-proposed roles on data.
 \item \textbf{Reaction-condition prediction and optimisation.} RxnOptBench ~\citep{ge2026rxnoptbench}, EDBO ~\citep{shields2021edbo}, multi-task and transfer BO ~\citep{swersky2013multitask,feurer2018rgpe,taylor2023mtbo}, LLM-as-optimiser ~\citep{liu2024llambo}, Iron Mind ~\citep{macknight2025ironmind}. GOLLuM ~\citep{rankovic2026gollum} optimises within a campaign with LLM embeddings, ChemBOMAS ~\citep{han2025chembomas} uses LLM knowledge to partition the space and seed BO, and SciSelect-Gym ~\citep{tang2026sciselect} reuses completed campaigns to choose BO configurations. We instead transfer measured condition effects across campaigns, routed by mechanistic role.
-\item \textbf{Design of experiments.} One-factor-at-a-time designs and main-effects models ~\citep{montgomery2020design,czitrom1999ofat}.
-\item \textbf{Verified test-time search.} Math and code verifiers ~\citep{cobbe2021verifiers,lightman2024verify,chen2023codet}; NMR elucidation agents ~\citep{morales2026nmr}.
+\item \textbf{Design of experiments.} One-factor-at-a-time designs and main-effects models ~\citep{czitrom1999ofat,montgomery2020design}.
+\item \textbf{Verified test-time search.} Math and code verifiers ~\citep{cobbe2021verifiers,chen2023codet,lightman2024verify}; NMR elucidation agents ~\citep{morales2026nmr}.
 \end{itemize}
 
 We differ in \emph{what} memory stores (measurements only), \emph{how} it is keyed (experimental design, routed per factor), and in treating the LLM as a source of structure that is itself tested against data.
@@ -126,16 +132,7 @@ CIs come from a campaign bootstrap ~\citep{efron1979bootstrap}, together with a 
 \end{itemize}
 \end{itemize}
 
-\textbf{Who assigns roles correctly?} Counting annotated role features that the data support (12 factor annotations):
-
-\begin{table}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\begin{tabular}{p{0.348\columnwidth}p{0.538\columnwidth}}\toprule
-\raggedright Annotator & \raggedright Supported by data \tabularnewline \midrule
-\raggedright chemist & \raggedright 10 / 12 \tabularnewline
-\raggedright GPT-6.2-Sol & \raggedright 8 / 12 \tabularnewline
-\raggedright GPT-6-Luna & \raggedright 7 / 12 \tabularnewline
-\bottomrule\end{tabular}\end{table}
-
-All three fail on the Buchwald--Hartwig additive, which follows the halogen rather than the heteroarene.
+\textbf{Who assigns roles correctly?} Of 12 annotated role features, the data support 10 for the chemist, 8 for GPT-6.2-Sol and 7 for GPT-6-Luna. All three fail on the Buchwald--Hartwig additive, which follows the halogen rather than the heteroarene.
 
 \textbf{Consequence for optimisation.} We run the same sequential planner with different routings; the metric is the number of experiments needed to reach 95\% of the best yield.
 
@@ -179,20 +176,21 @@ On the 549 all-varying questions:
 \item across four LLMs, the accuracy ranking equals the centre-recovery ranking (Fig. 2, right).
 \end{itemize}
 
-Presentation order is the largest shared non-chemical error, as reported for multiple-choice LLM evaluation generally ~\citep{zheng2024robust,pezeshkpour2023order}. Shuffling options changes DeepSeek-V4.1-Flash's choice on 37\% of questions. In pairwise elicitation, swapping the order of A and B preserves the judgement only 25--31\% of the time.
+Presentation order is the largest shared non-chemical error, as reported for multiple-choice LLM evaluation generally ~\citep{pezeshkpour2023order,zheng2024robust}. Shuffling options changes DeepSeek-V4.1-Flash's choice on 37\% of questions. In pairwise elicitation, swapping the order of A and B preserves the judgement only 25--31\% of the time.
 
 \section{ChemHarness}
 
 \subsection{Principles}
 
-\begin{table*}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\begin{tabular}{p{0.035\textwidth}p{0.443\textwidth}p{0.443\textwidth}}\toprule
+
+\begin{table*}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{Design principles of ChemHarness and the evidence behind each.}\begin{tabular}{p{0.035\textwidth}p{0.443\textwidth}p{0.443\textwidth}}\toprule
 \raggedright \# & \raggedright Principle & \raggedright Evidence \tabularnewline \midrule
-\raggedright P1 & \raggedright Values come from experiments, not from the model & \raggedright Asking the LLM for per-condition scores needs 17.5--20.5 experiments to reach 95\% of the best yield in Suzuki campaigns --- worse than random (15.3) \tabularnewline
-\raggedright P2 & \raggedright Memory admits measurements only & \raggedright Prop. 1; self-verified admission stores 83\% known and about 17\% wrong items (Appendix B) \tabularnewline
-\raggedright P3 & \raggedright Key memory by experimental design & \raggedright Design-structured decoding +5.6 to +19.4 points; text-similarity or nearest-precedent keys give 0.216 \tabularnewline
-\raggedright P4 & \raggedright Route transfer per factor & \raggedright Suzuki: unrouted 10.5 $\rightarrow$ routed 3.5 experiments; the same DFT similarity goes 10.2 $\rightarrow$ 4.0 when routed (Prop. 3) \tabularnewline
-\raggedright P5 & \raggedright Never worse than the base model; every decision has provenance & \raggedright Hedge/EXP3 regret bounds (Prop. 2). When rule and LLM agree (84\% of questions), accuracy is 0.648; when they disagree, the rule gets 0.596 versus 0.294 for the LLM \tabularnewline
-\raggedright P6 & \raggedright Gate model-supplied structure on data & \raggedright LLM value-similarity helps only where it correlates with data (r = 0.70: $-$4.0 to $-$4.5 experiments); elsewhere it is uncorrelated or inverted \tabularnewline
+\raggedright P1 & \raggedright Values come from experiments, not from the model & \raggedright LLM per-condition scores need 17.5--20.5 Suzuki experiments to reach 95\%; random needs 15.3 \tabularnewline
+\raggedright P2 & \raggedright Memory admits measurements only & \raggedright Prop. 1; self-verified admission stores 83\% known and 17\% wrong items \tabularnewline
+\raggedright P3 & \raggedright Key memory by experimental design & \raggedright DSD +5.6 to +19.4 points; text-similarity keys give 0.216 \tabularnewline
+\raggedright P4 & \raggedright Route transfer per factor & \raggedright Suzuki: 10.5 $\rightarrow$ 3.5 experiments; DFT similarity 10.2 $\rightarrow$ 4.0 when routed (Prop. 3) \tabularnewline
+\raggedright P5 & \raggedright Never worse than the base model; provenance for every decision & \raggedright Hedge/EXP3 bound (Prop. 2); on disagreement the rule gets 0.596, the LLM 0.294 \tabularnewline
+\raggedright P6 & \raggedright Gate model-supplied structure on data & \raggedright LLM similarity helps only where it correlates with data (r = 0.70) \tabularnewline
 \bottomrule\end{tabular}\end{table*}
 
 \subsection{Layers}
@@ -220,7 +218,8 @@ The harness is a pipeline of layers (\texttt{docs/ARCHITECTURE.md}); Fig. 3 show
 
 There are 850 single-varying and 310 all-varying questions; each shows 2--5 measured same-table rows. Every arm makes one LLM call per question. CIs are paired and paper-clustered (95\%).
 
-\begin{table*}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\begin{tabular}{p{0.150\textwidth}p{0.089\textwidth}p{0.137\textwidth}p{0.089\textwidth}p{0.116\textwidth}p{0.260\textwidth}}\toprule
+
+\begin{table*}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{RxnOptBench precedent subsets: accuracy on single-varying / all-varying questions; last column, DSD minus precedents-in-prompt with paired, paper-clustered 95\% CIs.}\begin{tabular}{p{0.150\textwidth}p{0.089\textwidth}p{0.137\textwidth}p{0.089\textwidth}p{0.116\textwidth}p{0.260\textwidth}}\toprule
 \raggedright Backbone & \raggedright No precedents & \raggedright Precedents in prompt & \raggedright Design rule & \raggedright \textbf{DSD} & \raggedright DSD $-$ in-prompt \tabularnewline \midrule
 \raggedright DeepSeek-V4.1-Flash & \raggedright 0.455 / 0.403 & \raggedright 0.592 / 0.371 & \raggedright 0.631 / 0.423 & \raggedright \textbf{0.649 / 0.426} & \raggedright +5.8 [3.2, 8.2] / +5.5 [0.3, 10.4] \tabularnewline
 \raggedright GLM-4.7 & \raggedright 0.434 / 0.323 & \raggedright 0.573 / 0.316 & \raggedright 0.613 / 0.416 & \raggedright \textbf{0.629 / 0.397} & \raggedright +5.6 [2.8, 8.6] / +8.1 [1.8, 14.5] \tabularnewline
@@ -253,7 +252,8 @@ Cells give single-varying / all-varying accuracy. Random: 0.366 / 0.172.
 
 Each campaign is one substrate (pair) screened on a shared grid: Suzuki 12 campaigns $\times$ 308 conditions, Buchwald--Hartwig 15 $\times$ 264, amide coupling ~\citep{wang2024bandit} 10 $\times$ 96. Metric: experiments to reach 95\% of the campaign maximum (budget 20), leave-one-campaign-out, 10 seeds, campaign-clustered CIs; every method shares one acquisition loop. Additional Suzuki baselines (single-task GP-BO, DFT similarity, LLM values) are in Appendix C.
 
-\begin{table*}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\begin{tabular}{p{0.369\textwidth}p{0.172\textwidth}p{0.172\textwidth}p{0.178\textwidth}}\toprule
+
+\begin{table*}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{Experiments to reach 95\% of the campaign maximum (leave-one-campaign-out, 10 seeds; lower is better). Parentheses: difference to naive transfer with a campaign-clustered 95\% CI.}\begin{tabular}{p{0.369\textwidth}p{0.172\textwidth}p{0.172\textwidth}p{0.178\textwidth}}\toprule
 \raggedright Arm & \raggedright Suzuki & \raggedright Buchwald--Hartwig & \raggedright Amide \tabularnewline \midrule
 \raggedright random & \raggedright 15.3 & \raggedright 16.4 & \raggedright 16.7 \tabularnewline
 \raggedright naive transfer (main effects, uniform) & \raggedright 10.5 & \raggedright 6.7 & \raggedright 14.4 \tabularnewline
@@ -279,9 +279,10 @@ On Buchwald--Hartwig, transfer of main effects reaches 95\% in 6--8 experiments 
 
 \subsection{Competing memories on our tasks}
 
-Papers are streamed in publication order; memory is written after each question and retrieved by TF-IDF top-3 over question text (\texttt{runs/results/baselines/REPORT.md}). GLM-4.5-Air, accuracy on the 850 single / 310 all-varying precedent questions:
+Papers are streamed in publication order; memory is written after each question and retrieved by TF-IDF top-3 over question text (\texttt{runs/results/baselines/REPORT.md}). GLM-4.5-Air, accuracy on the 850 single / 310 all-varying precedent questions (Table 4).
 
-\begin{table*}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\begin{tabular}{p{0.586\textwidth}p{0.101\textwidth}p{0.101\textwidth}p{0.101\textwidth}}\toprule
+
+\begin{table*}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{Competing memories on the precedent stream (GLM-4.5-Air): accuracy on single- and all-varying questions and LLM calls per question.}\begin{tabular}{p{0.586\textwidth}p{0.101\textwidth}p{0.101\textwidth}p{0.101\textwidth}}\toprule
 \raggedright Arm & \raggedright Single & \raggedright All & \raggedright Calls / q \tabularnewline \midrule
 \raggedright precedents in prompt & \raggedright 0.434 & \raggedright 0.255 & \raggedright 1 \tabularnewline
 \raggedright self-consistency @3 & \raggedright 0.444 & \raggedright 0.252 & \raggedright 3 \tabularnewline
@@ -325,7 +326,8 @@ SciBench-chem ~\citep{wang2024scibench} has 229 test items in the paper version;
 
 \textbf{H3.} The LLM writes a typed, unit-annotated solution structure. Values come from trusted sources: CODATA constants ~\citep{mohr2025codata}, IUPAC atomic weights ~\citep{prohaska2022atomic}, pint units ~\citep{grecco2026pint}, and typed numerical operators (integration, root finding, eigenvalues) evaluated with SciPy ~\citep{virtanen2020scipy} in a sandbox. Exact checks verify dimensions, a pV-work sign convention and the order of magnitude. A direct CoT ~\citep{wei2022cot} answer is the second view. If the executed structure and the CoT answer agree within 5\%, that value is returned (2 calls). Otherwise a second structure and then a second CoT sample are drawn and a majority vote decides.
 
-\begin{table}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\begin{tabular}{p{0.419\columnwidth}p{0.113\columnwidth}p{0.102\columnwidth}p{0.147\columnwidth}}\toprule
+
+\begin{table}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{SciBench-chem accuracy (\%) on the 229-item version, mean of 2 runs unless noted, and LLM calls per item.}\begin{tabular}{p{0.419\columnwidth}p{0.113\columnwidth}p{0.102\columnwidth}p{0.147\columnwidth}}\toprule
 \raggedright Method & \raggedright GPT-6-Luna & \raggedright GPT-6-Sol & \raggedright Calls / item \tabularnewline \midrule
 \raggedright direct CoT & \raggedright 77.5 & \raggedright 80.8 & \raggedright 1 \tabularnewline
 \raggedright self-consistency @3 & \raggedright 79.0 & \raggedright 80.3 & \raggedright 3 \tabularnewline
@@ -334,8 +336,6 @@ SciBench-chem ~\citep{wang2024scibench} has 229 test items in the paper version;
 \raggedright ChemAgent, dev-seeded library (1 run) & \raggedright 79.5 & \raggedright --- & \raggedright 3 \tabularnewline
 \raggedright \textbf{H3 (ours)} & \raggedright \textbf{81.4} & \raggedright \textbf{82.8} & \raggedright \textbf{2.3 / 2.2} \tabularnewline
 \bottomrule\end{tabular}\end{table}
-
-Accuracy on the 229-item version, mean over 2 runs unless noted.
 
 \textbf{Paired item-level CIs for H3 on GPT-6-Luna.}
 
@@ -379,11 +379,19 @@ We tested every structural role in which the LLM never states a yield (Appendix 
 
 \section{Limitations}
 
-Static gains partly reflect how screening tables are published (the design centre); the method's share is the main-effect transfer. HTE evidence covers 10--64 campaigns per table. GPT models were reached through a third-party relay with unverified release dates. RxnOptBench's licence allows releasing code only.
+Static gains partly reflect how screening tables are published (the design centre); the method's share is the main-effect transfer. HTE evidence covers 10--64 campaigns per table. GPT models were reached through a third-party relay with unverified release dates.
+
+\section*{AI Use Statement}
+
+The LLMs studied in this paper (GLM, DeepSeek and GPT models) are the experimental subjects and were called through provider APIs as described in §4 and §6. In addition, Claude models (Anthropic) were used as coding and research assistants under the authors' direction: they wrote and ran experiment code, drafted and edited text, and checked bibliography entries against primary records. The authors are responsible for all content.
+
+\section*{Impact Statement}
+
+This work studies how chemistry agents should store and transfer experimental knowledge. All experiments use public high-throughput datasets of common synthetic reactions (cross-couplings, amide couplings, deoxyfluorination, C--H arylation) and a public textbook benchmark; no new hazardous capability is introduced. Because the harness admits only measurements and records the provenance of every decision, it makes an agent's recommendations easier to audit. As with any reaction-optimisation tool, the methods could be applied to undesirable targets; we release code only, under the data licences of the benchmarks used.
 
 
 \bibliography{refs}
-\bibliographystyle{icml2026}
+\bibliographystyle{icml2027}
 
 \clearpage
 \appendix
@@ -413,9 +421,8 @@ Filtering 8 samples with the verifier lifts accuracy from 24.3\% to 38.6\%. LLM 
 
 \section{Additional Suzuki baselines}
 
-Suzuki, leave-one-campaign-out, with the brainstorm-B protocol:
 
-\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\begin{tabular}{p{0.701\columnwidth}p{0.185\columnwidth}}\toprule
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{Additional Suzuki baselines (leave-one-campaign-out, brainstorm-B protocol; experiments to reach 95\%).}\begin{tabular}{p{0.701\columnwidth}p{0.185\columnwidth}}\toprule
 \raggedright Suzuki arm & \raggedright Steps to 95\% \tabularnewline \midrule
 \raggedright single-task GP-BO with DFT descriptors ~\citep{shields2021edbo} & \raggedright 13.3 \tabularnewline
 \raggedright DFT similarity (one weight per source) & \raggedright 10.2 \tabularnewline
@@ -426,7 +433,8 @@ Suzuki, leave-one-campaign-out, with the brainstorm-B protocol:
 
 \section{LLM structural roles tested on information-bound tasks}
 
-\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\begin{tabular}{p{0.240\columnwidth}p{0.295\columnwidth}p{0.300\columnwidth}}\toprule
+
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{Structural roles in which the LLM never states a yield, the setting, and the finding.}\begin{tabular}{p{0.240\columnwidth}p{0.295\columnwidth}p{0.300\columnwidth}}\toprule
 \raggedright Role & \raggedright Setting & \raggedright Finding \tabularnewline \midrule
 \raggedright similarity between measured and candidate levels & \raggedright 262 single-varying questions where the level rule is silent & \raggedright LLM similarity correlates with fingerprints (Spearman 0.80 / 0.63). Transferring measured yields along either one \emph{hurts} ($-$8.0 points vs DSD on these questions); without the LLM it is no worse \tabularnewline
 \raggedright which row is the standard condition / controls & \raggedright 310 all-varying precedent questions & \raggedright It agrees with the design centre on 75\% of unique-centre questions. Inside ties it is no better than the value prior (0.25--0.28 vs an oracle 0.67) \tabularnewline
