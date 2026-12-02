@@ -151,7 +151,7 @@ def inline(s: str) -> str:
     return "".join(res)
 
 
-def build_tex(md: str) -> Path:
+def build_tex(md: str, write: bool = True):
     lines = md.split("\n")
     out = [r"""\documentclass[10pt,twocolumn]{article}
 % For submission: replace the next block by \usepackage{icml2027} and the ICML title/author macros.
@@ -161,13 +161,21 @@ def build_tex(md: str) -> Path:
 \usepackage{lmodern,microtype,booktabs,graphicx,amsmath,amssymb,enumitem,hyperref}
 \setlist{nosep,leftmargin=*}
 \begin{document}"""]
-    i, in_list = 0, None
+    i = 0
+    stack: list[tuple[str, int]] = []          # (environment, indentation) of open lists
 
-    def close_list():
-        nonlocal in_list
-        if in_list:
-            out.append("\\end{%s}" % in_list)
-            in_list = None
+    def close_list(to_indent: int = -1):
+        while stack and stack[-1][1] > to_indent:
+            out.append("\\end{%s}" % stack.pop()[0])
+
+    def list_item(env: str, indent: int, text: str):
+        close_list(indent)
+        if stack and stack[-1][1] == indent and stack[-1][0] != env:
+            out.append("\\end{%s}" % stack.pop()[0])
+        if not stack or stack[-1][1] < indent:
+            out.append("\\begin{%s}" % env)
+            stack.append((env, indent))
+        out.append("\\item " + inline(text))
 
     while i < len(lines):
         ln = lines[i]
@@ -194,25 +202,24 @@ def build_tex(md: str) -> Path:
                     rows.append(cells)
                 i += 1
             ncol = max(len(r) for r in rows)
-            spec = "p{0.22\\textwidth}" + "l" * (ncol - 1) if ncol > 3 else "l" * ncol
-            out.append("\\begin{table*}[t]\\centering\\small\\begin{tabular}{%s}\\toprule" % spec)
+            rows = [r + [""] * (ncol - len(r)) for r in rows]
+            lens = [min(60, max(4, max(len(r[c]) for r in rows))) for c in range(ncol)]
+            tot = sum(lens)
+            widths = [max(0.05, 0.94 * l / tot) for l in lens]
+            spec = "".join("p{%.3f\\textwidth}" % w for w in widths)
+            out.append("\\begin{table*}[t]\\centering\\footnotesize\\renewcommand{\\arraystretch}{1.1}"
+                       "\\begin{tabular}{%s}\\toprule" % spec)
             for k, r in enumerate(rows):
-                r = r + [""] * (ncol - len(r))
-                out.append(" & ".join(inline(c) for c in r) + " \\\\" + (" \\midrule" if k == 0 else ""))
+                cells = [("\\raggedright " + inline(c)) for c in r]
+                out.append(" & ".join(cells) + " \\tabularnewline" + (" \\midrule" if k == 0 else ""))
             out.append("\\bottomrule\\end{tabular}\\end{table*}")
             continue
         elif re.match(r"^\s*- ", ln):
-            if in_list != "itemize":
-                close_list()
-                out.append("\\begin{itemize}")
-                in_list = "itemize"
-            out.append("\\item " + inline(re.sub(r"^\s*- ", "", ln)))
+            indent = len(ln) - len(ln.lstrip(" "))
+            list_item("itemize", indent, re.sub(r"^\s*- ", "", ln))
         elif re.match(r"^\s*\d+\. ", ln):
-            if in_list != "enumerate":
-                close_list()
-                out.append("\\begin{enumerate}")
-                in_list = "enumerate"
-            out.append("\\item " + inline(re.sub(r"^\s*\d+\. ", "", ln)))
+            indent = len(ln) - len(ln.lstrip(" "))
+            list_item("enumerate", indent, re.sub(r"^\s*\d+\. ", "", ln))
         elif ln.strip() == "":
             close_list()
             out.append("")
@@ -222,10 +229,73 @@ def build_tex(md: str) -> Path:
         i += 1
     close_list()
     out.append("\\end{document}")
+    text = "\n".join(out) + "\n"
+    if not write:
+        return text
     for name, src, _, _ in FIGURES:
         shutil.copy(src, FIGS / name)
     path = PAPER / "main.tex"
-    path.write_text("\n".join(out) + "\n")
+    path.write_text(text)
+    return path
+
+
+# ----------------------------------------------------------------------------- ICML version
+ICML_DIR = PAPER / "icml"
+ICML_SRC = Path.home() / ".local" / "icml-template" / "icml2026"   # ICML 2027 style not yet published
+ICML_PREAMBLE = r"""\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage{icml2026}  %% swap for icml2027 when the official style is released
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\usepackage{fontspec}  %% compiled with XeTeX (tectonic): Times-compatible fonts with real bold/italic
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\icmltitlerunning{%(running)s}
+\begin{document}
+\twocolumn[
+  \icmltitle{%(title)s}
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Authors}{anon}
+  \end{icmlauthorlist}
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Authors}{anon@example.com}
+  \icmlkeywords{LLM agents, memory, chemistry, reaction conditions, self-improvement}
+  \vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+"""
+
+
+def build_icml(md: str) -> Path:
+    ICML_DIR.mkdir(exist_ok=True)
+    (ICML_DIR / "figs").mkdir(exist_ok=True)
+    for f in ICML_SRC.glob("*.sty"):
+        shutil.copy(f, ICML_DIR / f.name)
+    for f in ICML_SRC.glob("*.bst"):
+        shutil.copy(f, ICML_DIR / f.name)
+    for name, src, _, _ in FIGURES:
+        shutil.copy(src, ICML_DIR / "figs" / name)
+    tex = build_tex(md, write=False)
+    title = re.search(r"\\title\{(.+?)\}\\author", tex).group(1)
+    body = tex.split("\\maketitle", 1)[1].rsplit("\\end{document}", 1)[0]
+    # abstract: the section* Abstract up to the first numbered section, flattened into one block
+    m = re.search(r"\\section\*\{Abstract\}(.*?)(?=\\section\{)", body, re.S)
+    if m:
+        abs_txt = m.group(1)
+        abs_txt = re.sub(r"\\begin\{(itemize|enumerate)\}|\\end\{(itemize|enumerate)\}", "", abs_txt)
+        abs_txt = abs_txt.replace("\\item ", "")
+        abs_txt = re.sub(r"\n\s*\n+", "\n", abs_txt).strip()
+        body = body.replace(m.group(0), "\\begin{abstract}\n" + abs_txt + "\n\\end{abstract}\n")
+    # drop the draft-status line under the title
+    body = re.sub(r"^(\\emph\{|\*)Draft v.*$", "", body, flags=re.M)
+    running = "Information, Not Reasoning"
+    out = ICML_PREAMBLE % {"title": title, "running": running} + body + "\n\\end{document}\n"
+    path = ICML_DIR / "main.tex"
+    path.write_text(out)
     return path
 
 
@@ -233,3 +303,4 @@ if __name__ == "__main__":
     md = load_md()
     print("pdf:", build_pdf(md))
     print("tex:", build_tex(md))
+    print("icml:", build_icml(md))

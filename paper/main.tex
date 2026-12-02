@@ -48,7 +48,6 @@ We test both sides.
 \begin{enumerate}
 \item \emph{Measurement of the information bottleneck} (§3). Eleven distinct LLMs from three vendors give nearly flat accuracy and shared failures. A dissection shows that LLM accuracy on condition selection is explained by recovery of the design centre, not by chemistry.
 \item \emph{A harness built on the distinction} (§4). Six principles, each backed by an experiment:
-\end{enumerate}
 \begin{itemize}
 \item values from experiments, structure from models;
 \item memory admits measurements only;
@@ -57,23 +56,20 @@ We test both sides.
 \item a structure gate;
 \item a no-harm gate with provenance for every decision.
 \end{itemize}
-\begin{enumerate}
 \item \emph{Head-to-head on both kinds of task} (§5).
-\end{enumerate}
 \begin{itemize}
 \item On information-bound tasks, +5.6 to +19.4 points across four LLMs, shrinking to +2.5 / +5.3 on a frontier model.
 \item It beats ChemAgent-style, dual-stream and gold-verified solution memories by 9.5--13 points at a half to a third of their tokens.
 \item On three HTE datasets it halves the experiments needed.
 \item On the competitors' own reasoning-bound benchmark, every mechanism --- theirs and ours --- is within compute of direct CoT.
 \end{itemize}
-\begin{enumerate}
 \item \emph{What the LLM contributes} (§6). It is indispensable as a reasoner: removing it leaves 1.7\% on SciBench. On information-bound tasks we tested four structural roles on the static benchmark and three on HTE campaigns:
-\end{enumerate}
 \begin{itemize}
 \item its claims match parsers and rules where those apply, and match chance where they do not;
 \item position bias comes from the act of choosing from a list, whether the question asks for a value or for structure;
 \item gating structural claims on completed campaigns makes them harmless.
 \end{itemize}
+\end{enumerate}
 
 \section{Related work}
 
@@ -123,14 +119,14 @@ Presentation order is the largest shared non-chemical error. Shuffling options c
 
 \subsection{Principles}
 
-\begin{table*}[t]\centering\small\begin{tabular}{lll}\toprule
-\# & Principle & Evidence \\ \midrule
-P1 & Values come from experiments, not from the model & Asking the LLM for per-condition scores needs 17.5--20.5 experiments to reach 95\% of the best yield in Suzuki campaigns --- worse than random (15.3) \\
-P2 & Memory admits measurements only & Prop. 1; self-verified admission stores 83\% known and about 17\% wrong items (§6.3) \\
-P3 & Key memory by experimental design & Design-structured decoding +5.6 to +19.4 points; text-similarity or nearest-precedent keys give 0.216 \\
-P4 & Route transfer per factor & Suzuki: unrouted 10.5 $\rightarrow$ routed 3.5 experiments; the same DFT similarity goes 10.2 $\rightarrow$ 4.0 when routed (Prop. 3) \\
-P5 & Never worse than the base model; every decision has provenance & Hedge/EXP3 regret bounds (Prop. 2). When rule and LLM agree (84\% of questions), accuracy is 0.648; when they disagree, the rule gets 0.596 versus 0.294 for the LLM \\
-P6 & Gate model-supplied structure on data & LLM value-similarity helps only where it correlates with data (r = 0.70: $-$4.0 to $-$4.5 experiments); elsewhere it is uncorrelated or inverted \\
+\begin{table*}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\begin{tabular}{p{0.050\textwidth}p{0.455\textwidth}p{0.455\textwidth}}\toprule
+\raggedright \# & \raggedright Principle & \raggedright Evidence \tabularnewline \midrule
+\raggedright P1 & \raggedright Values come from experiments, not from the model & \raggedright Asking the LLM for per-condition scores needs 17.5--20.5 experiments to reach 95\% of the best yield in Suzuki campaigns --- worse than random (15.3) \tabularnewline
+\raggedright P2 & \raggedright Memory admits measurements only & \raggedright Prop. 1; self-verified admission stores 83\% known and about 17\% wrong items (§6.3) \tabularnewline
+\raggedright P3 & \raggedright Key memory by experimental design & \raggedright Design-structured decoding +5.6 to +19.4 points; text-similarity or nearest-precedent keys give 0.216 \tabularnewline
+\raggedright P4 & \raggedright Route transfer per factor & \raggedright Suzuki: unrouted 10.5 $\rightarrow$ routed 3.5 experiments; the same DFT similarity goes 10.2 $\rightarrow$ 4.0 when routed (Prop. 3) \tabularnewline
+\raggedright P5 & \raggedright Never worse than the base model; every decision has provenance & \raggedright Hedge/EXP3 regret bounds (Prop. 2). When rule and LLM agree (84\% of questions), accuracy is 0.648; when they disagree, the rule gets 0.596 versus 0.294 for the LLM \tabularnewline
+\raggedright P6 & \raggedright Gate model-supplied structure on data & \raggedright LLM value-similarity helps only where it correlates with data (r = 0.70: $-$4.0 to $-$4.5 experiments); elsewhere it is uncorrelated or inverted \tabularnewline
 \bottomrule\end{tabular}\end{table*}
 
 \subsection{Layers}
@@ -158,13 +154,13 @@ The harness is a pipeline of layers (\texttt{docs/ARCHITECTURE.md}); Fig. 2 (\te
 
 There are 850 single-varying and 310 all-varying questions; each shows 2--5 measured same-table rows. Every arm makes one LLM call per question. CIs are paired and paper-clustered (95\%).
 
-\begin{table*}[t]\centering\small\begin{tabular}{p{0.22\textwidth}lllll}\toprule
-Backbone & No precedents & Precedents in prompt & Design rule & \textbf{DSD} & DSD $-$ in-prompt \\ \midrule
-DeepSeek-V4.1-Flash & 0.455 / 0.403 & 0.592 / 0.371 & 0.631 / 0.423 & \textbf{0.649 / 0.426} & +5.8 [3.2, 8.2] / +5.5 [0.3, 10.4] \\
-GLM-4.7 & 0.434 / 0.323 & 0.573 / 0.316 & 0.613 / 0.416 & \textbf{0.629 / 0.397} & +5.6 [2.8, 8.6] / +8.1 [1.8, 14.5] \\
-GLM-4.5-Air & 0.446 / 0.310 & 0.439 / 0.248 & 0.625 / 0.394 & \textbf{0.633 / 0.394} & +19.4 [14.6, 24.6] / +14.5 [8.1, 21.3] \\
-GPT-6-Luna & 0.480 / 0.396 & 0.538 / 0.307 & 0.627 / 0.399 & \textbf{0.647 / 0.413} & +11.0 [7.2, 14.6] / +10.6 [4.5, 16.7] \\
-GPT-6.2-Sol (frontier) & 0.521 / 0.403 & 0.643 / 0.386 & 0.635 / 0.422 & \textbf{0.668 / 0.439} & +2.5 [$-$0.2, 5.2] / +5.3 [0.0, 10.1] \\
+\begin{table*}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\begin{tabular}{p{0.168\textwidth}p{0.099\textwidth}p{0.153\textwidth}p{0.099\textwidth}p{0.130\textwidth}p{0.290\textwidth}}\toprule
+\raggedright Backbone & \raggedright No precedents & \raggedright Precedents in prompt & \raggedright Design rule & \raggedright \textbf{DSD} & \raggedright DSD $-$ in-prompt \tabularnewline \midrule
+\raggedright DeepSeek-V4.1-Flash & \raggedright 0.455 / 0.403 & \raggedright 0.592 / 0.371 & \raggedright 0.631 / 0.423 & \raggedright \textbf{0.649 / 0.426} & \raggedright +5.8 [3.2, 8.2] / +5.5 [0.3, 10.4] \tabularnewline
+\raggedright GLM-4.7 & \raggedright 0.434 / 0.323 & \raggedright 0.573 / 0.316 & \raggedright 0.613 / 0.416 & \raggedright \textbf{0.629 / 0.397} & \raggedright +5.6 [2.8, 8.6] / +8.1 [1.8, 14.5] \tabularnewline
+\raggedright GLM-4.5-Air & \raggedright 0.446 / 0.310 & \raggedright 0.439 / 0.248 & \raggedright 0.625 / 0.394 & \raggedright \textbf{0.633 / 0.394} & \raggedright +19.4 [14.6, 24.6] / +14.5 [8.1, 21.3] \tabularnewline
+\raggedright GPT-6-Luna & \raggedright 0.480 / 0.396 & \raggedright 0.538 / 0.307 & \raggedright 0.627 / 0.399 & \raggedright \textbf{0.647 / 0.413} & \raggedright +11.0 [7.2, 14.6] / +10.6 [4.5, 16.7] \tabularnewline
+\raggedright GPT-6.2-Sol (frontier) & \raggedright 0.521 / 0.403 & \raggedright 0.643 / 0.386 & \raggedright 0.635 / 0.422 & \raggedright \textbf{0.668 / 0.439} & \raggedright +2.5 [$-$0.2, 5.2] / +5.3 [0.0, 10.1] \tabularnewline
 \bottomrule\end{tabular}\end{table*}
 
 Cells give single-varying / all-varying accuracy. Random: 0.366 / 0.172.
@@ -201,24 +197,24 @@ The budget is 20 experiments; the metric is the number of steps to reach 95\% of
 
 Tables: Suzuki (12 campaigns), Buchwald--Hartwig (15), amide coupling (Wang et al., Nature 2024; 10 anilines $\times$ 96 conditions). Leave-one-campaign-out, 10 seeds, steps to 95\% of the campaign maximum (packaged harness, \texttt{runs/results/hte3/forms.md}).
 
-\begin{table*}[t]\centering\small\begin{tabular}{p{0.22\textwidth}lll}\toprule
-Arm & Suzuki & Buchwald--Hartwig & Amide \\ \midrule
-random & 15.3 & 16.4 & 16.7 \\
-naive transfer (main effects, uniform) & 10.5 & 6.7 & 14.4 \\
-\textbf{flat attributes + hybrid transfer (no LLM, no chemist)} & \textbf{5.9} ($-$4.6 [$-$8.3, $-$1.6]) & \textbf{4.8} ($-$1.9 [$-$3.7, $-$0.3]) & \textbf{9.1} ($-$5.3 [$-$12.3, +2.2]) \\
-data-learned routing + transfer-form gate & 3.4 & 7.3 & 8.4 \\
-chemist routing (main effects) & 3.5 & 4.9 & 14.7 (pre-registered) \\
+\begin{table*}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\begin{tabular}{p{0.389\textwidth}p{0.181\textwidth}p{0.181\textwidth}p{0.188\textwidth}}\toprule
+\raggedright Arm & \raggedright Suzuki & \raggedright Buchwald--Hartwig & \raggedright Amide \tabularnewline \midrule
+\raggedright random & \raggedright 15.3 & \raggedright 16.4 & \raggedright 16.7 \tabularnewline
+\raggedright naive transfer (main effects, uniform) & \raggedright 10.5 & \raggedright 6.7 & \raggedright 14.4 \tabularnewline
+\raggedright \textbf{flat attributes + hybrid transfer (no LLM, no chemist)} & \raggedright \textbf{5.9} ($-$4.6 [$-$8.3, $-$1.6]) & \raggedright \textbf{4.8} ($-$1.9 [$-$3.7, $-$0.3]) & \raggedright \textbf{9.1} ($-$5.3 [$-$12.3, +2.2]) \tabularnewline
+\raggedright data-learned routing + transfer-form gate & \raggedright 3.4 & \raggedright 7.3 & \raggedright 8.4 \tabularnewline
+\raggedright chemist routing (main effects) & \raggedright 3.5 & \raggedright 4.9 & \raggedright 14.7 (pre-registered) \tabularnewline
 \bottomrule\end{tabular}\end{table*}
 
 On Suzuki (brainstorm B protocol):
 
-\begin{table*}[t]\centering\small\begin{tabular}{ll}\toprule
-Suzuki arm & Steps to 95\% \\ \midrule
-single-task GP-BO (DFT descriptors) & 13.3 \\
-DFT similarity (one weight per source) & 10.2 \\
-the same similarity routed per factor & 4.0 \\
-LLM-declared routing (DeepSeek-V4-Pro / Flash / GLM-4.7) & 4.4 / 4.8 / 5.8 \\
-LLM per-condition scores (values) & 17.5--20.5 \\
+\begin{table*}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\begin{tabular}{p{0.741\textwidth}p{0.199\textwidth}}\toprule
+\raggedright Suzuki arm & \raggedright Steps to 95\% \tabularnewline \midrule
+\raggedright single-task GP-BO (DFT descriptors) & \raggedright 13.3 \tabularnewline
+\raggedright DFT similarity (one weight per source) & \raggedright 10.2 \tabularnewline
+\raggedright the same similarity routed per factor & \raggedright 4.0 \tabularnewline
+\raggedright LLM-declared routing (DeepSeek-V4-Pro / Flash / GLM-4.7) & \raggedright 4.4 / 4.8 / 5.8 \tabularnewline
+\raggedright LLM per-condition scores (values) & \raggedright 17.5--20.5 \tabularnewline
 \bottomrule\end{tabular}\end{table*}
 
 On the amide table the transferable information sits in activator $\times$ base interactions, which a main-effects prior cannot carry. There, the pre-registered chemist rule and the GLM-declared routings fail, and the structure gate rejects them (activator routing rejected for 10/10 targets).
@@ -240,16 +236,16 @@ On Buchwald--Hartwig, transfer of main effects reaches 95\% in 6--8 experiments 
 
 Papers are streamed in publication order; memory is written after each question and retrieved by TF-IDF top-3 over question text (\texttt{runs/results/baselines/REPORT.md}). GLM-4.5-Air, accuracy on the 850 single / 310 all-varying precedent questions:
 
-\begin{table*}[t]\centering\small\begin{tabular}{p{0.22\textwidth}lll}\toprule
-Arm & Single & All & Calls / q \\ \midrule
-precedents in prompt & 0.434 & 0.255 & 1 \\
-self-consistency @3 & 0.444 & 0.252 & 3 \\
-one CoT stream, no memory & 0.516 & 0.274 & 1 \\
-ChemAgent-style memory (self-judged admission) & 0.514 & 0.271 & 2 \\
-same pipeline, admit everything & 0.514 & 0.261 & 2 \\
-dual-stream agreement memory & 0.509 & 0.242 & 3 \\
-oracle solution memory (admits only correct answers) & 0.532 & 0.316 & 1.5 \\
-\textbf{DSD (ours)} & \textbf{0.633} & \textbf{0.394} & 2 \\
+\begin{table*}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\begin{tabular}{p{0.619\textwidth}p{0.107\textwidth}p{0.107\textwidth}p{0.107\textwidth}}\toprule
+\raggedright Arm & \raggedright Single & \raggedright All & \raggedright Calls / q \tabularnewline \midrule
+\raggedright precedents in prompt & \raggedright 0.434 & \raggedright 0.255 & \raggedright 1 \tabularnewline
+\raggedright self-consistency @3 & \raggedright 0.444 & \raggedright 0.252 & \raggedright 3 \tabularnewline
+\raggedright one CoT stream, no memory & \raggedright 0.516 & \raggedright 0.274 & \raggedright 1 \tabularnewline
+\raggedright ChemAgent-style memory (self-judged admission) & \raggedright 0.514 & \raggedright 0.271 & \raggedright 2 \tabularnewline
+\raggedright same pipeline, admit everything & \raggedright 0.514 & \raggedright 0.261 & \raggedright 2 \tabularnewline
+\raggedright dual-stream agreement memory & \raggedright 0.509 & \raggedright 0.242 & \raggedright 3 \tabularnewline
+\raggedright oracle solution memory (admits only correct answers) & \raggedright 0.532 & \raggedright 0.316 & \raggedright 1.5 \tabularnewline
+\raggedright \textbf{DSD (ours)} & \raggedright \textbf{0.633} & \raggedright \textbf{0.394} & \raggedright 2 \tabularnewline
 \bottomrule\end{tabular}\end{table*}
 
 \textbf{DSD versus memory.} Pooled over both subsets, DSD beats ChemAgent-style memory by +12.0 [+7.1, +17.0] points, dual-stream memory by +13.1 [+8.5, +17.6] and oracle memory by +9.5 [+4.9, +14.0], using half to a third of their tokens.
@@ -282,16 +278,16 @@ SciBench-chem has 229 items (paper version; the 223-item release is also scored)
 
 The harness applies our principle here as follows: the LLM writes a typed solution structure (quantities with units, equations, sign convention) after a short derivation; CODATA constants, IUPAC masses, unit conversion and sandboxed arithmetic supply the values; exact checks verify dimensions, sign convention and order of magnitude.
 
-\begin{table*}[t]\centering\small\begin{tabular}{p{0.22\textwidth}lll}\toprule
-Method & GLM-4.7 (229, 3 runs) & GPT-6-Luna (229, 1 run) & Calls / item \\ \midrule
-direct CoT & 75.0 & 77.3 & 1 \\
-program-of-thought & 70.0 ($-$4.9 [$-$8.9, $-$1.2]) & 77.3 (+0.0) & 1 \\
-self-consistency @2 & --- & 78.2 (+0.9 [$-$2.2, +3.9]) & 2 \\
-self-consistency @3 & 76.4 (+1.5 [$-$2.0, +5.0]) & 79.5 (+2.2 [$-$0.4, +5.2]) & 3 \\
-dual-stream memory (ICLR'27 re-implementation) & 76.4 vs 76.6 direct (174 items) & 79.9 (+2.6 [$-$0.4, +6.1]) & 2 \\
-ChemAgent-style memory (ICLR'25 re-implementation) & --- & 79.5 (+2.2 [$-$0.9, +5.2]) & 3 \\
-harness: structure + checks + repair & 69.7 ($-$5.2 [$-$9.5, $-$1.0]) & 76.9 ($-$0.4 [$-$4.4, +3.5]) & 1.1 \\
-harness + CoT cross-check + fallback & 76.6 (+1.6 [$-$1.5, +4.7]) & 79.5 (+2.2 [$-$0.9, +5.2]) & 1.2 \\
+\begin{table*}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\begin{tabular}{p{0.402\textwidth}p{0.249\textwidth}p{0.193\textwidth}p{0.096\textwidth}}\toprule
+\raggedright Method & \raggedright GLM-4.7 (229, 3 runs) & \raggedright GPT-6-Luna (229, 1 run) & \raggedright Calls / item \tabularnewline \midrule
+\raggedright direct CoT & \raggedright 75.0 & \raggedright 77.3 & \raggedright 1 \tabularnewline
+\raggedright program-of-thought & \raggedright 70.0 ($-$4.9 [$-$8.9, $-$1.2]) & \raggedright 77.3 (+0.0) & \raggedright 1 \tabularnewline
+\raggedright self-consistency @2 & \raggedright --- & \raggedright 78.2 (+0.9 [$-$2.2, +3.9]) & \raggedright 2 \tabularnewline
+\raggedright self-consistency @3 & \raggedright 76.4 (+1.5 [$-$2.0, +5.0]) & \raggedright 79.5 (+2.2 [$-$0.4, +5.2]) & \raggedright 3 \tabularnewline
+\raggedright dual-stream memory (ICLR'27 re-implementation) & \raggedright 76.4 vs 76.6 direct (174 items) & \raggedright 79.9 (+2.6 [$-$0.4, +6.1]) & \raggedright 2 \tabularnewline
+\raggedright ChemAgent-style memory (ICLR'25 re-implementation) & \raggedright --- & \raggedright 79.5 (+2.2 [$-$0.9, +5.2]) & \raggedright 3 \tabularnewline
+\raggedright harness: structure + checks + repair & \raggedright 69.7 ($-$5.2 [$-$9.5, $-$1.0]) & \raggedright 76.9 ($-$0.4 [$-$4.4, +3.5]) & \raggedright 1.1 \tabularnewline
+\raggedright harness + CoT cross-check + fallback & \raggedright 76.6 (+1.6 [$-$1.5, +4.7]) & \raggedright 79.5 (+2.2 [$-$0.9, +5.2]) & \raggedright 1.2 \tabularnewline
 \bottomrule\end{tabular}\end{table*}
 
 Paired item-level CIs are against direct CoT.
@@ -318,14 +314,14 @@ On SciBench-chem, removing the LLM's structure leaves 1.7\%. Letting it derive b
 
 We tested every structural role we could think of in which the LLM never states a yield. Paired paper- or campaign-clustered CIs; reports are in \texttt{runs/results/rx\_structure/REPORT.md} and \texttt{runs/results/ht\_structure/REPORT.md}.
 
-\begin{table*}[t]\centering\small\begin{tabular}{lll}\toprule
-Role & Setting & Finding \\ \midrule
-similarity between measured and candidate levels & 262 single-varying questions where the level rule is silent & LLM similarity correlates with fingerprints (Spearman 0.80 / 0.63). Transferring measured yields along either one \emph{hurts} ($-$8.0 points vs DSD on these questions); without the LLM it is no worse \\
-which row is the standard condition / controls & 310 all-varying precedent questions & It agrees with the design centre on 75\% of unique-centre questions. Inside ties it is no better than the value prior (0.25--0.28 vs an oracle 0.67) \\
-identity merging (abbreviations, synonyms) & all subsets & It proposes merges on 54\% of questions. Merges that change a decision are mostly wrong (same reagent, different loading --- the optimised axis) \\
-interacting factor pairs & 3 HTE tables, 1--4 source campaigns & $-$0.75 [$-$1.2, $-$0.3] experiments on Suzuki, but it misjudges the interaction order on amide coupling. Pooled: 0 \\
-most important factor for a first batch & cold start & Wrong on Buchwald--Hartwig (ligand vs additive). No better than a D-optimal batch \\
-per-factor routing & 3 HTE tables, few sources & Only DeepSeek-V4-Pro beats a flat-attribute prior, and its routing equals the chemist rule \\
+\begin{table*}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\begin{tabular}{p{0.270\textwidth}p{0.332\textwidth}p{0.338\textwidth}}\toprule
+\raggedright Role & \raggedright Setting & \raggedright Finding \tabularnewline \midrule
+\raggedright similarity between measured and candidate levels & \raggedright 262 single-varying questions where the level rule is silent & \raggedright LLM similarity correlates with fingerprints (Spearman 0.80 / 0.63). Transferring measured yields along either one \emph{hurts} ($-$8.0 points vs DSD on these questions); without the LLM it is no worse \tabularnewline
+\raggedright which row is the standard condition / controls & \raggedright 310 all-varying precedent questions & \raggedright It agrees with the design centre on 75\% of unique-centre questions. Inside ties it is no better than the value prior (0.25--0.28 vs an oracle 0.67) \tabularnewline
+\raggedright identity merging (abbreviations, synonyms) & \raggedright all subsets & \raggedright It proposes merges on 54\% of questions. Merges that change a decision are mostly wrong (same reagent, different loading --- the optimised axis) \tabularnewline
+\raggedright interacting factor pairs & \raggedright 3 HTE tables, 1--4 source campaigns & \raggedright $-$0.75 [$-$1.2, $-$0.3] experiments on Suzuki, but it misjudges the interaction order on amide coupling. Pooled: 0 \tabularnewline
+\raggedright most important factor for a first batch & \raggedright cold start & \raggedright Wrong on Buchwald--Hartwig (ligand vs additive). No better than a D-optimal batch \tabularnewline
+\raggedright per-factor routing & \raggedright 3 HTE tables, few sources & \raggedright Only DeepSeek-V4-Pro beats a flat-attribute prior, and its routing equals the chemist rule \tabularnewline
 \bottomrule\end{tabular}\end{table*}
 
 \textbf{Position bias.} Asking for structure instead of values does not remove position bias. The base-row answer agrees across two option orders only 61\% of the time, like value answers (63\%). The bias comes from choosing an item from a list.
@@ -337,13 +333,11 @@ per-factor routing & 3 HTE tables, few sources & Only DeepSeek-V4-Pro beats a fl
 \begin{enumerate}
 \item \textbf{Cross-paper residual memory.} $\Delta$acc between $-$1.3 and +1.4 points across 48 configurations, and every CI includes 0.
 \item \textbf{Alternative elicitation.}
-\end{enumerate}
 \begin{itemize}
 \item Pairwise HodgeRank / Bradley--Terry: no gain at 7--10$\times$ the tokens.
 \item Reference-anchored contrasts: $-$10.1 points.
 \item Reasoning mode: no gain.
 \end{itemize}
-\begin{enumerate}
 \item \textbf{Exact-verifier filtering in structure elucidation.} It lifts 24.3\% to 38.6\%, but LLM self-ranking gives the same, and recall bounds both.
 \end{enumerate}
 
