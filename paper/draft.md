@@ -1,53 +1,51 @@
-# Information, Not Reasoning: What a Self-Improving Chemistry Harness Should Remember
+# Remember Measurements, Index by Mechanism: What a Self-Improving Chemistry Agent Should Store
 
-*Draft v1.2 — 2026-12-01. Code: `chemharness/`; results: `runs/results/`.*
+*Draft v2 — 2026-12-02. Code: `chemharness/`; results: `runs/results/`.*
 
 ## Abstract
 
-Self-improving chemistry agents grow a memory from their own verified solutions and retrieve it on new problems. We argue that whether such memory can help depends on what a task is bound by.
+Self-improving chemistry agents grow a memory from their own solutions and retrieve it by similarity. We ask two questions about this design, both answered with experiments on public data.
 
-- **Reasoning-bound tasks**, such as textbook calculations, need only what the model already knows.
-- **Information-bound tasks**, such as choosing conditions for a reaction published last month, need outcomes that are in no model's weights.
+**What should be stored?** A memory whose contents are functions of the model's own samples carries no information about experimental outcomes (Prop. 1).
+- On a reasoning-bound benchmark (SciBench-chem, used by ChemAgent and a concurrent ICLR 2027 submission), such memories land within the compute budget of direct chain-of-thought.
+- On an information-bound task (choosing conditions for newly published reactions), eleven distinct LLMs from three vendors stall at 0.39–0.47 accuracy (random 0.30). 22.6% of questions defeat all of them.
+- Here a memory of *measurements*, organised by the experimental design, beats ChemAgent-style, dual-stream and even gold-verified solution memories by 9.5–14 points.
 
-We formalise the distinction. A memory whose contents are functions of the model's own samples carries no information about outcomes (Prop. 1), so it can only amortise computation.
+**How should it be indexed?** We test whether condition knowledge transfers between substrates along a factor's *mechanistic role* — the elementary step it acts on, and hence the substrate feature it depends on — rather than along overall structural or text similarity. Five public high-throughput tables, two of them pre-registered, show both sides:
+- **Where it holds.** In cross-couplings, ligand effects follow the electrophile (oxidative addition) and base effects follow the boron species (transmetalation), while Tanimoto and text similarity carry no signal. Routing transfer by role needs 2.9 experiments to reach 95% of the best yield, against 9.2 for Tanimoto and 9.3 for text routing.
+- **Where it fails.** In non-textbook reactions, roles assigned by a chemist or by frontier LLMs are often wrong, and most pre-registered role predictions fail.
 
-We test both sides.
-
-**Reasoning-bound side.** On SciBench-chem, the benchmark used by ChemAgent and a concurrent ICLR 2027 submission, every self-improving mechanism we reproduce lands within compute of direct chain-of-thought, including a typed, unit-checked harness of our own. The dual-stream agreement gate admits items that the stateless model already solves 83% of the time, and 17% of the admitted items are wrong.
-
-**Information-bound side.** On RxnOptBench, eleven distinct LLMs from three vendors select the best reaction conditions at 0.39–0.47 accuracy (random 0.30). They also fail together: 22.6% of questions defeat all eleven (0.3% if errors were independent). Their successes come mostly from *reading the table*: accuracy tracks recovery of the design centre of the authors' one-factor-at-a-time screen.
-
-**Our harness.** We propose ChemHarness, a harness whose memory admits only measurements and is organised by the experimental design (factors × levels, routed per factor). The LLM supplies identity and structure, and both are tested against data. Results:
-- On the precedent subsets, it beats the benchmark's precedents-in-prompt setting by +5.6 to +19.4 points across four LLMs. The margin shrinks to +2.5 / +5.3 points on a frontier model.
-- It also beats ChemAgent-style, dual-stream and even gold-verified solution memories, by 9.5–13 points.
-- On three public high-throughput datasets, it halves the experiments needed to reach 95% of the best yield.
-
-**The LLM's role, measured.** We also report where the LLM's structural judgements help and where they do not. It is indispensable as a reasoner on reasoning-bound tasks. On information-bound tasks its structural claims agree with rules where rules apply and add nothing where they do not, which a structure gate detects from completed campaigns.
+**ChemHarness** therefore stores only measurements, indexes them by design factor and mechanistic role, and treats roles as hypotheses that an LLM may propose but completed campaigns must confirm.
 
 ## 1. Introduction
 
-**Self-improving agents and their memories.** Recent chemistry agents improve themselves by writing experience to memory. ChemAgent (ICLR 2025) stores self-judged solutions. A concurrent ICLR 2027 submission stores solutions on which a natural-language stream and a program stream agree. Both inherit an assumption from mathematics and coding: correctness can be verified by the model, so memory can be grown from the model's own outputs. Both are evaluated on SciBench-chem, a set of textbook calculations.
+**Self-improving agents and their memories.** Recent chemistry agents improve themselves by writing experience to memory:
+- ChemAgent (ICLR 2025) stores self-judged solutions;
+- a concurrent ICLR 2027 submission stores solutions on which a natural-language stream and a program stream agree.
 
-**Two kinds of chemistry problems.** A textbook calculation is *reasoning-bound*: everything needed is in the problem and in the model. Choosing conditions for a newly published reaction is *information-bound*: whether it gives 80% or 8% is decided by the flask. We make the consequence precise (Prop. 1). A memory whose contents are functions of the model's own samples carries zero mutual information about outcomes, given the questions. Self-verified memory can therefore only amortise computation, and its gain must be compared with more sampling at equal compute. Measurements are different: they carry information whenever outcomes are correlated with ones the model will face.
+Both retrieve past solutions by text similarity, both are evaluated on SciBench-chem (a set of textbook calculations), and both inherit an assumption from mathematics and coding: correctness can be verified by the model, so memory can be grown from the model's own outputs.
+
+**Two questions a chemist would ask.**
+1. *What is worth remembering?* A textbook calculation is reasoning-bound: everything needed is in the problem and in the model. Choosing conditions for a newly published reaction is information-bound: whether it gives 80% or 8% is decided by the flask. A memory built from the model's own samples carries no information about such outcomes (Prop. 1), so for information-bound tasks memory must store measurements.
+2. *What makes past experience relevant?* A chemist does not reuse a ligand screen because two reactions *look* alike, but because the ligand acts on the same step for the same kind of substrate. If condition knowledge transfers along mechanistic roles, memory keyed by reaction or text similarity — the default in every agent memory we know — retrieves the wrong experience.
 
 **Contributions.**
-1. *Measurement of the information bottleneck* (§3). Eleven distinct LLMs from three vendors give nearly flat accuracy and shared failures. A dissection shows that LLM accuracy on condition selection is explained by recovery of the design centre, not by chemistry.
-2. *A harness built on the distinction* (§4). Six principles, each backed by an experiment:
-   - values from experiments, structure from models;
-   - memory admits measurements only;
-   - keys are factors × levels, not text;
-   - routing per factor;
-   - a structure gate;
-   - a no-harm gate with provenance for every decision.
-3. *Head-to-head on both kinds of task* (§5).
-   - On information-bound tasks, +5.6 to +19.4 points across four LLMs, shrinking to +2.5 / +5.3 on a frontier model.
-   - It beats ChemAgent-style, dual-stream and gold-verified solution memories by 9.5–13 points at a half to a third of their tokens.
-   - On three HTE datasets it halves the experiments needed.
-   - On the competitors' own reasoning-bound benchmark, every mechanism — theirs and ours — is within compute of direct CoT.
-4. *What the LLM contributes* (§6). It is indispensable as a reasoner: removing it leaves 1.7% on SciBench. On information-bound tasks we tested four structural roles on the static benchmark and three on HTE campaigns:
-   - its claims match parsers and rules where those apply, and match chance where they do not;
-   - position bias comes from the act of choosing from a list, whether the question asks for a value or for structure;
-   - gating structural claims on completed campaigns makes them harmless.
+1. *Measurement of the information bottleneck* (§3). Eleven distinct LLMs from three vendors give nearly flat accuracy and shared failures on condition selection. Their successes come mostly from recovering the design centre of the authors' screening table.
+2. *A test of mechanistic-role transfer* (§4). We run a transfer-kernel analysis on five public HTE tables, compare chemist- and LLM-assigned roles against the data, and run pre-registered out-of-sample tests.
+   - The hypothesis holds where the role feature is discrete and correctly identified (cross-couplings).
+   - It fails, or the roles are mis-assigned, elsewhere.
+   - Roles are therefore hypotheses to gate, not facts.
+3. *ChemHarness* (§5). A harness built on these findings, with six principles each backed by an experiment.
+   - Memory admits measurements only.
+   - Memory is keyed by design factors and routed per factor by role.
+   - Role claims from an LLM pass a leave-one-campaign-out gate.
+   - Every decision carries a no-harm gate and a provenance record.
+4. *Head-to-head results* (§6).
+   - Static condition selection: +5.6 to +19.4 points across four LLMs, shrinking to +2.5 / +5.3 on a frontier model.
+   - Competitor memories: we beat ChemAgent-style, dual-stream and gold-verified solution memories by 9.5–14 points.
+   - Sequential optimisation: on five HTE tables, transfer needs about half as many experiments as naive transfer, and role routing needs a third as many as similarity routing on Suzuki.
+   - On the competitors' own reasoning-bound benchmark, our verified-structure harness is compared against both competitors at matched compute.
+5. *What the LLM contributes* (§7). It is indispensable as a reasoner on reasoning-bound tasks. On information-bound tasks it is a proposer of structural hypotheses — roles, identities, interactions — whose value depends on gating.
 
 ## 2. Related work
 
@@ -82,20 +80,64 @@ On the 549 all-varying questions:
 
 Presentation order is the largest shared non-chemical error. Shuffling options changes DeepSeek-V4.1-Flash's choice on 37% of questions. In pairwise elicitation, swapping the order of A and B preserves the judgement only 25–31% of the time.
 
-## 4. ChemHarness
+## 4. Does condition knowledge transfer along mechanistic roles?
 
-### 4.1 Principles
+**Hypothesis.** For a condition factor f (ligand, base, solvent, additive, activator), the agreement between two substrates' effect profiles of f is predicted by whether they share the substrate feature tied to f's mechanistic role, and not by their overall structural or text similarity. Where factors interact strongly, the unit of transfer is the factor combination.
+
+**Data.** We use five public HTE tables in which several substrates are screened on one condition grid:
+- Suzuki–Miyaura: 12 substrate pairs × 308 conditions;
+- Buchwald–Hartwig: 15 aryl halides × 264;
+- amide coupling: 10 anilines × 96;
+- deoxyfluorination: 37 alcohols × 20;
+- imidazole C–H arylation: 64 substrate pairs × 24 ligands.
+
+The last two were analysed only after their chemist and LLM role predictions and the analysis code were frozen (pre-registration with sha256 hashes).
+
+**Transfer kernel.** For every factor and pair of campaigns, the outcome is the Pearson agreement of the factor's main-effect profiles. We regress it on three similarities:
+- (a) sharing the role feature;
+- (b) Tanimoto similarity of the varying substrates;
+- (c) text similarity of their descriptions.
+
+CIs come from a campaign bootstrap, together with a role-label permutation test (`runs/results/mech_role/`). Results:
+- **Suzuki.** Ligand agreement rises with a shared leaving group: +0.68 [0.18, 1.19], permutation p = 0.001. Base agreement rises with a shared boron species: +0.73 [0.20, 1.16]. Tanimoto similarity has no positive partial association. Text similarity partly mimics the role, because names encode the boron species.
+- **Buchwald–Hartwig.** Ligand follows the halogen (+0.21 [−0.01, 0.46], p = 0.005). The base, whose role feature (the amine) is constant in the table, transfers across all substrates (r = 0.74).
+- **Amide coupling.** No similarity predicts single-factor transfer. Interactions carry 28–39% of the variance.
+- **Pre-registered tables.**
+  - The chemist roles largely fail: 0 of 5 hypotheses pass on C–H arylation, and only one sub-test on deoxyfluorination.
+  - On C–H arylation the ligand transfers along the aryl bromide (oxidative addition, +0.19 [0.13, 0.25]), not along the imidazole that the chemist pre-registered. This is the role GPT-6.2-Sol pre-registered.
+
+**Who assigns roles correctly?** Counting annotated role features that the data support (12 factor annotations):
+
+| Annotator | Supported by data |
+|---|---|
+| chemist | 10 / 12 |
+| GPT-6.2-Sol | 8 / 12 |
+| GPT-6-Luna | 7 / 12 |
+
+All three fail on the Buchwald–Hartwig additive, which follows the halogen rather than the heteroarene.
+
+**Consequence for optimisation.** We run the same sequential planner with different routings; the metric is the number of experiments needed to reach 95% of the best yield.
+- *Suzuki:* role routing needs 2.9 experiments, against 9.2 for Tanimoto routing and 9.3 for text routing (role − Tanimoto: −6.25 [−10.0, −2.9]).
+- *Buchwald–Hartwig:* role, Tanimoto and DFT routing tie (4.5–4.9), all faster than uniform (7.0).
+- *Amide coupling:* only whole-condition transfer helps (9.4 vs 14.4 experiments for main-effect transfer).
+- *Small pre-registered tables:* all transfer arms reach the floor (2.5–3.4 vs about 6 for random).
+
+**Conclusion.** Mechanistic roles provide testable transfer hypotheses. When the role feature is discrete and correctly identified, transfer follows it rather than global similarity. Role assignments by chemists and LLMs are often wrong outside textbook couplings, however. A harness should therefore propose roles (an LLM can) and accept them only when completed campaigns confirm them.
+
+## 5. ChemHarness
+
+### 5.1 Principles
 
 | # | Principle | Evidence |
 |---|---|---|
 | P1 | Values come from experiments, not from the model | Asking the LLM for per-condition scores needs 17.5–20.5 experiments to reach 95% of the best yield in Suzuki campaigns — worse than random (15.3) |
-| P2 | Memory admits measurements only | Prop. 1; self-verified admission stores 83% known and about 17% wrong items (§6.3) |
+| P2 | Memory admits measurements only | Prop. 1; self-verified admission stores 83% known and about 17% wrong items (§7.3) |
 | P3 | Key memory by experimental design | Design-structured decoding +5.6 to +19.4 points; text-similarity or nearest-precedent keys give 0.216 |
 | P4 | Route transfer per factor | Suzuki: unrouted 10.5 → routed 3.5 experiments; the same DFT similarity goes 10.2 → 4.0 when routed (Prop. 3) |
 | P5 | Never worse than the base model; every decision has provenance | Hedge/EXP3 regret bounds (Prop. 2). When rule and LLM agree (84% of questions), accuracy is 0.648; when they disagree, the rule gets 0.596 versus 0.294 for the LLM |
 | P6 | Gate model-supplied structure on data | LLM value-similarity helps only where it correlates with data (r = 0.70: −4.0 to −4.5 experiments); elsewhere it is uncorrelated or inverted |
 
-### 4.2 Layers
+### 5.2 Layers
 
 The harness is a pipeline of layers (`docs/ARCHITECTURE.md`); Fig. 2 (`paper/fig_architecture.pdf`) shows the flow.
 
@@ -106,9 +148,9 @@ The harness is a pipeline of layers (`docs/ARCHITECTURE.md`); Fig. 2 (`paper/fig
 - **L5 Verification.** Exact spectral constraints — formula, symmetry-based bounds on the number of distinct carbon environments, and ¹H integration packing — inside a propose–verify–refine–rank loop.
 - **Audit.** Every decision is attributed to design, data, structure or the LLM.
 
-## 5. Experiments
+## 6. Experiments
 
-### 5.1 Static: RxnOptBench precedent subsets
+### 6.1 Static: RxnOptBench precedent subsets
 
 There are 850 single-varying and 310 all-varying questions; each shows 2–5 measured same-table rows. Every arm makes one LLM call per question. CIs are paired and paper-clustered (95%).
 
@@ -134,7 +176,7 @@ Cells give single-varying / all-varying accuracy. Random: 0.366 / 0.172.
 - Additive residual correction on precedents: neutral.
 - Text-similarity keys: 0.216.
 
-### 5.2 Sequential: high-throughput campaigns
+### 6.2 Sequential: high-throughput campaigns
 
 Each campaign is one substrate (pair) screened on a shared condition grid:
 - Suzuki: 12 campaigns × 308 conditions;
@@ -175,7 +217,7 @@ On Buchwald–Hartwig, transfer of main effects reaches 95% in 6–8 experiments
 - it brings a wrong GLM-4.7 routing on Suzuki back to the flat-attribute level (8.3 vs 10.0 experiments);
 - when the proposed routing is already right, it costs about one experiment (6.25 → 7.33).
 
-### 5.3 Competing memories on our tasks
+### 6.3 Competing memories on our tasks
 
 Papers are streamed in publication order; memory is written after each question and retrieved by TF-IDF top-3 over question text (`runs/results/baselines/REPORT.md`). GLM-4.5-Air, accuracy on the 850 single / 310 all-varying precedent questions:
 
@@ -208,7 +250,7 @@ Papers are streamed in publication order; memory is written after each question 
 
 Across the three backbones, the gain of solution memory ranges from +6 to −3 points and never exceeds a single CoT call.
 
-### 5.4 ChemAgent's benchmark: a reasoning-bound control
+### 6.4 ChemAgent's benchmark: a reasoning-bound control
 
 SciBench-chem has 229 items (paper version; the 223-item release is also scored). We use GLM-4.7 with thinking off and 3 runs, and report paired item-level CIs against direct CoT. Full report: `runs/results/scibench_harness/REPORT.md`.
 
@@ -233,19 +275,19 @@ Paired item-level CIs are against direct CoT.
 
 On both vendors every method, including both competitors' memories, lands within the confidence interval of direct CoT and within compute of self-consistency. Our harness reaches the accuracy of ChemAgent-style memory and SC@3 at 1.2 instead of 3 calls per item, but this is an efficiency gain, not an accuracy gain. This is what Prop. 1 predicts for a reasoning-bound benchmark: there is little outcome information to store, so the self-improving memories that ChemAgent and the concurrent submission evaluate here mostly amortise compute. We therefore treat this benchmark as a boundary result.
 
-### 5.5 Structure elucidation
+### 6.5 Structure elucidation
 
 On MolQuest (70 real-data items, DeepSeek-V4.1-Flash), exact verification is sound on 95.7% of real gold structures. Of wrong answers, 62% violate an exact constraint (100% for GLM-4.5-Air). An LLM asked to check the same constraints rejects the true structure 44% of the time.
 
 Filtering 8 samples with the verifier lifts accuracy from 24.3% to 38.6%. LLM self-ranking of the same 8 samples also reaches 38.6%, and a formula check alone captures the gain. The bottleneck is proposal recall: the right structure appears among 8 samples only 51% of the time. We therefore use the verifier as a sound admission and diagnosis tool rather than claim it as a gain.
 
-## 6. What the LLM contributes
+## 7. What the LLM contributes
 
-### 6.1 Reasoning-bound: indispensable
+### 7.1 Reasoning-bound: indispensable
 
-On SciBench-chem, removing the LLM's structure leaves 1.7%. Letting it derive before writing the structure is worth +6.5 points. Trusted constants and units add nothing (69.4 vs 69.7), because its errors are wrong physics, not wrong numbers (§5.4).
+On SciBench-chem, removing the LLM's structure leaves 1.7%. Letting it derive before writing the structure is worth +6.5 points. Trusted constants and units add nothing (69.4 vs 69.7), because its errors are wrong physics, not wrong numbers (§6.4).
 
-### 6.2 Information-bound: structure that rules and data already supply
+### 7.2 Information-bound: structure that rules and data already supply
 
 We tested every structural role we could think of in which the LLM never states a yield. Paired paper- or campaign-clustered CIs; reports are in `runs/results/rx_structure/REPORT.md` and `runs/results/ht_structure/REPORT.md`.
 
@@ -262,7 +304,7 @@ We tested every structural role we could think of in which the LLM never states 
 
 **What does help is the gate.** Per-claim trust and the leave-one-campaign-out structure gate discard wrong claims (trust 0.04–0.13 for the wrong ones) and keep the harness within about one experiment of the better of LLM and data structure. The audit trail records which claims were accepted.
 
-### 6.3 Negative results that shaped the design
+### 7.3 Negative results that shaped the design
 
 1. **Cross-paper residual memory.** Δacc between −1.3 and +1.4 points across 48 configurations, and every CI includes 0.
 2. **Alternative elicitation.**
@@ -271,7 +313,7 @@ We tested every structural role we could think of in which the LLM never states 
    - Reasoning mode: no gain.
 3. **Exact-verifier filtering in structure elucidation.** It lifts 24.3% to 38.6%, but LLM self-ranking gives the same, and recall bounds both.
 
-## 7. Limitations
+## 8. Limitations
 
 - The design centre is a property of how screening tables are published. The static gains that count as method are the main-effect transfer part.
 - The HTE evidence covers 12–15 campaigns per table.
