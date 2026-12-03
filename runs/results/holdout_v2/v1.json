@@ -1,0 +1,91 @@
+{
+ "computed": "2026-12-03 04:55:25",
+ "wrapper_check": {
+  "T1": {
+   "recomputed": 0.018296502661851788,
+   "stored": 0.018296502661851788,
+   "equal": true
+  },
+  "H1": {
+   "recomputed": 0.004382873668095755,
+   "stored": 0.004382873668095755,
+   "equal": true
+  }
+ },
+ "tables": {
+  "K": {
+   "v1": 0.00732237789206347,
+   "ci": [
+    0.004626821081111393,
+    0.02046596247216926
+   ],
+   "n_tasks": 40,
+   "kernels": [
+    "0",
+    "a:rtype",
+    "a:carbon",
+    "a:ring",
+    "a:ortho",
+    "s",
+    "I"
+   ],
+   "kernels_dropped": {},
+   "band": "low",
+   "prediction": "ARC-GP - CGP within +/-0.5 (a tie)",
+   "dropped_constant": [
+    "BH02"
+   ],
+   "dropped_attributes_constant": [],
+   "dropped_by_grid": [],
+   "budget": 8,
+   "N": 24,
+   "dictionary": [
+    "0",
+    "a:rtype",
+    "a:carbon",
+    "a:ring",
+    "a:ortho",
+    "s",
+    "I"
+   ],
+   "dictionary_dropped": {},
+   "missing_cells": 0
+  },
+  "C": {
+   "v1": 0.004050041056884224,
+   "ci": [
+    0.0009801015365369314,
+    0.01182764615779516
+   ],
+   "n_tasks": 32,
+   "kernels": [
+    "0",
+    "a:boronic_acid",
+    "a:carbon",
+    "a:hetaryl",
+    "a:ortho",
+    "s",
+    "I"
+   ],
+   "kernels_dropped": {},
+   "band": "low",
+   "prediction": "ARC-GP - CGP within +/-0.5 (a tie)",
+   "dropped_constant": [],
+   "dropped_attributes_constant": [],
+   "dropped_by_grid": [],
+   "budget": 20,
+   "N": 96,
+   "dictionary": [
+    "0",
+    "a:boronic_acid",
+    "a:carbon",
+    "a:hetaryl",
+    "a:ortho",
+    "s",
+    "I"
+   ],
+   "dictionary_dropped": {},
+   "missing_cells": 0
+  }
+ }
+}

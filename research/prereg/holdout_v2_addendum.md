@@ -152,3 +152,29 @@ The tables are built in `run_holdout.table_data` format by `scripts/holdout_v2/r
 **MAP supports per factor.** Counted over targets from v3's decision-focused MAP structure, per main term.
 
 **V1.** Computed with `heterogeneity.py`'s functions exactly as `expl_table_job` does: all non-constant tasks, `node_lml` → `node_logq` → `plug_full`, with a bootstrap CI from `boot_idx(k, C)` with k = 8 for K and k = 9 for C. The wrapper is checked to reproduce the stored V1 of T1 and H1.
+
+## 7. Step 4: constant-outcome rule, V1 and the §6 predictions (appended before any arm is run)
+
+*Computed 2026-12-03 by `run_v2.py v1` (`runs/results/holdout_v2/v1.json`). This is the first step that reads outcomes, and only through the drop rule and V1. No optimisation or arm has been run.*
+
+**Wrapper check.** `v1_of` recomputes the stored V1 of T1 (0.018297) and H1 (0.004383) exactly, to 1e-12.
+
+**Constant-outcome drop rule (§4).**
+- K: one task is constant and is dropped, **BH02**, the Boc-octahydropyrrolo[3,4-c]pyrrole amine. K is run on **40 tasks**.
+- C: no task is dropped; **32 tasks**.
+- No attribute becomes constant.
+- Dictionaries (none dropped):
+  - K: {0, a:rtype, a:carbon, a:ring, a:ortho, s, I};
+  - C: {0, a:boronic_acid, a:carbon, a:hetaryl, a:ortho, s, I}.
+
+**V1** (full-covariance heterogeneity plug-in; 95 % campaign-bootstrap CI over tasks):
+
+| table | tasks | V1 [95 % CI] | §6 band | pre-registered prediction for ARC-GP − CGP |
+|---|---|---|---|---|
+| K | 40 | **0.0073** [0.0046, 0.0205] | V1 ≤ 0.010 | within ±0.5 experiments (a tie) |
+| C | 32 | **0.0041** [0.0010, 0.0118] | V1 ≤ 0.010 | within ±0.5 experiments (a tie) |
+
+**Reading, fixed before the run.**
+- By the §6 rule, V1 predicts a tie between ARC-GP and the contextual GP on both new tables. K's point estimate lies between H3 (0.0083) and T4 (0.0068); its upper CI bound reaches the T1 level.
+- The prediction is checked against v3 − CGP: the prediction holds on a table if the mean lies in [−0.5, +0.5].
+- The §7 decision rule is unchanged by this prediction.

@@ -317,10 +317,70 @@ def load_tables(paths: dict) -> dict:
     return out
 
 
+# ================================================================================================ V1 (step 4)
+def v1_of(d: dict, k: int) -> dict:
+    """V1 (full-covariance heterogeneity plug-in) on all non-constant tasks of a table, with heterogeneity.py's
+    functions exactly as heterogeneity.expl_table_job computes it; bootstrap CI from heterogeneity.boot_idx(k, C)."""
+    import heterogeneity as HZ
+    from chemharness import arcgp as A
+    basis, names = d["basis"], d["names"]
+    tasks = [i for i in range(len(names)) if not d["const"][i]]
+    C = len(tasks)
+    main = [e for e, t in enumerate(basis.terms) if t.kind == "main"]
+    if len(main) == 1:
+        return {"v1": 0.0, "ci": [0.0, 0.0], "n_tasks": C}
+    Ys, _, _ = A.prepare_sources(d["Y"][tasks], basis)
+    Dset = d["D"].restrict(tasks)
+    Zs = [basis.project(Ys, basis.terms[e]) for e in main]
+    Ws = [Z @ Z.T for Z in Zs]
+    ds = np.array([basis.terms[e].d for e in main], float)
+    eps = np.array([np.trace(W) / (C * basis.N) for W in Ws])
+    LA, LJ = HZ.node_lml(Dset.G, Dset.names, Ws, list(ds.astype(int)))
+    lq = HZ.node_logq(LA, LJ)
+    v1 = float(HZ.plug_full(lq, eps, ds, np.ones((C, 1)) / C)[0])
+    idx = HZ.boot_idx(k, C)
+    boot = np.concatenate([HZ.plug_full(lq, eps, ds, np.stack([np.bincount(r, minlength=C) for r in idx[s:s + 250]],
+                                                                1) / C) for s in range(0, HZ.NB, 250)])
+    return {"v1": v1, "ci": HZ._ci(boot), "n_tasks": C, "kernels": Dset.names, "kernels_dropped": Dset.dropped}
+
+
+PRED = {"high": "ARC-GP - CGP <= -1.0 experiments with the 95% CI excluding 0",
+        "low": "ARC-GP - CGP within +/-0.5 (a tie)", "mid": "no directional prediction"}
+
+
+def v1_band(v: float) -> str:
+    """Pre-registered §6 bands: >= 0.015 high; <= 0.010 low; otherwise mid."""
+    return "high" if v >= 0.015 else ("low" if v <= 0.010 else "mid")
+
+
+def v1_step(paths: dict):
+    import heterogeneity as HZ
+    t0 = time.time()
+    check = {}
+    for short, tb, kind in (HZ.TABLES[0], HZ.TABLES[5]):          # T1 (SUZUKI, dev) and H1 (holdout)
+        k = [x[0] for x in HZ.TABLES].index(short)
+        check[short] = {"recomputed": v1_of(HZ.table_data(tb, kind), k)["v1"]}
+    stored = {t["table"]: t["v1"] for t in json.loads((ROOT / "runs" / "results" / "arcgp" / "heterogeneity.json")
+                                                      .read_text())["exploratory"]["tables"]}
+    for short in check:
+        check[short]["stored"] = stored[short]
+        check[short]["equal"] = bool(abs(check[short]["stored"] - check[short]["recomputed"]) < 1e-12)
+    data = load_tables(paths)
+    out = {"computed": time.strftime("%Y-%m-%d %H:%M:%S"), "wrapper_check": check, "tables": {}}
+    for tb in TABLES:
+        d = data[tb]
+        r = v1_of(d, HZ_INDEX[tb])
+        r.update({"band": v1_band(r["v1"]), "prediction": PRED[v1_band(r["v1"])], **d["_info"]})
+        out["tables"][tb] = r
+    V1_JSON.write_text(json.dumps(out, indent=1, default=str))
+    print(json.dumps(out, indent=1, default=str))
+    print(f"[v1] {time.time() - t0:.0f}s")
+
+
 # ================================================================================================ main
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["metadata"])
+    ap.add_argument("cmd", choices=["metadata", "v1"])
     ap.add_argument("--k", default=str(DEFAULT["K"]))
     ap.add_argument("--c", default=str(DEFAULT["C"]))
     a = ap.parse_args()
@@ -328,6 +388,8 @@ def main():
     paths = {"K": Path(a.k), "C": Path(a.c)}
     if a.cmd == "metadata":
         metadata(paths)
+    elif a.cmd == "v1":
+        v1_step(paths)
 
 
 if __name__ == "__main__":
