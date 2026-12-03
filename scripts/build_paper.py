@@ -22,23 +22,15 @@ FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
 FONT_B = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
 MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 
-# figure -> (inserted after the line that starts with this heading, caption)
+# figure -> (source file, heading after which to insert it or None, caption).
+# Entries with heading None are placed by an inline marker in the draft:  @@FIG <file>|<Figure N. caption>@@
 FIGURES = [
-    ("fig_gen_axis.png", ROOT / "runs/results/gen/fig_gen_axis.png", "### 4.1",
-     "Figure 2. (a) Accuracy of distinct LLMs on a fixed subset of RxnOptBench by release date (GPT models omitted "
-     "because their release dates are unverified); (b) share of choices that are option 1; (c) accuracy on "
-     "the subset's 149 all-varying questions versus design-centre recovery on unique-centre questions, with the "
-     "model-free design-centre rule (dashed); colours give the vendor, squares thinking mode."),
-    ("fig_kernel_partial.png", ROOT / "runs/results/mech_role/fig_kernel_partial.png", "## 3. Does",
-     "Figure 1. Transfer kernel. For each factor (role feature in parentheses), partial correlation of between-campaign "
-     "profile agreement with sharing the role feature (circles), Tanimoto similarity (squares) and text similarity "
-     "(triangles), each controlling for the other two; 95% campaign-bootstrap CIs. * pre-registered tables."),
-    ("fig_architecture.png", PAPER / "fig_architecture.png", "### 5.2",
-     "Figure 3. ChemHarness. The language model supplies identity, routing and fallback; values enter only as "
-     "measurements, which are the only content the memory admits."),
-    ("fig_dsd_three_backbones.png", ROOT / "runs/results/fig_dsd_three_backbones.png", "### 6.1",
-     "Figure 4. RxnOptBench precedent subsets: design-structured decoding (DSD) versus the benchmark's "
-     "precedents-in-prompt setting on three backbones."),
+    ("fig_arcgp.png", PAPER / "fig_arcgp.png", None, ""),
+    ("synthetic_main.png", ROOT / "runs/results/arcgp/synthetic_main.png", None, ""),
+    ("stream_curve.png", ROOT / "runs/results/arcgp/stream_curve.png", None, ""),
+    ("heterogeneity_scatter.png", ROOT / "runs/results/arcgp/heterogeneity_scatter.png", None, ""),
+    ("fig_gen_axis.png", ROOT / "runs/results/gen/fig_gen_axis.png", None, ""),
+    ("fig_kernel_partial.png", ROOT / "runs/results/mech_role/fig_kernel_partial.png", None, ""),
 ]
 
 
@@ -46,7 +38,7 @@ def load_md() -> str:
     md = (PAPER / "draft.md").read_text()
     lines = md.split("\n")
     out = []
-    pending = {h: (name, cap) for name, _, h, cap in FIGURES}
+    pending = {h: (name, cap) for name, _, h, cap in FIGURES if h}
     i = 0
     while i < len(lines):
         out.append(lines[i])
@@ -169,7 +161,7 @@ def inline(s: str) -> str:
             res.append("~\\citep{" + ",".join(keys) + "}")
             continue
         if p.startswith("`") and p.endswith("`"):
-            res.append("\\texttt{" + tex_escape(p[1:-1]) + "}")
+            res.append("\\texttt{" + tex_escape(p[1:-1]).replace("\\_", "\\_\\allowbreak{}").replace("/", "/\\allowbreak{}") + "}")
             continue
         p = tex_escape(p)
         p = re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", p)
@@ -247,9 +239,10 @@ def build_tex(md: str, write: bool = True):
             widths = [max(0.08 if narrow else (0.06 if ncol >= 7 else 0.035), (0.99 - 0.052 * ncol if narrow else 0.99 - 0.025 * ncol) * l / tot) for l in lens]
             spec = "".join("p{%.3f%s}" % (w, unit) for w in widths)
             sep = "\\setlength{\\tabcolsep}{4pt}" if ncol >= 7 else ""
-            out.append("\\begin{%s}[%s]\\centering\\footnotesize\\renewcommand{\\arraystretch}{1.1}%s"
+            fsz = "\\scriptsize" if in_app else "\\footnotesize"
+            out.append("\\begin{%s}[%s]\\centering%s\\renewcommand{\\arraystretch}{1.1}%s"
                        "%s\\begin{tabular}{%s}\\toprule"
-                       % (env, "H" if in_app else "t", sep, ("\\caption{%s}" % inline(caption)) if caption else "", spec))
+                       % (env, "H" if in_app else "t", fsz, sep, ("\\caption{%s}" % inline(caption)) if caption else "", spec))
             caption = None
             for k, r in enumerate(rows):
                 cells = [("\\raggedright " + inline(c)) for c in r]
@@ -293,6 +286,7 @@ ICML_PREAMBLE = r"""\documentclass{article}
 \usepackage{booktabs}
 \usepackage{float}
 \usepackage{hyperref}
+\usepackage{xurl}
 \newcommand{\theHalgorithm}{\arabic{algorithm}}
 \usepackage{icml2027}
 \usepackage{amsmath,amssymb,mathtools}
@@ -337,12 +331,12 @@ def build_icml(md: str) -> Path:
         body = body.replace(m.group(0), "\\begin{abstract}\n" + abs_txt + "\n\\end{abstract}\n")
     # drop the draft-status line under the title
     body = re.sub(r"^(\\emph\{|\*)Draft v.*$", "", body, flags=re.M)
-    running = "Mechanistic Roles or Similarity?"
+    running = "Which Past Campaign Should Inform Which Factor?"
     shutil.copy(PAPER / "refs.bib", ICML_DIR / "refs.bib")
     appendix = ""
     if "\\section*{Appendix}" in body:          # ICML: appendix goes after the references
         body, appendix = body.split("\\section*{Appendix}", 1)
-        appendix = "\n\\clearpage\n\\appendix\n\\raggedbottom\n" + appendix
+        appendix = "\n\\clearpage\n\\appendix\n\\raggedbottom\n\\sloppy\n" + appendix
     out = (ICML_PREAMBLE % {"title": title, "running": running} + body
            + "\n\\bibliography{refs}\n\\bibliographystyle{icml2027}\n" + appendix + "\n\\end{document}\n")
     path = ICML_DIR / "main.tex"
