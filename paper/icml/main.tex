@@ -275,6 +275,7 @@ This work proposes a transfer-optimisation method for small categorical experime
 
 \clearpage
 \appendix
+\onecolumn
 \raggedbottom
 \sloppy
 
@@ -360,7 +361,7 @@ Notation: a question $X$, its unknown outcome $Y$ (the best condition or a yield
 Every heuristic arm is an ARC-GP preset (\texttt{arcgp.Corner}, \texttt{corner\_\allowbreak{}spec}): source weights in a BLUP limit of one support, a transfer form for the interaction terms, the ridge corrector as Stage 2 in GP form, observations divided by the target maximum, and the harness's tie-break. "Reproduced" counts campaigns whose steps are identical to the recorded arm (maximum absolute difference 0.00 in every cell). Development: T1 12, T2 15, T3 10, T4 37, T5 64 campaigns per arm, 2,588 campaign runs over all arms and both transfer forms. Holdouts: H1 31, H2 66, H2a 33, H3 9 campaigns per arm, 522 campaign runs.
 
 
-\begin{table}[H]\centering\scriptsize\renewcommand{\arraystretch}{1.1}\caption{Heuristic arms of the earlier agent as exact corners of ARC-GP, and their reproduction (gated and main-only transfer forms).}\begin{tabular}{p{0.336\columnwidth}p{0.336\columnwidth}p{0.162\columnwidth}}\toprule
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{Heuristic arms of the earlier agent as exact corners of ARC-GP, and their reproduction (gated and main-only transfer forms).}\begin{tabular}{p{0.336\columnwidth}p{0.336\columnwidth}p{0.162\columnwidth}}\toprule
 \raggedright Heuristic arm & \raggedright ARC-GP corner & \raggedright Reproduced \tabularnewline \midrule
 \raggedright Uniform pooling & \raggedright pool support, $\pi_I \to 0$: $T = \mathbf{1}\mathbf{1}^\top + \delta I$, weights $1/C$ & \raggedright all, T1--T5 and H1--H3 \tabularnewline
 \raggedright Attribute routing (textbook roles; GPT-6.2-Sol, GPT-6-Luna, GLM-4.7 roles; an earlier rule on T2--T3) & \raggedright support $\{r(f)\}$ per main term, $\pi_0, \pi_I \to 0$, sources scaled by their maximum: weights $1/n_a$ on the $n_a$ sources sharing the target's attribute value; none $\rightarrow$ pool & \raggedright all, T1--T5 \tabularnewline
@@ -377,7 +378,7 @@ Every heuristic arm is an ARC-GP preset (\texttt{arcgp.Corner}, \texttt{corner\_
 \textbf{Static corners (zero-source limit, \S{}7).} ARC-GP-static (\texttt{chemharness/\allowbreak{}arcgp\_\allowbreak{}static.py}) is ARC-GP with $C = 0$: every term is private, Stage 1 is empty, and the target model is $y(x) = \mu + m(x) + \sum_e f_e(x) + \varepsilon$ with flat $\mu$, $f_e \sim \mathrm{GP}(0, s^2 (N/d_e) P_e)$ on the levels that occur in the question (pair terms with variance $g s^2$, $g = 0$ meaning main effects only) and prior mean $m(x) = \alpha z_{\mathrm{llm}}(x) + \beta c(x)$ (optionally $+ \alpha_r z_{\mathrm{refs}}(x)$, the LLM's output with precedents in the prompt). $c$ is the design-centre score of Proposition 4, over the candidates (DSD's centre) or, since the second version, over the whole compiled table. The decision is the candidate with the highest posterior probability of being best (the posterior mean is an ablation). DSD's rules are the following corners; agreement counts are over all precedent questions (GPT-6.2-Sol: the questions with parsed outputs, in parentheses), identical on every backbone except where stated.
 
 
-\begin{table}[H]\centering\scriptsize\renewcommand{\arraystretch}{1.1}\caption{DSD's rules as corners of ARC-GP-static, with unit tests (\texttt{tests/\allowbreak{}test\_\allowbreak{}arcgp\_\allowbreak{}static.py}) and agreement on the real questions.}\begin{tabular}{p{0.227\columnwidth}p{0.227\columnwidth}p{0.166\columnwidth}p{0.162\columnwidth}}\toprule
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{DSD's rules as corners of ARC-GP-static, with unit tests (\texttt{tests/\allowbreak{}test\_\allowbreak{}arcgp\_\allowbreak{}static.py}) and agreement on the real questions.}\begin{tabular}{p{0.227\columnwidth}p{0.227\columnwidth}p{0.166\columnwidth}p{0.162\columnwidth}}\toprule
 \raggedright DSD rule & \raggedright ARC-GP-static corner & \raggedright Unit test & \raggedright Identical choices \tabularnewline \midrule
 \raggedright design centre (all-varying) & \raggedright $\beta \to \infty$, uninformative observations, $\alpha \to 0^+$ (LLM breaks ties) & \raggedright \texttt{test\_\allowbreak{}centre\_\allowbreak{}corner\_\allowbreak{}equals\_\allowbreak{}design\_\allowbreak{}centre} & \raggedright 310 / 310 (303 / 303) \tabularnewline
 \raggedright all-varying override (centre unless the relative prior prefers another option by more than $\tau$) & \raggedright indicator feature $c = [x = \text{centre}]$, relative prior as LLM feature, $\beta/\alpha = \tau$, ties to the centre & \raggedright \texttt{test\_\allowbreak{}dsd\_\allowbreak{}all\_\allowbreak{}varying\_\allowbreak{}is\_\allowbreak{}an\_\allowbreak{}exact\_\allowbreak{}corner} & \raggedright 310 / 310 (303 / 303) \tabularnewline
@@ -390,7 +391,7 @@ The level corner differs from DSD's rule by design in three documented cases, wh
 \section{Hyperparameters and implementation}
 
 
-\begin{table}[H]\centering\scriptsize\renewcommand{\arraystretch}{1.1}\caption{ARC-GP settings (v3 preset; frozen before the holdout run).}\begin{tabular}{p{0.189\columnwidth}p{0.421\columnwidth}p{0.224\columnwidth}}\toprule
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{ARC-GP settings (v3 preset; frozen before the holdout run).}\begin{tabular}{p{0.189\columnwidth}p{0.421\columnwidth}p{0.224\columnwidth}}\toprule
 \raggedright Symbol & \raggedright Meaning & \raggedright Value \tabularnewline \midrule
 \raggedright hypothesis class & \raggedright additive support lattice over attribute and similarity kernels; remainder: pool, similarity, private & \raggedright C1 \tabularnewline
 \raggedright prior over supports & \raggedright uniform over sizes, uniform within a size; interaction forms 1/2 each & \raggedright C2 \tabularnewline
@@ -452,7 +453,7 @@ Stage 1 costs $O(\sum_e \sum_h |\Pi_h| C^3)$, the nested LOSO $C$ times that, th
 The first version (preset \texttt{spec}) used the hypothesis class \{private, pool, route(a), sim\}, evidence weights, a 9-point scale grid and a near-optimum-probability acquisition, with checkpoints fixed in advance. All three failed as specified, each after its pre-specified fallback.
 
 
-\begin{table}[H]\centering\scriptsize\renewcommand{\arraystretch}{1.1}\caption{First version: checkpoint results (mean steps; lower is better), development tables.}\begin{tabular}{p{0.306\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}}\toprule
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{First version: checkpoint results (mean steps; lower is better), development tables.}\begin{tabular}{p{0.306\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}}\toprule
 \raggedright Configuration & \raggedright T1 & \raggedright T2 & \raggedright T3 & \raggedright T4 & \raggedright T5 \tabularnewline \midrule
 \raggedright main effects only, NOP & \raggedright 4.67 & \raggedright 4.40 & \raggedright 14.60 & \raggedright 2.41 & \raggedright 2.92 \tabularnewline
 \raggedright main effects only, fallback $\pi_{\min} = 0.05$ & \raggedright 4.92 & \raggedright 4.53 & \raggedright 14.60 & \raggedright 2.41 & \raggedright 2.95 \tabularnewline
@@ -470,7 +471,7 @@ The first version (preset \texttt{spec}) used the hypothesis class \{private, po
 \end{itemize}
 
 
-\begin{table}[H]\centering\scriptsize\renewcommand{\arraystretch}{1.1}\caption{Bulk versus tail: transferring interaction terms (full) versus main effects only, LOSO on completed campaigns, nats per held-out campaign [95\% CI]. Log score: Gaussian predictive density of all cells; CSL(r): censored-likelihood score of the region above r standard deviations ~\citep{diks2011tails}.}\begin{tabular}{p{0.138\columnwidth}p{0.165\columnwidth}p{0.138\columnwidth}p{0.138\columnwidth}p{0.152\columnwidth}}\toprule
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{Bulk versus tail: transferring interaction terms (full) versus main effects only, LOSO on completed campaigns, nats per held-out campaign [95\% CI]. Log score: Gaussian predictive density of all cells; CSL(r): censored-likelihood score of the region above r standard deviations ~\citep{diks2011tails}.}\begin{tabular}{p{0.138\columnwidth}p{0.165\columnwidth}p{0.138\columnwidth}p{0.138\columnwidth}p{0.152\columnwidth}}\toprule
 \raggedright Table, class & \raggedright Log score & \raggedright CSL r = 1.0 & \raggedright CSL r = 1.645 & \raggedright CSL r = 2.0 \tabularnewline \midrule
 \raggedright T1, single-attribute & \raggedright +7.3 [$-$7.1, +18.7] & \raggedright +2.2 [$-$3.6, +6.7] & \raggedright $-$0.4 [$-$3.8, +2.2] & \raggedright $-$0.6 [$-$3.6, +1.6] \tabularnewline
 \raggedright T1, lattice & \raggedright +6.6 [$-$13.7, +22.5] & \raggedright +2.2 [$-$5.0, +8.1] & \raggedright $-$1.1 [$-$5.3, +2.4] & \raggedright $-$1.2 [$-$4.9, +1.5] \tabularnewline
@@ -487,7 +488,7 @@ The first version (preset \texttt{spec}) used the hypothesis class \{private, po
 \subsection{Development tables: paired differences}
 
 
-\begin{table}[H]\centering\scriptsize\renewcommand{\arraystretch}{1.1}\caption{Development tables (\S{}6.3), post hoc: ARC-GP minus reference, mean [95\% CI]; bold: Holm p < 0.05 (family: every reference $\times$ 5 tables; the later contextual GP forms its own family). Last row: difference of means to the best of the 16--22 recorded heuristic arms.}\begin{tabular}{p{0.114\columnwidth}p{0.129\columnwidth}p{0.104\columnwidth}p{0.104\columnwidth}p{0.124\columnwidth}p{0.104\columnwidth}}\toprule
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{Development tables (\S{}6.3), post hoc: ARC-GP minus reference, mean [95\% CI]; bold: Holm p < 0.05 (family: every reference $\times$ 5 tables; the later contextual GP forms its own family). Last row: difference of means to the best of the 16--22 recorded heuristic arms.}\begin{tabular}{p{0.114\columnwidth}p{0.129\columnwidth}p{0.104\columnwidth}p{0.104\columnwidth}p{0.124\columnwidth}p{0.104\columnwidth}}\toprule
 \raggedright ARC-GP minus & \raggedright T1 & \raggedright T2 & \raggedright T3 & \raggedright T4 & \raggedright T5 \tabularnewline \midrule
 \raggedright RGPE & \raggedright \textbf{$-$7.12 [$-$10.58, $-$4.05]} & \raggedright $-$1.03 [$-$3.45, +1.09] & \raggedright +1.19 [$-$1.94, +3.86] & \raggedright \textbf{$-$0.95 [$-$1.50, $-$0.44]} & \raggedright $-$0.13 [$-$0.63, +0.37] \tabularnewline
 \raggedright MTGP & \raggedright \textbf{$-$7.42 [$-$11.17, $-$4.00]} & \raggedright $-$1.60 [$-$3.80, +0.93] & \raggedright $-$0.70 [$-$2.60, +0.60] & \raggedright $-$0.62 [$-$1.22, $-$0.05] & \raggedright $-$0.25 [$-$0.77, +0.28] \tabularnewline
@@ -499,7 +500,7 @@ The first version (preset \texttt{spec}) used the hypothesis class \{private, po
 \subsection{Synthetic planted-structure pilot}
 
 
-\begin{table}[H]\centering\scriptsize\renewcommand{\arraystretch}{1.1}\caption{Synthetic pilot (30 worlds $\times$ 12 targets, paired): T1-like crossed 4 $\times$ 3 task design plus a nuisance attribute, grid 11 $\times$ 7 $\times$ 4, main factor planted additive in two attributes, factors 2--3 routed by one attribute, interactions mostly private, budget 20. Differences to the v2 class with NOP, world-bootstrap 95\% CI.}\begin{tabular}{p{0.489\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}p{0.196\columnwidth}}\toprule
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{Synthetic pilot (30 worlds $\times$ 12 targets, paired): T1-like crossed 4 $\times$ 3 task design plus a nuisance attribute, grid 11 $\times$ 7 $\times$ 4, main factor planted additive in two attributes, factors 2--3 routed by one attribute, interactions mostly private, budget 20. Differences to the v2 class with NOP, world-bootstrap 95\% CI.}\begin{tabular}{p{0.489\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}p{0.196\columnwidth}}\toprule
 \raggedright Arm & \raggedright Steps & \raggedright Walk & \raggedright Difference \tabularnewline \midrule
 \raggedright single-attribute class, NOP & \raggedright 4.67 & \raggedright 5.46 & \raggedright +0.22 [$-$0.02, +0.50] \tabularnewline
 \raggedright v2 class (additive lattice, size prior), NOP & \raggedright 4.45 & \raggedright 5.26 & \raggedright 0 \tabularnewline
@@ -526,7 +527,7 @@ The first version (preset \texttt{spec}) used the hypothesis class \{private, po
 \begin{figure*}[t]\centering\includegraphics[width=0.9\textwidth]{figs/stream_curve.png}\caption{Task stream, pooled over T1--T5 (100 orders). Left: steps to 95\% on the next task against the number $k$ of completed tasks, all arms, with 95\% bands for v3 with and without the prior. Middle: LLM prior minus no prior (steps; below 0 means the prior helps), pooled with 95\% CI and per table. Right: Stage-1 posterior mass on the evidence-preferred support with and without the prior, and the share of main terms whose evidence-preferred support is identifiable from $k$ sources. Source: \texttt{runs/\allowbreak{}results/\allowbreak{}arcgp/\allowbreak{}stream\_\allowbreak{}curve.png}.}\end{figure*}
 
 
-\begin{table}[H]\centering\scriptsize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}\caption{Task stream, pooled over T1--T5 (100 orders): mean steps, the LLM prior's paired effect in steps and in log posterior mass on the evidence-preferred support (nats), the share of main terms whose evidence-preferred support is identifiable, and the mean number of identifiable attribute kernels.}\begin{tabular}{p{0.080\columnwidth}p{0.080\columnwidth}p{0.095\columnwidth}p{0.131\columnwidth}p{0.137\columnwidth}p{0.083\columnwidth}p{0.113\columnwidth}}\toprule
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}\caption{Task stream, pooled over T1--T5 (100 orders): mean steps, the LLM prior's paired effect in steps and in log posterior mass on the evidence-preferred support (nats), the share of main terms whose evidence-preferred support is identifiable, and the mean number of identifiable attribute kernels.}\begin{tabular}{p{0.080\columnwidth}p{0.080\columnwidth}p{0.095\columnwidth}p{0.131\columnwidth}p{0.137\columnwidth}p{0.083\columnwidth}p{0.113\columnwidth}}\toprule
 \raggedright $k$ & \raggedright v3 & \raggedright v3 + LLM prior & \raggedright difference (steps) & \raggedright difference (log mass) & \raggedright identifiable & \raggedright attribute kernels \tabularnewline \midrule
 \raggedright 1 & \raggedright 8.24 & \raggedright 7.78 & \raggedright $-$0.46 [$-$1.06, +0.03] & \raggedright +0.00 & \raggedright 0.07 & \raggedright 0.0 \tabularnewline
 \raggedright 2 & \raggedright 7.99 & \raggedright 7.80 & \raggedright $-$0.19 [$-$0.63, +0.19] & \raggedright $-$0.03 [$-$0.05, $-$0.02] & \raggedright 0.13 & \raggedright 0.0 \tabularnewline
@@ -545,7 +546,7 @@ The $k \leq 2$ trend is carried by T2 ($-$2.05 [$-$4.80, +0.30] at $k = 1$) thro
 \begin{figure*}[t]\centering\includegraphics[width=0.9\textwidth]{figs/heterogeneity_scatter.png}\caption{ARC-GP's step gain against the primary index H (post hoc). Panels 1--3: the 8 tables (development: circles; holdouts: squares), gain over the contextual GP, RGPE and MTGP, with 95\% campaign-bootstrap CIs and a weighted least-squares line. Panel 4: synthetic worlds ($L \geq 4$, 1,200 per kind), exact Het against the mean gain over the contextual GP, per world kind. The exploratory V1 is not plotted. Source: \texttt{runs/\allowbreak{}results/\allowbreak{}arcgp/\allowbreak{}heterogeneity\_\allowbreak{}scatter.png}.}\end{figure*}
 
 
-\begin{table}[H]\centering\scriptsize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}\caption{Heterogeneity indices per table (H, $H_{\mathrm{cv}}$, V1 in nats per contrast column; V2 in steps; 95\% campaign-bootstrap CIs) and ARC-GP's step gains (ARC-GP minus reference). All indices are 0 by construction on the one-factor tables T5 and H2.}\begin{tabular}{p{0.080\columnwidth}p{0.110\columnwidth}p{0.110\columnwidth}p{0.110\columnwidth}p{0.086\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}}\toprule
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}\caption{Heterogeneity indices per table (H, $H_{\mathrm{cv}}$, V1 in nats per contrast column; V2 in steps; 95\% campaign-bootstrap CIs) and ARC-GP's step gains (ARC-GP minus reference). All indices are 0 by construction on the one-factor tables T5 and H2.}\begin{tabular}{p{0.080\columnwidth}p{0.110\columnwidth}p{0.110\columnwidth}p{0.110\columnwidth}p{0.086\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}}\toprule
 \raggedright Table & \raggedright H (primary) & \raggedright $H_{\mathrm{cv}}$ & \raggedright V1 & \raggedright V2 & \raggedright $-$ contextual GP & \raggedright $-$ RGPE & \raggedright $-$ MTGP \tabularnewline \midrule
 \raggedright T1 & \raggedright +0.0062 [+0.0012, +0.0299] & \raggedright +0.0034 [$-$0.0109, +0.0185] & \raggedright +0.0183 [+0.0030, +0.0450] & \raggedright +1.58 [+0.50, +2.92] & \raggedright $-$3.67 & \raggedright $-$7.12 & \raggedright $-$7.42 \tabularnewline
 \raggedright T2 & \raggedright +0.0112 [+0.0012, +0.0273] & \raggedright +0.0039 [$-$0.0152, +0.0247] & \raggedright +0.0112 [+0.0018, +0.0299] & \raggedright +0.60 [$-$0.33, +1.80] & \raggedright $-$0.47 & \raggedright $-$1.03 & \raggedright $-$1.60 \tabularnewline
@@ -558,7 +559,7 @@ The $k \leq 2$ trend is carried by T2 ($-$2.05 [$-$4.80, +0.30] at $k = 1$) thro
 \bottomrule\end{tabular}\end{table}
 
 
-\begin{table}[H]\centering\scriptsize\renewcommand{\arraystretch}{1.1}\caption{Table-level Spearman correlation of each index with ARC-GP's gain (n = 8; exact permutation p over all 8! orderings; prediction: negative). After the semicolon: the six multi-factor tables.}\begin{tabular}{p{0.217\columnwidth}p{0.197\columnwidth}p{0.184\columnwidth}p{0.184\columnwidth}}\toprule
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{Table-level Spearman correlation of each index with ARC-GP's gain (n = 8; exact permutation p over all 8! orderings; prediction: negative). After the semicolon: the six multi-factor tables.}\begin{tabular}{p{0.217\columnwidth}p{0.197\columnwidth}p{0.184\columnwidth}p{0.184\columnwidth}}\toprule
 \raggedright Index & \raggedright $-$ contextual GP & \raggedright $-$ RGPE & \raggedright $-$ MTGP \tabularnewline \midrule
 \raggedright H (primary) & \raggedright $-$0.54 (p 0.176); $-$0.20 (0.714) & \raggedright $-$0.18 (0.672); +0.31 (0.564) & \raggedright $-$0.61 (0.118); $-$0.09 (0.919) \tabularnewline
 \raggedright $H_{\mathrm{cv}}$ & \raggedright $-$0.51 (0.196) & \raggedright +0.28 (0.508) & \raggedright $-$0.25 (0.550) \tabularnewline
@@ -572,7 +573,7 @@ V1 ranks the tables T1, T2, T3, H3, T4, H1, T5, H2, the only index that puts T1 
 \subsection{Source-side value of the LLM prior}
 
 
-\begin{table}[H]\centering\scriptsize\renewcommand{\arraystretch}{1.1}\caption{Held-out predictive log density gain of the inclusion-tilt prior over $\rho = 0$, summed over main terms, nats per held-out campaign, after $k$ random completed campaigns (40 draws).}\begin{tabular}{p{0.267\columnwidth}p{0.140\columnwidth}p{0.140\columnwidth}p{0.140\columnwidth}p{0.080\columnwidth}}\toprule
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{Held-out predictive log density gain of the inclusion-tilt prior over $\rho = 0$, summed over main terms, nats per held-out campaign, after $k$ random completed campaigns (40 draws).}\begin{tabular}{p{0.267\columnwidth}p{0.140\columnwidth}p{0.140\columnwidth}p{0.140\columnwidth}p{0.080\columnwidth}}\toprule
 \raggedright  & \raggedright k = 3 & \raggedright k = 4 & \raggedright k = 6 & \raggedright k = 10 \tabularnewline \midrule
 \raggedright T1, $\rho$ = 0.5 & \raggedright +0.08 [+0.01, +0.16] & \raggedright +0.11 [+0.02, +0.19] & \raggedright +0.18 [+0.09, +0.26] & \raggedright +0.02 \tabularnewline
 \raggedright T1, votes moved to the wrong attribute & \raggedright $-$0.04 & \raggedright $-$0.03 & \raggedright +0.17 & \raggedright +0.08 \tabularnewline
@@ -586,7 +587,7 @@ On T1 the wrong votes help almost as much, because both attributes matter there 
 \subsection{Full holdout results}
 
 
-\begin{table}[H]\centering\scriptsize\renewcommand{\arraystretch}{1.1}\caption{Holdouts, further arms (mean steps; difference to ARC-GP v3 with 95\% CI). H2a re-cuts H2 and is descriptive only.}\begin{tabular}{p{0.179\columnwidth}p{0.138\columnwidth}p{0.138\columnwidth}p{0.138\columnwidth}p{0.138\columnwidth}}\toprule
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{Holdouts, further arms (mean steps; difference to ARC-GP v3 with 95\% CI). H2a re-cuts H2 and is descriptive only.}\begin{tabular}{p{0.179\columnwidth}p{0.138\columnwidth}p{0.138\columnwidth}p{0.138\columnwidth}p{0.138\columnwidth}}\toprule
 \raggedright Arm & \raggedright H1 & \raggedright H2 & \raggedright H2a (33 $\times$ 46) & \raggedright H3 \tabularnewline \midrule
 \raggedright ARC-GP v3 & \raggedright 4.94 & \raggedright 2.83 & \raggedright 4.73 & \raggedright 1.33 \tabularnewline
 \raggedright v2 with argmax-log-score gate & \raggedright 4.81 (+0.13 [$-$0.19, +0.52]) & \raggedright 2.83 & \raggedright 4.70 & \raggedright 1.67 \tabularnewline
@@ -607,7 +608,7 @@ Secondary metrics for ARC-GP v3 against RGPE: mean simple regret H1 0.146 / 0.23
 \textbf{RGPE and MTGP.} Exponentiated Hamming kernel on the factor levels (one length-scale per factor), outputs standardised per task, MAP hyperparameters (top-hat 0.01--100 on length-scales, log-normal(0, 1) on signal variance, horseshoe(0.1) on noise), L-BFGS-B with 3 restarts; EI in log space; ties broken by a seeded random order. RGPE follows Feurer et al. ~\citep{feurer2018rgpe}: bootstrap over target observations (1,000), ranking loss on ordered pairs, uniform weights below 3 observations, randomised weight dilution (horizon = budget). MTGP is a rank-1 ICM over the target and the 5 sources most correlated with the target's observations (the 5 most central sources while there are fewer than 3 observations), input length-scales fixed per target at the median of the source GPs' MAP values, task covariance and noise re-fitted by MAP after every experiment. Both take their first two picks from the equal-weight mean of the standardised source-GP posterior means. BH had 5 missing source cells over 4 campaigns, imputed for the ICM.
 
 
-\begin{table}[H]\centering\scriptsize\renewcommand{\arraystretch}{1.1}\caption{Transfer-BO sensitivity variants (mean steps). Primary settings were fixed before any result.}\begin{tabular}{p{0.407\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}}\toprule
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{Transfer-BO sensitivity variants (mean steps). Primary settings were fixed before any result.}\begin{tabular}{p{0.407\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}}\toprule
 \raggedright Variant & \raggedright T1 & \raggedright T2 & \raggedright T3 & \raggedright T4 & \raggedright T5 \tabularnewline \midrule
 \raggedright RGPE (primary) & \raggedright 9.78 & \raggedright 5.89 & \raggedright 9.01 & \raggedright 2.98 & \raggedright 3.10 \tabularnewline
 \raggedright RGPE without weight dilution & \raggedright 10.42 & \raggedright 5.72 & \raggedright 8.61 & \raggedright 2.74 & \raggedright 3.18 \tabularnewline
@@ -651,7 +652,7 @@ RxnOptBench v0.2.6 ~\citep{ge2026rxnoptbench} has 1,587 multiple-choice question
 \subsection{Static condition selection}
 
 
-\begin{table}[H]\centering\scriptsize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}\caption{RxnOptBench precedent subsets: accuracy on single-varying / all-varying questions (random 0.366 / 0.172; GPT rows use the 831 / 303 questions with parsed outputs), and DSD's gain over precedents in the prompt and over the model-free rule (points, paired paper-clustered 95\% CIs). The model-free rule applies the level rule or the design centre with random tie-breaks and guesses uniformly where the rule is undefined (expected accuracy).}\begin{tabular}{p{0.109\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}p{0.146\columnwidth}p{0.131\columnwidth}}\toprule
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}\caption{RxnOptBench precedent subsets: accuracy on single-varying / all-varying questions (random 0.366 / 0.172; GPT rows use the 831 / 303 questions with parsed outputs), and DSD's gain over precedents in the prompt and over the model-free rule (points, paired paper-clustered 95\% CIs). The model-free rule applies the level rule or the design centre with random tie-breaks and guesses uniformly where the rule is undefined (expected accuracy).}\begin{tabular}{p{0.109\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}p{0.146\columnwidth}p{0.131\columnwidth}}\toprule
 \raggedright Backbone & \raggedright No precedents & \raggedright In prompt & \raggedright Model-free rule & \raggedright \textbf{DSD} & \raggedright DSD $-$ in prompt & \raggedright DSD $-$ model-free rule \tabularnewline \midrule
 \raggedright DeepSeek-V4.1-Flash & \raggedright 0.455 / 0.403 & \raggedright 0.592 / 0.371 & \raggedright 0.604 / 0.387 & \raggedright \textbf{0.649 / 0.426} & \raggedright +5.8 [3.2, 8.2] / +5.5 [0.3, 10.4] & \raggedright +4.5 [2.4, 6.9] / +3.8 [$-$0.2, 8.0] \tabularnewline
 \raggedright GLM-4.7 & \raggedright 0.434 / 0.323 & \raggedright 0.573 / 0.316 & \raggedright 0.604 / 0.387 & \raggedright \textbf{0.629 / 0.397} & \raggedright +5.6 [2.8, 8.6] / +8.1 [1.8, 14.5] & \raggedright +2.5 [0.6, 4.7] / +0.9 [$-$3.7, 5.6] \tabularnewline
@@ -669,7 +670,7 @@ The LLM's prior, which breaks the rule's ties and answers where it is undefined,
 \emph{Post hoc change (disclosed).} The first run offered only the candidate-only centre score (DSD's centre), and its test numbers were seen. A diagnosis on the development split alone then showed that in 104 of 247 development single-varying questions every precedent row sits at one candidate level: DSD transfers that level (80\% correct), while the vague GP gives it the same posterior mean as every unmeasured level (the GLS intercept), so the choice falls to the LLM (53\%). The second version adds the centre of the whole compiled table (candidates and measured rows) as a second definition of $c$, chosen on the development split like every other hyperparameter. The first version is reproduced exactly as the restriction of the grid to the candidate centre. The test numbers of the second version therefore test its hyperparameters, not this design choice.
 
 
-\begin{table}[H]\centering\scriptsize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}\caption{ARC-GP-static on the RxnOptBench test split (147 papers): accuracy (\%) on single- / all-varying questions, and paired differences in points [95\% CI].}\begin{tabular}{p{0.082\columnwidth}p{0.080\columnwidth}p{0.082\columnwidth}p{0.080\columnwidth}p{0.123\columnwidth}p{0.126\columnwidth}p{0.132\columnwidth}}\toprule
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}\caption{ARC-GP-static on the RxnOptBench test split (147 papers): accuracy (\%) on single- / all-varying questions, and paired differences in points [95\% CI].}\begin{tabular}{p{0.082\columnwidth}p{0.080\columnwidth}p{0.082\columnwidth}p{0.080\columnwidth}p{0.123\columnwidth}p{0.126\columnwidth}p{0.132\columnwidth}}\toprule
 \raggedright Backbone & \raggedright DSD & \raggedright ARC-GP-static, LLM prior & \raggedright no LLM & \raggedright prior $-$ DSD & \raggedright no LLM $-$ DSD & \raggedright first version (prior) $-$ DSD \tabularnewline \midrule
 \raggedright DeepSeek-V4.1-Flash & \raggedright 64.5 / 41.6 & \raggedright 62.6 / 43.1 & \raggedright 59.7 / 41.1 & \raggedright $-$1.9 [$-$5.7, +1.9] / +1.5 [$-$2.7, +5.7] & \raggedright $-$4.8 [$-$9.2, $-$0.6] / $-$0.4 [$-$5.8, +5.2] & \raggedright $-$14.8 [$-$20.1, $-$9.6] / $-$1.8 [$-$5.9, +2.7] \tabularnewline
 \raggedright GLM-4.7 & \raggedright 63.2 / 36.9 & \raggedright 59.7 / 40.3 & \raggedright 59.7 / 41.1 & \raggedright $-$3.4 [$-$7.5, +0.2] / +3.3 [$-$1.1, +8.4] & \raggedright $-$3.4 [$-$7.5, +0.2] / +4.2 [$-$2.4, +11.1] & \raggedright $-$17.5 [$-$23.7, $-$11.3] / +3.3 [$-$1.1, +8.4] \tabularnewline
@@ -685,7 +686,7 @@ Adding the with-precedents output as a second prior feature gives 61.3--65.8 / 3
 Papers are streamed in publication order; solution memory is written after each question and retrieved by TF-IDF top-3. A cross-question memory of measurements does not help here because papers rarely share conditions (Appendix I).
 
 
-\begin{table}[H]\centering\scriptsize\renewcommand{\arraystretch}{1.1}\caption{Solution memories versus DSD on the precedent stream (GLM-4.5-Air): accuracy on single- and all-varying questions and LLM calls per question.}\begin{tabular}{p{0.515\columnwidth}p{0.089\columnwidth}p{0.089\columnwidth}p{0.089\columnwidth}}\toprule
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{Solution memories versus DSD on the precedent stream (GLM-4.5-Air): accuracy on single- and all-varying questions and LLM calls per question.}\begin{tabular}{p{0.515\columnwidth}p{0.089\columnwidth}p{0.089\columnwidth}p{0.089\columnwidth}}\toprule
 \raggedright Arm & \raggedright Single & \raggedright All & \raggedright Calls / q \tabularnewline \midrule
 \raggedright precedents in prompt & \raggedright 0.434 & \raggedright 0.255 & \raggedright 1 \tabularnewline
 \raggedright self-consistency @3 & \raggedright 0.444 & \raggedright 0.252 & \raggedright 3 \tabularnewline
@@ -705,7 +706,7 @@ On GLM-4.5-Air the memory arms gain 5--6 points over the prompt baseline, but no
 The LLM writes a typed, unit-annotated solution structure, executed in a sandbox with CODATA constants ~\citep{mohr2025codata}, IUPAC atomic weights ~\citep{prohaska2022atomic}, pint units ~\citep{grecco2026pint} and SciPy operators ~\citep{virtanen2020scipy}, with exact checks of dimensions, a pV-work sign convention and magnitude. A direct CoT ~\citep{wei2022cot} answer is the second view: if the two agree within 5\% the value is returned (2 calls); otherwise a second structure and a second CoT sample are drawn and a majority vote decides. All design choices were frozen on 43 disjoint development items, and every LLM call counts, cache hits included.
 
 
-\begin{table}[H]\centering\scriptsize\renewcommand{\arraystretch}{1.1}\caption{SciBench-chem accuracy (\%) on the 229-item version and LLM calls per item; mean of 3 runs on GPT-6-Luna (dual-stream: 2) and 2 runs on GPT-6-Sol.}\begin{tabular}{p{0.409\columnwidth}p{0.117\columnwidth}p{0.105\columnwidth}p{0.152\columnwidth}}\toprule
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{SciBench-chem accuracy (\%) on the 229-item version and LLM calls per item; mean of 3 runs on GPT-6-Luna (dual-stream: 2) and 2 runs on GPT-6-Sol.}\begin{tabular}{p{0.409\columnwidth}p{0.117\columnwidth}p{0.105\columnwidth}p{0.152\columnwidth}}\toprule
 \raggedright Method & \raggedright GPT-6-Luna & \raggedright GPT-6-Sol & \raggedright Calls / item \tabularnewline \midrule
 \raggedright direct CoT & \raggedright 77.4 & \raggedright 80.8 & \raggedright 1 \tabularnewline
 \raggedright self-consistency @3 & \raggedright 79.0 & \raggedright 80.3 & \raggedright 3 \tabularnewline
@@ -720,7 +721,7 @@ On GPT-6-Luna the method beats direct CoT by +4.2 [+1.5, +7.1], SC@3 by +2.6 [+0
 \subsection{LLM structural roles tested on information-bound tasks}
 
 
-\begin{table}[H]\centering\scriptsize\renewcommand{\arraystretch}{1.1}\caption{Structural roles in which the LLM never states a yield, the setting, and the finding.}\begin{tabular}{p{0.240\columnwidth}p{0.295\columnwidth}p{0.300\columnwidth}}\toprule
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{Structural roles in which the LLM never states a yield, the setting, and the finding.}\begin{tabular}{p{0.240\columnwidth}p{0.295\columnwidth}p{0.300\columnwidth}}\toprule
 \raggedright Role & \raggedright Setting & \raggedright Finding \tabularnewline \midrule
 \raggedright similarity between measured and candidate levels & \raggedright 262 single-varying questions where the level rule is silent & \raggedright LLM similarity correlates with fingerprints (Spearman 0.80 / 0.63); transferring measured yields along either one \emph{hurts} ($-$8.0 points vs DSD on these questions) \tabularnewline
 \raggedright which row is the standard condition & \raggedright 310 all-varying precedent questions & \raggedright agrees with the design centre on 75\% of unique-centre questions; inside ties no better than the value prior (0.25--0.28 vs an oracle 0.67) \tabularnewline

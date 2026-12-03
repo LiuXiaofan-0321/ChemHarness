@@ -239,7 +239,7 @@ def build_tex(md: str, write: bool = True):
             widths = [max(0.08 if narrow else (0.06 if ncol >= 7 else 0.035), (0.99 - 0.052 * ncol if narrow else 0.99 - 0.025 * ncol) * l / tot) for l in lens]
             spec = "".join("p{%.3f%s}" % (w, unit) for w in widths)
             sep = "\\setlength{\\tabcolsep}{4pt}" if ncol >= 7 else ""
-            fsz = "\\scriptsize" if in_app else "\\footnotesize"
+            fsz = "\\footnotesize"
             out.append("\\begin{%s}[%s]\\centering%s\\renewcommand{\\arraystretch}{1.1}%s"
                        "%s\\begin{tabular}{%s}\\toprule"
                        % (env, "H" if in_app else "t", fsz, sep, ("\\caption{%s}" % inline(caption)) if caption else "", spec))
@@ -336,7 +336,7 @@ def build_icml(md: str) -> Path:
     appendix = ""
     if "\\section*{Appendix}" in body:          # ICML: appendix goes after the references
         body, appendix = body.split("\\section*{Appendix}", 1)
-        appendix = "\n\\clearpage\n\\appendix\n\\raggedbottom\n\\sloppy\n" + appendix
+        appendix = "\n\\clearpage\n\\appendix\n\\onecolumn\n\\raggedbottom\n\\sloppy\n" + appendix
     out = (ICML_PREAMBLE % {"title": title, "running": running} + body
            + "\n\\bibliography{refs}\n\\bibliographystyle{icml2027}\n" + appendix + "\n\\end{document}\n")
     path = ICML_DIR / "main.tex"
