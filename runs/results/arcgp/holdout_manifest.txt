@@ -1,0 +1,59 @@
+# ARC-GP holdout manifest (sha256). Written by scripts/arcgp/run_holdout.py freeze.
+# created 2026-12-02 22:59:09
+
+57ef15b7bc69b2990db8c146491d58b82a07ccc00e2d9559050841fb2698bed2  chemharness/arcgp.py
+2d465b0c7056d10144529965d84ddabe45248086594f3c031bd823670df8885d  chemharness/harness.py
+6b5299dbc74b2ed78a166db626c32b727864ff9190820cafcbb3a41404f28bcc  chemharness/structure.py
+4dd1ae6026309c0b13a8244836309d01415127f7f18ac493792f3f8bfe77666a  chemharness/memory.py
+63c86f8a0b76430458104289c6368382447f79794316955e6de44b49f5302d93  chemharness/mechrole.py
+81ae0578c671263985e751bd4dd4afc65cb6396df5d8b84fd624d6ac68e60f88  chemharness/acquire.py
+9bfd0aaa617533f59506f88cfdc140824e39da8849280e47a50c44a1429ac078  chemharness/types.py
+bc0e1695bf9f0b935b529eb885a0f2da06c47c8767ba136b44d36b06ee424ddc  scripts/arcgp/run_holdout.py
+7798726cae342264be4666fafe92b9cc642da807c2603df9eb72e8092dbd801f  scripts/arcgp/run_dev.py
+f6cc6afd2dbde3f6e72e2a6907128e83f5425c5d23f3fd42f1203aab57fa6cb6  scripts/arcgp/run_loco.py
+e6b971afcea086a0f7b2a5a2136c658504a1da6321e899c5a929462e4416cb84  scripts/mech_role/transfer_bo.py
+d49bd862c83fef5618e46591ae29f46bb07aa479a06d1837c6ca8f27b2228f88  scripts/mech_role/seq_eval.py
+1ce536bb0184e559e2dc24382df8e6fd13337ede02791ea899eec54a26968155  scripts/mech_role/tables.py
+bebe46558f132e17076edb13d570033e51ffe790ce85bc35c377a71d534fbdca  scripts/mech_role/kernel.py
+9f081133dfe11ade286e5a963923dfa7f3af05aaf21c2a4438d35d50c8e35f90  tests/test_arcgp.py
+ccece2bd8f60f261c40bd874382108b79234a8ee2c0a0c9083cf472ced576293  runs/results/arcgp/dev_v3.json
+aee7489f19590dcb3c222269f8cbe614fb08f79544c108f8bbf236e2e339bf3d  data/raw/hte3_bandit_opt/datasets_merck-cn.csv
+d5216a673eefbaacc4ae961f4ff6acb73dbc1c83e37d0548fa7eaf84bbe5607c  data/raw/hte3_bandit_opt/datasets_nib-etoh.csv
+be9fccf4c4bee7fa2b868cbbf5e813d2a29765e4ffc1f92c84b450c8381d5f99  data/raw/hte3_bandit_opt/datasets_nib-meoh.csv
+2e07b31fdc537098feb11cbf53dacdbaeffcb946b565144d77edaeb8d97bddfd  data/raw/hte_arylation/experiment_index.csv
+
+comparator_corner C* = data
+
+ARC-GP holdout protocol (fixed before any holdout outcome was analysed)
+Tables (loaders in this file; constant tasks are dropped from the table, i.e. never targets or sources, for every arm):
+  H1  merck-cn: task = (electrophile, nucleophile); grid catalyst x base; outcome = relative_count (bounded ratio);
+      attributes = electrophile, nucleophile identities; no similarity kernel; budget 10, seeds 5.
+  H2  (= H2b) nib-etoh + nib-meoh: task = (substrate, solvent); grid = ligand; outcome = yield clipped at 0;
+      attributes = substrate identity, solvent; budget 8, seeds 5. LOTO holds out single tasks (the sibling in the
+      other solvent stays a source).
+  H2a same data re-cut: task = substrate; grid ligand x solvent; no attributes; budget 10, seeds 5. Same dataset as H2:
+      descriptive only, not in the test family.
+  H3  (secondary) hte_arylation: task = (Concentration, Temp_C); grid base x ligand x solvent; outcome = yield clipped
+      at 0; attributes = concentration, temperature (categorical); similarity = RBF on the standardised (concentration,
+      temperature) values, bandwidth = median pairwise distance; budget 20, seeds 5.
+Arms (every arm once; nothing tuned on holdouts):
+  v3 (PRIMARY): preset('v3') -- lattice C1, size prior C2, decision-focused Gibbs structure weights with
+      eta = sqrt(8 log K / n), wide beta grid C4, EI C5, cap 512, eps0 0.05; no LLM prior (no role votes exist).
+  v2: preset('v2') (CSL gate, frozen primary of v2); v2_amls: preset('v2-amls').
+  corners (ARC-GP presets of the heuristic arms, ridge Stage 2, relative observations, harness tie-break):
+      uniform, flat, data in gated (transfer-form gate) and main-only forms; similarity (gated, main-only) on H3 only.
+      route / structure gate / LLM variants are skipped (no role annotations or votes exist for the holdouts).
+      The same heuristic arms are also run with the original harness code (agreement reported; not extra arms).
+  RGPE and MTGP (scripts/mech_role/transfer_bo.py, unchanged settings); cold start; random.
+Metric: steps to the first relative response >= 0.95 (budget + 1 if never), per-campaign mean over seeds. Secondary
+  (pre-declared): mean simple regret over the budget; relative response of the first pick; zero-shot walk (ARC arms).
+  Floors (mean number of near-optimal cells per task) reported per table.
+Statistics: paired campaign-bootstrap 95% CIs (4000) and two-sided bootstrap p-values; Holm over the family
+  {v3 - a : a every other arm run on the table} x {H1, H2, H3}.
+Pass rule (v3; applied identically to v2 as a secondary report):
+  R1 transfer-BO: v3 - RGPE < 0 with Holm-adjusted p < 0.05 on H1 or H2.
+  R2 one model: on each of H1 and H2, v3 - C* <= +0.3 steps, where C* = the corner chosen on the development tables by
+     run_dev.holdout_reference (written below). Also reported (not part of the pass): CI of v3 - C* excludes +0.5.
+  PASS = R1 and R2. Anything else is reported as a null result. H3 is secondary (reported, enters only the Holm family).
+No re-runs after results are seen; a bug fix requires a documented reason and a new manifest.
+

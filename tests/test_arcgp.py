@@ -272,3 +272,272 @@ def test_llm_prior_keeps_private_and_trust_defaults():
     C = len(Y)
     arc = A.ARCGP(B).fit(Y[:-1], D.restrict(list(range(C - 1)), C - 1), votes={"f0": {"b": 3}})
     assert arc.structure_posterior()["f0"]["route:a"] > 0.9
+
+
+# ================================================================================================ v2: lattice, prior
+def test_lattice_nodes_and_size_prior():
+    assert np.allclose(A.simplex_nodes_k(1), A.simplex_nodes("named"))
+    assert set(map(tuple, np.round(A.simplex_nodes_k(2), 9))) == set(map(tuple, np.round(A.simplex_nodes("named2"), 9)))
+    for k in range(1, 6):
+        nd = A.simplex_nodes_k(k)
+        assert np.allclose(nd.sum(1), 1.0) and (nd[:, 1:] >= 0.1 - 1e-12).all() and (nd[:, 0] >= -1e-12).all()
+    B, Y, attrs, sim = world()
+    D = A.build_dictionary(attrs, sim)
+    H = A.support_lattice(B.terms[0], D)
+    names = [h.name for h in H]
+    assert names[:2] == ["private", "pool"] and len(H) == 2 + 7              # 3 named kernels -> 7 supports
+    assert "route:a+b+sim" in names and "sim" in names
+    assert [h.name for h in A.support_lattice(B.terms[-1], D)] == ["private", "pool", "sim"]   # remainder
+    lp = A.lattice_log_prior(H)
+    p = np.exp(lp)
+    assert np.isclose(p.sum(), 1.0)
+    sz = np.array([A.support_size(h) for h in H])
+    for s in np.unique(sz):                                              # equal mass per size, uniform within
+        assert np.isclose(p[sz == s].sum(), 1 / len(np.unique(sz)))
+        assert np.allclose(p[sz == s], p[sz == s][0])
+
+
+def test_inclusion_tilt():
+    B, Y, attrs, sim = world()
+    D = A.build_dictionary(attrs, sim)
+    H = A.support_lattice(B.terms[0], D)
+    names = [h.name for h in H]
+    base = np.exp(A.lattice_log_prior(H))
+    tilt = np.exp(A.lattice_log_prior(H, {"a": 3}, 0.5))
+    assert np.isclose(tilt.sum(), 1.0)
+    has_a = np.array(["a:a" in h.support for h in H])
+    assert (tilt[has_a] > base[has_a]).all() and (tilt[~has_a] < base[~has_a]).all()
+    assert tilt[names.index("private")] > 0                               # private never removed
+    none = np.exp(A.lattice_log_prior(H, {"none": 2}, 0.5))
+    assert np.argmax(none / base) == names.index("pool")
+    assert np.allclose(np.exp(A.lattice_log_prior(H, {"a": 3}, 0.0)), base)
+
+
+def test_load_role_votes(tmp_path):
+    import json
+    for m, v in (("x", {"f0": {"votes": {"a": 3}}}), ("y", {"f0": {"votes": {"a": 1, "none": 2}}})):
+        (tmp_path / f"{m}__TAB.json").write_text(json.dumps({"majority": v}))
+    assert A.load_role_votes("TAB", tmp_path) == {"f0": {"a": 4, "none": 2}}
+    assert A.load_role_votes("OTHER", tmp_path) == {}
+
+
+def v2_fitted(name="v2", seed=0, **kw):
+    B, Y, attrs, sim = world(seed)
+    C = len(Y)
+    D = A.build_dictionary(attrs, sim).restrict(list(range(C - 1)), C - 1)
+    arc = A.ARCGP(B, A.preset(name, **kw)).fit(Y[:-1], D, walk_cap=11)
+    return B, Y, D, arc
+
+
+def test_v2_recovers_route_and_gate_limits():
+    B, Y, D, arc = v2_fitted("v2")
+    post = arc.structure_posterior()
+    assert max(post["f0"], key=post["f0"].get).startswith("route:a")
+    g = arc.gate_weights
+    assert set(g) == {"f0 x f1"} and 0.0 <= g["f0 x f1"] <= 1.0
+    # gate weight 0 reproduces the main-only form, weight 1 the ungated (full) form
+    main = A.ARCGP(B, A.preset("v2-main")).fit(Y[:-1], D)
+    full = A.ARCGP(B, A.preset("v2", gate="none")).fit(Y[:-1], D)
+    for w, ref in ((0.0, main), (1.0, full)):
+        arc2 = A.ARCGP(B, A.preset("v2", gate="none")).fit(Y[:-1], D)
+        f = arc2.fits[-1]
+        priv = np.array([h.private for h in f.hyps], float)
+        with np.errstate(divide="ignore"):
+            f.log_post = np.log(w * np.exp(f.log_post) + (1 - w) * priv)
+        a = arc2.target_model(np.arange(B.N)).prior_mean()
+        b = ref.target_model(np.arange(B.N)).prior_mean()
+        assert np.allclose(a, b, atol=1e-12)
+
+
+def test_csl_and_amls_gates_on_planted_world():
+    B, Y, D, arc = v2_fitted("v2")
+    held = arc.held
+    assert len(held) == len(Y) - 1 and all(r["near"].any() for r in held)
+    g1 = A.csl_gate(held, B)
+    g2 = A.amls_gate(held, B, ns=500)
+    assert set(g1) == set(g2) == {"f0 x f1"}
+    # the planted interaction is campaign-specific: its evidence posterior is already 'private', so transferring it
+    # changes nothing in either score and neither gate pushes towards transfer
+    assert g1["f0 x f1"] <= 0.6 and g2["f0 x f1"] <= 0.6
+
+
+# ================================================================================================ v3: decision weights
+def test_walk_steps_matches_random_tie_simulation():
+    rng = np.random.default_rng(0)
+    M = np.array([3.0, 3.0, 2.0, 2.0, 2.0, 1.0, 0.5])
+    near = np.array([0, 0, 1, 0, 1, 0, 0], bool)
+    obs = np.ones(7, bool)
+    w = float(A.walk_steps(M, near, obs))
+    sims = []
+    for _ in range(20000):
+        o = np.lexsort((rng.random(7), -M))
+        sims.append(int(np.where(near[o])[0][0]) + 1)
+    assert np.isclose(w, 2 + 1 + 1 / 3) and abs(np.mean(sims) - w) < 0.02
+    assert float(A.walk_steps(M, near, obs, cap=2.0)) == 2.0
+    obs2 = obs.copy()
+    obs2[0] = False                                                       # unobserved cells are never visited
+    assert np.isclose(float(A.walk_steps(M, near, obs2)), 1 + 1 + 1 / 3)
+
+
+def test_gibbs_limits():
+    lp = np.log(np.array([0.5, 0.3, 0.2]))
+    L = np.array([2.0, 1.0, 1.5])
+    assert np.allclose(np.exp(A.gibbs_weights(lp, L, 0.0)), [0.5, 0.3, 0.2])
+    assert np.allclose(np.exp(A.gibbs_weights(lp, L, np.inf)), [0, 1, 0])
+    assert np.exp(A.gibbs_weights(lp, L, 50.0))[1] > 1 - 1e-9          # eta -> inf: the hard argmin (gate)
+    tie = np.exp(A.gibbs_weights(lp, np.array([1.0, 1.0, 2.0]), np.inf))
+    assert np.allclose(tie, [0.625, 0.375, 0])                           # ties keep their prior proportions
+    assert np.isclose(A.eta_rule(100, 8), np.sqrt(8 * np.log(100) / 8))
+
+
+def test_v3_structures_on_planted_world():
+    B, Y, D, arc = v2_fitted("v3")
+    dd = arc.decision
+    n_main = len(arc.fits[0].hyps) * len(arc.fits[1].hyps)
+    assert dd["K"] == n_main * 2 and len(dd["loss"]) == dd["K"]
+    assert np.isclose(dd["eta"], A.eta_rule(dd["K"], len(Y) - 1))
+    assert np.isclose(np.exp(dd["log_w"]).sum(), 1.0)
+    assert "a" in dd["map"]["f0"].split(":")[-1].split("+")             # the routed factor's support contains a
+    m0 = dd["marginals"]["f0"]
+    assert sum(p for h, p in m0.items() if "+" in h or h == "route:a" or h.startswith("route:a")) > 0.5
+    tm = arc.target_model(np.arange(B.N))
+    p = np.exp(tm.logp0_S)
+    assert np.isclose(p.sum(), 1.0) and p[tm.bottom] >= arc.cfg.eps0 - 1e-12
+    assert all(v == "private" for v in tm.structure_names(tm.bottom).values())
+    rel = Y[-1] / Y[-1].max()
+    assert rel[np.argsort(-tm.prior_mean())[:3]].max() >= 0.9
+    hard = A.ARCGP(B, A.preset("v3", eta_dec=float("inf"))).fit(Y[:-1], D, walk_cap=11, held=arc.held)
+    lw = np.exp(hard.decision["log_w"])
+    assert np.all(hard.decision["loss"][lw > 0] == hard.decision["loss"].min())
+
+
+# ================================================================================================ corners
+def corner_world(seed=0, C=9, shape=(4, 3, 3)):
+    """Harness campaigns and the same table as arrays (complete grids, positive responses)."""
+    from chemharness.structure import Campaign
+    from chemharness.types import Condition, Observation
+    rng = np.random.default_rng(seed)
+    B = A.AnovaBasis(shape, ["f0", "f1", "f2"])
+    codes = B.codes
+    a = [str(i % 3) for i in range(C)]
+    b = [str((i // 3) % 2) for i in range(C)]
+    prof = rng.normal(size=(3, shape[0]))
+    Y = np.stack([np.exp(0.4 * (prof[i % 3][codes[:, 0]] + rng.normal(size=B.N))) for i in range(C)]) * 50
+    X = rng.random((C, 4))
+    S = np.exp(-((X[:, None] - X[None]) ** 2).sum(-1))
+    conds = [Condition(tuple((f, str(codes[x, k])) for k, f in enumerate(B.factor_names))) for x in range(B.N)]
+    perm = [rng.permutation(B.N) for _ in range(C)]                     # campaign-specific candidate order
+    camps = [Campaign(f"c{i}", {"a": a[i], "b": b[i]}, [Observation(conds[x], float(Y[i, x]), f"c{i}") for x in perm[i]])
+             for i in range(C)]
+    return B, Y, {"a": a, "b": b}, S, conds, perm, camps
+
+
+def harness_oracles(S, names):
+    from chemharness.mechrole import SimilarityStructure
+    from chemharness.structure import (AttributeRouting, DataLearnedStructure, FlatAttributeStructure, GatedStructure,
+                                       UniformStructure)
+    pos = {n: i for i, n in enumerate(names)}
+    route = {"f0": "a", "f1": "b"}
+    return {"uniform": (UniformStructure(), A.corner_spec("uniform")),
+            "route": (AttributeRouting(route), A.corner_spec("route", route=route)),
+            "flat": (FlatAttributeStructure(["a", "b"]), A.corner_spec("flat", attrs=("a", "b"))),
+            "data": (DataLearnedStructure(["a", "b"]), A.corner_spec("data", attrs=("a", "b"))),
+            "similarity": (SimilarityStructure(lambda x, y: float(S[pos[x], pos[y]])), A.corner_spec("similarity")),
+            "gate": (GatedStructure(AttributeRouting(route), UniformStructure()),
+                     A.corner_spec("gate", proposal=A.corner_spec("route", route=route),
+                                   fallback=A.corner_spec("uniform")))}
+
+
+def test_corner_priors_equal_heuristic_priors():
+    from chemharness.harness import ChemHarness
+    B, Y, attrs, S, conds, perm, camps = corner_world()
+    names = [c.name for c in camps]
+    ti = 4
+    src = [i for i in range(len(camps)) if i != ti]
+    for name, (orc, spec) in harness_oracles(S, names).items():
+        h = ChemHarness(structure=orc)
+        co = A.Corner(spec, B, Y, attrs, S, perm)
+        cands = [conds[x] for x in perm[ti]]
+        for form in ("main", "hybrid", "full"):
+            p_h = h.transfer_prior(camps[ti], cands, [camps[i] for i in src], B.factor_names, form)
+            p_c = co.prior(ti, src, form)
+            assert np.allclose(p_h, p_c, atol=1e-9), (name, form)
+        # transfer-form gate = eta -> inf selection with loss = -LOO top-5
+        f_h, sc_h = h.select_form([camps[i] for i in src], B.factor_names)
+        f_c, sc_c = co.select_form(src)
+        assert f_h == f_c and all(np.isclose(sc_h[k], sc_c[k]) for k in sc_h), name
+        lw = A.gibbs_weights(np.zeros(3), -np.array([sc_c[f] for f in co.FORMS]), np.inf)
+        assert co.FORMS[int(np.argmax(lw))] == f_c
+
+
+def test_structure_gate_and_data_corner_weights():
+    B, Y, attrs, S, conds, perm, camps = corner_world(seed=1)
+    names = [c.name for c in camps]
+    ti, src = 0, list(range(1, len(camps)))
+    for name in ("gate", "data", "similarity"):
+        orc, spec = harness_oracles(S, names)[name]
+        w_h = orc.weights(camps[ti], [camps[i] for i in src], B.factor_names)
+        w_c = A.Corner(spec, B, Y, attrs, S, perm).factor_weights(ti, src)
+        for f, wc in zip(B.factor_names, w_c):
+            assert np.allclose([w_h[f][names[i]] for i in src], wc), (name, f)
+
+
+def test_corner_weights_are_blup_limits():
+    B, Y, attrs, S, conds, perm, camps = corner_world()
+    C = len(Y)
+    ti, src = 4, [i for i in range(C) if i != 4]
+    Ga = A.attribute_kernel(attrs["a"])
+    Gb = A.attribute_kernel(attrs["b"])
+    J, I = np.ones((C, C)), np.eye(C)
+    d = 1e-8
+    # route(a): pi_0, pi_I -> 0  => mean of the matched sources
+    w = A.blup_weights([J, Ga, I], [d, 1.0, d], src, ti)
+    co = A.Corner(A.corner_spec("route", route={"f0": "a"}), B, Y, attrs, S, perm)
+    m = co.factor_weights(ti, src)[0]
+    assert np.allclose(w, m / m.sum(), atol=1e-6)
+    # uniform: pool with pi_I -> 0
+    assert np.allclose(A.blup_weights([J, I], [1.0, d], src, ti), 1 / len(src), atol=1e-6)
+    # flat: all attributes, nugget limit pi_I -> 1  => weights proportional to the share of matching attributes
+    eps = 1e-7
+    w = A.blup_weights([Ga, Gb, I], [eps, eps, 1 - 2 * eps], src, ti)
+    share = 0.5 * (Ga[src, ti] + Gb[src, ti])
+    assert np.allclose(w / w.sum(), share / share.sum(), atol=1e-6)
+    # similarity: Schur power s^gamma, nugget limit
+    g = 2.0
+    w = A.blup_weights([S ** g, I], [eps, 1 - eps], src, ti)
+    assert np.allclose(w / w.sum(), S[src, ti] ** g / (S[src, ti] ** g).sum(), atol=1e-6)
+
+
+def test_ridge_stage2_is_gp_mean_and_online_corrector():
+    from chemharness.memory import OnlineCorrector
+    B, Y, attrs, S, conds, perm, camps = corner_world()
+    ti = 2
+    cands = [conds[x] for x in perm[ti]]
+    rng = np.random.default_rng(5)
+    prior = rng.normal(size=B.N)
+    y = Y[ti, perm[ti]] / Y[ti].max()
+    st2 = A.RidgeStage2(B.codes[perm[ti]], B.shape)
+    oc = OnlineCorrector(cands)
+    for n in (0, 1, 2, 5, 9):
+        O = list(rng.choice(B.N, n, replace=False))
+        a = st2.scores(prior, O, y[O])
+        b = oc.correct(prior, {i: y[i] for i in O})
+        assert np.allclose(a, b, atol=1e-10)
+        g = st2.gp_mean(prior, O, y[O])
+        assert np.allclose(g - a, (g - a).mean(), atol=1e-9)             # equal up to an additive constant
+
+
+def test_v3_single_factor_table():
+    """m = 1: no interaction terms; the structure set is the main term's lattice."""
+    rng = np.random.default_rng(2)
+    B = A.AnovaBasis((12,), ["f0"])
+    C = 10
+    a = [str(i % 2) for i in range(C)]
+    prof = rng.normal(size=(2, 12))
+    Y = np.stack([50 + 10 * (prof[i % 2] + 0.2 * rng.normal(size=12)) for i in range(C)])
+    D = A.build_dictionary({"a": a}).restrict(list(range(C - 1)), C - 1)
+    arc = A.ARCGP(B, A.preset("v3")).fit(Y[:-1], D, walk_cap=9)
+    assert arc.decision["K"] == len(arc.fits[0].hyps) and arc.decision["map"]["f0"] == "route:a"
+    tm = arc.target_model(np.arange(B.N))
+    rel = Y[-1] / Y[-1].max()
+    assert rel[int(np.argmax(tm.prior_mean()))] >= 0.9

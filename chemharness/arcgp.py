@@ -43,6 +43,36 @@ greedy (argmax mixture mean), EI-BMA (mixture expected improvement over the best
 then a joint posterior draw). First pick (no data): argmax of the prior mixture mean.
 
 Only numpy / scipy. Everything is deterministic given the observations; ties are left to the caller.
+
+v2 (research/algo_brainstorm/DIAGNOSIS_v2.md §5, §8.5; preset('v2'))
+---------------------------------------------------------------------
+C1 hypothesis class = lattice of additive supports S over the named kernels (attributes and similarity), each support
+   {0} + S + {I} with its own simplex grid (support_lattice); C2 size prior over supports (uniform over support size,
+   uniform within a size; lattice_log_prior), optionally tilted by LLM role votes (inclusion tilt, trust rho);
+C3 per-interaction-term gate w_e from a leave-one-source-out proper score on the sources only: the censored-likelihood
+   score of the upper tail (r = 1.645, csl_gate) or the argmax log score (amls_gate); C4 wide beta grid (21 points,
+   +-2.5, sigma_beta = 1); C5 expected improvement.
+
+v3 (preset('v3')): decision-focused (generalised-Bayes) structure weights
+-------------------------------------------------------------------------
+A structure S assigns every main term a support of the lattice and every interaction term a transfer form
+(private, or transferred with its evidence-averaged support). Its weight before any target data is the Gibbs posterior
+
+    w(S) ∝ pi(S) exp(-eta L_dec(S)),   L_dec(S) = sum_{s in sources} (walk_s(S) - 1) / B
+
+where walk_s(S) is the (expected, random ties) position of the first cell with >= 95 % of source s's maximum when s's
+cells are visited in decreasing order of S's zero-shot predictive mean fitted on the other sources (leave-one-source-
+out, decision_weights), capped at B + 1 (B = budget). eta is fixed by a stated rule, the exponential-weights /
+PAC-Bayes learning rate for losses in [0, 1]: eta = sqrt(8 log K / n) (K structures, n held-out sources; eta_rule).
+Within a structure the kriging weights and variances are the Stage-1 evidence averages over the simplex. The target
+then re-weights the structures by its own observations exactly as in Stage 2 (prequential Bayes). Hard selection
+(eta -> inf) over a restricted structure set with the heuristic's own LOO score is the transfer-form gate and the
+structure gate (gibbs_weights).
+
+Corners (§8.1): every heuristic arm of the harness is ARC-GP restricted to a corner -- source scaling 'max', kriging
+weights in a BLUP limit of one support (route: pi_0, pi_I -> 0; uniform: pool, pi_I -> 0; flat / similarity: nugget
+limit pi_I -> 1), a transfer form for the interaction terms, and Stage 2 = the GP posterior mean of the ridge corrector
+(RidgeStage2). See CORNERS, CornerSpec, Corner.
 """
 from __future__ import annotations
 
@@ -60,6 +90,12 @@ __all__ = [
     "build_dictionary", "Hypothesis", "simplex_nodes", "hypotheses_for", "two_attribute_hypotheses", "vote_shares", "default_trust",
     "hypothesis_log_prior", "TermFit", "term_fit", "ARCConfig", "ARCGP", "TargetModel", "Mixture",
     "acquire", "predictive_logpdf", "nop_scores", "greedy_scores", "ei_scores", "ts_scores", "fit_trust",
+    # v2 / v3
+    "simplex_nodes_k", "support_lattice", "support_size", "lattice_log_prior", "load_role_votes", "fit_rho",
+    "nested_loso", "csl_gate", "amls_gate", "walk_steps", "eta_rule", "gibbs_weights", "decision_weights",
+    "StructurePlan", "preset", "PRESETS",
+    # corners
+    "CORNERS", "SourceEffects", "source_effects", "CornerSpec", "Corner", "RidgeStage2", "blup_weights", "corner_spec",
 ]
 
 
@@ -98,6 +134,11 @@ class AnovaBasis:
         self.N = int(np.prod(self.shape))
         self.factor_names = list(factor_names) if factor_names is not None else [f"f{i}" for i in range(self.m)]
         self.terms = self._make_terms()
+
+    @property
+    def codes(self) -> np.ndarray:
+        """(N, m) level codes of every cell (C order)."""
+        return np.array(np.unravel_index(np.arange(self.N), self.shape)).T
 
     def _d(self, part) -> int:
         return int(np.prod([self.shape[f] - 1 for f in part]))
@@ -331,6 +372,119 @@ def two_attribute_hypotheses(dictionary: Dictionary, step: float = 0.1, pi_min: 
     return H
 
 
+# ================================================================================================ v2: support lattice
+def _compositions(total: int, parts: int):
+    if parts == 1:
+        yield (total,)
+        return
+    for i in range(total + 1):
+        for rest in _compositions(total - i, parts - 1):
+            yield (i,) + rest
+
+
+_SIMPLEX_K: dict = {}
+
+
+def simplex_nodes_k(k: int, step: float = 0.1, pi_min: float = 0.1) -> np.ndarray:
+    """Uniform simplex grid over (pi_0, pi_1 .. pi_k, pi_I) for a support with k named kernels: every named element and
+    pi_I >= pi_min, pi_0 >= 0, rows sum to 1 (k = 1 equals simplex_nodes('named'), k = 2 simplex_nodes('named2'))."""
+    key = (k, step, pi_min)
+    if key not in _SIMPLEX_K:
+        n, m = int(round(1.0 / step)), int(round(pi_min / step))
+        free, parts = n - m * (k + 1), k + 2
+        if free < 0:
+            out = np.zeros((0, parts))
+        else:
+            rows = [[c[0]] + [x + m for x in c[1:]] for c in _compositions(free, parts)]
+            out = np.array(rows, float) / n
+        _SIMPLEX_K[key] = out
+    return _SIMPLEX_K[key]
+
+
+def _kname(x: str) -> str:
+    return x[2:] if x.startswith("a:") else ("sim" if x == "s" else x)
+
+
+def support_lattice(term: Term, dictionary: Dictionary, step: float = 0.1, pi_min: float = 0.1,
+                    include_sim: bool = True, max_size: int = 0) -> list:
+    """C1: H_e = {private, pool} + every non-empty additive support S of the named kernels (attribute kernels, except
+    for the remainder term, and the similarity kernel), hypothesis supp = {0} + S + {I}. Names: 'route:a+b(+sim)',
+    'sim' for the similarity kernel alone."""
+    H = [Hypothesis("private", ("I",), simplex_nodes("private", step, pi_min)),
+         Hypothesis("pool", ("0", "I"), simplex_nodes("pool", step, pi_min))]
+    named = ([] if term.kind == "remainder" else [n for n in dictionary.names if n.startswith("a:")]) + \
+            (["s"] if include_sim and "s" in dictionary.names else [])
+    kmax = len(named) if not max_size else min(max_size, len(named))
+    for k in range(1, kmax + 1):
+        for S in itertools.combinations(named, k):
+            nm = "+".join(_kname(x) for x in S)
+            H.append(Hypothesis("sim" if nm == "sim" else "route:" + nm, ("0",) + S + ("I",),
+                                simplex_nodes_k(k, step, pi_min)))
+    return H
+
+
+def support_size(h: Hypothesis) -> int:
+    """Number of named kernels in the support (private and pool: 0)."""
+    return 0 if h.name in ("private", "pool") else len(h.support) - 2
+
+
+def lattice_log_prior(hyps: list, votes: dict | None = None, rho: float = 0.0, prior: str = "size") -> np.ndarray:
+    """C2 (multiplicity-corrected size prior): mass split equally over support sizes, uniform within a size (private and
+    pool share size 0). prior='uniform': uniform over hypotheses. LLM role votes (attribute -> count, 'none' -> count)
+    enter as an inclusion tilt p(S) <- p(S) [(1 - rho) + rho q(S) / E_p q], q(S) = vote share of the attributes in S
+    (+ the 'none' share for pool), so a vote for a supports every support containing a (DIAGNOSIS_v2 §8.2)."""
+    if prior == "uniform":
+        lp = np.full(len(hyps), -np.log(len(hyps)))
+    else:
+        sz = np.array([support_size(h) for h in hyps])
+        lp = np.zeros(len(hyps))
+        for s in np.unique(sz):
+            lp[sz == s] = -np.log((sz == s).sum())
+        lp -= np.log(len(np.unique(sz)))
+    if not votes or rho <= 0:
+        return lp
+    tot = float(sum(votes.values()))
+    q = []
+    for h in hyps:
+        sup = [x[2:] for x in h.support if x.startswith("a:")]
+        s = sum(n for a, n in votes.items() if a != "none" and a in sup) + (votes.get("none", 0) if h.name == "pool" else 0)
+        q.append(s / tot if tot > 0 else 0.0)
+    q = np.array(q)
+    ps = np.exp(lp)
+    mq = float(ps @ q)
+    if mq <= 0:
+        return lp
+    p = ps * ((1 - rho) + rho * q / mq)
+    with np.errstate(divide="ignore"):
+        return np.log(p / p.sum())
+
+
+def load_role_votes(table: str, directory) -> dict:
+    """Pooled LLM role votes for one table from <directory>/*__<table>.json (majority block of each file):
+    factor -> {attribute | 'none': count}. Empty dict if no file exists."""
+    import json
+    from pathlib import Path
+    pooled: dict = {}
+    for p in sorted(Path(directory).glob(f"*__{table}.json")):
+        d = json.loads(p.read_text())
+        for f, v in (d.get("majority") or {}).items():
+            for a, n in dict(v.get("votes", {})).items():
+                pooled.setdefault(f, {}).setdefault(a, 0)
+                pooled[f][a] += int(n)
+    return pooled
+
+
+def fit_rho(records: list, grid=None, default: float = 0.25):
+    """Empirical-Bayes trust: maximise sum over records of log sum_h p_rho(h) p(B_e | h) over a grid of rho.
+    records: (hyps, log_ev, votes). Returns (rho, degenerate); degenerate = optimum on the grid boundary, in which
+    case the default rho is returned (spec's theta rule)."""
+    grid = np.linspace(0.0, 0.95, 20) if grid is None else np.asarray(grid)
+    tot = np.array([sum(float(logsumexp(lattice_log_prior(h, v, r) + le)) for h, le, v in records) for r in grid])
+    i = int(np.argmax(tot))
+    deg = i in (0, len(grid) - 1)
+    return (default if deg else float(grid[i])), deg
+
+
 # ================================================================================================ structure prior
 def vote_shares(votes: dict, hyps: list, alias: dict | None = None) -> np.ndarray | None:
     """LLM vote shares q over hyps: 'none' -> pool, attribute a -> route:a (alias maps de-duplicated attributes);
@@ -504,6 +658,17 @@ class ARCConfig:
     standardise: str = "sd"        # 'sd' (spec default) | 'rank' (Gaussian copula ablation)
     hit: float = 0.95              # NOP threshold: hit * max mixture mean
     comp_tol: float = 1e-12        # stage-2 components with weight < comp_tol * max are skipped
+    # ---- v2 / v3 (defaults keep the phase-1 spec; use preset('v2') / preset('v3'))
+    hset: str = "spec"             # 'spec' {priv, pool, route(a), sim} | 'lattice' (C1 additive supports)
+    prior: str = "uniform"         # lattice prior: 'size' (C2) | 'uniform'
+    max_support: int = 0           # lattice: largest support size (0 = no limit)
+    rho: float = 0.0               # LLM inclusion-tilt trust (lattice; used only when votes are given)
+    gate: str = "none"             # C3 interaction gate (evidence structure only): 'none' | 'csl' | 'amls'
+    gate_r: float = 1.645          # CSL threshold on the standardised response (Phi^-1(0.95))
+    gate_draws: int = 4000         # AMLS joint draws per held-out source
+    structure: str = "evidence"    # 'evidence' (spec / v2: Stage-1 BMA) | 'decision' (v3: Gibbs weights on LOSO walk)
+    eta_dec: float = -1.0          # v3 learning rate on the normalised cumulative walk loss; < 0 = eta_rule(K, n)
+    eta_scale: float = 1.0         # multiplier on eta_rule (ablation only; primary 1)
 
     def as_dict(self) -> dict:
         return dict(self.__dict__)
@@ -518,10 +683,11 @@ class ARCGP:
         self.cfg = config
 
     def fit(self, Y_src: np.ndarray, dictionary: Dictionary, votes: dict | None = None, rho=None,
-            alias: dict | None = None):
+            alias: dict | None = None, walk_cap: float | None = None, held: list | None = None):
         """Stage 1. Y_src: (C, N) raw source responses (NaN = missing), all non-constant. dictionary: kernels over the
         C sources (+ target as the last row). votes: term name -> vote counts (LLM prior; None = no LLM). rho: None =
-        default trust from unanimity, a float = fixed trust for every voted term."""
+        default trust (spec: from unanimity; lattice: cfg.rho), a float = fixed trust for every voted term.
+        walk_cap: budget + 1 (v3 decision loss). held: precomputed nested_loso output (else computed when needed)."""
         cfg, basis = self.cfg, self.basis
         Ys, sigma, keep = prepare_sources(Y_src, basis, how=cfg.standardise)
         assert keep.all(), "drop constant source campaigns before fitting"
@@ -529,17 +695,44 @@ class ARCGP:
         self.dictionary = dictionary
         self.has_target = dictionary.n > self.C
         self.fits, self.PY, self.q, self.rho = [], [], {}, {}
+        lattice = cfg.hset == "lattice"
         for term in basis.terms:
             PY = basis.project(Ys, term)
             W = PY @ PY.T
-            hyps = hypotheses_for(term, dictionary, cfg.step, cfg.pi_min, cfg.use_sim)
-            q = vote_shares(votes[term.name], hyps, alias) if votes and term.name in votes else None
-            r = (default_trust(q) if rho is None else float(rho)) if q is not None else 0.0
-            self.q[term.name], self.rho[term.name] = q, r
-            lp = hypothesis_log_prior(hyps, q, r)
+            if lattice:
+                hyps = support_lattice(term, dictionary, cfg.step, cfg.pi_min, cfg.use_sim, cfg.max_support)
+                v = votes.get(term.name) if votes else None
+                r = (cfg.rho if rho is None else float(rho)) if v else 0.0
+                self.q[term.name], self.rho[term.name] = v, r
+                lp = lattice_log_prior(hyps, v, r, cfg.prior)
+            else:
+                hyps = hypotheses_for(term, dictionary, cfg.step, cfg.pi_min, cfg.use_sim)
+                q = vote_shares(votes[term.name], hyps, alias) if votes and term.name in votes else None
+                r = (default_trust(q) if rho is None else float(rho)) if q is not None else 0.0
+                self.q[term.name], self.rho[term.name] = q, r
+                lp = hypothesis_log_prior(hyps, q, r)
             self.fits.append(term_fit(term, hyps, W, dictionary, self.C, lp, cfg.score))
             self.PY.append(PY)
         self.energy_total = float(sum(f.energy for f in self.fits))
+        inter = [f for f in self.fits if f.term.kind != "main"] if cfg.terms != "main" else []
+        self.held, self.gate_weights, self.plan, self.decision = held, {}, None, None
+        need = (cfg.structure == "decision") or (cfg.gate != "none" and inter)
+        if need and self.held is None:
+            self.held = nested_loso(Y_src, basis, dictionary, cfg)
+        if cfg.structure == "evidence" and cfg.gate != "none" and inter:
+            g = csl_gate(self.held, basis, cfg.gate_r) if cfg.gate == "csl" else \
+                amls_gate(self.held, basis, cfg.s_t2, cfg.gate_draws)
+            self.gate_weights = g
+            for f in inter:
+                w = g.get(f.term.name, 0.0)
+                priv = np.array([h.private for h in f.hyps], float)
+                with np.errstate(divide="ignore"):
+                    f.log_post = np.log(w * np.exp(f.log_post) + (1 - w) * priv)
+        if cfg.structure == "decision":
+            assert walk_cap is not None, "v3 needs walk_cap = budget + 1"
+            assert self.has_target, "v3 needs the target row in the dictionary"
+            self.decision = decision_weights(self, walk_cap)
+            self.plan = self.decision["plan"]
         return self
 
     # ---------------------------------------------------------------------------------------------- floors
@@ -565,7 +758,19 @@ class ARCGP:
 
     def target_model(self, avail) -> "TargetModel":
         assert self.has_target, "the dictionary has no target row"
-        return TargetModel(self, np.asarray(avail, int))
+        return TargetModel(self, np.asarray(avail, int), plan=self.plan)
+
+
+@dataclass
+class StructurePlan:
+    """Explicit Stage-2 structure set (v3): per term the options' source weights w (k_e, C), residual variances v (k_e,)
+    and names, the index of the private option, and the structures as option indices (n_S, E) with log weights."""
+    names: list
+    w: list
+    v: list
+    priv: list
+    grid: np.ndarray
+    logp: np.ndarray
 
 
 @dataclass
@@ -587,24 +792,36 @@ class Mixture:
 class TargetModel:
     """Stage 2: pruned structure set, beta grid, exact Gaussian conditioning on the target's observations."""
 
-    def __init__(self, arc: ARCGP, avail: np.ndarray, chunk: int = 256):
+    def __init__(self, arc: ARCGP, avail: np.ndarray, chunk: int = 256, plan: StructurePlan | None = None):
         cfg, basis = arc.cfg, arc.basis
         self.arc, self.cfg, self.avail, self.chunk = arc, cfg, avail, chunk
         self.Na = len(avail)
         self.P = np.stack([basis.projector(f.term)[np.ix_(avail, avail)] for f in arc.fits])   # (E, Na, Na)
         self.kdiag = np.array([f.term.d / basis.N for f in arc.fits])                          # (P_e)_xx
-        # per-term options kept after pruning (private always kept)
-        p0 = arc.p0_terms()
-        self.opts, self.opt_logp, self.opt_m, self.opt_v = [], [], [], []
-        for e, (f, p) in enumerate(zip(arc.fits, p0)):
-            keep = [i for i, h in enumerate(f.hyps) if p[i] >= cfg.prune or h.private]
-            self.opts.append(keep)
-            with np.errstate(divide="ignore"):
-                self.opt_logp.append(np.log(p[keep]))
-            PYa = arc.PY[e][:, avail]                                                          # (C, Na)
-            self.opt_m.append(f.w_bar[keep] @ PYa)                                              # (k, Na)
-            self.opt_v.append(np.maximum(f.v_bar[keep], 1e-12))
-        self._structures()
+        self.opts, self.opt_logp, self.opt_m, self.opt_v, self.opt_names, self.priv_pos = [], [], [], [], [], []
+        if plan is None:
+            # per-term options kept after pruning (private always kept); structures = pruned product
+            p0 = arc.p0_terms()
+            for e, (f, p) in enumerate(zip(arc.fits, p0)):
+                keep = [i for i, h in enumerate(f.hyps) if p[i] >= cfg.prune or h.private]
+                self.opts.append(keep)
+                self.opt_names.append([f.hyps[i].name for i in keep])
+                self.priv_pos.append(next(j for j, i in enumerate(keep) if f.hyps[i].private))
+                with np.errstate(divide="ignore"):
+                    self.opt_logp.append(np.log(p[keep]))
+                PYa = arc.PY[e][:, avail]                                                      # (C, Na)
+                self.opt_m.append(f.w_bar[keep] @ PYa)                                          # (k, Na)
+                self.opt_v.append(np.maximum(f.v_bar[keep], 1e-12))
+            self._structures()
+        else:
+            for e in range(len(arc.fits)):
+                k = len(plan.names[e])
+                self.opts.append(list(range(k)))
+                self.opt_names.append(list(plan.names[e]))
+                self.priv_pos.append(int(plan.priv[e]))
+                self.opt_m.append(plan.w[e] @ arc.PY[e][:, avail])
+                self.opt_v.append(np.maximum(np.asarray(plan.v[e], float), 1e-12))
+            self._set_structures(np.asarray(plan.grid, int), np.asarray(plan.logp, float))
         # beta grid and prior (yield units)
         bb = arc.beta_bar()
         lb = np.log(bb) + np.linspace(-cfg.beta_halfwidth, cfg.beta_halfwidth, cfg.n_beta)
@@ -615,13 +832,18 @@ class TargetModel:
     def _structures(self):
         cfg = self.cfg
         sizes = [len(o) for o in self.opts]
-        priv_pos = [next(j for j, i in enumerate(o) if self.arc.fits[e].hyps[i].private) for e, o in enumerate(self.opts)]
         grids = np.array(list(itertools.product(*[range(s) for s in sizes])), int).reshape(-1, len(sizes))
         lp = sum(self.opt_logp[e][grids[:, e]] for e in range(len(sizes)))
         if len(grids) > cfg.cap:
             top = np.argpartition(-lp, cfg.cap - 1)[:cfg.cap]
             grids, lp = grids[top], lp[top]
-        bot = np.array(priv_pos, int)
+        self._set_structures(grids, lp)
+
+    def _set_structures(self, grids: np.ndarray, lp: np.ndarray):
+        """Structure set + the cold-start structure S_bot with mass eps0 (Theorem 3b)."""
+        cfg = self.cfg
+        sizes = [len(o) for o in self.opts]
+        bot = np.array(self.priv_pos, int)
         is_bot = (grids == bot[None]).all(1)
         if not is_bot.any():
             grids = np.vstack([grids, bot[None]])
@@ -643,7 +865,7 @@ class TargetModel:
         return len(self.S)
 
     def structure_names(self, s: int) -> dict:
-        return {f.term.name: f.hyps[self.opts[e][self.S[s, e]]].name for e, f in enumerate(self.arc.fits)}
+        return {f.term.name: self.opt_names[e][self.S[s, e]] for e, f in enumerate(self.arc.fits)}
 
     def prior_mean(self) -> np.ndarray:
         """Prior mixture mean on the available cells (standardised units; argmax-equivalent in yield units)."""
@@ -655,7 +877,7 @@ class TargetModel:
         for e, f in enumerate(self.arc.fits):
             acc = np.zeros(len(self.opts[e]))
             np.add.at(acc, self.S[:, e], w)
-            out[f.term.name] = {f.hyps[i].name: float(a) for i, a in zip(self.opts[e], acc)}
+            out[f.term.name] = {nm: float(a) for nm, a in zip(self.opt_names[e], acc)}
         return out
 
     # ---------------------------------------------------------------------------------------------- conditioning
@@ -820,3 +1042,621 @@ def acquire(model: TargetModel, O, y, rule: str = "nop", rng: np.random.Generato
 
 def with_config(cfg: ARCConfig, **kw) -> ARCConfig:
     return replace(cfg, **kw)
+
+
+# ================================================================================================ v2 C3: nested LOSO
+def _hyps_and_prior(term: Term, D: Dictionary, cfg: ARCConfig, votes=None, rho: float = 0.0):
+    if cfg.hset == "lattice":
+        H = support_lattice(term, D, cfg.step, cfg.pi_min, cfg.use_sim, cfg.max_support)
+        return H, lattice_log_prior(H, votes, rho, cfg.prior)
+    H = hypotheses_for(term, D, cfg.step, cfg.pi_min, cfg.use_sim)
+    return H, hypothesis_log_prior(H)
+
+
+def nested_loso(Y_src: np.ndarray, basis: AnovaBasis, dictionary: Dictionary, cfg: ARCConfig) -> list:
+    """Leave-one-source-out Stage-1 fits on the sources only (no target data): for every source j, every term is fitted
+    on the other sources with j as the prediction row (dictionary.restrict(others, j)). Per held-out source: its
+    standardised responses z, observed mask, near-optimal mask (raw y >= 0.95 max), and per term the hypotheses, the
+    posterior, kriging weights w (H, C-1), the inner projections PY (C-1, N), v_bar (H,) and the private variance vp."""
+    Ys_all, _, _ = prepare_sources(Y_src, basis, how=cfg.standardise)
+    C = len(Ys_all)
+    out = []
+    for j in range(C):
+        inner = [i for i in range(C) if i != j]
+        Ys = np.delete(Ys_all, j, 0)
+        Dt = dictionary.restrict(inner, j)
+        y = np.asarray(Y_src[j], float)
+        obs = ~np.isnan(y)
+        mx = np.nanmax(y)
+        near = obs & (np.where(obs, y, -np.inf) >= 0.95 * mx)
+        rec = {"j": j, "z": Ys_all[j], "obs": obs, "near": near, "terms": []}
+        for term in basis.terms:
+            PYs = basis.project(Ys, term)
+            W = PYs @ PYs.T
+            H, lp = _hyps_and_prior(term, Dt, cfg)
+            f = term_fit(term, H, W, Dt, C - 1, lp, cfg.score)
+            rec["terms"].append({"name": term.name, "kind": term.kind, "d": term.d, "hyps": H,
+                                 "names": [h.name for h in H], "post": np.exp(f.log_post), "w": f.w_bar, "PY": PYs,
+                                 "v": f.v_bar, "vp": float(np.trace(W)) / max((C - 1) * term.d - 2, 1)})
+        out.append(rec)
+    return out
+
+
+def _bma(t: dict, nonprivate: bool = False):
+    """Mixture mean (N,) and per-contrast variance of one held-out term record (optionally over non-private only)."""
+    p = t["post"].copy()
+    if nonprivate:
+        p = np.where([n == "private" for n in t["names"]], 0.0, p)
+        if p.sum() <= 0:
+            p = np.where([n == "private" for n in t["names"]], 0.0, 1.0)
+        p = p / p.sum()
+    wb = p @ t["w"]
+    v = p @ t["v"] + p @ (((t["w"] - wb) @ t["PY"]) ** 2).sum(1) / t["d"]
+    return wb @ t["PY"], float(v)
+
+
+def csl_gate(held: list, basis: AnovaBasis, r: float = 1.645, st2: float = 0.05) -> dict:
+    """C3 (frozen v2): w_e = sigmoid(sum_j [CSL_r(transfer e) - CSL_r(e private)]), the censored-likelihood score
+    (Diks, Panchenko & van Dijk 2011) of the region {z > r} of the held-out source's standardised responses under the
+    zero-shot marginal Gaussian predictive (main terms transferred, other interactions private)."""
+    acc = {}
+    N = basis.N
+    for rec in held:
+        comp = []
+        for t in rec["terms"]:
+            mu, v = _bma(t)
+            comp.append((t["name"], t["kind"], mu, v * t["d"] / N, t["vp"] * t["d"] / N))
+        z, obs = rec["z"], rec["obs"]
+        ab, be = (z > r) & obs, (~(z > r)) & obs
+
+        def score(tr):
+            m = np.zeros(N)
+            s2 = np.full(N, st2)
+            for name, kind, mu, var, varp in comp:
+                if kind == "main" or name in tr:
+                    m = m + mu
+                    s2 = s2 + var
+                else:
+                    s2 = s2 + varp
+            sd = np.sqrt(s2)
+            lp = -0.5 * (np.log(2 * np.pi) + np.log(s2) + ((z - m) / sd) ** 2)
+            return lp[ab].sum() + log_ndtr((r - m[be]) / sd[be]).sum()
+
+        b0 = score(set())
+        for name, kind, *_ in comp:
+            if kind != "main":
+                acc[name] = acc.get(name, 0.0) + score({name}) - b0
+    return {k: float(1.0 / (1.0 + np.exp(-s))) for k, s in acc.items()}
+
+
+def amls_gate(held: list, basis: AnovaBasis, st2: float = 0.05, ns: int = 4000, seed: int = 11) -> dict:
+    """C3 alternative: w_e = sigmoid(sum_j [log P(argmax_x f_j(x) in A_j | transfer e) - log P(... | e private)]), the
+    argmax log score (proper log score of the decision variable; A_j = near-optimal cells of held-out j) under ns joint
+    zero-shot draws (common random numbers across the compared models)."""
+    acc = {}
+    N = basis.N
+    for k, rec in enumerate(held):
+        rng = np.random.default_rng([seed, k])
+        eps = rng.standard_normal((ns, N))
+        eps2 = rng.standard_normal((ns, N))
+        comp = []
+        for t, term in zip(rec["terms"], basis.terms):
+            mu, v = _bma(t)
+            comp.append((t["name"], t["kind"], mu, v, t["vp"], basis.project(eps, term)))
+        obs, near = rec["obs"], rec["near"]
+
+        def score(tr):
+            m = np.zeros(N)
+            S = np.sqrt(st2) * eps2
+            for name, kind, mu, v, vp, Pe in comp:
+                if kind == "main" or name in tr:
+                    m = m + mu
+                    S = S + np.sqrt(v) * Pe
+                else:
+                    S = S + np.sqrt(vp) * Pe
+            F = m[None] + S
+            F[:, ~obs] = -np.inf
+            am = F.argmax(1)
+            return float(np.log((near[am].sum() + 0.5) / (ns + 1)))
+
+        b0 = score(set())
+        for name, kind, *_ in comp:
+            if kind != "main":
+                acc[name] = acc.get(name, 0.0) + score({name}) - b0
+    return {k: float(1.0 / (1.0 + np.exp(-s))) for k, s in acc.items()}
+
+
+# ================================================================================================ v3: decision weights
+def walk_steps(M: np.ndarray, near: np.ndarray, obs: np.ndarray, cap: float = np.inf, tol: float = 1e-12):
+    """Expected position of the first near-optimal cell when the observed cells are visited in decreasing order of M
+    (last axis), ties in random order: 1 + #{non-near cells above} + #{non-near ties} / (#{near ties} + 1); capped."""
+    a = np.where(near, M, -np.inf).max(-1, keepdims=True)
+    thr = tol * (1.0 + np.abs(a))
+    other = obs & ~near
+    tie = np.abs(M - a) <= thr
+    above = ((M > a + thr) & other).sum(-1)
+    tieN = (tie & other).sum(-1)
+    tieA = (tie & near).sum(-1)
+    return np.minimum(1.0 + above + tieN / (tieA + 1.0), cap)
+
+
+def eta_rule(K: int, n: int) -> float:
+    """Stated rule: exponential-weights / PAC-Bayes learning rate for n losses in [0, 1] and K hypotheses,
+    eta = sqrt(8 log K / n) (regret of the Gibbs mixture <= sqrt(log K / (2 n)) per held-out task)."""
+    return float(np.sqrt(8.0 * np.log(max(K, 2)) / max(n, 1)))
+
+
+def gibbs_weights(log_prior: np.ndarray, loss: np.ndarray, eta: float) -> np.ndarray:
+    """Generalised-Bayes (Gibbs) log weights log w ∝ log pi - eta L. eta = inf: the hard argmin (0/1 limit; ties keep
+    their prior proportions) -- the form of the harness's transfer-form gate and structure gate."""
+    log_prior = np.asarray(log_prior, float)
+    loss = np.asarray(loss, float)
+    if np.isinf(eta):
+        lw = np.where(loss <= loss[np.isfinite(log_prior)].min() + 1e-12, log_prior, -np.inf)
+    else:
+        lw = log_prior - eta * loss
+    return lw - logsumexp(lw)
+
+
+def _align(outer: list, inner_names: list) -> np.ndarray:
+    """Index of each outer hypothesis in the inner (held-out) hypothesis list; a support whose kernel is not
+    identifiable on the inner sources maps to the support without it (empty -> pool)."""
+    pos = {n: i for i, n in enumerate(inner_names)}
+    out = []
+    for h in outer:
+        if h.name in pos:
+            out.append(pos[h.name])
+            continue
+        parts = h.name.split(":", 1)[1].split("+") if h.name.startswith("route:") else [h.name]
+        for k in range(len(parts) - 1, 0, -1):
+            for sub in itertools.combinations(parts, k):
+                nm = "+".join(sub)
+                nm = "sim" if nm == "sim" else "route:" + nm
+                if nm in pos:
+                    out.append(pos[nm])
+                    break
+            else:
+                continue
+            break
+        else:
+            out.append(pos["pool"])
+    return np.array(out, int)
+
+
+def decision_weights(arc: "ARCGP", walk_cap: float) -> dict:
+    """v3 Stage-1 structure weights. Structures S = (support of every main term) x (transfer form of every interaction
+    term: private / transferred with its evidence-averaged non-private support). L_dec(S) = sum over held-out sources
+    of the normalised walk loss of S's zero-shot mean (nested_loso); w(S) ∝ pi(S) exp(-eta L_dec(S)) with
+    pi(S) = prod_main lattice prior x prod_inter 1/2 and eta = eta_rule(K, n) (or cfg.eta_dec). Returns the full
+    weight table (loss, log prior, log w over all K structures), the plan for Stage 2 (top cfg.cap structures) and
+    diagnostics."""
+    cfg, fits, held = arc.cfg, arc.fits, arc.held
+    E = len(fits)
+    main = [e for e in range(E) if fits[e].term.kind == "main"]
+    inter = [e for e in range(E) if fits[e].term.kind != "main" and cfg.terms != "main"]
+    n = len(held)
+    near = np.stack([r["near"] for r in held])
+    obs = np.stack([r["obs"] for r in held])
+    # held-out zero-shot means per main option (H_e, n, N) and per transferred interaction (n, N)
+    MU = {}
+    for e in main:
+        cols = []
+        for r in held:
+            t = r["terms"][e]
+            idx = _align(fits[e].hyps, t["names"])
+            cols.append((t["w"] @ t["PY"])[idx])
+        MU[e] = np.stack(cols, 1)
+    MT = [np.stack([_bma(r["terms"][e], nonprivate=True)[0] for r in held]) for e in inter]
+    taus = np.array(list(itertools.product([0, 1], repeat=len(inter))), int).reshape(2 ** len(inter), len(inter))
+    Mtau = np.einsum("ti,ink->tnk", taus, np.stack(MT)) if inter else np.zeros((1, n, near.shape[1]))
+    Hs = [len(fits[e].hyps) for e in main]
+    loss = np.empty(Hs + [len(taus)])
+    cap = float(walk_cap)
+    for idx in itertools.product(*[range(h) for h in Hs[:-1]]):
+        base = sum((MU[main[i]][k] for i, k in enumerate(idx)), np.zeros(near.shape))
+        A = base[None, None] + MU[main[-1]][:, None] + Mtau[None]
+        wk = walk_steps(A, near, obs, cap)
+        loss[idx] = ((wk - 1.0) / (cap - 1.0)).sum(-1)
+    loss = loss.reshape(-1)
+    grids = np.array(list(itertools.product(*[range(h) for h in Hs], range(len(taus)))), int)
+    lpm = [np.asarray(fits[e].log_prior, float) for e in main]
+    lprior = sum(lpm[i][grids[:, i]] for i in range(len(main))) + len(inter) * np.log(0.5)
+    K = len(loss)
+    eta = (cfg.eta_dec if cfg.eta_dec >= 0 else eta_rule(K, n) * cfg.eta_scale)
+    lw = gibbs_weights(lprior, loss, eta)
+    # Stage-2 options: main = every lattice hypothesis; interaction = private / transferred (non-private BMA)
+    names, ws, vs, priv = [None] * E, [None] * E, [None] * E, [None] * E
+    for e in main:
+        f = fits[e]
+        names[e] = [h.name for h in f.hyps]
+        ws[e], vs[e] = f.w_bar, f.v_bar
+        priv[e] = next(i for i, h in enumerate(f.hyps) if h.private)
+    for e in range(E):
+        if e in main:
+            continue
+        f = fits[e]
+        pv = np.array([h.private for h in f.hyps])
+        ip = int(np.where(pv)[0][0])
+        p = np.where(pv, 0.0, np.exp(f.log_post))
+        p = p / p.sum() if p.sum() > 0 else np.where(pv, 0.0, 1.0) / (~pv).sum()
+        wt = p @ f.w_bar
+        PY = arc.PY[e]
+        vt = float(p @ f.v_bar + p @ (((f.w_bar - wt) @ PY) ** 2).sum(1) / f.term.d)
+        names[e], ws[e], vs[e], priv[e] = ["private", "transfer"], np.stack([np.zeros_like(wt), wt]), \
+            np.array([f.v_bar[ip], vt]), 0
+    full = np.zeros((K, E), int)
+    for i, e in enumerate(main):
+        full[:, e] = grids[:, i]
+    for j, e in enumerate(inter):
+        full[:, e] = taus[grids[:, -1], j]
+    order = np.argsort(-lw, kind="stable")[:cfg.cap]
+    plan = StructurePlan(names, ws, vs, priv, full[order], lw[order] - logsumexp(lw[order]))
+    pw = np.exp(lw)
+    marg = {}
+    for e in range(E):
+        acc = np.zeros(len(names[e]))
+        np.add.at(acc, full[:, e], pw)
+        marg[fits[e].term.name] = {nm: float(a) for nm, a in zip(names[e], acc)}
+    s_map = int(order[0])
+    return {"plan": plan, "loss": loss, "log_prior": lprior, "log_w": lw, "eta": float(eta), "K": int(K), "n": int(n),
+            "map": {fits[e].term.name: names[e][full[s_map, e]] for e in range(E)}, "map_w": float(pw[s_map]),
+            "map_loss": float(loss[s_map] / n * (cap - 1) + 1), "min_mean_walk": float(loss.min() / n * (cap - 1) + 1),
+            "ess": float(1.0 / np.sum(pw ** 2)), "marginals": marg, "kept_mass": float(np.exp(logsumexp(lw[order])))}
+
+
+# ================================================================================================ presets
+_V2 = dict(hset="lattice", prior="size", terms="full", gate="csl", n_beta=21, beta_halfwidth=2.5, sigma_beta=1.0,
+           acquisition="ei", cap=512, prune=1e-2)
+PRESETS = {
+    "spec": {},                                                   # phase-1 specification (SYNTHESIS §1.11)
+    "v2": dict(_V2),                                              # frozen v2 recipe (DIAGNOSIS_v2 §5, C1-C5)
+    "v2-amls": {**_V2, "gate": "amls"},                           # v2 with the argmax-log-score gate (§8.3)
+    "v2-main": {**_V2, "terms": "main", "gate": "none"},          # v2, interactions private
+    "v3": {**_V2, "gate": "none", "structure": "decision"},       # v3: decision-focused Gibbs structure weights
+}
+
+
+def preset(name: str, **overrides) -> ARCConfig:
+    """ARCConfig of a named model version; corner presets of the heuristic arms are CornerSpec (see CORNERS)."""
+    return ARCConfig(**{**PRESETS[name], **overrides})
+
+
+# ================================================================================================ corners (§8.1)
+CORNERS = {
+    "uniform": "pool support with pi_I -> 0: T = 11^T + delta I, kriging weights -> 1/C (UniformStructure)",
+    "route": "support {r(f)} per main term with pi_0, pi_I -> 0: weights -> 1/n_a on the n_a sources sharing the "
+             "target's attribute value; no such source -> pool (AttributeRouting; chem_role / llm_role arms)",
+    "flat": "support = all attributes, equal pi, nugget limit pi_I -> 1: T^-1 k -> k / pi_I, weights proportional to "
+            "the share of matching attributes, clipped below at eps (FlatAttributeStructure)",
+    "similarity": "support {s^gamma} (Schur power, PSD), nugget limit: weights proportional to max(s, eps)^gamma; gamma "
+                  "by hard argmax of the LOO main-effect profile correlation (SimilarityStructure)",
+    "data": "hard MAP over {pool} + {route(a)} by the same-minus-different profile-correlation statistic (method-of-"
+            "moments estimate of the same covariance model; DataLearnedStructure)",
+    "gate": "structure gate: per factor S in {proposal, fallback}, eta -> inf Gibbs selection with loss = -LOO "
+            "agreement (GatedStructure)",
+    "forms": "transfer form of the interaction terms: main (all private), hybrid (factor-averaged source weights), "
+             "full (one shared weight vector for every term); 'gate' = eta -> inf Gibbs selection with loss = -LOO "
+             "top-5 relative outcome (ChemHarness.select_form)",
+    "ridge": "Stage 2 = GP posterior mean, kernel alpha^-1 (Phi Phi^T + m m^T), unit noise, flat intercept, after 2 "
+             "observations; equal to OnlineCorrector up to an additive constant (RidgeStage2)",
+    "spec": "phase-1 ARC-GP (preset('spec'))",
+}
+
+
+@dataclass
+class SourceEffects:
+    """Source statistics on the relative scale used by the corners (scaling 'max': y / max_c, centred on the observed
+    mean). Level effects = observed-cell level means minus the mean (= P_f y_rel on complete grids)."""
+    rel: np.ndarray
+    mu: np.ndarray
+    level: list
+    has: list
+    main: list
+    resid: np.ndarray
+    full: np.ndarray
+
+
+def source_effects(Y: np.ndarray, basis: AnovaBasis) -> SourceEffects:
+    Y = np.atleast_2d(np.asarray(Y, float))
+    C = len(Y)
+    codes = basis.codes
+    rel = np.empty_like(Y)
+    for c in range(C):
+        o = ~np.isnan(Y[c])
+        mx = Y[c][o].max() if o.any() else 0.0
+        rel[c] = Y[c] / mx if mx > 0 else Y[c]
+    obs = ~np.isnan(rel)
+    mu = np.array([rel[c][obs[c]].mean() for c in range(C)])
+    level, has, main = [], [], []
+    for f, L in enumerate(basis.shape):
+        lev, hs = np.zeros((C, L)), np.zeros((C, L), bool)
+        for l in range(L):
+            m = codes[:, f] == l
+            for c in range(C):
+                v = rel[c, m & obs[c]]
+                if len(v):
+                    lev[c, l], hs[c, l] = v.mean() - mu[c], True
+        level.append(lev)
+        has.append(hs)
+        main.append(lev[:, codes[:, f]])
+    full = np.where(obs, rel - mu[:, None], 0.0)
+    resid = np.where(obs, rel - mu[:, None] - sum(main), 0.0)
+    return SourceEffects(rel, mu, level, has, main, resid, full)
+
+
+@dataclass
+class CornerSpec:
+    """A heuristic arm as a corner of ARC-GP (CORNERS). kind: source-weight corner; form: interaction transfer form
+    ('main' | 'hybrid' | 'full' | 'gate' = transfer-form gate); Stage 2 = RidgeStage2(alpha, start_after)."""
+    kind: str = "uniform"
+    route: dict = field(default_factory=dict)
+    attrs: tuple = ()
+    gammas: tuple = (0.0, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0)
+    eps: float = 0.02
+    min_sources: int = 3
+    proposal: "CornerSpec | None" = None
+    fallback: "CornerSpec | None" = None
+    tolerance: float = 0.0
+    form: str = "main"
+    top: int = 5
+    alpha: float = 10.0
+    start_after: int = 2
+
+
+def blup_weights(kernels: list, pi, src, t) -> np.ndarray:
+    """Kriging weights T^-1 k of the target row t, T = sum_b pi_b G_b[src, src], k = sum_b pi_b G_b[src, t]."""
+    src = list(src)
+    T = sum(p * G[np.ix_(src, src)] for p, G in zip(pi, kernels))
+    k = sum(p * G[src, t] for p, G in zip(pi, kernels))
+    return np.linalg.solve(T, k)
+
+
+def _corr(x, y) -> float:
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return float(np.corrcoef(x, y)[0, 1])
+
+
+class Corner:
+    """Heuristic arms as ARC-GP corners on one table. Y: (C_all, N) raw responses (NaN = missing) of all campaigns;
+    attrs: attribute -> values per campaign; sim: (C_all, C_all) similarity; cells: per campaign the grid indices of
+    its candidates in the campaign's own order (the harness's candidate order)."""
+    FORMS = ("main", "full", "hybrid")
+
+    def __init__(self, spec: CornerSpec, basis: AnovaBasis, Y: np.ndarray, attrs: dict | None = None, sim=None,
+                 cells=None):
+        self.spec, self.basis = spec, basis
+        self.Y = np.atleast_2d(np.asarray(Y, float))
+        self.eff = source_effects(self.Y, basis)
+        self.attrs = {a: np.array([str(x) for x in v]) for a, v in (attrs or {}).items()}
+        self.sim = None if sim is None else np.asarray(sim, float)
+        self.cells = cells if cells is not None else [np.where(~np.isnan(r))[0] for r in self.Y]
+        self.last_gamma = None
+        self._pair: dict = {}
+
+    # ------------------------------------------------------------------------------------- source weights (BLUP limits)
+    def _route(self, attr, ti, src, eps=0.0):
+        if attr is None:
+            return np.ones(len(src))
+        v = self.attrs[attr]
+        w = np.where(v[src] == v[ti], 1.0, eps)
+        return np.ones(len(src)) if np.all(w <= eps) else w
+
+    def calibrate_gamma(self, src, spec: CornerSpec) -> float:
+        if len(src) < 3:
+            return 1.0
+        e = self.eff
+        best, best_g = -np.inf, spec.gammas[0]
+        for g in spec.gammas:
+            tot, n = 0.0, 0
+            for i, t in enumerate(src):
+                rest = [s for j, s in enumerate(src) if j != i]
+                w = np.array([max(spec.eps, min(1.0, float(self.sim[t, s]))) for s in rest]) ** g
+                for f in range(self.basis.m):
+                    lv = e.has[f][t]
+                    if lv.sum() < 3:
+                        continue
+                    pred = (w @ e.level[f][rest][:, lv]) / w.sum()
+                    true = e.level[f][t, lv]
+                    if pred.std() > 0 and true.std() > 0:
+                        tot += _corr(pred, true)
+                        n += 1
+            m = tot / n if n else -np.inf
+            if m > best + 1e-12:
+                best, best_g = m, g
+        return best_g
+
+    def _pair_r(self, f, i, j) -> float:
+        key = (f, min(i, j), max(i, j))
+        if key not in self._pair:
+            e = self.eff
+            lv = e.has[f][i] & e.has[f][j]
+            self._pair[key] = _corr(e.level[f][i, lv], e.level[f][j, lv]) if lv.sum() >= 3 else np.nan
+        return self._pair[key]
+
+    def data_route(self, src, spec: CornerSpec) -> list:
+        """Per factor: argmax over attributes of mean(same-attribute r) - mean(different-attribute r) if > 0, else None."""
+        out = []
+        for f in range(self.basis.m):
+            gain = {}
+            for a in spec.attrs:
+                v = self.attrs[a]
+                same, diff = [], []
+                for ii, s1 in enumerate(src):
+                    for s2 in src[ii + 1:]:
+                        r = self._pair_r(f, s1, s2)
+                        if np.isfinite(r):
+                            (same if v[s1] == v[s2] else diff).append(r)
+                if same and diff:
+                    gain[a] = float(np.mean(same) - np.mean(diff))
+            best = max(gain, key=gain.get) if gain else None
+            out.append(best if best is not None and gain[best] > 0 else None)
+        return out
+
+    def loo_agreement(self, spec: CornerSpec, src, f: int) -> float:
+        e = self.eff
+        rs = []
+        for i, t in enumerate(src):
+            rest = [s for j, s in enumerate(src) if j != i]
+            if not rest:
+                continue
+            w = self.factor_weights(t, rest, spec)[f]
+            tot = w.sum()
+            if tot <= 0:
+                continue
+            lv = e.has[f][t]
+            if lv.sum() < 3:
+                continue
+            pred = (w @ e.level[f][rest][:, lv]) / tot
+            y = e.level[f][t, lv]
+            if pred.std() > 0 and y.std() > 0:
+                rs.append(_corr(pred, y))
+        return float(np.mean(rs)) if rs else float("nan")
+
+    def factor_weights(self, ti: int, src, spec: CornerSpec | None = None) -> list:
+        """Raw (unnormalised) source weights per main factor for target ti -- the corner's kriging weights."""
+        spec = spec or self.spec
+        src = list(src)
+        m = self.basis.m
+        k = spec.kind
+        if k == "uniform":
+            return [np.ones(len(src)) for _ in range(m)]
+        if k == "route":
+            return [self._route(spec.route.get(f), ti, src) for f in self.basis.factor_names]
+        if k == "flat":
+            share = np.mean([self.attrs[a][src] == self.attrs[a][ti] for a in spec.attrs], 0)
+            w = np.maximum(spec.eps, share)
+            return [w.copy() for _ in range(m)]
+        if k == "similarity":
+            g = self.calibrate_gamma(src, spec)
+            self.last_gamma = g
+            w = np.array([max(spec.eps, min(1.0, float(self.sim[ti, s]))) for s in src]) ** g
+            return [w.copy() for _ in range(m)]
+        if k == "data":
+            if len(src) < spec.min_sources:
+                return [np.ones(len(src)) for _ in range(m)]
+            return [self._route(a, ti, src) for a in self.data_route(src, spec)]
+        if k == "gate":
+            wp = self.factor_weights(ti, src, spec.proposal)
+            if len(src) < spec.min_sources:
+                return wp
+            wf = self.factor_weights(ti, src, spec.fallback)
+            out = []
+            for f in range(m):
+                ap, af = self.loo_agreement(spec.proposal, src, f), self.loo_agreement(spec.fallback, src, f)
+                # eta -> inf Gibbs selection between {proposal, fallback} with loss = -agreement (ties -> proposal)
+                accept = not np.isfinite(af) or (np.isfinite(ap) and ap >= af - spec.tolerance)
+                out.append(wp[f] if accept else wf[f])
+            return out
+        raise ValueError(k)
+
+    # ------------------------------------------------------------------------------------- transferred mean
+    def prior(self, ti: int, src, form: str, cells=None, W=None) -> np.ndarray:
+        """Zero-shot mean on the target's cells: sum_f P_f Y_rel^T w_f (+ interaction terms with the factor-averaged
+        weights: 'hybrid' adds the residual terms, 'full' transfers every term with that one weight vector)."""
+        src = np.asarray(list(src), int)
+        cells = self.cells[ti] if cells is None else cells
+        W = self.factor_weights(ti, list(src)) if W is None else W
+        e = self.eff
+        out = np.zeros(len(cells))
+        if form in ("main", "hybrid"):
+            for f, w in enumerate(W):
+                tot = np.maximum(w, 0.0).sum()
+                if tot <= 0:
+                    continue
+                pos = w > 0
+                out = out + (w[pos] / tot) @ e.main[f][src[pos]][:, cells]
+            if form == "main":
+                return out
+        ps = np.mean(W, 0)
+        pos = ps > 0
+        tot = ps[pos].sum()
+        if tot <= 0:
+            return out
+        M = e.full if form == "full" else e.resid
+        return out + (ps[pos] / tot) @ M[src[pos]][:, cells]
+
+    def select_form(self, src) -> tuple:
+        """Transfer-form gate: loss(form) = -mean over held-out sources of the top-`top` relative outcome of the form's
+        LOO prior; hard argmin (eta -> inf, first in FORMS order on ties)."""
+        src = list(src)
+        if len(src) < 3:
+            return "main", {}
+        Wt = {}
+        for i, t in enumerate(src):
+            rest = [s for j, s in enumerate(src) if j != i]
+            Wt[t] = (rest, self.factor_weights(t, rest))
+        score = {}
+        for form in self.FORMS:
+            rs = []
+            for t in src:
+                rest, W = Wt[t]
+                p = self.prior(t, rest, form, W=W)
+                y = self.Y[t, self.cells[t]]
+                if y.max() > 0:
+                    rs.append(float(np.mean(y[np.argsort(-p)[:self.spec.top]]) / y.max()))
+            score[form] = float(np.mean(rs)) if rs else float("-inf")
+        loss = np.array([-score[f] for f in self.FORMS])
+        return self.FORMS[int(np.argmin(loss))], score
+
+    def target_prior(self, ti: int, src) -> tuple:
+        """(prior on the target's cells, transfer form used, gate scores)."""
+        form, sc = self.spec.form, {}
+        if form == "gate":
+            form, sc = self.select_form(src) if self.basis.m > 1 else ("main", {})
+        return self.prior(ti, src, form), form, sc
+
+    def campaign(self, ti: int, src, y_obs: np.ndarray, budget: int, seed: int, prior=None) -> list:
+        """Sequential campaign with RidgeStage2 and the harness's tie-break (acquire.SequentialPlanner: scores rounded to
+        12 decimals plus a 1e-9 jitter drawn from default_rng(seed)). y_obs: observed values on the target's cells."""
+        prior = self.target_prior(ti, src)[0] if prior is None else prior
+        codes = self.basis.codes[self.cells[ti]]
+        st2 = RidgeStage2(codes, self.basis.shape, self.spec.alpha, self.spec.start_after)
+        jit = np.random.default_rng(seed).random(len(prior)) * 1e-9
+        O = []
+        for _ in range(min(budget, len(prior))):
+            s = np.round(st2.scores(prior, O, y_obs[O]), 12) + jit
+            s[O] = -np.inf
+            O.append(int(np.argmax(s)))
+        return O
+
+
+class RidgeStage2:
+    """Ridge corner of Stage 2: posterior mean of the GP with kernel alpha^-1 X X^T, X = [one-hot levels, prior], unit
+    noise and a flat-prior intercept, on residuals from the prior; no update before `start_after` observations. scores()
+    is the harness's centred kernel ridge (memory.OnlineCorrector), which equals gp_mean() minus a constant."""
+
+    def __init__(self, codes: np.ndarray, shape, alpha: float = 10.0, start_after: int = 2):
+        codes = np.asarray(codes, int)
+        self.Phi = np.hstack([(codes[:, [f]] == np.arange(L)[None]).astype(float) for f, L in enumerate(shape)])
+        self.alpha, self.start_after = alpha, start_after
+
+    def scores(self, prior: np.ndarray, O, yO) -> np.ndarray:
+        O = list(O)
+        if len(O) < self.start_after:
+            return np.array(prior, float).copy()
+        X = np.hstack([self.Phi, prior[:, None], np.ones((len(prior), 1))])
+        Xo = X[O]
+        eo = np.asarray(yO, float) - prior[O]
+        Xc, ec = Xo - Xo.mean(0), eo - eo.mean()
+        a = np.linalg.solve(Xc @ Xc.T + self.alpha * np.eye(len(O)), ec)
+        return prior + X @ (Xc.T @ a)
+
+    def gp_mean(self, prior: np.ndarray, O, yO) -> np.ndarray:
+        """Explicit GP form: e = c 1 + f + noise, f ~ GP(0, alpha^-1 X X^T), c flat (GLS), noise variance 1."""
+        O = list(O)
+        if len(O) < self.start_after:
+            return np.array(prior, float).copy()
+        X = np.hstack([self.Phi, prior[:, None]])
+        K = X @ X.T / self.alpha
+        e = np.asarray(yO, float) - prior[O]
+        S = K[np.ix_(O, O)] + np.eye(len(O))
+        one = np.ones(len(O))
+        Si1, Sie = np.linalg.solve(S, one), np.linalg.solve(S, e)
+        c = (one @ Sie) / (one @ Si1)
+        return prior + c + K[:, O] @ np.linalg.solve(S, e - c)
+
+
+def corner_spec(kind: str, form: str = "main", **kw) -> CornerSpec:
+    """Corner presets: 'uniform', 'route' (route=...), 'flat' (attrs=...), 'similarity', 'data' (attrs=...),
+    'gate' (proposal=..., fallback=...); form 'main' | 'hybrid' | 'full' | 'gate' (= the 'forms' corner)."""
+    return CornerSpec(kind=kind, form=form, **kw)
