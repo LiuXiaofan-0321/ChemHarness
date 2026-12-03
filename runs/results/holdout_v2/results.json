@@ -1,0 +1,1205 @@
+{
+ "tables": {
+  "K": {
+   "n": 40,
+   "budget": 8,
+   "N": 24,
+   "means": {
+    "v3": {
+     "mean": 5.425,
+     "ci": [
+      4.425,
+      6.375
+     ],
+     "regret": 0.2510131747638423,
+     "first_rel": 0.4925776551010322,
+     "walk": 5.475
+    },
+    "contextual_gp": {
+     "mean": 5.175,
+     "ci": [
+      4.2,
+      6.15
+     ],
+     "regret": 0.2472121005562863,
+     "first_rel": 0.49630612811126584,
+     "walk": 5.35
+    },
+    "shared_support": {
+     "mean": 5.1,
+     "ci": [
+      4.125,
+      6.05
+     ],
+     "regret": 0.23136735313349677,
+     "first_rel": 0.5022096893119254,
+     "walk": 5.225
+    },
+    "shared_tied": {
+     "mean": 5.125,
+     "ci": [
+      4.15,
+      6.1
+     ],
+     "regret": 0.2326809151954711,
+     "first_rel": 0.5022096893119254,
+     "walk": 5.2
+    },
+    "v3_evidence": {
+     "mean": 5.225,
+     "ci": [
+      4.249375000000001,
+      6.2
+     ],
+     "regret": 0.23665337306434847,
+     "first_rel": 0.5096821975424722,
+     "walk": 5.25
+    },
+    "shared_tied_evidence": {
+     "mean": 5.225,
+     "ci": [
+      4.225,
+      6.175
+     ],
+     "regret": 0.24521014857408013,
+     "first_rel": 0.49011092166927694,
+     "walk": 5.3
+    },
+    "rgpe": {
+     "mean": 6.175,
+     "ci": [
+      5.259875,
+      6.995
+     ],
+     "regret": 0.3184816444723367,
+     "first_rel": 0.4195231940117658
+    },
+    "mtgp": {
+     "mean": 5.675,
+     "ci": [
+      4.7,
+      6.65
+     ],
+     "regret": 0.30096042790504535,
+     "first_rel": 0.4195231940117658
+    },
+    "uniform": {
+     "mean": 6.1,
+     "ci": [
+      5.275,
+      6.9
+     ],
+     "regret": 0.3255093382208251,
+     "first_rel": 0.4114716199337887
+    },
+    "cold": {
+     "mean": 7.334999999999999,
+     "ci": [
+      6.94,
+      7.7
+     ],
+     "regret": 0.4396821370147498,
+     "first_rel": 0.24576510633445386
+    },
+    "random": {
+     "mean": 7.24,
+     "ci": [
+      6.765000000000001,
+      7.709999999999999
+     ],
+     "regret": 0.4029698596342229,
+     "first_rel": 0.3600034815802993
+    }
+   },
+   "paired": {
+    "contextual_gp": {
+     "d": 0.25,
+     "ci": [
+      -0.15,
+      0.7
+     ],
+     "p": 0.2595,
+     "n_fewer": 10,
+     "n_more": 13,
+     "n_tie": 17,
+     "identical": false,
+     "p_holm": 0.519,
+     "family": "primary"
+    },
+    "shared_support": {
+     "d": 0.325,
+     "ci": [
+      0.15,
+      0.55
+     ],
+     "p": 0.0,
+     "n_fewer": 0,
+     "n_more": 10,
+     "n_tie": 30,
+     "identical": false,
+     "p_holm": 0.0,
+     "family": "primary"
+    },
+    "shared_tied": {
+     "d": 0.3,
+     "ci": [
+      0.125,
+      0.525
+     ],
+     "p": 0.0005,
+     "n_fewer": 1,
+     "n_more": 10,
+     "n_tie": 29,
+     "identical": false
+    },
+    "v3_evidence": {
+     "d": 0.2,
+     "ci": [
+      -0.025,
+      0.45
+     ],
+     "p": 0.1215,
+     "n_fewer": 5,
+     "n_more": 9,
+     "n_tie": 26,
+     "identical": false
+    },
+    "shared_tied_evidence": {
+     "d": 0.2,
+     "ci": [
+      -0.1,
+      0.525
+     ],
+     "p": 0.236,
+     "n_fewer": 6,
+     "n_more": 8,
+     "n_tie": 26,
+     "identical": false
+    },
+    "rgpe": {
+     "d": -0.75,
+     "ci": [
+      -1.7699999999999996,
+      0.285
+     ],
+     "p": 0.1505,
+     "n_fewer": 18,
+     "n_more": 16,
+     "n_tie": 6,
+     "identical": false,
+     "p_holm": 0.301,
+     "family": "secondary"
+    },
+    "mtgp": {
+     "d": -0.25,
+     "ci": [
+      -1.275,
+      0.775
+     ],
+     "p": 0.6495,
+     "n_fewer": 17,
+     "n_more": 12,
+     "n_tie": 11,
+     "identical": false,
+     "p_holm": 0.6495,
+     "family": "secondary"
+    },
+    "uniform": {
+     "d": -0.675,
+     "ci": [
+      -1.85,
+      0.55
+     ],
+     "p": 0.277,
+     "n_fewer": 18,
+     "n_more": 12,
+     "n_tie": 10,
+     "identical": false
+    },
+    "cold": {
+     "d": -1.9099999999999997,
+     "ci": [
+      -2.885,
+      -0.9598749999999995
+     ],
+     "p": 0.0,
+     "n_fewer": 24,
+     "n_more": 12,
+     "n_tie": 4,
+     "identical": false
+    },
+    "random": {
+     "d": -1.815,
+     "ci": [
+      -2.8099999999999996,
+      -0.8649999999999999
+     ],
+     "p": 0.0,
+     "n_fewer": 26,
+     "n_more": 11,
+     "n_tie": 3,
+     "identical": false
+    }
+   },
+   "shapley": {
+    "S": {
+     "label": "per-term main-term structure: 1/2[(v3 - shared_tied) + (v3_evidence - shared_tied_evidence)]",
+     "d": 0.15,
+     "ci": [
+      -0.025,
+      0.3625
+     ],
+     "p": 0.1225,
+     "n_fewer": 3,
+     "n_more": 8,
+     "n_tie": 29,
+     "identical": false
+    },
+    "W": {
+     "label": "decision vs evidence weights: 1/2[(v3 - v3_evidence) + (shared_tied - shared_tied_evidence)]",
+     "d": 0.05,
+     "ci": [
+      -0.1875,
+      0.275
+     ],
+     "p": 0.672,
+     "n_fewer": 7,
+     "n_more": 8,
+     "n_tie": 25,
+     "identical": false
+    },
+    "SxW": {
+     "label": "interaction: (v3 - shared_tied) - (v3_evidence - shared_tied_evidence)",
+     "d": 0.3,
+     "ci": [
+      0.05,
+      0.575
+     ],
+     "p": 0.0355,
+     "n_fewer": 3,
+     "n_more": 11,
+     "n_tie": 26,
+     "identical": false
+    },
+    "rest": {
+     "label": "shared_tied_evidence - contextual GP",
+     "d": 0.05,
+     "ci": [
+      -0.375,
+      0.45
+     ],
+     "p": 0.841,
+     "n_fewer": 10,
+     "n_more": 12,
+     "n_tie": 18,
+     "identical": false
+    },
+    "total": {
+     "label": "v3 - contextual GP",
+     "d": 0.25,
+     "ci": [
+      -0.15,
+      0.7
+     ],
+     "p": 0.2595,
+     "n_fewer": 10,
+     "n_more": 13,
+     "n_tie": 17,
+     "identical": false
+    }
+   },
+   "map_v3": {
+    "map_counts": {
+     "catalyst": {
+      "route:rtype+carbon+ring+ortho+sim": 24,
+      "route:rtype": 10,
+      "route:rtype+ortho": 2,
+      "route:rtype+carbon+ring": 1,
+      "route:rtype+ring": 1,
+      "route:rtype+carbon+ortho": 1,
+      "route:rtype+ortho+sim": 1
+     },
+     "base": {
+      "route:rtype+carbon+ring+ortho+sim": 40
+     },
+     "solvent": {
+      "route:rtype+carbon+ring+ortho+sim": 40
+     }
+    },
+    "marginal_mean": {
+     "catalyst": {
+      "route:rtype+carbon+ring+ortho+sim": 0.1521,
+      "route:rtype": 0.0982,
+      "route:rtype+carbon+ring+ortho": 0.0926,
+      "route:rtype+ortho": 0.0805,
+      "route:rtype+carbon+ring": 0.0734,
+      "route:rtype+carbon+ortho": 0.0725,
+      "route:rtype+carbon": 0.0672,
+      "route:rtype+ring": 0.0502,
+      "route:rtype+carbon+ortho+sim": 0.0447,
+      "route:rtype+ortho+sim": 0.0356,
+      "route:rtype+carbon+ring+sim": 0.0326,
+      "route:rtype+ring+ortho+sim": 0.0307,
+      "route:rtype+ring+ortho": 0.0212,
+      "route:rtype+ring+sim": 0.0186,
+      "route:rtype+sim": 0.0169,
+      "route:ortho": 0.0136,
+      "route:rtype+carbon+sim": 0.0132,
+      "pool": 0.0068,
+      "route:carbon": 0.0061,
+      "sim": 0.0056,
+      "route:carbon+ortho": 0.002,
+      "route:ortho+sim": 0.0015,
+      "private": 0.0014,
+      "route:ring": 0.0003,
+      "route:carbon+ortho+sim": 0.0003,
+      "route:carbon+ring+ortho+sim": 0.0003
+     },
+     "base": {
+      "route:rtype+carbon+ring+ortho+sim": 0.1945,
+      "route:rtype": 0.0906,
+      "route:rtype+carbon+ring+ortho": 0.0647,
+      "private": 0.0541,
+      "route:rtype+ring": 0.0491,
+      "route:rtype+ring+ortho+sim": 0.0466,
+      "route:rtype+ring+ortho": 0.0416,
+      "route:rtype+carbon+ring+sim": 0.0413,
+      "route:rtype+carbon+ortho+sim": 0.0378,
+      "route:rtype+carbon+ring": 0.0348,
+      "route:rtype+carbon": 0.0343,
+      "route:rtype+ortho": 0.0329,
+      "route:rtype+carbon+ortho": 0.0279,
+      "pool": 0.0251,
+      "route:rtype+sim": 0.0249,
+      "route:rtype+ring+sim": 0.0245,
+      "route:rtype+ortho+sim": 0.0224,
+      "sim": 0.0213,
+      "route:rtype+carbon+sim": 0.0209,
+      "route:carbon+ring+ortho+sim": 0.0164,
+      "route:ring": 0.0097,
+      "route:ring+sim": 0.0084,
+      "route:carbon+ring+sim": 0.0054,
+      "route:ring+ortho+sim": 0.0025,
+      "route:carbon+sim": 0.0022,
+      "route:carbon": 0.0014,
+      "route:ortho+sim": 0.0012,
+      "route:ortho": 0.0008,
+      "route:carbon+ortho+sim": 0.0003
+     },
+     "solvent": {
+      "route:rtype+carbon+ring+ortho+sim": 0.2614,
+      "route:rtype+ring+ortho+sim": 0.0654,
+      "route:carbon+ring+ortho+sim": 0.0583,
+      "route:rtype+carbon+ring+ortho": 0.0575,
+      "route:rtype+carbon+ring+sim": 0.0529,
+      "route:rtype": 0.0431,
+      "route:rtype+ring+ortho": 0.0391,
+      "route:ring+sim": 0.0343,
+      "route:ring+ortho+sim": 0.0325,
+      "route:carbon+ring+sim": 0.0305,
+      "route:rtype+ring": 0.03,
+      "route:rtype+ring+sim": 0.03,
+      "sim": 0.0272,
+      "route:rtype+carbon+ortho+sim": 0.026,
+      "route:rtype+carbon+ring": 0.0237,
+      "route:rtype+ortho": 0.019,
+      "route:rtype+carbon": 0.0174,
+      "route:rtype+sim": 0.016,
+      "route:rtype+carbon+ortho": 0.0146,
+      "pool": 0.0139,
+      "route:rtype+ortho+sim": 0.0139,
+      "route:rtype+carbon+sim": 0.0136,
+      "route:ring": 0.0122,
+      "route:ortho+sim": 0.0121,
+      "route:carbon+sim": 0.0114,
+      "route:carbon+ortho+sim": 0.0089,
+      "route:carbon+ring": 0.0003
+     }
+    },
+    "targets_with_different_map_support": {
+     "catalyst vs base": 16,
+     "catalyst vs solvent": 16,
+     "base vs solvent": 0
+    },
+    "joint_map_counts": {
+     "catalyst=route:rtype+carbon+ring+ortho+sim; base=route:rtype+carbon+ring+ortho+sim; solvent=route:rtype+carbon+ring+ortho+sim": 24,
+     "catalyst=route:rtype; base=route:rtype+carbon+ring+ortho+sim; solvent=route:rtype+carbon+ring+ortho+sim": 10,
+     "catalyst=route:rtype+ortho; base=route:rtype+carbon+ring+ortho+sim; solvent=route:rtype+carbon+ring+ortho+sim": 2,
+     "catalyst=route:rtype+carbon+ring; base=route:rtype+carbon+ring+ortho+sim; solvent=route:rtype+carbon+ring+ortho+sim": 1,
+     "catalyst=route:rtype+ring; base=route:rtype+carbon+ring+ortho+sim; solvent=route:rtype+carbon+ring+ortho+sim": 1
+    }
+   },
+   "map_shared_support": {
+    "map_counts": {
+     "catalyst": {
+      "route:rtype+carbon+ring+ortho+sim": 31,
+      "route:rtype": 8,
+      "route:rtype+ring": 1
+     },
+     "base": {
+      "route:rtype+carbon+ring+ortho+sim": 31,
+      "route:rtype": 8,
+      "route:rtype+ring": 1
+     },
+     "solvent": {
+      "route:rtype+carbon+ring+ortho+sim": 31,
+      "route:rtype": 8,
+      "route:rtype+ring": 1
+     }
+    },
+    "marginal_mean": {
+     "catalyst": {
+      "route:rtype+carbon+ring+ortho+sim": 0.2013,
+      "route:rtype": 0.116,
+      "route:rtype+carbon+ring+ortho": 0.1123,
+      "route:rtype+ring": 0.0882,
+      "route:rtype+carbon+ring": 0.0759,
+      "route:rtype+ring+ortho+sim": 0.0553,
+      "route:rtype+carbon": 0.0541,
+      "route:rtype+ring+ortho": 0.0475,
+      "route:rtype+carbon+ortho": 0.047,
+      "route:rtype+carbon+ring+sim": 0.0391,
+      "route:rtype+ortho": 0.035,
+      "route:rtype+ring+sim": 0.0323,
+      "route:rtype+carbon+ortho+sim": 0.0291,
+      "route:rtype+ortho+sim": 0.0198,
+      "route:rtype+sim": 0.0154,
+      "route:rtype+carbon+sim": 0.0034,
+      "private": 0.0011
+     },
+     "base": {
+      "route:rtype+carbon+ring+ortho+sim": 0.1913,
+      "route:rtype": 0.1141,
+      "route:rtype+carbon+ring+ortho": 0.1073,
+      "route:rtype+ring": 0.0855,
+      "route:rtype+carbon+ring": 0.0734,
+      "route:rtype+ring+ortho+sim": 0.0537,
+      "route:rtype+carbon": 0.0522,
+      "route:rtype+ring+ortho": 0.0455,
+      "route:rtype+carbon+ortho": 0.0452,
+      "private": 0.0428,
+      "route:rtype+carbon+ring+sim": 0.0381,
+      "route:rtype+ortho": 0.0333,
+      "route:rtype+ring+sim": 0.0318,
+      "route:rtype+carbon+ortho+sim": 0.0273,
+      "route:rtype+ortho+sim": 0.0187,
+      "route:rtype+sim": 0.0151,
+      "route:rtype+carbon+sim": 0.0027
+     },
+     "solvent": {
+      "route:rtype+carbon+ring+ortho+sim": 0.2022,
+      "route:rtype": 0.1157,
+      "route:rtype+carbon+ring+ortho": 0.1122,
+      "route:rtype+ring": 0.0885,
+      "route:rtype+carbon+ring": 0.076,
+      "route:rtype+ring+ortho+sim": 0.0556,
+      "route:rtype+carbon": 0.0538,
+      "route:rtype+ring+ortho": 0.0475,
+      "route:rtype+carbon+ortho": 0.0465,
+      "route:rtype+carbon+ring+sim": 0.0397,
+      "route:rtype+ortho": 0.0344,
+      "route:rtype+ring+sim": 0.0327,
+      "route:rtype+carbon+ortho+sim": 0.029,
+      "route:rtype+ortho+sim": 0.0197,
+      "route:rtype+sim": 0.0155,
+      "route:rtype+carbon+sim": 0.0034
+     }
+    },
+    "targets_with_different_map_support": {
+     "catalyst vs base": 0,
+     "catalyst vs solvent": 0,
+     "base vs solvent": 0
+    },
+    "joint_map_counts": {
+     "catalyst=route:rtype+carbon+ring+ortho+sim; base=route:rtype+carbon+ring+ortho+sim; solvent=route:rtype+carbon+ring+ortho+sim": 31,
+     "catalyst=route:rtype; base=route:rtype; solvent=route:rtype": 8,
+     "catalyst=route:rtype+ring; base=route:rtype+ring; solvent=route:rtype+ring": 1
+    }
+   },
+   "diag_v3": {
+    "eta": 1.6493735504894578,
+    "K": 574992.0,
+    "map_w": 0.001654418514728396,
+    "ess": 17776.1908417533,
+    "common_mass": 0.0100213491967828,
+    "common_np_mass": 0.014863880989989597,
+    "prior_common_mass": 0.006249999999999995
+   },
+   "floor_near_optimal_cells": 1.05,
+   "n_cells": 24.0,
+   "harness_agreement_uniform": "40/40",
+   "cgp_theta_median": {
+    "0": 0.0001,
+    "a:rtype": 0.13788,
+    "a:carbon": 0.0001,
+    "a:ring": 0.011855000000000001,
+    "a:ortho": 0.003955,
+    "s": 0.213785,
+    "I": 0.13654
+   }
+  },
+  "C": {
+   "n": 32,
+   "budget": 20,
+   "N": 96,
+   "means": {
+    "v3": {
+     "mean": 5.59375,
+     "ci": [
+      3.78125,
+      7.657031250000003
+     ],
+     "regret": 0.04572619961434923,
+     "first_rel": 0.8149941887732094,
+     "walk": 6.4375
+    },
+    "contextual_gp": {
+     "mean": 4.90625,
+     "ci": [
+      3.3125,
+      6.875
+     ],
+     "regret": 0.04348002894962359,
+     "first_rel": 0.8228433265364585,
+     "walk": 5.65625
+    },
+    "shared_support": {
+     "mean": 5.5625,
+     "ci": [
+      3.75,
+      7.625
+     ],
+     "regret": 0.050347104971932524,
+     "first_rel": 0.8179847323231049,
+     "walk": 6.28125
+    },
+    "shared_tied": {
+     "mean": 5.8125,
+     "ci": [
+      3.875,
+      7.9375
+     ],
+     "regret": 0.054447308711266594,
+     "first_rel": 0.8161911005764473,
+     "walk": 6.21875
+    },
+    "v3_evidence": {
+     "mean": 5.375,
+     "ci": [
+      3.5,
+      7.5
+     ],
+     "regret": 0.04602853535771821,
+     "first_rel": 0.8292686160641604,
+     "walk": 5.65625
+    },
+    "shared_tied_evidence": {
+     "mean": 5.0,
+     "ci": [
+      3.28125,
+      7.03125
+     ],
+     "regret": 0.043618743792388295,
+     "first_rel": 0.8325058934568456,
+     "walk": 5.625
+    },
+    "rgpe": {
+     "mean": 7.91875,
+     "ci": [
+      5.65,
+      10.35640625
+     ],
+     "regret": 0.07349243590257112,
+     "first_rel": 0.761249434457851
+    },
+    "mtgp": {
+     "mean": 7.96875,
+     "ci": [
+      5.90625,
+      10.15625
+     ],
+     "regret": 0.07074889050698768,
+     "first_rel": 0.761249434457851
+    },
+    "uniform": {
+     "mean": 7.46875,
+     "ci": [
+      5.25,
+      9.84375
+     ],
+     "regret": 0.06843590356114845,
+     "first_rel": 0.7414411306794623
+    },
+    "cold": {
+     "mean": 14.7875,
+     "ci": [
+      13.59375,
+      15.975
+     ],
+     "regret": 0.22261393867771317,
+     "first_rel": 0.3593070592586403
+    },
+    "random": {
+     "mean": 17.4375,
+     "ci": [
+      16.44375,
+      18.31875
+     ],
+     "regret": 0.2789422840022411,
+     "first_rel": 0.21562277246923722
+    }
+   },
+   "paired": {
+    "contextual_gp": {
+     "d": 0.6875,
+     "ci": [
+      -0.09375,
+      1.65625
+     ],
+     "p": 0.114,
+     "n_fewer": 6,
+     "n_more": 12,
+     "n_tie": 14,
+     "identical": false,
+     "p_holm": 0.342,
+     "family": "primary"
+    },
+    "shared_support": {
+     "d": 0.03125,
+     "ci": [
+      -0.34375,
+      0.40625
+     ],
+     "p": 0.928,
+     "n_fewer": 8,
+     "n_more": 9,
+     "n_tie": 15,
+     "identical": false,
+     "p_holm": 0.928,
+     "family": "primary"
+    },
+    "shared_tied": {
+     "d": -0.21875,
+     "ci": [
+      -0.90625,
+      0.375
+     ],
+     "p": 0.547,
+     "n_fewer": 9,
+     "n_more": 9,
+     "n_tie": 14,
+     "identical": false
+    },
+    "v3_evidence": {
+     "d": 0.21875,
+     "ci": [
+      -0.375,
+      0.75
+     ],
+     "p": 0.459,
+     "n_fewer": 3,
+     "n_more": 10,
+     "n_tie": 19,
+     "identical": false
+    },
+    "shared_tied_evidence": {
+     "d": 0.59375,
+     "ci": [
+      -0.25,
+      1.59375
+     ],
+     "p": 0.215,
+     "n_fewer": 5,
+     "n_more": 13,
+     "n_tie": 14,
+     "identical": false
+    },
+    "rgpe": {
+     "d": -2.325,
+     "ci": [
+      -4.21890625,
+      -0.3621874999999989
+     ],
+     "p": 0.021,
+     "n_fewer": 20,
+     "n_more": 8,
+     "n_tie": 4,
+     "identical": false,
+     "p_holm": 0.084,
+     "family": "secondary"
+    },
+    "mtgp": {
+     "d": -2.375,
+     "ci": [
+      -4.59375,
+      -0.03125
+     ],
+     "p": 0.0415,
+     "n_fewer": 18,
+     "n_more": 10,
+     "n_tie": 4,
+     "identical": false,
+     "p_holm": 0.1245,
+     "family": "secondary"
+    },
+    "uniform": {
+     "d": -1.875,
+     "ci": [
+      -3.40625,
+      -0.5
+     ],
+     "p": 0.0055,
+     "n_fewer": 20,
+     "n_more": 7,
+     "n_tie": 5,
+     "identical": false
+    },
+    "cold": {
+     "d": -9.19375,
+     "ci": [
+      -11.23125,
+      -7.14375
+     ],
+     "p": 0.0,
+     "n_fewer": 29,
+     "n_more": 3,
+     "n_tie": 0,
+     "identical": false
+    },
+    "random": {
+     "d": -11.84375,
+     "ci": [
+      -13.924999999999999,
+      -9.3375
+     ],
+     "p": 0.0,
+     "n_fewer": 29,
+     "n_more": 3,
+     "n_tie": 0,
+     "identical": false
+    }
+   },
+   "shapley": {
+    "S": {
+     "label": "per-term main-term structure: 1/2[(v3 - shared_tied) + (v3_evidence - shared_tied_evidence)]",
+     "d": 0.078125,
+     "ci": [
+      -0.40625,
+      0.625
+     ],
+     "p": 0.84,
+     "n_fewer": 8,
+     "n_more": 9,
+     "n_tie": 15,
+     "identical": false
+    },
+    "W": {
+     "label": "decision vs evidence weights: 1/2[(v3 - v3_evidence) + (shared_tied - shared_tied_evidence)]",
+     "d": 0.515625,
+     "ci": [
+      0.046875,
+      1.015625
+     ],
+     "p": 0.027,
+     "n_fewer": 5,
+     "n_more": 15,
+     "n_tie": 12,
+     "identical": false
+    },
+    "SxW": {
+     "label": "interaction: (v3 - shared_tied) - (v3_evidence - shared_tied_evidence)",
+     "d": -0.59375,
+     "ci": [
+      -1.59375,
+      0.18828125000000284
+     ],
+     "p": 0.1935,
+     "n_fewer": 9,
+     "n_more": 8,
+     "n_tie": 15,
+     "identical": false
+    },
+    "rest": {
+     "label": "shared_tied_evidence - contextual GP",
+     "d": 0.09375,
+     "ci": [
+      -0.5,
+      0.8125
+     ],
+     "p": 0.839,
+     "n_fewer": 8,
+     "n_more": 6,
+     "n_tie": 18,
+     "identical": false
+    },
+    "total": {
+     "label": "v3 - contextual GP",
+     "d": 0.6875,
+     "ci": [
+      -0.09375,
+      1.65625
+     ],
+     "p": 0.114,
+     "n_fewer": 6,
+     "n_more": 12,
+     "n_tie": 14,
+     "identical": false
+    }
+   },
+   "map_v3": {
+    "map_counts": {
+     "copper": {
+      "route:boronic_acid+carbon+hetaryl+ortho+sim": 32
+     },
+     "base": {
+      "route:boronic_acid+carbon+hetaryl+ortho+sim": 29,
+      "sim": 3
+     },
+     "solvent": {
+      "private": 16,
+      "route:boronic_acid+carbon+hetaryl+ortho+sim": 16
+     }
+    },
+    "marginal_mean": {
+     "copper": {
+      "route:boronic_acid+carbon+hetaryl+ortho+sim": 0.2056,
+      "pool": 0.0681,
+      "route:boronic_acid+hetaryl+ortho+sim": 0.0439,
+      "route:carbon+hetaryl+ortho+sim": 0.0429,
+      "sim": 0.0373,
+      "route:carbon": 0.0366,
+      "route:boronic_acid+carbon+hetaryl+ortho": 0.0364,
+      "route:boronic_acid+carbon+hetaryl+sim": 0.0358,
+      "route:boronic_acid+carbon+ortho+sim": 0.0355,
+      "route:ortho": 0.0329,
+      "route:hetaryl": 0.0324,
+      "route:carbon+hetaryl+ortho": 0.0235,
+      "route:hetaryl+ortho+sim": 0.023,
+      "route:boronic_acid": 0.0223,
+      "route:carbon+ortho": 0.0202,
+      "route:hetaryl+sim": 0.0201,
+      "route:hetaryl+ortho": 0.02,
+      "route:carbon+hetaryl": 0.0198,
+      "route:ortho+sim": 0.0198,
+      "route:boronic_acid+hetaryl+sim": 0.0195,
+      "route:boronic_acid+ortho+sim": 0.0192,
+      "route:carbon+hetaryl+sim": 0.0186,
+      "route:carbon+ortho+sim": 0.0184,
+      "route:boronic_acid+sim": 0.0182,
+      "route:carbon+sim": 0.0171,
+      "route:boronic_acid+carbon+sim": 0.0166,
+      "route:boronic_acid+carbon+ortho": 0.0159,
+      "route:boronic_acid+hetaryl+ortho": 0.015,
+      "route:boronic_acid+carbon+hetaryl": 0.0149,
+      "route:boronic_acid+carbon": 0.0137,
+      "route:boronic_acid+ortho": 0.013,
+      "route:boronic_acid+hetaryl": 0.0118,
+      "private": 0.0076
+     },
+     "base": {
+      "route:boronic_acid+carbon+hetaryl+ortho+sim": 0.1859,
+      "sim": 0.1132,
+      "route:boronic_acid+carbon+ortho+sim": 0.0723,
+      "route:boronic_acid+sim": 0.0577,
+      "route:boronic_acid+carbon+hetaryl+sim": 0.0486,
+      "route:boronic_acid+ortho+sim": 0.0458,
+      "route:ortho+sim": 0.0453,
+      "route:boronic_acid+carbon+sim": 0.0452,
+      "route:boronic_acid+hetaryl+ortho+sim": 0.0451,
+      "route:carbon+sim": 0.0448,
+      "route:carbon+hetaryl+ortho+sim": 0.0374,
+      "route:carbon+ortho+sim": 0.0362,
+      "pool": 0.0328,
+      "route:boronic_acid+hetaryl+sim": 0.0284,
+      "route:hetaryl+sim": 0.0274,
+      "route:carbon+hetaryl+sim": 0.0241,
+      "route:hetaryl+ortho+sim": 0.022,
+      "route:boronic_acid": 0.0208,
+      "route:ortho": 0.0025,
+      "route:carbon": 0.0025,
+      "route:boronic_acid+ortho": 0.0011,
+      "route:boronic_acid+carbon": 0.0007,
+      "route:hetaryl": 0.0007
+     },
+     "solvent": {
+      "private": 0.1675,
+      "route:boronic_acid+carbon+hetaryl+ortho+sim": 0.1532,
+      "pool": 0.0708,
+      "sim": 0.0484,
+      "route:boronic_acid+carbon+hetaryl+sim": 0.0361,
+      "route:boronic_acid+hetaryl+ortho+sim": 0.0353,
+      "route:carbon+hetaryl+ortho+sim": 0.0343,
+      "route:boronic_acid+carbon+ortho+sim": 0.0332,
+      "route:carbon": 0.0306,
+      "route:ortho": 0.0237,
+      "route:hetaryl+sim": 0.0237,
+      "route:boronic_acid+sim": 0.0229,
+      "route:boronic_acid": 0.0222,
+      "route:hetaryl": 0.0215,
+      "route:boronic_acid+hetaryl+sim": 0.0212,
+      "route:carbon+sim": 0.0209,
+      "route:carbon+hetaryl+sim": 0.02,
+      "route:hetaryl+ortho+sim": 0.0199,
+      "route:ortho+sim": 0.0197,
+      "route:boronic_acid+carbon+sim": 0.0196,
+      "route:boronic_acid+ortho+sim": 0.0186,
+      "route:carbon+ortho+sim": 0.0179,
+      "route:boronic_acid+carbon+hetaryl+ortho": 0.0159,
+      "route:carbon+ortho": 0.0136,
+      "route:carbon+hetaryl": 0.0122,
+      "route:carbon+hetaryl+ortho": 0.0101,
+      "route:boronic_acid+carbon": 0.0079,
+      "route:boronic_acid+carbon+ortho": 0.004,
+      "route:hetaryl+ortho": 0.0026,
+      "route:boronic_acid+carbon+hetaryl": 0.0026,
+      "route:boronic_acid+ortho": 0.0023,
+      "route:boronic_acid+hetaryl": 0.0021,
+      "route:boronic_acid+hetaryl+ortho": 0.0008
+     }
+    },
+    "targets_with_different_map_support": {
+     "copper vs base": 3,
+     "copper vs solvent": 16,
+     "base vs solvent": 16
+    },
+    "joint_map_counts": {
+     "copper=route:boronic_acid+carbon+hetaryl+ortho+sim; base=route:boronic_acid+carbon+hetaryl+ortho+sim; solvent=route:boronic_acid+carbon+hetaryl+ortho+sim": 16,
+     "copper=route:boronic_acid+carbon+hetaryl+ortho+sim; base=route:boronic_acid+carbon+hetaryl+ortho+sim; solvent=private": 13,
+     "copper=route:boronic_acid+carbon+hetaryl+ortho+sim; base=sim; solvent=private": 3
+    }
+   },
+   "map_shared_support": {
+    "map_counts": {
+     "copper": {
+      "route:boronic_acid+carbon+hetaryl+ortho+sim": 31,
+      "sim": 1
+     },
+     "base": {
+      "route:boronic_acid+carbon+hetaryl+ortho+sim": 31,
+      "sim": 1
+     },
+     "solvent": {
+      "route:boronic_acid+carbon+hetaryl+ortho+sim": 31,
+      "sim": 1
+     }
+    },
+    "marginal_mean": {
+     "copper": {
+      "route:boronic_acid+carbon+hetaryl+ortho+sim": 0.1815,
+      "sim": 0.1138,
+      "route:boronic_acid+carbon+ortho+sim": 0.0604,
+      "route:boronic_acid+sim": 0.055,
+      "route:boronic_acid+hetaryl+ortho+sim": 0.0497,
+      "route:boronic_acid+carbon+hetaryl+sim": 0.0457,
+      "route:ortho+sim": 0.0451,
+      "route:boronic_acid+ortho+sim": 0.0429,
+      "route:carbon+hetaryl+ortho+sim": 0.0425,
+      "route:carbon+sim": 0.0407,
+      "route:boronic_acid+carbon+sim": 0.0384,
+      "route:hetaryl+sim": 0.0355,
+      "pool": 0.0348,
+      "route:boronic_acid+hetaryl+sim": 0.0329,
+      "route:carbon+ortho+sim": 0.0328,
+      "route:hetaryl+ortho+sim": 0.0277,
+      "route:carbon+hetaryl+sim": 0.0255,
+      "private": 0.0161,
+      "route:boronic_acid": 0.0134,
+      "route:carbon": 0.0043,
+      "route:ortho": 0.0032,
+      "route:hetaryl": 0.002,
+      "route:boronic_acid+ortho": 0.0004,
+      "route:boronic_acid+carbon": 0.0003
+     },
+     "base": {
+      "route:boronic_acid+carbon+hetaryl+ortho+sim": 0.1835,
+      "sim": 0.1152,
+      "route:boronic_acid+carbon+ortho+sim": 0.0612,
+      "route:boronic_acid+sim": 0.0557,
+      "route:boronic_acid+hetaryl+ortho+sim": 0.0502,
+      "route:boronic_acid+carbon+hetaryl+sim": 0.0463,
+      "route:ortho+sim": 0.0457,
+      "route:boronic_acid+ortho+sim": 0.0435,
+      "route:carbon+hetaryl+ortho+sim": 0.0429,
+      "route:carbon+sim": 0.0412,
+      "route:boronic_acid+carbon+sim": 0.0389,
+      "route:hetaryl+sim": 0.0359,
+      "pool": 0.035,
+      "route:boronic_acid+hetaryl+sim": 0.0333,
+      "route:carbon+ortho+sim": 0.0332,
+      "route:hetaryl+ortho+sim": 0.028,
+      "route:carbon+hetaryl+sim": 0.0259,
+      "route:boronic_acid": 0.0136,
+      "route:carbon": 0.0044,
+      "route:ortho": 0.0032,
+      "route:hetaryl": 0.0021,
+      "route:boronic_acid+ortho": 0.0004,
+      "private": 0.0004,
+      "route:boronic_acid+carbon": 0.0003
+     },
+     "solvent": {
+      "route:boronic_acid+carbon+hetaryl+ortho+sim": 0.1634,
+      "private": 0.1148,
+      "sim": 0.1031,
+      "route:boronic_acid+carbon+ortho+sim": 0.0535,
+      "route:boronic_acid+sim": 0.0497,
+      "route:boronic_acid+hetaryl+ortho+sim": 0.0452,
+      "route:boronic_acid+carbon+hetaryl+sim": 0.0412,
+      "route:ortho+sim": 0.0407,
+      "route:carbon+hetaryl+ortho+sim": 0.0388,
+      "route:boronic_acid+ortho+sim": 0.0386,
+      "route:carbon+sim": 0.0366,
+      "route:boronic_acid+carbon+sim": 0.0343,
+      "route:hetaryl+sim": 0.033,
+      "pool": 0.0306,
+      "route:boronic_acid+hetaryl+sim": 0.0304,
+      "route:carbon+ortho+sim": 0.0293,
+      "route:hetaryl+ortho+sim": 0.0255,
+      "route:carbon+hetaryl+sim": 0.0233,
+      "route:boronic_acid": 0.0093,
+      "route:ortho": 0.0028,
+      "route:carbon": 0.0027,
+      "route:hetaryl": 0.0018
+     }
+    },
+    "targets_with_different_map_support": {
+     "copper vs base": 0,
+     "copper vs solvent": 0,
+     "base vs solvent": 0
+    },
+    "joint_map_counts": {
+     "copper=route:boronic_acid+carbon+hetaryl+ortho+sim; base=route:boronic_acid+carbon+hetaryl+ortho+sim; solvent=route:boronic_acid+carbon+hetaryl+ortho+sim": 31,
+     "copper=sim; base=sim; solvent=sim": 1
+    }
+   },
+   "diag_v3": {
+    "eta": 1.849994692696082,
+    "K": 574992.0,
+    "map_w": 0.0034000394360906294,
+    "ess": 8277.89856579918,
+    "common_mass": 0.007348091133469259,
+    "common_np_mass": 0.018762351032206852,
+    "prior_common_mass": 0.006249999999999995
+   },
+   "floor_near_optimal_cells": 2.28125,
+   "n_cells": 96.0,
+   "harness_agreement_uniform": "32/32",
+   "cgp_theta_median": {
+    "0": 0.21756,
+    "a:boronic_acid": 0.0001,
+    "a:carbon": 0.0001,
+    "a:hetaryl": 0.046270000000000006,
+    "a:ortho": 0.018295,
+    "s": 0.61225,
+    "I": 0.16892000000000001
+   }
+  }
+ },
+ "primary_family": [
+  "v3 - contextual_gp on K",
+  "v3 - shared_support on K",
+  "v3 - contextual_gp on C",
+  "v3 - shared_support on C"
+ ],
+ "secondary_family": [
+  "v3 - rgpe on K",
+  "v3 - mtgp on K",
+  "v3 - rgpe on C",
+  "v3 - mtgp on C"
+ ],
+ "v1_prediction": {
+  "K": {
+   "v1": 0.00732237789206347,
+   "band": "low",
+   "prediction": "ARC-GP - CGP within +/-0.5 (a tie)",
+   "d": 0.25,
+   "ci": [
+    -0.15,
+    0.7
+   ],
+   "held": true
+  },
+  "C": {
+   "v1": 0.004050041056884224,
+   "band": "low",
+   "prediction": "ARC-GP - CGP within +/-0.5 (a tie)",
+   "d": 0.6875,
+   "ci": [
+    -0.09375,
+    1.65625
+   ],
+   "held": false
+  }
+ },
+ "decision": {
+  "per_table": {
+   "K": {
+    "P1": false,
+    "P2": false
+   },
+   "C": {
+    "P1": false,
+    "P2": false
+   }
+  },
+  "cgp_clearly_better": {
+   "K": false,
+   "C": false
+  },
+  "branch": "A",
+  "text": "Keep the conservative framing (A): the contribution is decision-focused structure learning; 'local features beat global similarity' is supported jointly by ARC-GP and the contextual GP; 'different features per condition' is descriptive only."
+ },
+ "exploratory_v1_gain": {
+  "tables": [
+   "T1",
+   "T2",
+   "T3",
+   "T4",
+   "T5",
+   "H1",
+   "H2",
+   "H3",
+   "K",
+   "C"
+  ],
+  "V1": [
+   0.018296502661851788,
+   0.011166148655951114,
+   0.010138291122506082,
+   0.006796775307168934,
+   0.0,
+   0.004382873668095755,
+   0.0,
+   0.008335436899243875,
+   0.00732237789206347,
+   0.004050041056884224
+  ],
+  "v3_minus_cgp": [
+   -3.6666666666666665,
+   -0.4666666666666667,
+   -0.4,
+   -0.43243243243243246,
+   0.046875,
+   0.41935483870967744,
+   0.06060606060606061,
+   -0.2222222222222222,
+   0.25,
+   0.6875
+  ],
+  "all": {
+   "spearman": -0.717328541542476,
+   "perm_p": 0.02396825396825397,
+   "n": 10
+  },
+  "multi_factor": {
+   "spearman": -0.8571428571428571,
+   "perm_p": 0.010714285714285714,
+   "n": 8
+  },
+  "note": "exploratory: 8 of the tables were seen before the prediction"
+ },
+ "started": "2026-12-03 05:01:23",
+ "finished": "2026-12-03 05:19:18",
+ "manifest_sha256": "0d1f8dff90d640fc1fd722df6d7582497e75216b81ec448c1733f9a64a9aacb3",
+ "rerun_reason": null,
+ "deviations": []
+}
