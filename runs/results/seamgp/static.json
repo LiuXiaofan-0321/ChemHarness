@@ -1,0 +1,5320 @@
+{
+ "split": {
+  "fracs": [
+   0.6,
+   0.8
+  ],
+  "order": "publication date"
+ },
+ "heredity": {
+  "hyper": {
+   "a0": 0.007573891753933368,
+   "a1": 0.1584658518164641,
+   "kh": 0.21306023486203957,
+   "kd": 0.0046827937241589596,
+   "b_pair": -2.0811309313082162,
+   "b_rem": -1.9862412702817869,
+   "conc": 19.92268688386305
+  },
+  "n_dev_tasks": 74,
+  "n_static_tables": 235,
+  "objective": -10185.895742199986,
+  "objective_default": -11316.49471142766,
+  "nit": 428
+ },
+ "choice": {
+  "deepseek-flash|all_ref|nollm": {
+   "eta_c": 1.0,
+   "w_phi": [
+    0.20661285922680508,
+    0.2644623802577319,
+    0.2644623802577319,
+    0.2644623802577319
+   ],
+   "chosen": "decision",
+   "val_acc": {
+    "decision": 0.40979164204970653,
+    "evidence": 0.3909744377486313
+   }
+  },
+  "deepseek-flash|all_ref|prior": {
+   "eta_c": 1.0,
+   "w_phi": [
+    0.2807007862980805,
+    0.21929921370191932,
+    0.2807007862980805,
+    0.21929921370191932
+   ],
+   "chosen": "evidence",
+   "val_acc": {
+    "decision": 0.4032258064516129,
+    "evidence": 0.4032258064516129
+   }
+  },
+  "glm-4.7|all_ref|nollm": {
+   "eta_c": 1.0,
+   "w_phi": [
+    0.20661285922680508,
+    0.2644623802577319,
+    0.2644623802577319,
+    0.2644623802577319
+   ],
+   "chosen": "decision",
+   "val_acc": {
+    "decision": 0.40979164204970653,
+    "evidence": 0.3909744377486313
+   }
+  },
+  "glm-4.7|all_ref|prior": {
+   "eta_c": 1.0,
+   "w_phi": [
+    0.3255604333767041,
+    0.22481318887443208,
+    0.22481318887443208,
+    0.22481318887443208
+   ],
+   "chosen": "decision",
+   "val_acc": {
+    "decision": 0.5012406947890818,
+    "evidence": 0.48511166253101734
+   }
+  },
+  "glm-4.5-air|all_ref|nollm": {
+   "eta_c": 1.0,
+   "w_phi": [
+    0.20661285922680508,
+    0.2644623802577319,
+    0.2644623802577319,
+    0.2644623802577319
+   ],
+   "chosen": "decision",
+   "val_acc": {
+    "decision": 0.40979164204970653,
+    "evidence": 0.3909744377486313
+   }
+  },
+  "glm-4.5-air|all_ref|prior": {
+   "eta_c": 1.0,
+   "w_phi": [
+    0.24999999999999994,
+    0.24999999999999994,
+    0.24999999999999994,
+    0.24999999999999994
+   ],
+   "chosen": "evidence",
+   "val_acc": {
+    "decision": 0.4032258064516129,
+    "evidence": 0.4032258064516129
+   }
+  },
+  "gpt-6-luna|all_ref|nollm": {
+   "eta_c": 1.0,
+   "w_phi": [
+    0.20661285922680508,
+    0.2644623802577319,
+    0.2644623802577319,
+    0.2644623802577319
+   ],
+   "chosen": "decision",
+   "val_acc": {
+    "decision": 0.40979164204970653,
+    "evidence": 0.3909744377486313
+   }
+  },
+  "gpt-6-luna|all_ref|prior": {
+   "eta_c": 1.0,
+   "w_phi": [
+    0.3122330185284712,
+    0.3122330185284712,
+    0.24393396384133773,
+    0.13159999910172027
+   ],
+   "chosen": "decision",
+   "val_acc": {
+    "decision": 0.4032258064516129,
+    "evidence": 0.3870967741935484
+   }
+  },
+  "gpt-6.2-sol|all_ref|nollm": {
+   "eta_c": 1.0,
+   "w_phi": [
+    0.2060458764774331,
+    0.26465137450752235,
+    0.26465137450752235,
+    0.26465137450752235
+   ],
+   "chosen": "decision",
+   "val_acc": {
+    "decision": 0.40011609519806246,
+    "evidence": 0.3809904121379531
+   }
+  },
+  "gpt-6.2-sol|all_ref|prior": {
+   "eta_c": 1.0,
+   "w_phi": [
+    0.4371928995145535,
+    0.3403790905594777,
+    0.09736698942350941,
+    0.12506102050245785
+   ],
+   "chosen": "evidence",
+   "val_acc": {
+    "decision": 0.3770491803278688,
+    "evidence": 0.3770491803278688
+   }
+  },
+  "deepseek-flash|single_ref|nollm": {
+   "eta_c": 1.0,
+   "w_phi": [
+    0.29403830688298593,
+    0.25335157736379293,
+    0.24591643390309714,
+    0.20669368185012438
+   ],
+   "chosen": "decision",
+   "val_acc": {
+    "decision": 0.5701890582535744,
+    "evidence": 0.5669632518019614
+   }
+  },
+  "deepseek-flash|single_ref|prior": {
+   "eta_c": 1.0,
+   "w_phi": [
+    0.44320557879732003,
+    0.24427780851741196,
+    0.15625830634263485,
+    0.15625830634263485
+   ],
+   "chosen": "evidence",
+   "val_acc": {
+    "decision": 0.603225806451613,
+    "evidence": 0.603225806451613
+   }
+  },
+  "glm-4.7|single_ref|nollm": {
+   "eta_c": 1.0,
+   "w_phi": [
+    0.29403830688298593,
+    0.25335157736379293,
+    0.24591643390309714,
+    0.20669368185012438
+   ],
+   "chosen": "decision",
+   "val_acc": {
+    "decision": 0.5701890582535744,
+    "evidence": 0.5669632518019614
+   }
+  },
+  "glm-4.7|single_ref|prior": {
+   "eta_c": 1.0,
+   "w_phi": [
+    0.46527774040669134,
+    0.22934054852821906,
+    0.14134155639879242,
+    0.1640401546662968
+   ],
+   "chosen": "evidence",
+   "val_acc": {
+    "decision": 0.5682382133995038,
+    "evidence": 0.5746898263027296
+   }
+  },
+  "glm-4.5-air|single_ref|nollm": {
+   "eta_c": 1.0,
+   "w_phi": [
+    0.29403830688298593,
+    0.25335157736379293,
+    0.24591643390309714,
+    0.20669368185012438
+   ],
+   "chosen": "decision",
+   "val_acc": {
+    "decision": 0.5701890582535744,
+    "evidence": 0.5669632518019614
+   }
+  },
+  "glm-4.5-air|single_ref|prior": {
+   "eta_c": 1.0,
+   "w_phi": [
+    0.35329315072075373,
+    0.22599265037267285,
+    0.22599265037267285,
+    0.19472154853389967
+   ],
+   "chosen": "evidence",
+   "val_acc": {
+    "decision": 0.5774193548387097,
+    "evidence": 0.5774193548387097
+   }
+  },
+  "gpt-6-luna|single_ref|nollm": {
+   "eta_c": 1.0,
+   "w_phi": [
+    0.29403830688298593,
+    0.25335157736379293,
+    0.24591643390309714,
+    0.20669368185012438
+   ],
+   "chosen": "decision",
+   "val_acc": {
+    "decision": 0.5701890582535744,
+    "evidence": 0.5669632518019614
+   }
+  },
+  "gpt-6-luna|single_ref|prior": {
+   "eta_c": 1.0,
+   "w_phi": [
+    0.3962351090608171,
+    0.25346152985042625,
+    0.1881704615928203,
+    0.16213289949593493
+   ],
+   "chosen": "evidence",
+   "val_acc": {
+    "decision": 0.6064516129032258,
+    "evidence": 0.6064516129032258
+   }
+  },
+  "gpt-6.2-sol|single_ref|nollm": {
+   "eta_c": 1.0,
+   "w_phi": [
+    0.28495674537515064,
+    0.245155686536752,
+    0.2378891186648959,
+    0.23199844942320244
+   ],
+   "chosen": "evidence",
+   "val_acc": {
+    "decision": 0.5737209413680002,
+    "evidence": 0.5769889152242094
+   }
+  },
+  "gpt-6.2-sol|single_ref|prior": {
+   "eta_c": 1.0,
+   "w_phi": [
+    0.42691364218227507,
+    0.271849865048593,
+    0.17310842714973457,
+    0.1281280656193984
+   ],
+   "chosen": "evidence",
+   "val_acc": {
+    "decision": 0.6209150326797386,
+    "evidence": 0.6274509803921569
+   }
+  }
+ },
+ "selected_arc": {
+  "deepseek-flash": {
+   "all_ref": {
+    "nollm": {
+     "scope": "question",
+     "centre": "table",
+     "s": 5.0,
+     "sigma": 10.0,
+     "gate": 0.0,
+     "alpha": 0.0,
+     "alpha_refs": 0.0,
+     "beta": 100.0
+    },
+    "prior": {
+     "scope": "question",
+     "centre": "table",
+     "s": 5.0,
+     "sigma": 30.0,
+     "gate": 0.0,
+     "alpha": 1.0,
+     "alpha_refs": 0.0,
+     "beta": 10.0
+    }
+   },
+   "single_ref": {
+    "nollm": {
+     "scope": "table",
+     "centre": "table",
+     "s": 20.0,
+     "sigma": 1.0,
+     "gate": 0.0,
+     "alpha": 0.0,
+     "alpha_refs": 0.0,
+     "beta": 100.0
+    },
+    "prior": {
+     "scope": "table",
+     "centre": "table",
+     "s": 5.0,
+     "sigma": 1.0,
+     "gate": 0.0,
+     "alpha": 3.0,
+     "alpha_refs": 0.0,
+     "beta": 100.0
+    }
+   }
+  },
+  "glm-4.7": {
+   "all_ref": {
+    "nollm": {
+     "scope": "question",
+     "centre": "table",
+     "s": 5.0,
+     "sigma": 10.0,
+     "gate": 0.0,
+     "alpha": 0.0,
+     "alpha_refs": 0.0,
+     "beta": 100.0
+    },
+    "prior": {
+     "scope": "question",
+     "centre": "table",
+     "s": 20.0,
+     "sigma": 30.0,
+     "gate": 0.0,
+     "alpha": 100.0,
+     "alpha_refs": 0.0,
+     "beta": 100.0
+    }
+   },
+   "single_ref": {
+    "nollm": {
+     "scope": "table",
+     "centre": "table",
+     "s": 20.0,
+     "sigma": 1.0,
+     "gate": 0.0,
+     "alpha": 0.0,
+     "alpha_refs": 0.0,
+     "beta": 100.0
+    },
+    "prior": {
+     "scope": "table",
+     "centre": "table",
+     "s": 5.0,
+     "sigma": 1.0,
+     "gate": 0.0,
+     "alpha": 3.0,
+     "alpha_refs": 0.0,
+     "beta": 100.0
+    }
+   }
+  },
+  "glm-4.5-air": {
+   "all_ref": {
+    "nollm": {
+     "scope": "question",
+     "centre": "table",
+     "s": 5.0,
+     "sigma": 10.0,
+     "gate": 0.0,
+     "alpha": 0.0,
+     "alpha_refs": 0.0,
+     "beta": 100.0
+    },
+    "prior": {
+     "scope": "question",
+     "centre": "table",
+     "s": 5.0,
+     "sigma": 30.0,
+     "gate": 1.0,
+     "alpha": 10.0,
+     "alpha_refs": 0.0,
+     "beta": 30.0
+    }
+   },
+   "single_ref": {
+    "nollm": {
+     "scope": "table",
+     "centre": "table",
+     "s": 20.0,
+     "sigma": 1.0,
+     "gate": 0.0,
+     "alpha": 0.0,
+     "alpha_refs": 0.0,
+     "beta": 100.0
+    },
+    "prior": {
+     "scope": "table",
+     "centre": "table",
+     "s": 40.0,
+     "sigma": 3.0,
+     "gate": 0.0,
+     "alpha": 3.0,
+     "alpha_refs": 0.0,
+     "beta": 100.0
+    }
+   }
+  },
+  "gpt-6-luna": {
+   "all_ref": {
+    "nollm": {
+     "scope": "question",
+     "centre": "table",
+     "s": 5.0,
+     "sigma": 10.0,
+     "gate": 0.0,
+     "alpha": 0.0,
+     "alpha_refs": 0.0,
+     "beta": 100.0
+    },
+    "prior": {
+     "scope": "question",
+     "centre": "table",
+     "s": 40.0,
+     "sigma": 1.0,
+     "gate": 0.0,
+     "alpha": 100.0,
+     "alpha_refs": 0.0,
+     "beta": 30.0
+    }
+   },
+   "single_ref": {
+    "nollm": {
+     "scope": "table",
+     "centre": "table",
+     "s": 20.0,
+     "sigma": 1.0,
+     "gate": 0.0,
+     "alpha": 0.0,
+     "alpha_refs": 0.0,
+     "beta": 100.0
+    },
+    "prior": {
+     "scope": "table",
+     "centre": "table",
+     "s": 20.0,
+     "sigma": 1.0,
+     "gate": 0.0,
+     "alpha": 3.0,
+     "alpha_refs": 0.0,
+     "beta": 100.0
+    }
+   }
+  },
+  "gpt-6.2-sol": {
+   "all_ref": {
+    "nollm": {
+     "scope": "question",
+     "centre": "table",
+     "s": 5.0,
+     "sigma": 10.0,
+     "gate": 0.0,
+     "alpha": 0.0,
+     "alpha_refs": 0.0,
+     "beta": 100.0
+    },
+    "prior": {
+     "scope": "question",
+     "centre": "cand",
+     "s": 10.0,
+     "sigma": 1.0,
+     "gate": 0.0,
+     "alpha": 100.0,
+     "alpha_refs": 0.0,
+     "beta": 100.0
+    }
+   },
+   "single_ref": {
+    "nollm": {
+     "scope": "table",
+     "centre": "table",
+     "s": 20.0,
+     "sigma": 1.0,
+     "gate": 0.0,
+     "alpha": 0.0,
+     "alpha_refs": 0.0,
+     "beta": 100.0
+    },
+    "prior": {
+     "scope": "table",
+     "centre": "table",
+     "s": 5.0,
+     "sigma": 1.0,
+     "gate": 0.0,
+     "alpha": 3.0,
+     "alpha_refs": 0.0,
+     "beta": 100.0
+    }
+   }
+  }
+ },
+ "results": {
+  "deepseek-flash": {
+   "all_ref|nollm": {
+    "test": {
+     "n": 66,
+     "papers": 34,
+     "acc": {
+      "model_free (hand rule)": 0.4141774891774892,
+      "DSD": 0.3939393939393939,
+      "ARC-GP-static": 0.4167027417027417,
+      "SEAM evidence prior": 0.4167027417027417,
+      "SEAM decision prior": 0.4318542568542568,
+      "SEAM chosen": 0.4318542568542568,
+      "SEAM hand corner": 0.4167027417027417
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.01767676767676768,
+       "ci": [
+        -0.052725176609105175,
+        0.08805493895671475
+       ],
+       "p_one_sided": 0.3577
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.037914862914862915,
+       "ci": [
+        -0.0320326858813701,
+        0.10991581847114631
+       ],
+       "p_one_sided": 0.22555
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.015151515151515152,
+       "ci": [
+        0.0,
+        0.05660377358490566
+       ],
+       "p_one_sided": 0.49785
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.015151515151515152,
+       "ci": [
+        0.0,
+        0.05555555555555555
+       ],
+       "p_one_sided": 0.4997
+      },
+      "decision - evidence prior": {
+       "mean": 0.015151515151515152,
+       "ci": [
+        0.0,
+        0.05454545454545454
+       ]
+      }
+     },
+     "regret_DSD": 0.27112356060606063,
+     "regret_arc:nollm": 0.2861477468614719,
+     "regret_seam_evidence:nollm": 0.3054188301948052,
+     "logscore_arc:nollm": -9.760212564101808,
+     "logscore_seam_evidence:nollm": -4.522003634723282
+    },
+    "test_crossed": {
+     "n": 14,
+     "papers": 9,
+     "acc": {
+      "model_free (hand rule)": 0.375,
+      "DSD": 0.5,
+      "ARC-GP-static": 0.32142857142857145,
+      "SEAM evidence prior": 0.32142857142857145,
+      "SEAM decision prior": 0.32142857142857145,
+      "SEAM chosen": 0.32142857142857145,
+      "SEAM hand corner": 0.25
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.05357142857142857,
+       "ci": [
+        -0.26475490196078433,
+        0.09090909090909091
+       ],
+       "p_one_sided": 0.7532
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.17857142857142858,
+       "ci": [
+        -0.36363636363636365,
+        0.0
+       ],
+       "p_one_sided": 0.93755
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.2392153571428571,
+     "regret_arc:nollm": 0.3515874642857143,
+     "regret_seam_evidence:nollm": 0.3515874642857143,
+     "logscore_arc:nollm": -14.134900511094543,
+     "logscore_seam_evidence:nollm": -8.22440674244759
+    },
+    "test_ofat": {
+     "n": 52,
+     "papers": 31,
+     "acc": {
+      "model_free (hand rule)": 0.42472527472527466,
+      "DSD": 0.36538461538461536,
+      "ARC-GP-static": 0.4423534798534798,
+      "SEAM evidence prior": 0.4423534798534798,
+      "SEAM decision prior": 0.46158424908424905,
+      "SEAM chosen": 0.46158424908424905,
+      "SEAM hand corner": 0.46158424908424905
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.03685897435897436,
+       "ci": [
+        -0.03825662042875157,
+        0.11805871212121212
+       ],
+       "p_one_sided": 0.236
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.0961996336996337,
+       "ci": [
+        0.009773016191623162,
+        0.18228391642371222
+       ],
+       "p_one_sided": 0.03245
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.019230769230769232,
+       "ci": [
+        0.0,
+        0.06976744186046512
+       ],
+       "p_one_sided": 0.49755
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.019230769230769232,
+       "ci": [
+        0.0,
+        0.06818181818181818
+       ],
+       "p_one_sided": 0.50135
+      },
+      "decision - evidence prior": {
+       "mean": 0.019230769230769232,
+       "ci": [
+        0.0,
+        0.06818181818181818
+       ]
+      }
+     },
+     "regret_DSD": 0.27971423076923074,
+     "regret_arc:nollm": 0.2685293614010989,
+     "regret_seam_evidence:nollm": 0.2929888133241758,
+     "logscore_arc:nollm": -8.58241196298838,
+     "logscore_seam_evidence:nollm": -3.525202798028277
+    },
+    "val": {
+     "n": 62,
+     "papers": 36,
+     "acc": {
+      "model_free (hand rule)": 0.3245765882862657,
+      "DSD": 0.41935483870967744,
+      "ARC-GP-static": 0.4259206743077711,
+      "SEAM evidence prior": 0.3909744377486313,
+      "SEAM decision prior": 0.40979164204970653,
+      "SEAM chosen": 0.40979164204970653,
+      "SEAM hand corner": 0.40979164204970653
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.08521505376344088,
+       "ci": [
+        0.006609231411862994,
+        0.18064516129032257
+       ],
+       "p_one_sided": 0.0246
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.009563196659970866,
+       "ci": [
+        -0.13064221657971659,
+        0.13400884353741493
+       ],
+       "p_one_sided": 0.55495
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": -0.016129032258064516,
+       "ci": [
+        -0.05555555555555555,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.01881720430107527,
+       "ci": [
+        -0.03508771929824561,
+        0.07692307692307693
+       ],
+       "p_one_sided": 0.309
+      },
+      "decision - evidence prior": {
+       "mean": 0.01881720430107527,
+       "ci": [
+        -0.0339639208173691,
+        0.07865094339622623
+       ]
+      }
+     },
+     "regret_DSD": 0.19889701612903224,
+     "regret_arc:nollm": 0.2328265872464453,
+     "regret_seam_evidence:nollm": 0.23966926735397218,
+     "logscore_arc:nollm": -10.794395273028503,
+     "logscore_seam_evidence:nollm": -4.967131968801067
+    }
+   },
+   "all_ref|prior": {
+    "test": {
+     "n": 66,
+     "papers": 34,
+     "acc": {
+      "model_free (hand rule)": 0.4141774891774892,
+      "DSD": 0.3939393939393939,
+      "ARC-GP-static": 0.39898989898989895,
+      "SEAM evidence prior": 0.4292929292929293,
+      "SEAM decision prior": 0.4292929292929293,
+      "SEAM chosen": 0.4292929292929293,
+      "SEAM hand corner": 0.41414141414141414
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.015115440115440118,
+       "ci": [
+        -0.060473214285714276,
+        0.08499288302277432
+       ],
+       "p_one_sided": 0.36615
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.03535353535353535,
+       "ci": [
+        -0.023393872003953556,
+        0.09696969696969697
+       ],
+       "p_one_sided": 0.26015
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.030303030303030304,
+       "ci": [
+        0.0,
+        0.06945251937984492
+       ],
+       "p_one_sided": 0.24795
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.27112356060606063,
+     "regret_arc:prior": 0.2831072904040404,
+     "regret_seam_evidence:prior": 0.2830705176767677,
+     "logscore_arc:prior": -2.3183908688421826,
+     "logscore_seam_evidence:prior": -1.7060852497791184
+    },
+    "test_crossed": {
+     "n": 14,
+     "papers": 9,
+     "acc": {
+      "model_free (hand rule)": 0.375,
+      "DSD": 0.5,
+      "ARC-GP-static": 0.35714285714285715,
+      "SEAM evidence prior": 0.42857142857142855,
+      "SEAM decision prior": 0.42857142857142855,
+      "SEAM chosen": 0.42857142857142855,
+      "SEAM hand corner": 0.35714285714285715
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.05357142857142857,
+       "ci": [
+        -0.03333333333333333,
+        0.18181818181818182
+       ],
+       "p_one_sided": 0.37565
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.07142857142857142,
+       "ci": [
+        -0.1875,
+        0.0
+       ],
+       "p_one_sided": 0.8804
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.07142857142857142,
+       "ci": [
+        0.0,
+        0.2727272727272727
+       ],
+       "p_one_sided": 0.50045
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.2392153571428571,
+     "regret_arc:prior": 0.3384574285714285,
+     "regret_seam_evidence:prior": 0.3178225,
+     "logscore_arc:prior": -2.1521979918061036,
+     "logscore_seam_evidence:prior": -1.7665562423572345
+    },
+    "test_ofat": {
+     "n": 52,
+     "papers": 31,
+     "acc": {
+      "model_free (hand rule)": 0.42472527472527466,
+      "DSD": 0.36538461538461536,
+      "ARC-GP-static": 0.41025641025641024,
+      "SEAM evidence prior": 0.4294871794871795,
+      "SEAM decision prior": 0.4294871794871795,
+      "SEAM chosen": 0.4294871794871795,
+      "SEAM hand corner": 0.4294871794871795
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.004761904761904769,
+       "ci": [
+        -0.08950750458913725,
+        0.09876298701298691
+       ],
+       "p_one_sided": 0.462
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.0641025641025641,
+       "ci": [
+        -0.014492753623188408,
+        0.14466092425485366
+       ],
+       "p_one_sided": 0.1086
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.019230769230769232,
+       "ci": [
+        0.0,
+        0.05357142857142857
+       ],
+       "p_one_sided": 0.50695
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.27971423076923074,
+     "regret_arc:prior": 0.26820533012820513,
+     "regret_seam_evidence:prior": 0.2737142147435897,
+     "logscore_arc:prior": -2.3631351049672813,
+     "logscore_seam_evidence:prior": -1.6898045979311642
+    },
+    "val": {
+     "n": 62,
+     "papers": 36,
+     "acc": {
+      "model_free (hand rule)": 0.3245765882862657,
+      "DSD": 0.41935483870967744,
+      "ARC-GP-static": 0.4032258064516129,
+      "SEAM evidence prior": 0.4032258064516129,
+      "SEAM decision prior": 0.4032258064516129,
+      "SEAM chosen": 0.4032258064516129,
+      "SEAM hand corner": 0.4032258064516129
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.0786492181653472,
+       "ci": [
+        0.010097985347985351,
+        0.15115170479664003
+       ],
+       "p_one_sided": 0.05395
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.016129032258064516,
+       "ci": [
+        -0.1044776119402985,
+        0.08701475155279471
+       ],
+       "p_one_sided": 0.7451
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.19889701612903224,
+     "regret_arc:prior": 0.22522848387096772,
+     "regret_seam_evidence:prior": 0.22522848387096772,
+     "logscore_arc:prior": -3.7868760746480663,
+     "logscore_seam_evidence:prior": -2.589057021850247
+    }
+   },
+   "single_ref|nollm": {
+    "test": {
+     "n": 195,
+     "papers": 38,
+     "acc": {
+      "model_free (hand rule)": 0.6267116217116216,
+      "DSD": 0.6307692307692307,
+      "ARC-GP-static": 0.5564552114552115,
+      "SEAM evidence prior": 0.617993672993673,
+      "SEAM decision prior": 0.5974808524808525,
+      "SEAM chosen": 0.5974808524808525,
+      "SEAM hand corner": 0.5564552114552115
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.02923076923076923,
+       "ci": [
+        -0.08057345123931492,
+        0.03442048820480271
+       ],
+       "p_one_sided": 0.91555
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.03328837828837829,
+       "ci": [
+        -0.08387427051231901,
+        0.039380242311276716
+       ],
+       "p_one_sided": 0.8828
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.041025641025641026,
+       "ci": [
+        0.0,
+        0.08362369337979095
+       ],
+       "p_one_sided": 0.0181
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": -0.020512820512820513,
+       "ci": [
+        -0.04564586553846988,
+        0.013425086159985476
+       ],
+       "p_one_sided": 0.94605
+      },
+      "decision - evidence prior": {
+       "mean": -0.020512820512820513,
+       "ci": [
+        -0.04651501796731982,
+        0.013247240618101534
+       ]
+      }
+     },
+     "regret_DSD": 0.17344349230769235,
+     "regret_arc:nollm": 0.22987126437784436,
+     "regret_seam_evidence:nollm": 0.1794119028393828,
+     "logscore_arc:nollm": -6.319422744808406,
+     "logscore_seam_evidence:nollm": -2.3043028188261085
+    },
+    "test_crossed": {
+     "n": 57,
+     "papers": 10,
+     "acc": {
+      "model_free (hand rule)": 0.525438596491228,
+      "DSD": 0.5789473684210527,
+      "ARC-GP-static": 0.43859649122807015,
+      "SEAM evidence prior": 0.5263157894736842,
+      "SEAM decision prior": 0.49122807017543857,
+      "SEAM chosen": 0.49122807017543857,
+      "SEAM hand corner": 0.43859649122807015
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.034210526315789476,
+       "ci": [
+        -0.0907103804292544,
+        0.09118872549019602
+       ],
+       "p_one_sided": 0.74505
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.08771929824561403,
+       "ci": [
+        -0.13580246913580246,
+        0.030303030303030304
+       ],
+       "p_one_sided": 0.9688
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.05263157894736842,
+       "ci": [
+        0.0,
+        0.1111111111111111
+       ],
+       "p_one_sided": 0.22825
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": -0.03508771929824561,
+       "ci": [
+        -0.05660377358490566,
+        0.0
+       ],
+       "p_one_sided": 0.9377
+      },
+      "decision - evidence prior": {
+       "mean": -0.03508771929824561,
+       "ci": [
+        -0.056609133790737565,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.20311610526315788,
+     "regret_arc:nollm": 0.34291277192982456,
+     "regret_seam_evidence:nollm": 0.25397115789473684,
+     "logscore_arc:nollm": -8.85108726371869,
+     "logscore_seam_evidence:nollm": -3.5250742181637627
+    },
+    "test_ofat": {
+     "n": 138,
+     "papers": 33,
+     "acc": {
+      "model_free (hand rule)": 0.6685417843026539,
+      "DSD": 0.6521739130434783,
+      "ARC-GP-static": 0.6051359872012047,
+      "SEAM evidence prior": 0.6558606248823641,
+      "SEAM decision prior": 0.6413678712591756,
+      "SEAM chosen": 0.6413678712591756,
+      "SEAM hand corner": 0.6051359872012047
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.027173913043478257,
+       "ci": [
+        -0.08791270294266869,
+        0.030897350682135536
+       ],
+       "p_one_sided": 0.89595
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.01080604178430266,
+       "ci": [
+        -0.07678822868070441,
+        0.05834465865992409
+       ],
+       "p_one_sided": 0.62555
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.036231884057971016,
+       "ci": [
+        0.0,
+        0.07739087301587297
+       ],
+       "p_one_sided": 0.0307
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": -0.014492753623188406,
+       "ci": [
+        -0.04520416024653313,
+        0.017543859649122806
+       ],
+       "p_one_sided": 0.89515
+      },
+      "decision - evidence prior": {
+       "mean": -0.014492753623188406,
+       "ci": [
+        -0.04431085221317423,
+        0.018018018018018018
+       ]
+      }
+     },
+     "regret_DSD": 0.16118741304347825,
+     "regret_arc:nollm": 0.1831802069107221,
+     "regret_seam_evidence:nollm": 0.1486156887947801,
+     "logscore_arc:nollm": -5.273735226128073,
+     "logscore_seam_evidence:nollm": -1.800071153882295
+    },
+    "val": {
+     "n": 155,
+     "papers": 40,
+     "acc": {
+      "model_free (hand rule)": 0.5672039072039071,
+      "DSD": 0.6516129032258065,
+      "ARC-GP-static": 0.5572858324471227,
+      "SEAM evidence prior": 0.5669632518019614,
+      "SEAM decision prior": 0.5701890582535744,
+      "SEAM chosen": 0.5701890582535744,
+      "SEAM hand corner": 0.5572858324471227
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.0029851510496671793,
+       "ci": [
+        -0.045407108981804105,
+        0.048012284864033083
+       ],
+       "p_one_sided": 0.44795
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.08142384497223208,
+       "ci": [
+        -0.1605416891512022,
+        -0.002958447976959429
+       ],
+       "p_one_sided": 0.99315
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.012903225806451613,
+       "ci": [
+        0.0,
+        0.03379535357275077
+       ],
+       "p_one_sided": 0.25175
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.0032258064516129032,
+       "ci": [
+        -0.031452630879617326,
+        0.03205645161290319
+       ],
+       "p_one_sided": 0.49605
+      },
+      "decision - evidence prior": {
+       "mean": 0.0032258064516129032,
+       "ci": [
+        -0.029197672765191012,
+        0.03383617943162991
+       ]
+      }
+     },
+     "regret_DSD": 0.12652839354838713,
+     "regret_arc:nollm": 0.1756314761810233,
+     "regret_seam_evidence:nollm": 0.1708009148907007,
+     "logscore_arc:nollm": -7.015245200502914,
+     "logscore_seam_evidence:nollm": -2.916206356435289
+    }
+   },
+   "single_ref|prior": {
+    "test": {
+     "n": 195,
+     "papers": 38,
+     "acc": {
+      "model_free (hand rule)": 0.6267116217116216,
+      "DSD": 0.6307692307692307,
+      "ARC-GP-static": 0.583076923076923,
+      "SEAM evidence prior": 0.6394871794871795,
+      "SEAM decision prior": 0.5984615384615385,
+      "SEAM chosen": 0.6394871794871795,
+      "SEAM hand corner": 0.5779487179487179
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.012775557775557778,
+       "ci": [
+        -0.021157826767070453,
+        0.0633205453305405
+       ],
+       "p_one_sided": 0.31165
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.008717948717948716,
+       "ci": [
+        -0.039411186722364454,
+        0.06734040892773527
+       ],
+       "p_one_sided": 0.38725
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.05641025641025641,
+       "ci": [
+        0.0,
+        0.10959054313866858
+       ],
+       "p_one_sided": 0.01015
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": -0.041025641025641026,
+       "ci": [
+        -0.08333333333333333,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.17344349230769235,
+     "regret_arc:prior": 0.22147553692307695,
+     "regret_seam_evidence:prior": 0.17310879333333334,
+     "logscore_arc:prior": -8.878426897651895,
+     "logscore_seam_evidence:prior": -2.5145862812273556
+    },
+    "test_crossed": {
+     "n": 57,
+     "papers": 10,
+     "acc": {
+      "model_free (hand rule)": 0.525438596491228,
+      "DSD": 0.5789473684210527,
+      "ARC-GP-static": 0.49122807017543857,
+      "SEAM evidence prior": 0.5614035087719298,
+      "SEAM decision prior": 0.5263157894736842,
+      "SEAM chosen": 0.5614035087719298,
+      "SEAM hand corner": 0.47368421052631576
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.03596491228070175,
+       "ci": [
+        -0.04081864564007421,
+        0.1328816105769227
+       ],
+       "p_one_sided": 0.2871
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.017543859649122806,
+       "ci": [
+        -0.07894736842105263,
+        0.055581761006289164
+       ],
+       "p_one_sided": 0.74575
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.07017543859649122,
+       "ci": [
+        0.0,
+        0.14285714285714285
+       ],
+       "p_one_sided": 0.1478
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": -0.03508771929824561,
+       "ci": [
+        -0.08698849104859335,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.20311610526315788,
+     "regret_arc:prior": 0.3117655087719298,
+     "regret_seam_evidence:prior": 0.22677364912280704,
+     "logscore_arc:prior": -12.71833594493269,
+     "logscore_seam_evidence:prior": -3.237136937557524
+    },
+    "test_ofat": {
+     "n": 138,
+     "papers": 33,
+     "acc": {
+      "model_free (hand rule)": 0.6685417843026539,
+      "DSD": 0.6521739130434783,
+      "ARC-GP-static": 0.6210144927536232,
+      "SEAM evidence prior": 0.6717391304347826,
+      "SEAM decision prior": 0.6282608695652174,
+      "SEAM chosen": 0.6717391304347826,
+      "SEAM hand corner": 0.6210144927536232
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.003197346132128744,
+       "ci": [
+        -0.04578370526929779,
+        0.06455051099387121
+       ],
+       "p_one_sided": 0.4498
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.01956521739130435,
+       "ci": [
+        -0.04296223418945043,
+        0.08170640722175808
+       ],
+       "p_one_sided": 0.28225
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.050724637681159424,
+       "ci": [
+        0.0,
+        0.10135379945162554
+       ],
+       "p_one_sided": 0.03425
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": -0.043478260869565216,
+       "ci": [
+        -0.10667857142857143,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.16118741304347825,
+     "regret_arc:prior": 0.1841818528985507,
+     "regret_seam_evidence:prior": 0.15094287463768113,
+     "logscore_arc:prior": -7.292377508557655,
+     "logscore_seam_evidence:prior": -2.2161414449170693
+    },
+    "val": {
+     "n": 155,
+     "papers": 40,
+     "acc": {
+      "model_free (hand rule)": 0.5672039072039071,
+      "DSD": 0.6516129032258065,
+      "ARC-GP-static": 0.5903225806451613,
+      "SEAM evidence prior": 0.603225806451613,
+      "SEAM decision prior": 0.603225806451613,
+      "SEAM chosen": 0.603225806451613,
+      "SEAM hand corner": 0.5903225806451613
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.036021899247705706,
+       "ci": [
+        -0.01648208848125607,
+        0.0926025564258446
+       ],
+       "p_one_sided": 0.09895
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.04838709677419355,
+       "ci": [
+        -0.12766748986828774,
+        0.023033991228070132
+       ],
+       "p_one_sided": 0.92805
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.012903225806451613,
+       "ci": [
+        -0.013422818791946308,
+        0.046067982456140265
+       ],
+       "p_one_sided": 0.31515
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": 0.0,
+       "ci": [
+        -0.03145151659899689,
+        0.030125045637093804
+       ]
+      }
+     },
+     "regret_DSD": 0.12652839354838713,
+     "regret_arc:prior": 0.14489044838709678,
+     "regret_seam_evidence:prior": 0.13699537096774192,
+     "logscore_arc:prior": -8.137950041468127,
+     "logscore_seam_evidence:prior": -3.6266175890649133
+    }
+   }
+  },
+  "glm-4.7": {
+   "all_ref|nollm": {
+    "test": {
+     "n": 66,
+     "papers": 34,
+     "acc": {
+      "model_free (hand rule)": 0.4141774891774892,
+      "DSD": 0.25757575757575757,
+      "ARC-GP-static": 0.4167027417027417,
+      "SEAM evidence prior": 0.4167027417027417,
+      "SEAM decision prior": 0.4318542568542568,
+      "SEAM chosen": 0.4318542568542568,
+      "SEAM hand corner": 0.4167027417027417
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.01767676767676768,
+       "ci": [
+        -0.055109142270159214,
+        0.0818229918229918
+       ],
+       "p_one_sided": 0.3577
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.17427849927849923,
+       "ci": [
+        0.05998679712819057,
+        0.2973625312019969
+       ],
+       "p_one_sided": 0.00155
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.015151515151515152,
+       "ci": [
+        0.0,
+        0.05454545454545454
+       ],
+       "p_one_sided": 0.5
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.015151515151515152,
+       "ci": [
+        0.0,
+        0.0512931034482758
+       ],
+       "p_one_sided": 0.4991
+      },
+      "decision - evidence prior": {
+       "mean": 0.015151515151515152,
+       "ci": [
+        0.0,
+        0.05481354642313536
+       ]
+      }
+     },
+     "regret_DSD": 0.3430932727272727,
+     "regret_arc:nollm": 0.2861477468614719,
+     "regret_seam_evidence:nollm": 0.3054188301948052,
+     "logscore_arc:nollm": -9.760212564101808,
+     "logscore_seam_evidence:nollm": -4.522003634723282
+    },
+    "test_crossed": {
+     "n": 14,
+     "papers": 9,
+     "acc": {
+      "model_free (hand rule)": 0.375,
+      "DSD": 0.21428571428571427,
+      "ARC-GP-static": 0.32142857142857145,
+      "SEAM evidence prior": 0.32142857142857145,
+      "SEAM decision prior": 0.32142857142857145,
+      "SEAM chosen": 0.32142857142857145,
+      "SEAM hand corner": 0.25
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.05357142857142857,
+       "ci": [
+        -0.25,
+        0.09090909090909091
+       ],
+       "p_one_sided": 0.753
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.10714285714285714,
+       "ci": [
+        -0.15384615384615385,
+        0.3333333333333333
+       ],
+       "p_one_sided": 0.3088
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.4032025714285714,
+     "regret_arc:nollm": 0.3515874642857143,
+     "regret_seam_evidence:nollm": 0.3515874642857143,
+     "logscore_arc:nollm": -14.134900511094543,
+     "logscore_seam_evidence:nollm": -8.22440674244759
+    },
+    "test_ofat": {
+     "n": 52,
+     "papers": 31,
+     "acc": {
+      "model_free (hand rule)": 0.42472527472527466,
+      "DSD": 0.2692307692307692,
+      "ARC-GP-static": 0.4423534798534798,
+      "SEAM evidence prior": 0.4423534798534798,
+      "SEAM decision prior": 0.46158424908424905,
+      "SEAM chosen": 0.46158424908424905,
+      "SEAM hand corner": 0.46158424908424905
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.03685897435897436,
+       "ci": [
+        -0.03921799852016278,
+        0.11321069182389935
+       ],
+       "p_one_sided": 0.2429
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.1923534798534798,
+       "ci": [
+        0.068721229093141,
+        0.31876241639213326
+       ],
+       "p_one_sided": 0.0011
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.019230769230769232,
+       "ci": [
+        0.0,
+        0.06666666666666667
+       ],
+       "p_one_sided": 0.50105
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.019230769230769232,
+       "ci": [
+        0.0,
+        0.06669491525423714
+       ],
+       "p_one_sided": 0.5006
+      },
+      "decision - evidence prior": {
+       "mean": 0.019230769230769232,
+       "ci": [
+        0.0,
+        0.06822145877378413
+       ]
+      }
+     },
+     "regret_DSD": 0.32691000000000003,
+     "regret_arc:nollm": 0.2685293614010989,
+     "regret_seam_evidence:nollm": 0.2929888133241758,
+     "logscore_arc:nollm": -8.58241196298838,
+     "logscore_seam_evidence:nollm": -3.525202798028277
+    },
+    "val": {
+     "n": 62,
+     "papers": 36,
+     "acc": {
+      "model_free (hand rule)": 0.3245765882862657,
+      "DSD": 0.41935483870967744,
+      "ARC-GP-static": 0.4259206743077711,
+      "SEAM evidence prior": 0.3909744377486313,
+      "SEAM decision prior": 0.40979164204970653,
+      "SEAM chosen": 0.40979164204970653,
+      "SEAM hand corner": 0.40979164204970653
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.08521505376344088,
+       "ci": [
+        0.007975522119919158,
+        0.18439381499726326
+       ],
+       "p_one_sided": 0.0241
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.009563196659970862,
+       "ci": [
+        -0.12764801158169858,
+        0.1213425665233902
+       ],
+       "p_one_sided": 0.5588
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": -0.016129032258064516,
+       "ci": [
+        -0.058823529411764705,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.01881720430107527,
+       "ci": [
+        -0.035720121381886086,
+        0.07936813186813185
+       ],
+       "p_one_sided": 0.3133
+      },
+      "decision - evidence prior": {
+       "mean": 0.01881720430107527,
+       "ci": [
+        -0.03395219198790628,
+        0.07741183737645986
+       ]
+      }
+     },
+     "regret_DSD": 0.21632943548387099,
+     "regret_arc:nollm": 0.2328265872464453,
+     "regret_seam_evidence:nollm": 0.23966926735397218,
+     "logscore_arc:nollm": -10.794395273028503,
+     "logscore_seam_evidence:nollm": -4.967131968801067
+    }
+   },
+   "all_ref|prior": {
+    "test": {
+     "n": 66,
+     "papers": 34,
+     "acc": {
+      "model_free (hand rule)": 0.4141774891774892,
+      "DSD": 0.25757575757575757,
+      "ARC-GP-static": 0.2765151515151515,
+      "SEAM evidence prior": 0.3068181818181818,
+      "SEAM decision prior": 0.3068181818181818,
+      "SEAM chosen": 0.3068181818181818,
+      "SEAM hand corner": 0.3068181818181818
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.10735930735930736,
+       "ci": [
+        -0.20935443953700883,
+        -0.021666006701187998
+       ],
+       "p_one_sided": 0.98645
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.04924242424242424,
+       "ci": [
+        -0.013637920298879202,
+        0.109375
+       ],
+       "p_one_sided": 0.109
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.030303030303030304,
+       "ci": [
+        0.0,
+        0.07939708141321027
+       ],
+       "p_one_sided": 0.2529
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.3430932727272727,
+     "regret_arc:prior": 0.3251189166666667,
+     "regret_seam_evidence:prior": 0.3028270227272727,
+     "logscore_arc:prior": -14.3424639075447,
+     "logscore_seam_evidence:prior": -12.71455122985053
+    },
+    "test_crossed": {
+     "n": 14,
+     "papers": 9,
+     "acc": {
+      "model_free (hand rule)": 0.375,
+      "DSD": 0.21428571428571427,
+      "ARC-GP-static": 0.2857142857142857,
+      "SEAM evidence prior": 0.35714285714285715,
+      "SEAM decision prior": 0.35714285714285715,
+      "SEAM chosen": 0.35714285714285715,
+      "SEAM hand corner": 0.35714285714285715
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.017857142857142856,
+       "ci": [
+        -0.109375,
+        0.1111111111111111
+       ],
+       "p_one_sided": 0.62805
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.14285714285714285,
+       "ci": [
+        0.0,
+        0.3333333333333333
+       ],
+       "p_one_sided": 0.2481
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.07142857142857142,
+       "ci": [
+        0.0,
+        0.2727272727272727
+       ],
+       "p_one_sided": 0.5024
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.4032025714285714,
+     "regret_arc:prior": 0.31908692857142856,
+     "regret_seam_evidence:prior": 0.28374442857142856,
+     "logscore_arc:prior": -12.906753905514822,
+     "logscore_seam_evidence:prior": -10.190329851076251
+    },
+    "test_ofat": {
+     "n": 52,
+     "papers": 31,
+     "acc": {
+      "model_free (hand rule)": 0.42472527472527466,
+      "DSD": 0.2692307692307692,
+      "ARC-GP-static": 0.27403846153846156,
+      "SEAM evidence prior": 0.2932692307692308,
+      "SEAM decision prior": 0.2932692307692308,
+      "SEAM chosen": 0.2932692307692308,
+      "SEAM hand corner": 0.2932692307692308
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.13145604395604396,
+       "ci": [
+        -0.2500539543302701,
+        -0.026899385560675896
+       ],
+       "p_one_sided": 0.99495
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.02403846153846154,
+       "ci": [
+        -0.041666666666666664,
+        0.08962816922169808
+       ],
+       "p_one_sided": 0.3111
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.019230769230769232,
+       "ci": [
+        0.0,
+        0.06521739130434782
+       ],
+       "p_one_sided": 0.49485
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.32691000000000003,
+     "regret_arc:prior": 0.3267429134615385,
+     "regret_seam_evidence:prior": 0.30796464423076925,
+     "logscore_arc:prior": -14.72900121578351,
+     "logscore_seam_evidence:prior": -13.394149293366684
+    },
+    "val": {
+     "n": 62,
+     "papers": 36,
+     "acc": {
+      "model_free (hand rule)": 0.3245765882862657,
+      "DSD": 0.41935483870967744,
+      "ARC-GP-static": 0.533498759305211,
+      "SEAM evidence prior": 0.48511166253101734,
+      "SEAM decision prior": 0.5012406947890818,
+      "SEAM chosen": 0.5012406947890818,
+      "SEAM hand corner": 0.5012406947890818
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.1766641065028162,
+       "ci": [
+        0.08493222402597404,
+        0.2668207924673441
+       ],
+       "p_one_sided": 0.0004
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.08188585607940446,
+       "ci": [
+        0.0,
+        0.17188060218383308
+       ],
+       "p_one_sided": 0.05405
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": -0.03225806451612903,
+       "ci": [
+        -0.0847457627118644,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.016129032258064516,
+       "ci": [
+        0.0,
+        0.05481354642313536
+       ],
+       "p_one_sided": 0.49765
+      },
+      "decision - evidence prior": {
+       "mean": 0.016129032258064516,
+       "ci": [
+        0.0,
+        0.05357142857142857
+       ]
+      }
+     },
+     "regret_DSD": 0.21632943548387099,
+     "regret_arc:prior": 0.1722573436724566,
+     "regret_seam_evidence:prior": 0.18090568238213398,
+     "logscore_arc:prior": -10.822231136470608,
+     "logscore_seam_evidence:prior": -9.27083611172053
+    }
+   },
+   "single_ref|nollm": {
+    "test": {
+     "n": 195,
+     "papers": 38,
+     "acc": {
+      "model_free (hand rule)": 0.6267116217116216,
+      "DSD": 0.6358974358974359,
+      "ARC-GP-static": 0.5564552114552115,
+      "SEAM evidence prior": 0.617993672993673,
+      "SEAM decision prior": 0.5974808524808525,
+      "SEAM chosen": 0.5974808524808525,
+      "SEAM hand corner": 0.5564552114552115
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.02923076923076923,
+       "ci": [
+        -0.08020687024153321,
+        0.03593762737425604
+       ],
+       "p_one_sided": 0.91585
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.038416583416583425,
+       "ci": [
+        -0.08308754522840342,
+        0.026240437240332364
+       ],
+       "p_one_sided": 0.925
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.041025641025641026,
+       "ci": [
+        0.0,
+        0.08264857609096171
+       ],
+       "p_one_sided": 0.0202
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": -0.020512820512820513,
+       "ci": [
+        -0.04587272982587531,
+        0.01282051282051282
+       ],
+       "p_one_sided": 0.94395
+      },
+      "decision - evidence prior": {
+       "mean": -0.020512820512820513,
+       "ci": [
+        -0.047177006715701957,
+        0.012738853503184714
+       ]
+      }
+     },
+     "regret_DSD": 0.17003300000000002,
+     "regret_arc:nollm": 0.22987126437784436,
+     "regret_seam_evidence:nollm": 0.1794119028393828,
+     "logscore_arc:nollm": -6.319422744808406,
+     "logscore_seam_evidence:nollm": -2.3043028188261085
+    },
+    "test_crossed": {
+     "n": 57,
+     "papers": 10,
+     "acc": {
+      "model_free (hand rule)": 0.525438596491228,
+      "DSD": 0.5614035087719298,
+      "ARC-GP-static": 0.43859649122807015,
+      "SEAM evidence prior": 0.5263157894736842,
+      "SEAM decision prior": 0.49122807017543857,
+      "SEAM chosen": 0.49122807017543857,
+      "SEAM hand corner": 0.43859649122807015
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.034210526315789476,
+       "ci": [
+        -0.09058823529411765,
+        0.09616379310344823
+       ],
+       "p_one_sided": 0.74725
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.07017543859649122,
+       "ci": [
+        -0.1590909090909091,
+        0.07575757575757576
+       ],
+       "p_one_sided": 0.91855
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.05263157894736842,
+       "ci": [
+        0.0,
+        0.10843373493975904
+       ],
+       "p_one_sided": 0.2284
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": -0.03508771929824561,
+       "ci": [
+        -0.0568262987012987,
+        0.0
+       ],
+       "p_one_sided": 0.93715
+      },
+      "decision - evidence prior": {
+       "mean": -0.03508771929824561,
+       "ci": [
+        -0.05747679045092838,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.21574080701754386,
+     "regret_arc:nollm": 0.34291277192982456,
+     "regret_seam_evidence:nollm": 0.25397115789473684,
+     "logscore_arc:nollm": -8.85108726371869,
+     "logscore_seam_evidence:nollm": -3.5250742181637627
+    },
+    "test_ofat": {
+     "n": 138,
+     "papers": 33,
+     "acc": {
+      "model_free (hand rule)": 0.6685417843026539,
+      "DSD": 0.6666666666666666,
+      "ARC-GP-static": 0.6051359872012047,
+      "SEAM evidence prior": 0.6558606248823641,
+      "SEAM decision prior": 0.6413678712591756,
+      "SEAM chosen": 0.6413678712591756,
+      "SEAM hand corner": 0.6051359872012047
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.027173913043478257,
+       "ci": [
+        -0.08624257570687635,
+        0.03349460384882101
+       ],
+       "p_one_sided": 0.89735
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.025298795407491064,
+       "ci": [
+        -0.07805681425934592,
+        0.03411323514448511
+       ],
+       "p_one_sided": 0.8022
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.036231884057971016,
+       "ci": [
+        0.0,
+        0.07595121770671404
+       ],
+       "p_one_sided": 0.03035
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": -0.014492753623188406,
+       "ci": [
+        -0.04591983345062163,
+        0.017543859649122806
+       ],
+       "p_one_sided": 0.88985
+      },
+      "decision - evidence prior": {
+       "mean": -0.014492753623188406,
+       "ci": [
+        -0.04546103896103896,
+        0.018867924528301886
+       ]
+      }
+     },
+     "regret_DSD": 0.1511536884057971,
+     "regret_arc:nollm": 0.1831802069107221,
+     "regret_seam_evidence:nollm": 0.1486156887947801,
+     "logscore_arc:nollm": -5.273735226128073,
+     "logscore_seam_evidence:nollm": -1.800071153882295
+    },
+    "val": {
+     "n": 155,
+     "papers": 40,
+     "acc": {
+      "model_free (hand rule)": 0.5672039072039071,
+      "DSD": 0.6129032258064516,
+      "ARC-GP-static": 0.5572858324471227,
+      "SEAM evidence prior": 0.5669632518019614,
+      "SEAM decision prior": 0.5701890582535744,
+      "SEAM chosen": 0.5701890582535744,
+      "SEAM hand corner": 0.5572858324471227
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.0029851510496671793,
+       "ci": [
+        -0.046055166199306684,
+        0.04577790038574352
+       ],
+       "p_one_sided": 0.44535
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.042714167552877234,
+       "ci": [
+        -0.1098370848422644,
+        0.016974140431366257
+       ],
+       "p_one_sided": 0.9392
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.012903225806451613,
+       "ci": [
+        0.0,
+        0.034488745210727936
+       ],
+       "p_one_sided": 0.2507
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.0032258064516129032,
+       "ci": [
+        -0.030679580398394305,
+        0.03424657534246575
+       ],
+       "p_one_sided": 0.4983
+      },
+      "decision - evidence prior": {
+       "mean": 0.0032258064516129032,
+       "ci": [
+        -0.029762890255439923,
+        0.03333333333333333
+       ]
+      }
+     },
+     "regret_DSD": 0.15825789677419358,
+     "regret_arc:nollm": 0.1756314761810233,
+     "regret_seam_evidence:nollm": 0.1708009148907007,
+     "logscore_arc:nollm": -7.015245200502914,
+     "logscore_seam_evidence:nollm": -2.916206356435289
+    }
+   },
+   "single_ref|prior": {
+    "test": {
+     "n": 195,
+     "papers": 38,
+     "acc": {
+      "model_free (hand rule)": 0.6267116217116216,
+      "DSD": 0.6358974358974359,
+      "ARC-GP-static": 0.5642735042735043,
+      "SEAM evidence prior": 0.630940170940171,
+      "SEAM decision prior": 0.5796581196581196,
+      "SEAM chosen": 0.630940170940171,
+      "SEAM hand corner": 0.5642735042735043
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.004228549228549233,
+       "ci": [
+        -0.03479209576373915,
+        0.05367627164502162
+       ],
+       "p_one_sided": 0.4303
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.004957264957264958,
+       "ci": [
+        -0.04594685086872587,
+        0.048783197831978306
+       ],
+       "p_one_sided": 0.5788
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.06666666666666667,
+       "ci": [
+        0.0,
+        0.13447081535316818
+       ],
+       "p_one_sided": 0.00225
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": -0.05128205128205128,
+       "ci": [
+        -0.09831349206349206,
+        -0.006211180124223602
+       ]
+      }
+     },
+     "regret_DSD": 0.17003300000000002,
+     "regret_arc:prior": 0.23696609076923075,
+     "regret_seam_evidence:prior": 0.18099251128205127,
+     "logscore_arc:prior": -8.901642278547278,
+     "logscore_seam_evidence:prior": -2.460199827758102
+    },
+    "test_crossed": {
+     "n": 57,
+     "papers": 10,
+     "acc": {
+      "model_free (hand rule)": 0.525438596491228,
+      "DSD": 0.5614035087719298,
+      "ARC-GP-static": 0.45614035087719296,
+      "SEAM evidence prior": 0.5614035087719298,
+      "SEAM decision prior": 0.5087719298245614,
+      "SEAM chosen": 0.5614035087719298,
+      "SEAM hand corner": 0.45614035087719296
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.03596491228070175,
+       "ci": [
+        -0.0021763833992094867,
+        0.11112499999999992
+       ],
+       "p_one_sided": 0.25145
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.0,
+       "ci": [
+        -0.06977764177886576,
+        0.08823529411764706
+       ],
+       "p_one_sided": 0.6337
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.10526315789473684,
+       "ci": [
+        0.0,
+        0.21686746987951808
+       ],
+       "p_one_sided": 0.0359
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": -0.05263157894736842,
+       "ci": [
+        -0.10638297872340426,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.21574080701754386,
+     "regret_arc:prior": 0.34514308771929825,
+     "regret_seam_evidence:prior": 0.23412784210526313,
+     "logscore_arc:prior": -13.206761194122805,
+     "logscore_seam_evidence:prior": -3.517664058802681
+    },
+    "test_ofat": {
+     "n": 138,
+     "papers": 33,
+     "acc": {
+      "model_free (hand rule)": 0.6685417843026539,
+      "DSD": 0.6666666666666666,
+      "ARC-GP-static": 0.6089371980676328,
+      "SEAM evidence prior": 0.6596618357487922,
+      "SEAM decision prior": 0.6089371980676328,
+      "SEAM chosen": 0.6596618357487922,
+      "SEAM hand corner": 0.6089371980676328
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.008879948553861594,
+       "ci": [
+        -0.0637047938651258,
+        0.05302693410830625
+       ],
+       "p_one_sided": 0.62765
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.007004830917874397,
+       "ci": [
+        -0.06241356382978724,
+        0.0552190393746229
+       ],
+       "p_one_sided": 0.5936
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.050724637681159424,
+       "ci": [
+        0.0,
+        0.10170356278104457
+       ],
+       "p_one_sided": 0.03165
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": -0.050724637681159424,
+       "ci": [
+        -0.11565365276545402,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.1511536884057971,
+     "regret_arc:prior": 0.1922842876811594,
+     "regret_seam_evidence:prior": 0.15904530942028983,
+     "logscore_arc:prior": -7.123440987331298,
+     "logscore_seam_evidence:prior": -2.0234211236309934
+    },
+    "val": {
+     "n": 155,
+     "papers": 40,
+     "acc": {
+      "model_free (hand rule)": 0.5672039072039071,
+      "DSD": 0.6129032258064516,
+      "ARC-GP-static": 0.5617866004962779,
+      "SEAM evidence prior": 0.5746898263027296,
+      "SEAM decision prior": 0.5682382133995038,
+      "SEAM chosen": 0.5746898263027296,
+      "SEAM hand corner": 0.5617866004962779
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.007485919098822329,
+       "ci": [
+        -0.03184997303203825,
+        0.046663489196601744
+       ],
+       "p_one_sided": 0.38665
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.03821339950372209,
+       "ci": [
+        -0.1,
+        0.02555369345804628
+       ],
+       "p_one_sided": 0.9152
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.012903225806451613,
+       "ci": [
+        -0.01282051282051282,
+        0.04712484080939576
+       ],
+       "p_one_sided": 0.3151
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": -0.0064516129032258064,
+       "ci": [
+        -0.041672120418848164,
+        0.025
+       ]
+      }
+     },
+     "regret_DSD": 0.15825789677419358,
+     "regret_arc:prior": 0.1678171022332506,
+     "regret_seam_evidence:prior": 0.1599220248138958,
+     "logscore_arc:prior": -8.183720965716732,
+     "logscore_seam_evidence:prior": -3.5520045623209744
+    }
+   }
+  },
+  "glm-4.5-air": {
+   "all_ref|nollm": {
+    "test": {
+     "n": 66,
+     "papers": 34,
+     "acc": {
+      "model_free (hand rule)": 0.4141774891774892,
+      "DSD": 0.3181818181818182,
+      "ARC-GP-static": 0.4167027417027417,
+      "SEAM evidence prior": 0.4167027417027417,
+      "SEAM decision prior": 0.4318542568542568,
+      "SEAM chosen": 0.4318542568542568,
+      "SEAM hand corner": 0.4167027417027417
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.01767676767676768,
+       "ci": [
+        -0.05684003496503496,
+        0.08686563827408893
+       ],
+       "p_one_sided": 0.3565
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.11367243867243867,
+       "ci": [
+        -0.0016596770545755156,
+        0.22942295998211482
+       ],
+       "p_one_sided": 0.0374
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.015151515151515152,
+       "ci": [
+        0.0,
+        0.05970149253731343
+       ],
+       "p_one_sided": 0.50225
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.015151515151515152,
+       "ci": [
+        0.0,
+        0.05660377358490566
+       ],
+       "p_one_sided": 0.50275
+      },
+      "decision - evidence prior": {
+       "mean": 0.015151515151515152,
+       "ci": [
+        0.0,
+        0.05714285714285714
+       ]
+      }
+     },
+     "regret_DSD": 0.3864117424242425,
+     "regret_arc:nollm": 0.2861477468614719,
+     "regret_seam_evidence:nollm": 0.3054188301948052,
+     "logscore_arc:nollm": -9.760212564101808,
+     "logscore_seam_evidence:nollm": -4.522003634723282
+    },
+    "test_crossed": {
+     "n": 14,
+     "papers": 9,
+     "acc": {
+      "model_free (hand rule)": 0.375,
+      "DSD": 0.2857142857142857,
+      "ARC-GP-static": 0.32142857142857145,
+      "SEAM evidence prior": 0.32142857142857145,
+      "SEAM decision prior": 0.32142857142857145,
+      "SEAM chosen": 0.32142857142857145,
+      "SEAM hand corner": 0.25
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.05357142857142857,
+       "ci": [
+        -0.25,
+        0.09375
+       ],
+       "p_one_sided": 0.74615
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.03571428571428571,
+       "ci": [
+        -0.25,
+        0.32142857142857145
+       ],
+       "p_one_sided": 0.50495
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.4554416428571428,
+     "regret_arc:nollm": 0.3515874642857143,
+     "regret_seam_evidence:nollm": 0.3515874642857143,
+     "logscore_arc:nollm": -14.134900511094543,
+     "logscore_seam_evidence:nollm": -8.22440674244759
+    },
+    "test_ofat": {
+     "n": 52,
+     "papers": 31,
+     "acc": {
+      "model_free (hand rule)": 0.42472527472527466,
+      "DSD": 0.3269230769230769,
+      "ARC-GP-static": 0.4423534798534798,
+      "SEAM evidence prior": 0.4423534798534798,
+      "SEAM decision prior": 0.46158424908424905,
+      "SEAM chosen": 0.46158424908424905,
+      "SEAM hand corner": 0.46158424908424905
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.03685897435897436,
+       "ci": [
+        -0.03985507246376811,
+        0.11300282485875701
+       ],
+       "p_one_sided": 0.2431
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.13466117216117215,
+       "ci": [
+        0.008305180180180173,
+        0.2421261174968071
+       ],
+       "p_one_sided": 0.02515
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.019230769230769232,
+       "ci": [
+        0.0,
+        0.0682014106583071
+       ],
+       "p_one_sided": 0.5024
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.019230769230769232,
+       "ci": [
+        0.0,
+        0.07017543859649122
+       ],
+       "p_one_sided": 0.5026
+      },
+      "decision - evidence prior": {
+       "mean": 0.019230769230769232,
+       "ci": [
+        0.0,
+        0.06669491525423714
+       ]
+      }
+     },
+     "regret_DSD": 0.36782676923076923,
+     "regret_arc:nollm": 0.2685293614010989,
+     "regret_seam_evidence:nollm": 0.2929888133241758,
+     "logscore_arc:nollm": -8.58241196298838,
+     "logscore_seam_evidence:nollm": -3.525202798028277
+    },
+    "val": {
+     "n": 62,
+     "papers": 36,
+     "acc": {
+      "model_free (hand rule)": 0.3245765882862657,
+      "DSD": 0.3548387096774194,
+      "ARC-GP-static": 0.4259206743077711,
+      "SEAM evidence prior": 0.3909744377486313,
+      "SEAM decision prior": 0.40979164204970653,
+      "SEAM chosen": 0.40979164204970653,
+      "SEAM hand corner": 0.40979164204970653
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.08521505376344088,
+       "ci": [
+        0.005742337164750961,
+        0.18174258474576263
+       ],
+       "p_one_sided": 0.0258
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.05495293237228721,
+       "ci": [
+        -0.057737033497903066,
+        0.18342844500027325
+       ],
+       "p_one_sided": 0.1751
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": -0.016129032258064516,
+       "ci": [
+        -0.057692307692307696,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.01881720430107527,
+       "ci": [
+        -0.035720121381886086,
+        0.07844028520499104
+       ],
+       "p_one_sided": 0.313
+      },
+      "decision - evidence prior": {
+       "mean": 0.01881720430107527,
+       "ci": [
+        -0.03395061728395062,
+        0.0784313725490196
+       ]
+      }
+     },
+     "regret_DSD": 0.23337414516129032,
+     "regret_arc:nollm": 0.2328265872464453,
+     "regret_seam_evidence:nollm": 0.23966926735397218,
+     "logscore_arc:nollm": -10.794395273028503,
+     "logscore_seam_evidence:nollm": -4.967131968801067
+    }
+   },
+   "all_ref|prior": {
+    "test": {
+     "n": 66,
+     "papers": 34,
+     "acc": {
+      "model_free (hand rule)": 0.4141774891774892,
+      "DSD": 0.3181818181818182,
+      "ARC-GP-static": 0.3939393939393939,
+      "SEAM evidence prior": 0.3939393939393939,
+      "SEAM decision prior": 0.3939393939393939,
+      "SEAM chosen": 0.3939393939393939,
+      "SEAM hand corner": 0.3939393939393939
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.020238095238095232,
+       "ci": [
+        -0.10293420093601348,
+        0.07343182440165182
+       ],
+       "p_one_sided": 0.65535
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.07575757575757576,
+       "ci": [
+        -0.03638047138047138,
+        0.18181818181818182
+       ],
+       "p_one_sided": 0.15285
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.0,
+       "ci": [
+        -0.04287267080745342,
+        0.041666666666666664
+       ],
+       "p_one_sided": 0.7457
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.3864117424242425,
+     "regret_arc:prior": 0.2871282348484849,
+     "regret_seam_evidence:prior": 0.28525558333333334,
+     "logscore_arc:prior": -5.844824025816197,
+     "logscore_seam_evidence:prior": -2.6481858205659603
+    },
+    "test_crossed": {
+     "n": 14,
+     "papers": 9,
+     "acc": {
+      "model_free (hand rule)": 0.375,
+      "DSD": 0.2857142857142857,
+      "ARC-GP-static": 0.35714285714285715,
+      "SEAM evidence prior": 0.35714285714285715,
+      "SEAM decision prior": 0.35714285714285715,
+      "SEAM chosen": 0.35714285714285715,
+      "SEAM hand corner": 0.35714285714285715
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.017857142857142856,
+       "ci": [
+        -0.22916666666666666,
+        0.15384615384615385
+       ],
+       "p_one_sided": 0.62585
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.07142857142857142,
+       "ci": [
+        -0.26666666666666666,
+        0.36363636363636365
+       ],
+       "p_one_sided": 0.5015
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.4554416428571428,
+     "regret_arc:prior": 0.2858204285714286,
+     "regret_seam_evidence:prior": 0.2858204285714286,
+     "logscore_arc:prior": -7.233269174620973,
+     "logscore_seam_evidence:prior": -2.402964296701428
+    },
+    "test_ofat": {
+     "n": 52,
+     "papers": 31,
+     "acc": {
+      "model_free (hand rule)": 0.42472527472527466,
+      "DSD": 0.3269230769230769,
+      "ARC-GP-static": 0.40384615384615385,
+      "SEAM evidence prior": 0.40384615384615385,
+      "SEAM decision prior": 0.40384615384615385,
+      "SEAM chosen": 0.40384615384615385,
+      "SEAM hand corner": 0.40384615384615385
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.020879120879120867,
+       "ci": [
+        -0.11626124530010432,
+        0.09108806022408956
+       ],
+       "p_one_sided": 0.6504
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.07692307692307693,
+       "ci": [
+        -0.021751207729468598,
+        0.17391304347826086
+       ],
+       "p_one_sided": 0.16435
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.0,
+       "ci": [
+        -0.05454545454545454,
+        0.052655075187969795
+       ],
+       "p_one_sided": 0.7466
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.36782676923076923,
+     "regret_arc:prior": 0.28748033653846156,
+     "regret_seam_evidence:prior": 0.28510350961538455,
+     "logscore_arc:prior": -5.4710118703687565,
+     "logscore_seam_evidence:prior": -2.7142070000679492
+    },
+    "val": {
+     "n": 62,
+     "papers": 36,
+     "acc": {
+      "model_free (hand rule)": 0.3245765882862657,
+      "DSD": 0.3548387096774194,
+      "ARC-GP-static": 0.4032258064516129,
+      "SEAM evidence prior": 0.4032258064516129,
+      "SEAM decision prior": 0.4032258064516129,
+      "SEAM chosen": 0.4032258064516129,
+      "SEAM hand corner": 0.3870967741935484
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.0786492181653472,
+       "ci": [
+        0.014370831476194498,
+        0.15810617427444348
+       ],
+       "p_one_sided": 0.0419
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.04838709677419355,
+       "ci": [
+        -0.043478260869565216,
+        0.15789473684210525
+       ],
+       "p_one_sided": 0.21155
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.23337414516129032,
+     "regret_arc:prior": 0.24179461290322582,
+     "regret_seam_evidence:prior": 0.2520028548387097,
+     "logscore_arc:prior": -8.356983607035664,
+     "logscore_seam_evidence:prior": -2.3875136530795213
+    }
+   },
+   "single_ref|nollm": {
+    "test": {
+     "n": 195,
+     "papers": 38,
+     "acc": {
+      "model_free (hand rule)": 0.6267116217116216,
+      "DSD": 0.6358974358974359,
+      "ARC-GP-static": 0.5564552114552115,
+      "SEAM evidence prior": 0.617993672993673,
+      "SEAM decision prior": 0.5974808524808525,
+      "SEAM chosen": 0.5974808524808525,
+      "SEAM hand corner": 0.5564552114552115
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.02923076923076923,
+       "ci": [
+        -0.07982761934717271,
+        0.037163500816993406
+       ],
+       "p_one_sided": 0.91555
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.03841658341658341,
+       "ci": [
+        -0.09476418286180616,
+        0.040265151515151476
+       ],
+       "p_one_sided": 0.90855
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.041025641025641026,
+       "ci": [
+        0.0,
+        0.08264618156962654
+       ],
+       "p_one_sided": 0.0186
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": -0.020512820512820513,
+       "ci": [
+        -0.046611581920903956,
+        0.014396424037240754
+       ],
+       "p_one_sided": 0.94265
+      },
+      "decision - evidence prior": {
+       "mean": -0.020512820512820513,
+       "ci": [
+        -0.046584129210356415,
+        0.014495398286258317
+       ]
+      }
+     },
+     "regret_DSD": 0.18082194358974357,
+     "regret_arc:nollm": 0.22987126437784436,
+     "regret_seam_evidence:nollm": 0.1794119028393828,
+     "logscore_arc:nollm": -6.319422744808406,
+     "logscore_seam_evidence:nollm": -2.3043028188261085
+    },
+    "test_crossed": {
+     "n": 57,
+     "papers": 10,
+     "acc": {
+      "model_free (hand rule)": 0.525438596491228,
+      "DSD": 0.5789473684210527,
+      "ARC-GP-static": 0.43859649122807015,
+      "SEAM evidence prior": 0.5263157894736842,
+      "SEAM decision prior": 0.49122807017543857,
+      "SEAM chosen": 0.49122807017543857,
+      "SEAM hand corner": 0.43859649122807015
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.034210526315789476,
+       "ci": [
+        -0.09195780399274046,
+        0.1000357142857141
+       ],
+       "p_one_sided": 0.7444
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.08771929824561403,
+       "ci": [
+        -0.17647058823529413,
+        0.1
+       ],
+       "p_one_sided": 0.95245
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.05263157894736842,
+       "ci": [
+        0.0,
+        0.1111111111111111
+       ],
+       "p_one_sided": 0.22635
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": -0.03508771929824561,
+       "ci": [
+        -0.05714285714285714,
+        0.0
+       ],
+       "p_one_sided": 0.9382
+      },
+      "decision - evidence prior": {
+       "mean": -0.03508771929824561,
+       "ci": [
+        -0.0568262987012987,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.20489924561403508,
+     "regret_arc:nollm": 0.34291277192982456,
+     "regret_seam_evidence:nollm": 0.25397115789473684,
+     "logscore_arc:nollm": -8.85108726371869,
+     "logscore_seam_evidence:nollm": -3.5250742181637627
+    },
+    "test_ofat": {
+     "n": 138,
+     "papers": 33,
+     "acc": {
+      "model_free (hand rule)": 0.6685417843026539,
+      "DSD": 0.6594202898550725,
+      "ARC-GP-static": 0.6051359872012047,
+      "SEAM evidence prior": 0.6558606248823641,
+      "SEAM decision prior": 0.6413678712591756,
+      "SEAM chosen": 0.6413678712591756,
+      "SEAM hand corner": 0.6051359872012047
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.027173913043478257,
+       "ci": [
+        -0.09016293693514088,
+        0.03488528382095523
+       ],
+       "p_one_sided": 0.89815
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.018052418595896857,
+       "ci": [
+        -0.08954384116691869,
+        0.06867244094488184
+       ],
+       "p_one_sided": 0.70925
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.036231884057971016,
+       "ci": [
+        0.0,
+        0.07547444054409827
+       ],
+       "p_one_sided": 0.03255
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": -0.014492753623188406,
+       "ci": [
+        -0.04433771209633279,
+        0.018185988323602978
+       ],
+       "p_one_sided": 0.8915
+      },
+      "decision - evidence prior": {
+       "mean": -0.014492753623188406,
+       "ci": [
+        -0.0437511405109489,
+        0.017861164736164715
+       ]
+      }
+     },
+     "regret_DSD": 0.17087697101449273,
+     "regret_arc:nollm": 0.1831802069107221,
+     "regret_seam_evidence:nollm": 0.1486156887947801,
+     "logscore_arc:nollm": -5.273735226128073,
+     "logscore_seam_evidence:nollm": -1.800071153882295
+    },
+    "val": {
+     "n": 155,
+     "papers": 40,
+     "acc": {
+      "model_free (hand rule)": 0.5672039072039071,
+      "DSD": 0.5806451612903226,
+      "ARC-GP-static": 0.5572858324471227,
+      "SEAM evidence prior": 0.5669632518019614,
+      "SEAM decision prior": 0.5701890582535744,
+      "SEAM chosen": 0.5701890582535744,
+      "SEAM hand corner": 0.5572858324471227
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.0029851510496671793,
+       "ci": [
+        -0.04619631365051505,
+        0.04925744691816121
+       ],
+       "p_one_sided": 0.44595
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.010456103036748203,
+       "ci": [
+        -0.08051713844740271,
+        0.05432197161608926
+       ],
+       "p_one_sided": 0.6271
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.012903225806451613,
+       "ci": [
+        0.0,
+        0.03424657534246575
+       ],
+       "p_one_sided": 0.2482
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.0032258064516129032,
+       "ci": [
+        -0.029806291390728476,
+        0.03205357142857141
+       ],
+       "p_one_sided": 0.50065
+      },
+      "decision - evidence prior": {
+       "mean": 0.0032258064516129032,
+       "ci": [
+        -0.031798391877871646,
+        0.03305971821168972
+       ]
+      }
+     },
+     "regret_DSD": 0.18327785161290325,
+     "regret_arc:nollm": 0.1756314761810233,
+     "regret_seam_evidence:nollm": 0.1708009148907007,
+     "logscore_arc:nollm": -7.015245200502914,
+     "logscore_seam_evidence:nollm": -2.916206356435289
+    }
+   },
+   "single_ref|prior": {
+    "test": {
+     "n": 195,
+     "papers": 38,
+     "acc": {
+      "model_free (hand rule)": 0.6267116217116216,
+      "DSD": 0.6358974358974359,
+      "ARC-GP-static": 0.5564102564102564,
+      "SEAM evidence prior": 0.6384615384615384,
+      "SEAM decision prior": 0.6128205128205129,
+      "SEAM chosen": 0.6384615384615384,
+      "SEAM hand corner": 0.5769230769230769
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.011749916749916753,
+       "ci": [
+        -0.019119421423971775,
+        0.0495028739045507
+       ],
+       "p_one_sided": 0.32135
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.002564102564102564,
+       "ci": [
+        -0.045454545454545456,
+        0.05595522898154471
+       ],
+       "p_one_sided": 0.5064
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.08205128205128205,
+       "ci": [
+        0.0,
+        0.16000302114803625
+       ],
+       "p_one_sided": 0.0004
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": -0.02564102564102564,
+       "ci": [
+        -0.05462242273958764,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.18082194358974357,
+     "regret_arc:prior": 0.24391252564102564,
+     "regret_seam_evidence:prior": 0.17367604358974356,
+     "logscore_arc:prior": -3.797080706201851,
+     "logscore_seam_evidence:prior": -2.7770854198453634
+    },
+    "test_crossed": {
+     "n": 57,
+     "papers": 10,
+     "acc": {
+      "model_free (hand rule)": 0.525438596491228,
+      "DSD": 0.5789473684210527,
+      "ARC-GP-static": 0.45614035087719296,
+      "SEAM evidence prior": 0.5614035087719298,
+      "SEAM decision prior": 0.49122807017543857,
+      "SEAM chosen": 0.5614035087719298,
+      "SEAM hand corner": 0.5087719298245614
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.03596491228070175,
+       "ci": [
+        -0.05660694847605225,
+        0.13229687499999998
+       ],
+       "p_one_sided": 0.2826
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.017543859649122806,
+       "ci": [
+        -0.16985175202156333,
+        0.12822580645161277
+       ],
+       "p_one_sided": 0.7071
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.10526315789473684,
+       "ci": [
+        -0.07317073170731707,
+        0.25
+       ],
+       "p_one_sided": 0.05435
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": -0.07017543859649122,
+       "ci": [
+        -0.13255020080321286,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.20489924561403508,
+     "regret_arc:prior": 0.3223126666666667,
+     "regret_seam_evidence:prior": 0.21222768421052635,
+     "logscore_arc:prior": -4.658228632898619,
+     "logscore_seam_evidence:prior": -3.7141051313129814
+    },
+    "test_ofat": {
+     "n": 138,
+     "papers": 33,
+     "acc": {
+      "model_free (hand rule)": 0.6685417843026539,
+      "DSD": 0.6594202898550725,
+      "ARC-GP-static": 0.5978260869565217,
+      "SEAM evidence prior": 0.6702898550724637,
+      "SEAM decision prior": 0.6630434782608695,
+      "SEAM chosen": 0.6702898550724637,
+      "SEAM hand corner": 0.605072463768116
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.0017480707698099027,
+       "ci": [
+        -0.035874097422444184,
+        0.04701045054972219
+       ],
+       "p_one_sided": 0.48075
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.010869565217391304,
+       "ci": [
+        -0.06011662449114314,
+        0.07947388956848186
+       ],
+       "p_one_sided": 0.41195
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.07246376811594203,
+       "ci": [
+        0.01561316287878788,
+        0.12717635876944558
+       ],
+       "p_one_sided": 0.00315
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": -0.007246376811594203,
+       "ci": [
+        -0.019233870967741935,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.17087697101449273,
+     "regret_arc:prior": 0.21152985869565216,
+     "regret_seam_evidence:prior": 0.15775253985507245,
+     "logscore_arc:prior": -3.441389171261883,
+     "logscore_seam_evidence:prior": -2.3900555390217817
+    },
+    "val": {
+     "n": 155,
+     "papers": 40,
+     "acc": {
+      "model_free (hand rule)": 0.5672039072039071,
+      "DSD": 0.5806451612903226,
+      "ARC-GP-static": 0.5709677419354838,
+      "SEAM evidence prior": 0.5774193548387097,
+      "SEAM decision prior": 0.5774193548387097,
+      "SEAM chosen": 0.5774193548387097,
+      "SEAM hand corner": 0.5645161290322581
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.010215447634802477,
+       "ci": [
+        -0.03110518225258826,
+        0.05314994551279629
+       ],
+       "p_one_sided": 0.34635
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.0032258064516129032,
+       "ci": [
+        -0.06690140845070422,
+        0.06130300833635368
+       ],
+       "p_one_sided": 0.57615
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.0064516129032258064,
+       "ci": [
+        -0.03012504563709383,
+        0.044447983014861976
+       ],
+       "p_one_sided": 0.5023
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": 0.0,
+       "ci": [
+        -0.03225806451612903,
+        0.027787558685445954
+       ]
+      }
+     },
+     "regret_DSD": 0.18327785161290325,
+     "regret_arc:prior": 0.16444683870967744,
+     "regret_seam_evidence:prior": 0.16426730322580646,
+     "logscore_arc:prior": -4.533204680595411,
+     "logscore_seam_evidence:prior": -3.693525225102683
+    }
+   }
+  },
+  "gpt-6-luna": {
+   "all_ref|nollm": {
+    "test": {
+     "n": 66,
+     "papers": 34,
+     "acc": {
+      "model_free (hand rule)": 0.4141774891774892,
+      "DSD": 0.36363636363636365,
+      "ARC-GP-static": 0.4167027417027417,
+      "SEAM evidence prior": 0.4167027417027417,
+      "SEAM decision prior": 0.4318542568542568,
+      "SEAM chosen": 0.4318542568542568,
+      "SEAM hand corner": 0.4167027417027417
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.01767676767676768,
+       "ci": [
+        -0.055086303589232305,
+        0.08607739596469098
+       ],
+       "p_one_sided": 0.35595
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.06821789321789322,
+       "ci": [
+        -0.05639135663533254,
+        0.20976260339816674
+       ],
+       "p_one_sided": 0.152
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.015151515151515152,
+       "ci": [
+        0.0,
+        0.057692307692307696
+       ],
+       "p_one_sided": 0.49435
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.015151515151515152,
+       "ci": [
+        0.0,
+        0.05557511737089191
+       ],
+       "p_one_sided": 0.4954
+      },
+      "decision - evidence prior": {
+       "mean": 0.015151515151515152,
+       "ci": [
+        0.0,
+        0.054551681195516774
+       ]
+      }
+     },
+     "regret_DSD": 0.29749765151515156,
+     "regret_arc:nollm": 0.2861477468614719,
+     "regret_seam_evidence:nollm": 0.3054188301948052,
+     "logscore_arc:nollm": -9.760212564101808,
+     "logscore_seam_evidence:nollm": -4.522003634723282
+    },
+    "test_crossed": {
+     "n": 14,
+     "papers": 9,
+     "acc": {
+      "model_free (hand rule)": 0.375,
+      "DSD": 0.35714285714285715,
+      "ARC-GP-static": 0.32142857142857145,
+      "SEAM evidence prior": 0.32142857142857145,
+      "SEAM decision prior": 0.32142857142857145,
+      "SEAM chosen": 0.32142857142857145,
+      "SEAM hand corner": 0.25
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.05357142857142857,
+       "ci": [
+        -0.25,
+        0.09615384615384616
+       ],
+       "p_one_sided": 0.75235
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.03571428571428571,
+       "ci": [
+        -0.2727272727272727,
+        0.2312499999999974
+       ],
+       "p_one_sided": 0.6586
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.3603399285714285,
+     "regret_arc:nollm": 0.3515874642857143,
+     "regret_seam_evidence:nollm": 0.3515874642857143,
+     "logscore_arc:nollm": -14.134900511094543,
+     "logscore_seam_evidence:nollm": -8.22440674244759
+    },
+    "test_ofat": {
+     "n": 52,
+     "papers": 31,
+     "acc": {
+      "model_free (hand rule)": 0.42472527472527466,
+      "DSD": 0.36538461538461536,
+      "ARC-GP-static": 0.4423534798534798,
+      "SEAM evidence prior": 0.4423534798534798,
+      "SEAM decision prior": 0.46158424908424905,
+      "SEAM chosen": 0.46158424908424905,
+      "SEAM hand corner": 0.46158424908424905
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.03685897435897436,
+       "ci": [
+        -0.04166666666666666,
+        0.11243066693397474
+       ],
+       "p_one_sided": 0.23925
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.0961996336996337,
+       "ci": [
+        -0.054395820828331345,
+        0.25094353549265447
+       ],
+       "p_one_sided": 0.0804
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.019230769230769232,
+       "ci": [
+        0.0,
+        0.06818181818181818
+       ],
+       "p_one_sided": 0.49785
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.019230769230769232,
+       "ci": [
+        0.0,
+        0.06818181818181818
+       ],
+       "p_one_sided": 0.5
+      },
+      "decision - evidence prior": {
+       "mean": 0.019230769230769232,
+       "ci": [
+        0.0,
+        0.06666666666666667
+       ]
+      }
+     },
+     "regret_DSD": 0.2805785769230769,
+     "regret_arc:nollm": 0.2685293614010989,
+     "regret_seam_evidence:nollm": 0.2929888133241758,
+     "logscore_arc:nollm": -8.58241196298838,
+     "logscore_seam_evidence:nollm": -3.525202798028277
+    },
+    "val": {
+     "n": 62,
+     "papers": 36,
+     "acc": {
+      "model_free (hand rule)": 0.3245765882862657,
+      "DSD": 0.3709677419354839,
+      "ARC-GP-static": 0.4259206743077711,
+      "SEAM evidence prior": 0.3909744377486313,
+      "SEAM decision prior": 0.40979164204970653,
+      "SEAM chosen": 0.40979164204970653,
+      "SEAM hand corner": 0.40979164204970653
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.08521505376344088,
+       "ci": [
+        0.007403381642512082,
+        0.1785002067824648
+       ],
+       "p_one_sided": 0.0244
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.038823900114222695,
+       "ci": [
+        -0.06414659125596626,
+        0.17002701914098967
+       ],
+       "p_one_sided": 0.26415
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": -0.016129032258064516,
+       "ci": [
+        -0.058823529411764705,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.01881720430107527,
+       "ci": [
+        -0.03460360807679576,
+        0.08333333333333334
+       ],
+       "p_one_sided": 0.3116
+      },
+      "decision - evidence prior": {
+       "mean": 0.01881720430107527,
+       "ci": [
+        -0.03508771929824561,
+        0.0787878787878788
+       ]
+      }
+     },
+     "regret_DSD": 0.2389169516129032,
+     "regret_arc:nollm": 0.2328265872464453,
+     "regret_seam_evidence:nollm": 0.23966926735397218,
+     "logscore_arc:nollm": -10.794395273028503,
+     "logscore_seam_evidence:nollm": -4.967131968801067
+    }
+   },
+   "all_ref|prior": {
+    "test": {
+     "n": 66,
+     "papers": 34,
+     "acc": {
+      "model_free (hand rule)": 0.4141774891774892,
+      "DSD": 0.36363636363636365,
+      "ARC-GP-static": 0.3484848484848485,
+      "SEAM evidence prior": 0.3181818181818182,
+      "SEAM decision prior": 0.3181818181818182,
+      "SEAM chosen": 0.3181818181818182,
+      "SEAM hand corner": 0.3181818181818182
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.09599567099567101,
+       "ci": [
+        -0.2028586403114705,
+        0.012817402917451051
+       ],
+       "p_one_sided": 0.9342
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.045454545454545456,
+       "ci": [
+        -0.11115023474178402,
+        0.03573051948051939
+       ],
+       "p_one_sided": 0.9128
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": -0.030303030303030304,
+       "ci": [
+        -0.08773219814241486,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.29749765151515156,
+     "regret_arc:prior": 0.3193365303030304,
+     "regret_seam_evidence:prior": 0.32685877272727276,
+     "logscore_arc:prior": -6.559706182539838,
+     "logscore_seam_evidence:prior": -8.155754539370974
+    },
+    "test_crossed": {
+     "n": 14,
+     "papers": 9,
+     "acc": {
+      "model_free (hand rule)": 0.375,
+      "DSD": 0.35714285714285715,
+      "ARC-GP-static": 0.35714285714285715,
+      "SEAM evidence prior": 0.35714285714285715,
+      "SEAM decision prior": 0.35714285714285715,
+      "SEAM chosen": 0.35714285714285715,
+      "SEAM hand corner": 0.35714285714285715
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.017857142857142856,
+       "ci": [
+        -0.18333333333333332,
+        0.15384615384615385
+       ],
+       "p_one_sided": 0.5885
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.3603399285714285,
+     "regret_arc:prior": 0.36640285714285714,
+     "regret_seam_evidence:prior": 0.3713289285714286,
+     "logscore_arc:prior": -9.284066628695047,
+     "logscore_seam_evidence:prior": -9.615673693210443
+    },
+    "test_ofat": {
+     "n": 52,
+     "papers": 31,
+     "acc": {
+      "model_free (hand rule)": 0.42472527472527466,
+      "DSD": 0.36538461538461536,
+      "ARC-GP-static": 0.34615384615384615,
+      "SEAM evidence prior": 0.3076923076923077,
+      "SEAM decision prior": 0.3076923076923077,
+      "SEAM chosen": 0.3076923076923077,
+      "SEAM hand corner": 0.3076923076923077
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.117032967032967,
+       "ci": [
+        -0.2428976574500768,
+        0.027779609929077926
+       ],
+       "p_one_sided": 0.9472
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.057692307692307696,
+       "ci": [
+        -0.14583333333333334,
+        0.04083758503401349
+       ],
+       "p_one_sided": 0.90805
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": -0.038461538461538464,
+       "ci": [
+        -0.10260416666666666,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.2805785769230769,
+     "regret_arc:prior": 0.3066648269230769,
+     "regret_seam_evidence:prior": 0.31488603846153845,
+     "logscore_arc:prior": -5.826224523959588,
+     "logscore_seam_evidence:prior": -7.76269938256804
+    },
+    "val": {
+     "n": 62,
+     "papers": 36,
+     "acc": {
+      "model_free (hand rule)": 0.3245765882862657,
+      "DSD": 0.3709677419354839,
+      "ARC-GP-static": 0.43548387096774194,
+      "SEAM evidence prior": 0.3870967741935484,
+      "SEAM decision prior": 0.4032258064516129,
+      "SEAM chosen": 0.4032258064516129,
+      "SEAM hand corner": 0.41935483870967744
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.0786492181653472,
+       "ci": [
+        -0.014233265947888582,
+        0.16546622490389068
+       ],
+       "p_one_sided": 0.0481
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.03225806451612903,
+       "ci": [
+        -0.04033492429229756,
+        0.11000735294117643
+       ],
+       "p_one_sided": 0.2867
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": -0.03225806451612903,
+       "ci": [
+        -0.07936507936507936,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.016129032258064516,
+       "ci": [
+        0.0,
+        0.05634467180441134
+       ],
+       "p_one_sided": 0.497
+      },
+      "decision - evidence prior": {
+       "mean": 0.016129032258064516,
+       "ci": [
+        0.0,
+        0.05457070707070693
+       ]
+      }
+     },
+     "regret_DSD": 0.2389169516129032,
+     "regret_arc:prior": 0.2182010322580645,
+     "regret_seam_evidence:prior": 0.23231777419354838,
+     "logscore_arc:prior": -6.176107381468016,
+     "logscore_seam_evidence:prior": -8.21019921213125
+    }
+   },
+   "single_ref|nollm": {
+    "test": {
+     "n": 195,
+     "papers": 38,
+     "acc": {
+      "model_free (hand rule)": 0.6267116217116216,
+      "DSD": 0.6512820512820513,
+      "ARC-GP-static": 0.5564552114552115,
+      "SEAM evidence prior": 0.617993672993673,
+      "SEAM decision prior": 0.5974808524808525,
+      "SEAM chosen": 0.5974808524808525,
+      "SEAM hand corner": 0.5564552114552115
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.02923076923076923,
+       "ci": [
+        -0.08306202075166769,
+        0.04037328045483456
+       ],
+       "p_one_sided": 0.9128
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.05380119880119881,
+       "ci": [
+        -0.10959693435072224,
+        0.02230584516757461
+       ],
+       "p_one_sided": 0.9741
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.041025641025641026,
+       "ci": [
+        0.0,
+        0.0821917808219178
+       ],
+       "p_one_sided": 0.0192
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": -0.020512820512820513,
+       "ci": [
+        -0.046084721729883024,
+        0.013157894736842105
+       ],
+       "p_one_sided": 0.9477
+      },
+      "decision - evidence prior": {
+       "mean": -0.020512820512820513,
+       "ci": [
+        -0.04615658362989324,
+        0.014285714285714285
+       ]
+      }
+     },
+     "regret_DSD": 0.17116897948717946,
+     "regret_arc:nollm": 0.22987126437784436,
+     "regret_seam_evidence:nollm": 0.1794119028393828,
+     "logscore_arc:nollm": -6.319422744808406,
+     "logscore_seam_evidence:nollm": -2.3043028188261085
+    },
+    "test_crossed": {
+     "n": 57,
+     "papers": 10,
+     "acc": {
+      "model_free (hand rule)": 0.525438596491228,
+      "DSD": 0.6140350877192983,
+      "ARC-GP-static": 0.43859649122807015,
+      "SEAM evidence prior": 0.5263157894736842,
+      "SEAM decision prior": 0.49122807017543857,
+      "SEAM chosen": 0.49122807017543857,
+      "SEAM hand corner": 0.43859649122807015
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.034210526315789476,
+       "ci": [
+        -0.08898574730354392,
+        0.09268728222996513
+       ],
+       "p_one_sided": 0.74655
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.12280701754385964,
+       "ci": [
+        -0.21970454545454546,
+        0.01853632478632469
+       ],
+       "p_one_sided": 0.98705
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.05263157894736842,
+       "ci": [
+        0.0,
+        0.10843373493975904
+       ],
+       "p_one_sided": 0.2296
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": -0.03508771929824561,
+       "ci": [
+        -0.05714285714285714,
+        0.0
+       ],
+       "p_one_sided": 0.9375
+      },
+      "decision - evidence prior": {
+       "mean": -0.03508771929824561,
+       "ci": [
+        -0.05715106732348112,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.19329556140350876,
+     "regret_arc:nollm": 0.34291277192982456,
+     "regret_seam_evidence:nollm": 0.25397115789473684,
+     "logscore_arc:nollm": -8.85108726371869,
+     "logscore_seam_evidence:nollm": -3.5250742181637627
+    },
+    "test_ofat": {
+     "n": 138,
+     "papers": 33,
+     "acc": {
+      "model_free (hand rule)": 0.6685417843026539,
+      "DSD": 0.6666666666666666,
+      "ARC-GP-static": 0.6051359872012047,
+      "SEAM evidence prior": 0.6558606248823641,
+      "SEAM decision prior": 0.6413678712591756,
+      "SEAM chosen": 0.6413678712591756,
+      "SEAM hand corner": 0.6051359872012047
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.027173913043478257,
+       "ci": [
+        -0.09024474932249323,
+        0.03451214334239127
+       ],
+       "p_one_sided": 0.89875
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.02529879540749106,
+       "ci": [
+        -0.08931537311894455,
+        0.0436217800697865
+       ],
+       "p_one_sided": 0.7958
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.036231884057971016,
+       "ci": [
+        0.0,
+        0.07386363636363637
+       ],
+       "p_one_sided": 0.03305
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": -0.014492753623188406,
+       "ci": [
+        -0.04487359550561798,
+        0.017699115044247787
+       ],
+       "p_one_sided": 0.8912
+      },
+      "decision - evidence prior": {
+       "mean": -0.014492753623188406,
+       "ci": [
+        -0.04523184102329831,
+        0.01709770114942527
+       ]
+      }
+     },
+     "regret_DSD": 0.16202973913043478,
+     "regret_arc:nollm": 0.1831802069107221,
+     "regret_seam_evidence:nollm": 0.1486156887947801,
+     "logscore_arc:nollm": -5.273735226128073,
+     "logscore_seam_evidence:nollm": -1.800071153882295
+    },
+    "val": {
+     "n": 155,
+     "papers": 40,
+     "acc": {
+      "model_free (hand rule)": 0.5672039072039071,
+      "DSD": 0.632258064516129,
+      "ARC-GP-static": 0.5572858324471227,
+      "SEAM evidence prior": 0.5669632518019614,
+      "SEAM decision prior": 0.5701890582535744,
+      "SEAM chosen": 0.5701890582535744,
+      "SEAM hand corner": 0.5572858324471227
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.0029851510496671793,
+       "ci": [
+        -0.0460864677559883,
+        0.04872934489628497
+       ],
+       "p_one_sided": 0.44485
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.062069006262554655,
+       "ci": [
+        -0.1356581486518461,
+        0.007670065485752603
+       ],
+       "p_one_sided": 0.9762
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.012903225806451613,
+       "ci": [
+        0.0,
+        0.03472625968992246
+       ],
+       "p_one_sided": 0.24595
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.0032258064516129032,
+       "ci": [
+        -0.029590201465201464,
+        0.030613809941154365
+       ],
+       "p_one_sided": 0.50015
+      },
+      "decision - evidence prior": {
+       "mean": 0.0032258064516129032,
+       "ci": [
+        -0.030902802009909972,
+        0.03216610073571023
+       ]
+      }
+     },
+     "regret_DSD": 0.1528779935483871,
+     "regret_arc:nollm": 0.1756314761810233,
+     "regret_seam_evidence:nollm": 0.1708009148907007,
+     "logscore_arc:nollm": -7.015245200502914,
+     "logscore_seam_evidence:nollm": -2.916206356435289
+    }
+   },
+   "single_ref|prior": {
+    "test": {
+     "n": 195,
+     "papers": 38,
+     "acc": {
+      "model_free (hand rule)": 0.6267116217116216,
+      "DSD": 0.6512820512820513,
+      "ARC-GP-static": 0.5974358974358974,
+      "SEAM evidence prior": 0.6487179487179487,
+      "SEAM decision prior": 0.5974358974358974,
+      "SEAM chosen": 0.6487179487179487,
+      "SEAM hand corner": 0.5769230769230769
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.022006327006327008,
+       "ci": [
+        -0.01768783528472971,
+        0.07441504973531421
+       ],
+       "p_one_sided": 0.17705
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.002564102564102564,
+       "ci": [
+        -0.0563914594177752,
+        0.05280328027950306
+       ],
+       "p_one_sided": 0.57045
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.05128205128205128,
+       "ci": [
+        -0.007938095238095237,
+        0.10631348800865534
+       ],
+       "p_one_sided": 0.02165
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": -0.05128205128205128,
+       "ci": [
+        -0.1075727857799571,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.17116897948717946,
+     "regret_arc:prior": 0.2194781871794872,
+     "regret_seam_evidence:prior": 0.1753593769230769,
+     "logscore_arc:prior": -6.830171243813404,
+     "logscore_seam_evidence:prior": -2.3578821850903924
+    },
+    "test_crossed": {
+     "n": 57,
+     "papers": 10,
+     "acc": {
+      "model_free (hand rule)": 0.525438596491228,
+      "DSD": 0.6140350877192983,
+      "ARC-GP-static": 0.5087719298245614,
+      "SEAM evidence prior": 0.5614035087719298,
+      "SEAM decision prior": 0.5263157894736842,
+      "SEAM chosen": 0.5614035087719298,
+      "SEAM hand corner": 0.47368421052631576
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.03596491228070175,
+       "ci": [
+        -0.02460040983606557,
+        0.14828518173345753
+       ],
+       "p_one_sided": 0.2488
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.05263157894736842,
+       "ci": [
+        -0.13846153846153847,
+        0.06451612903225806
+       ],
+       "p_one_sided": 0.9117
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.05263157894736842,
+       "ci": [
+        -0.07142857142857142,
+        0.13636363636363635
+       ],
+       "p_one_sided": 0.2265
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": -0.03508771929824561,
+       "ci": [
+        -0.07142857142857142,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.19329556140350876,
+     "regret_arc:prior": 0.3101726842105263,
+     "regret_seam_evidence:prior": 0.24380354385964914,
+     "logscore_arc:prior": -9.849873427667069,
+     "logscore_seam_evidence:prior": -3.2171551896842128
+    },
+    "test_ofat": {
+     "n": 138,
+     "papers": 33,
+     "acc": {
+      "model_free (hand rule)": 0.6685417843026539,
+      "DSD": 0.6666666666666666,
+      "ARC-GP-static": 0.6340579710144928,
+      "SEAM evidence prior": 0.6847826086956522,
+      "SEAM decision prior": 0.6268115942028986,
+      "SEAM chosen": 0.6847826086956522,
+      "SEAM hand corner": 0.6195652173913043
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.016240824392998312,
+       "ci": [
+        -0.02862278463424266,
+        0.07246351267779838
+       ],
+       "p_one_sided": 0.2674
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.018115942028985508,
+       "ci": [
+        -0.045454545454545456,
+        0.07954545454545454
+       ],
+       "p_one_sided": 0.33455
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.050724637681159424,
+       "ci": [
+        0.0,
+        0.1019534448473505
+       ],
+       "p_one_sided": 0.04495
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": -0.057971014492753624,
+       "ci": [
+        -0.13442676547515256,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.16202973913043478,
+     "regret_arc:prior": 0.18201741666666665,
+     "regret_seam_evidence:prior": 0.14708896014492753,
+     "logscore_arc:prior": -5.582902950482541,
+     "logscore_seam_evidence:prior": -2.002965074497293
+    },
+    "val": {
+     "n": 155,
+     "papers": 40,
+     "acc": {
+      "model_free (hand rule)": 0.5672039072039071,
+      "DSD": 0.632258064516129,
+      "ARC-GP-static": 0.6,
+      "SEAM evidence prior": 0.6064516129032258,
+      "SEAM decision prior": 0.6064516129032258,
+      "SEAM chosen": 0.6064516129032258,
+      "SEAM hand corner": 0.5935483870967742
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.03924770569931861,
+       "ci": [
+        -0.01141666411887,
+        0.08965274723036815
+       ],
+       "p_one_sided": 0.0797
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.025806451612903226,
+       "ci": [
+        -0.0792804503965285,
+        0.024822695035460994
+       ],
+       "p_one_sided": 0.8442
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.0064516129032258064,
+       "ci": [
+        -0.024246119733924612,
+        0.04142628205128202
+       ],
+       "p_one_sided": 0.5048
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": 0.0,
+       "ci": [
+        -0.03311810154525387,
+        0.02963293650793649
+       ]
+      }
+     },
+     "regret_DSD": 0.1528779935483871,
+     "regret_arc:prior": 0.14247942580645162,
+     "regret_seam_evidence:prior": 0.1376171548387097,
+     "logscore_arc:prior": -7.155709633279842,
+     "logscore_seam_evidence:prior": -3.2958337977595265
+    }
+   }
+  },
+  "gpt-6.2-sol": {
+   "all_ref|nollm": {
+    "test": {
+     "n": 65,
+     "papers": 34,
+     "acc": {
+      "model_free (hand rule)": 0.40516483516483515,
+      "DSD": 0.3384615384615385,
+      "ARC-GP-static": 0.4077289377289377,
+      "SEAM evidence prior": 0.4077289377289377,
+      "SEAM decision prior": 0.4077289377289377,
+      "SEAM chosen": 0.4077289377289377,
+      "SEAM hand corner": 0.4077289377289377
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.0025641025641025654,
+       "ci": [
+        -0.07661424731182795,
+        0.0756051257712386
+       ],
+       "p_one_sided": 0.50335
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.06926739926739926,
+       "ci": [
+        -0.06267325680272107,
+        0.17937340024984483
+       ],
+       "p_one_sided": 0.1245
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.0,
+       "ci": [
+        -0.045454545454545456,
+        0.04411764705882353
+       ],
+       "p_one_sided": 0.7592
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.0,
+       "ci": [
+        -0.04001351351351352,
+        0.046875
+       ],
+       "p_one_sided": 0.74915
+      },
+      "decision - evidence prior": {
+       "mean": 0.0,
+       "ci": [
+        -0.043478260869565216,
+        0.04840692755155991
+       ]
+      }
+     },
+     "regret_DSD": 0.28583500000000006,
+     "regret_arc:nollm": 0.2905500198901099,
+     "regret_seam_evidence:nollm": 0.31011758142857143,
+     "logscore_arc:nollm": -9.91471674326859,
+     "logscore_seam_evidence:nollm": -4.408975774653634
+    },
+    "test_crossed": {
+     "n": 14,
+     "papers": 9,
+     "acc": {
+      "model_free (hand rule)": 0.375,
+      "DSD": 0.35714285714285715,
+      "ARC-GP-static": 0.32142857142857145,
+      "SEAM evidence prior": 0.32142857142857145,
+      "SEAM decision prior": 0.25,
+      "SEAM chosen": 0.25,
+      "SEAM hand corner": 0.25
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.125,
+       "ci": [
+        -0.4,
+        0.057692307692307696
+       ],
+       "p_one_sided": 0.87355
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.10714285714285714,
+       "ci": [
+        -0.38461538461538464,
+        0.06666666666666667
+       ],
+       "p_one_sided": 0.87325
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": -0.07142857142857142,
+       "ci": [
+        -0.2727272727272727,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": -0.07142857142857142,
+       "ci": [
+        -0.2727272727272727,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": -0.07142857142857142,
+       "ci": [
+        -0.2727272727272727,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.3467330714285714,
+     "regret_arc:nollm": 0.3515874642857143,
+     "regret_seam_evidence:nollm": 0.3515874642857143,
+     "logscore_arc:nollm": -14.135028347286733,
+     "logscore_seam_evidence:nollm": -8.232903512650365
+    },
+    "test_ofat": {
+     "n": 51,
+     "papers": 31,
+     "acc": {
+      "model_free (hand rule)": 0.4134453781512605,
+      "DSD": 0.3333333333333333,
+      "ARC-GP-static": 0.4314192343604108,
+      "SEAM evidence prior": 0.4314192343604108,
+      "SEAM decision prior": 0.4510270774976657,
+      "SEAM chosen": 0.4510270774976657,
+      "SEAM hand corner": 0.4510270774976657
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.03758169934640523,
+       "ci": [
+        -0.044230131076820965,
+        0.11441119350282483
+       ],
+       "p_one_sided": 0.24615
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.11769374416433238,
+       "ci": [
+        -0.02303165584415585,
+        0.24511756625727202
+       ],
+       "p_one_sided": 0.04645
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.0196078431372549,
+       "ci": [
+        0.0,
+        0.06666666666666667
+       ],
+       "p_one_sided": 0.5019
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.0196078431372549,
+       "ci": [
+        0.0,
+        0.06976744186046512
+       ],
+       "p_one_sided": 0.49755
+      },
+      "decision - evidence prior": {
+       "mean": 0.0196078431372549,
+       "ci": [
+        0.0,
+        0.06666666666666667
+       ]
+      }
+     },
+     "regret_DSD": 0.26911788235294115,
+     "regret_arc:nollm": 0.27379464299719886,
+     "regret_seam_evidence:nollm": 0.2987336920168067,
+     "logscore_arc:nollm": -8.756199832361647,
+     "logscore_seam_evidence:nollm": -3.3592701210859053
+    },
+    "val": {
+     "n": 61,
+     "papers": 36,
+     "acc": {
+      "model_free (hand rule)": 0.31350407334013886,
+      "DSD": 0.4262295081967213,
+      "ARC-GP-static": 0.41650953782101324,
+      "SEAM evidence prior": 0.3809904121379531,
+      "SEAM decision prior": 0.40011609519806246,
+      "SEAM chosen": 0.40011609519806246,
+      "SEAM hand corner": 0.40011609519806246
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.0866120218579235,
+       "ci": [
+        0.005035692719116637,
+        0.18636800699300698
+       ],
+       "p_one_sided": 0.02485
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.026113412998658905,
+       "ci": [
+        -0.13672534974441755,
+        0.11711982709750553
+       ],
+       "p_one_sided": 0.6464
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": -0.01639344262295082,
+       "ci": [
+        -0.05660377358490566,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.019125683060109294,
+       "ci": [
+        -0.03595481670929242,
+        0.07739955357142846
+       ],
+       "p_one_sided": 0.3069
+      },
+      "decision - evidence prior": {
+       "mean": 0.019125683060109294,
+       "ci": [
+        -0.03526785714285714,
+        0.07879186602870812
+       ]
+      }
+     },
+     "regret_DSD": 0.17514236065573768,
+     "regret_arc:nollm": 0.23664341654556736,
+     "regret_seam_evidence:nollm": 0.2435982717368242,
+     "logscore_arc:nollm": -10.971778688251206,
+     "logscore_seam_evidence:nollm": -4.847071511566158
+    }
+   },
+   "all_ref|prior": {
+    "test": {
+     "n": 65,
+     "papers": 34,
+     "acc": {
+      "model_free (hand rule)": 0.40516483516483515,
+      "DSD": 0.3384615384615385,
+      "ARC-GP-static": 0.35384615384615387,
+      "SEAM evidence prior": 0.3384615384615385,
+      "SEAM decision prior": 0.35384615384615387,
+      "SEAM chosen": 0.3384615384615385,
+      "SEAM hand corner": 0.35384615384615387
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.0667032967032967,
+       "ci": [
+        -0.14099828953340013,
+        0.006689454513148499
+       ],
+       "p_one_sided": 0.94005
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.0,
+       "ci": [
+        -0.06413934426229508,
+        0.0625
+       ],
+       "p_one_sided": 0.6524
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": -0.015384615384615385,
+       "ci": [
+        -0.06666666666666667,
+        0.034482758620689655
+       ],
+       "p_one_sided": 0.87425
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": 0.015384615384615385,
+       "ci": [
+        -0.038461538461538464,
+        0.06779661016949153
+       ]
+      }
+     },
+     "regret_DSD": 0.28583500000000006,
+     "regret_arc:prior": 0.3087321538461538,
+     "regret_seam_evidence:prior": 0.29908549230769227,
+     "logscore_arc:prior": -15.398360362140474,
+     "logscore_seam_evidence:prior": -9.671058423863382
+    },
+    "test_crossed": {
+     "n": 14,
+     "papers": 9,
+     "acc": {
+      "model_free (hand rule)": 0.375,
+      "DSD": 0.35714285714285715,
+      "ARC-GP-static": 0.35714285714285715,
+      "SEAM evidence prior": 0.35714285714285715,
+      "SEAM decision prior": 0.35714285714285715,
+      "SEAM chosen": 0.35714285714285715,
+      "SEAM hand corner": 0.35714285714285715
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.017857142857142856,
+       "ci": [
+        -0.10714285714285714,
+        0.1111111111111111
+       ],
+       "p_one_sided": 0.7521
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.3467330714285714,
+     "regret_arc:prior": 0.3776332142857143,
+     "regret_seam_evidence:prior": 0.37270714285714285,
+     "logscore_arc:prior": -17.76279928881121,
+     "logscore_seam_evidence:prior": -10.555603141893902
+    },
+    "test_ofat": {
+     "n": 51,
+     "papers": 31,
+     "acc": {
+      "model_free (hand rule)": 0.4134453781512605,
+      "DSD": 0.3333333333333333,
+      "ARC-GP-static": 0.35294117647058826,
+      "SEAM evidence prior": 0.3333333333333333,
+      "SEAM decision prior": 0.35294117647058826,
+      "SEAM chosen": 0.3333333333333333,
+      "SEAM hand corner": 0.35294117647058826
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.08011204481792716,
+       "ci": [
+        -0.1641233766233766,
+        0.02298671497584529
+       ],
+       "p_one_sided": 0.9346
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": 0.0,
+       "ci": [
+        -0.0784313725490196,
+        0.08163265306122448
+       ],
+       "p_one_sided": 0.6535
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": -0.0196078431372549,
+       "ci": [
+        -0.09090909090909091,
+        0.044444444444444446
+       ],
+       "p_one_sided": 0.87485
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": 0.0196078431372549,
+       "ci": [
+        -0.041666666666666664,
+        0.08774853801169574
+       ]
+      }
+     },
+     "regret_DSD": 0.26911788235294115,
+     "regret_arc:prior": 0.2898181372549019,
+     "regret_seam_evidence:prior": 0.2788756274509804,
+     "logscore_arc:prior": -14.749298695995567,
+     "logscore_seam_evidence:prior": -9.428242226756966
+    },
+    "val": {
+     "n": 61,
+     "papers": 36,
+     "acc": {
+      "model_free (hand rule)": 0.31350407334013886,
+      "DSD": 0.4262295081967213,
+      "ARC-GP-static": 0.3770491803278688,
+      "SEAM evidence prior": 0.3770491803278688,
+      "SEAM decision prior": 0.3770491803278688,
+      "SEAM chosen": 0.3770491803278688,
+      "SEAM hand corner": 0.3770491803278688
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.06354510698772994,
+       "ci": [
+        -0.012942193472180424,
+        0.14320476318553244
+       ],
+       "p_one_sided": 0.0945
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.04918032786885246,
+       "ci": [
+        -0.12096774193548387,
+        0.03636363636363636
+       ],
+       "p_one_sided": 0.89595
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.17514236065573768,
+     "regret_arc:prior": 0.20711199999999996,
+     "regret_seam_evidence:prior": 0.20979139344262293,
+     "logscore_arc:prior": -15.177535003855915,
+     "logscore_seam_evidence:prior": -8.940256836231269
+    }
+   },
+   "single_ref|nollm": {
+    "test": {
+     "n": 188,
+     "papers": 38,
+     "acc": {
+      "model_free (hand rule)": 0.6376352813852815,
+      "DSD": 0.6542553191489362,
+      "ARC-GP-static": 0.5647629409597494,
+      "SEAM evidence prior": 0.628592728193792,
+      "SEAM decision prior": 0.6073161324491111,
+      "SEAM chosen": 0.628592728193792,
+      "SEAM hand corner": 0.5700820898959197
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.00904255319148936,
+       "ci": [
+        -0.04201755311664555,
+        0.03700296995108315
+       ],
+       "p_one_sided": 0.65785
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.025662590955144147,
+       "ci": [
+        -0.06502482790639741,
+        0.019729761904761844
+       ],
+       "p_one_sided": 0.81135
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.06382978723404255,
+       "ci": [
+        -0.008064516129032258,
+        0.13307123655913974
+       ],
+       "p_one_sided": 0.0093
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": -0.02127659574468085,
+       "ci": [
+        -0.04784752621398758,
+        0.012424301242236013
+       ]
+      }
+     },
+     "regret_DSD": 0.17232104255319147,
+     "regret_arc:nollm": 0.24126815010822514,
+     "regret_seam_evidence:nollm": 0.18498392404439534,
+     "logscore_arc:nollm": -5.846126236127107,
+     "logscore_seam_evidence:nollm": -2.1329006076846957
+    },
+    "test_crossed": {
+     "n": 57,
+     "papers": 10,
+     "acc": {
+      "model_free (hand rule)": 0.525438596491228,
+      "DSD": 0.543859649122807,
+      "ARC-GP-static": 0.42105263157894735,
+      "SEAM evidence prior": 0.5263157894736842,
+      "SEAM decision prior": 0.49122807017543857,
+      "SEAM chosen": 0.5263157894736842,
+      "SEAM hand corner": 0.43859649122807015
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.0008771929824561411,
+       "ci": [
+        -0.044741609458428686,
+        0.09167338709677415
+       ],
+       "p_one_sided": 0.50125
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.017543859649122806,
+       "ci": [
+        -0.06558277787785985,
+        0.09461068211068203
+       ],
+       "p_one_sided": 0.6909
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.10526315789473684,
+       "ci": [
+        0.0,
+        0.18518518518518517
+       ],
+       "p_one_sided": 0.0732
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": -0.03508771929824561,
+       "ci": [
+        -0.056338028169014086,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.22218626315789472,
+     "regret_arc:nollm": 0.3604566315789473,
+     "regret_seam_evidence:nollm": 0.25397115789473684,
+     "logscore_arc:nollm": -8.49352760195762,
+     "logscore_seam_evidence:nollm": -3.5112697660152654
+    },
+    "test_ofat": {
+     "n": 131,
+     "papers": 33,
+     "acc": {
+      "model_free (hand rule)": 0.6864536862628465,
+      "DSD": 0.7022900763358778,
+      "ARC-GP-static": 0.6272933809193351,
+      "SEAM evidence prior": 0.6730949076368923,
+      "SEAM decision prior": 0.6578277320643733,
+      "SEAM chosen": 0.6730949076368923,
+      "SEAM hand corner": 0.6272933809193351
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.013358778625954195,
+       "ci": [
+        -0.05013004208634794,
+        0.03071784967004659
+       ],
+       "p_one_sided": 0.72495
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.0291951686989855,
+       "ci": [
+        -0.08972494640647101,
+        0.023927809675336614
+       ],
+       "p_one_sided": 0.80075
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.04580152671755725,
+       "ci": [
+        -0.01639344262295082,
+        0.11185855263157886
+       ],
+       "p_one_sided": 0.0561
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": -0.015267175572519083,
+       "ci": [
+        -0.04895678092399404,
+        0.01680672268907563
+       ]
+      }
+     },
+     "regret_DSD": 0.15062396183206106,
+     "regret_arc:nollm": 0.1894075131324147,
+     "regret_seam_evidence:nollm": 0.15496657801791083,
+     "logscore_arc:nollm": -4.6942035044298605,
+     "logscore_seam_evidence:nollm": -1.5331521952813172
+    },
+    "val": {
+     "n": 153,
+     "papers": 39,
+     "acc": {
+      "model_free (hand rule)": 0.5706967687359844,
+      "DSD": 0.6797385620915033,
+      "ARC-GP-static": 0.5606490459431636,
+      "SEAM evidence prior": 0.5769889152242094,
+      "SEAM decision prior": 0.5737209413680002,
+      "SEAM chosen": 0.5769889152242094,
+      "SEAM hand corner": 0.5606490459431636
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.006292146488224921,
+       "ci": [
+        -0.02875032483673423,
+        0.04343249264504652
+       ],
+       "p_one_sided": 0.39035
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.10274964686729393,
+       "ci": [
+        -0.1511757628557125,
+        -0.05398906876096548
+       ],
+       "p_one_sided": 0.9998
+      },
+      "SEAM chosen - acc_arc:nollm": {
+       "mean": 0.016339869281045753,
+       "ci": [
+        -0.01282051282051282,
+        0.048631298449612295
+       ],
+       "p_one_sided": 0.1826
+      },
+      "SEAM chosen - acc_seam_evidence:nollm": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": -0.0032679738562091504,
+       "ci": [
+        -0.03767123287671233,
+        0.02564102564102564
+       ]
+      }
+     },
+     "regret_DSD": 0.10706059477124183,
+     "regret_arc:nollm": 0.17398479482391246,
+     "regret_seam_evidence:nollm": 0.16288193861476216,
+     "logscore_arc:nollm": -7.080918946014535,
+     "logscore_seam_evidence:nollm": -3.10759280771904
+    }
+   },
+   "single_ref|prior": {
+    "test": {
+     "n": 188,
+     "papers": 38,
+     "acc": {
+      "model_free (hand rule)": 0.6376352813852815,
+      "DSD": 0.6542553191489362,
+      "ARC-GP-static": 0.5638297872340425,
+      "SEAM evidence prior": 0.6276595744680851,
+      "SEAM decision prior": 0.5851063829787234,
+      "SEAM chosen": 0.6276595744680851,
+      "SEAM hand corner": 0.5691489361702128
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.009975706917196276,
+       "ci": [
+        -0.042354880680060804,
+        0.04227177270647526
+       ],
+       "p_one_sided": 0.6582
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.026595744680851064,
+       "ci": [
+        -0.07467273036382183,
+        0.0187213521772345
+       ],
+       "p_one_sided": 0.8547
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.06382978723404255,
+       "ci": [
+        0.0,
+        0.12313816193007562
+       ],
+       "p_one_sided": 0.0041
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": -0.0425531914893617,
+       "ci": [
+        -0.09240993427073799,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.17232104255319147,
+     "regret_arc:prior": 0.23757619680851064,
+     "regret_seam_evidence:prior": 0.18483764361702126,
+     "logscore_arc:prior": -8.808130929677246,
+     "logscore_seam_evidence:prior": -2.563647085241331
+    },
+    "test_crossed": {
+     "n": 57,
+     "papers": 10,
+     "acc": {
+      "model_free (hand rule)": 0.525438596491228,
+      "DSD": 0.543859649122807,
+      "ARC-GP-static": 0.42105263157894735,
+      "SEAM evidence prior": 0.5087719298245614,
+      "SEAM decision prior": 0.47368421052631576,
+      "SEAM chosen": 0.5087719298245614,
+      "SEAM hand corner": 0.42105263157894735
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.016666666666666666,
+       "ci": [
+        -0.1311116352201258,
+        0.08236111111111082
+       ],
+       "p_one_sided": 0.6327
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.03508771929824561,
+       "ci": [
+        -0.11767198404785643,
+        0.048949864498644066
+       ],
+       "p_one_sided": 0.8581
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.08771929824561403,
+       "ci": [
+        0.0,
+        0.18292682926829268
+       ],
+       "p_one_sided": 0.0616
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": -0.03508771929824561,
+       "ci": [
+        -0.07142857142857142,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.22218626315789472,
+     "regret_arc:prior": 0.34227436842105263,
+     "regret_seam_evidence:prior": 0.24880298245614038,
+     "logscore_arc:prior": -13.315154666292722,
+     "logscore_seam_evidence:prior": -3.964516663783447
+    },
+    "test_ofat": {
+     "n": 131,
+     "papers": 33,
+     "acc": {
+      "model_free (hand rule)": 0.6864536862628465,
+      "DSD": 0.7022900763358778,
+      "ARC-GP-static": 0.6259541984732825,
+      "SEAM evidence prior": 0.6793893129770993,
+      "SEAM decision prior": 0.6335877862595419,
+      "SEAM chosen": 0.6793893129770993,
+      "SEAM hand corner": 0.6335877862595419
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": -0.007064373285747328,
+       "ci": [
+        -0.07034480369771534,
+        0.058190414536812805
+       ],
+       "p_one_sided": 0.5984
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.022900763358778626,
+       "ci": [
+        -0.08065284178187404,
+        0.025157798289670148
+       ],
+       "p_one_sided": 0.7887
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.05343511450381679,
+       "ci": [
+        0.0,
+        0.10596750827814566
+       ],
+       "p_one_sided": 0.033
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": -0.04580152671755725,
+       "ci": [
+        -0.11194179104477613,
+        0.0
+       ]
+      }
+     },
+     "regret_DSD": 0.15062396183206106,
+     "regret_arc:prior": 0.1920205038167939,
+     "regret_seam_evidence:prior": 0.15700539694656487,
+     "logscore_arc:prior": -6.8470595328292925,
+     "logscore_seam_evidence:prior": -1.954108413661937
+    },
+    "val": {
+     "n": 153,
+     "papers": 39,
+     "acc": {
+      "model_free (hand rule)": 0.5706967687359844,
+      "DSD": 0.6797385620915033,
+      "ARC-GP-static": 0.6078431372549019,
+      "SEAM evidence prior": 0.6274509803921569,
+      "SEAM decision prior": 0.6209150326797386,
+      "SEAM chosen": 0.6274509803921569,
+      "SEAM hand corner": 0.6078431372549019
+     },
+     "diff": {
+      "SEAM chosen - acc_model_free": {
+       "mean": 0.05675421165617245,
+       "ci": [
+        0.011789568087536183,
+        0.1086104718509102
+       ],
+       "p_one_sided": 0.02135
+      },
+      "SEAM chosen - acc_DSD": {
+       "mean": -0.05228758169934641,
+       "ci": [
+        -0.08950989782886334,
+        -0.010414870689655182
+       ],
+       "p_one_sided": 0.97605
+      },
+      "SEAM chosen - acc_arc:prior": {
+       "mean": 0.0196078431372549,
+       "ci": [
+        -0.011834319526627219,
+        0.056962025316455694
+       ],
+       "p_one_sided": 0.1892
+      },
+      "SEAM chosen - acc_seam_evidence:prior": {
+       "mean": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ],
+       "p_one_sided": 1.0
+      },
+      "decision - evidence prior": {
+       "mean": -0.006535947712418301,
+       "ci": [
+        -0.03870967741935484,
+        0.017859816082121456
+       ]
+      }
+     },
+     "regret_DSD": 0.10706059477124183,
+     "regret_arc:prior": 0.1380076405228758,
+     "regret_seam_evidence:prior": 0.12839459477124185,
+     "logscore_arc:prior": -8.041148977158205,
+     "logscore_seam_evidence:prior": -3.751208443908164
+    }
+   }
+  }
+ },
+ "gate": {
+  "comparison": "SEAM-GP (C = 0, no LLM, chosen prior) - hand rule, crossed test questions (both subsets)",
+  "n": 71,
+  "delta_points": -3.802816901408451,
+  "p_one_sided": 0.8,
+  "decision_minus_evidence_points": -2.8169014084507045,
+  "pass": false
+ },
+ "sec": 1679.2
+}

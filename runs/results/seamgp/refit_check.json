@@ -1,0 +1,1442 @@
+{
+ "summary": {
+  "SUZUKI": {
+   "n": 12,
+   "fixed_theta": 3.3333333333333335,
+   "refit": 2.3333333333333335,
+   "v3": 2.6666666666666665,
+   "WAHl_dev_rows": 3.3333333333333335,
+   "fixed_equals_dev_rows": 12,
+   "refit_minus_fixed": -1.0,
+   "refit_minus_v3": -0.3333333333333333,
+   "min_mean_walk_fixed": 2.098484848484848,
+   "min_mean_walk_refit": 2.234848484848485,
+   "mean_walk_w_fixed": 3.674560062984103,
+   "mean_walk_w_refit": 4.135995489322162
+  },
+  "BH": {
+   "n": 15,
+   "fixed_theta": 5.266666666666667,
+   "refit": 5.333333333333333,
+   "v3": 4.866666666666666,
+   "WAHl_dev_rows": 5.266666666666667,
+   "fixed_equals_dev_rows": 15,
+   "refit_minus_fixed": 0.06666666666666667,
+   "refit_minus_v3": 0.4666666666666667,
+   "min_mean_walk_fixed": 3.3095238095238093,
+   "min_mean_walk_refit": 4.204761904761905,
+   "mean_walk_w_fixed": 4.865601011265777,
+   "mean_walk_w_refit": 5.715627214179067
+  },
+  "AMIDE": {
+   "n": 10,
+   "fixed_theta": 8.4,
+   "refit": 7.3,
+   "v3": 10.2,
+   "WAHl_dev_rows": 8.4,
+   "fixed_equals_dev_rows": 10,
+   "refit_minus_fixed": -1.1,
+   "refit_minus_v3": -2.9,
+   "min_mean_walk_fixed": 4.844444444444444,
+   "min_mean_walk_refit": 6.000000000000001,
+   "mean_walk_w_fixed": 6.740337668335196,
+   "mean_walk_w_refit": 7.98608100469598
+  }
+ },
+ "rows": [
+  {
+   "table": "SUZUKI",
+   "ti": 0,
+   "target": "Cl|B(OH)2",
+   "fixed": {
+    "steps": 4.0,
+    "per_seed": [
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "walk": 9,
+    "min_mean_walk": 2.0,
+    "mean_walk_w": 3.8840332703486835,
+    "ess": 1401.1675983023272
+   },
+   "refit": {
+    "steps": 4.0,
+    "per_seed": [
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "walk": 8,
+    "min_mean_walk": 3.181818181818182,
+    "mean_walk_w": 4.7236492466299005,
+    "ess": 1198.9970950125366
+   }
+  },
+  {
+   "table": "SUZUKI",
+   "ti": 1,
+   "target": "Br|B(OH)2",
+   "fixed": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 2.3636363636363633,
+    "mean_walk_w": 4.133250885596185,
+    "ess": 1204.379524209408
+   },
+   "refit": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 2.272727272727273,
+    "mean_walk_w": 4.1251696650284595,
+    "ess": 765.6340574214873
+   }
+  },
+  {
+   "table": "SUZUKI",
+   "ti": 2,
+   "target": "OTf|B(OH)2",
+   "fixed": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 2.5454545454545454,
+    "mean_walk_w": 3.7273005014641964,
+    "ess": 1232.6403993385693
+   },
+   "refit": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 1.8181818181818183,
+    "mean_walk_w": 3.77062348457985,
+    "ess": 790.0560145753702
+   }
+  },
+  {
+   "table": "SUZUKI",
+   "ti": 3,
+   "target": "I|B(OH)2",
+   "fixed": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 2.0,
+    "mean_walk_w": 3.507613891763905,
+    "ess": 3353.7180680910537
+   },
+   "refit": {
+    "steps": 2.0,
+    "per_seed": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "walk": 2,
+    "min_mean_walk": 1.9090909090909092,
+    "mean_walk_w": 3.8300724626352385,
+    "ess": 1145.672379314962
+   }
+  },
+  {
+   "table": "SUZUKI",
+   "ti": 4,
+   "target": "OTf|Bpin",
+   "fixed": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 1.9090909090909092,
+    "mean_walk_w": 3.3627153643877365,
+    "ess": 2384.203950508604
+   },
+   "refit": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 1.4545454545454546,
+    "mean_walk_w": 3.3321035925372495,
+    "ess": 1018.8784176257941
+   }
+  },
+  {
+   "table": "SUZUKI",
+   "ti": 5,
+   "target": "I|Bpin",
+   "fixed": {
+    "steps": 7.0,
+    "per_seed": [
+     7,
+     7,
+     7,
+     7,
+     7
+    ],
+    "walk": 12,
+    "min_mean_walk": 1.4545454545454546,
+    "mean_walk_w": 3.2088014443860136,
+    "ess": 1142.9644979120417
+   },
+   "refit": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 2.272727272727273,
+    "mean_walk_w": 4.574896031877877,
+    "ess": 1028.8484106033213
+   }
+  },
+  {
+   "table": "SUZUKI",
+   "ti": 6,
+   "target": "Br|Bpin",
+   "fixed": {
+    "steps": 3.0,
+    "per_seed": [
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    "walk": 5,
+    "min_mean_walk": 1.9090909090909092,
+    "mean_walk_w": 3.6625950874329996,
+    "ess": 827.4822200811743
+   },
+   "refit": {
+    "steps": 2.0,
+    "per_seed": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "walk": 7,
+    "min_mean_walk": 2.272727272727273,
+    "mean_walk_w": 4.135960389549295,
+    "ess": 578.3374450090544
+   }
+  },
+  {
+   "table": "SUZUKI",
+   "ti": 7,
+   "target": "Cl|Bpin",
+   "fixed": {
+    "steps": 6.0,
+    "per_seed": [
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    "walk": 9,
+    "min_mean_walk": 2.1818181818181817,
+    "mean_walk_w": 4.574853835704003,
+    "ess": 876.293821139246
+   },
+   "refit": {
+    "steps": 3.0,
+    "per_seed": [
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    "walk": 8,
+    "min_mean_walk": 3.727272727272727,
+    "mean_walk_w": 5.897370635745027,
+    "ess": 508.93363126917245
+   }
+  },
+  {
+   "table": "SUZUKI",
+   "ti": 8,
+   "target": "OTf|BF3K",
+   "fixed": {
+    "steps": 3.0,
+    "per_seed": [
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    "walk": 2,
+    "min_mean_walk": 2.6363636363636362,
+    "mean_walk_w": 4.0253357409353505,
+    "ess": 972.9858007598831
+   },
+   "refit": {
+    "steps": 2.0,
+    "per_seed": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "walk": 3,
+    "min_mean_walk": 2.545454545454546,
+    "mean_walk_w": 4.284274700458537,
+    "ess": 435.1829330155091
+   }
+  },
+  {
+   "table": "SUZUKI",
+   "ti": 9,
+   "target": "I|BF3K",
+   "fixed": {
+    "steps": 11.0,
+    "per_seed": [
+     11,
+     11,
+     11,
+     11,
+     11
+    ],
+    "walk": 5,
+    "min_mean_walk": 2.090909090909091,
+    "mean_walk_w": 3.2877445446281293,
+    "ess": 1413.579894793129
+   },
+   "refit": {
+    "steps": 9.0,
+    "per_seed": [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    "walk": 5,
+    "min_mean_walk": 1.4545454545454546,
+    "mean_walk_w": 3.399673815088553,
+    "ess": 378.17851629775384
+   }
+  },
+  {
+   "table": "SUZUKI",
+   "ti": 10,
+   "target": "Br|BF3K",
+   "fixed": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 2.090909090909091,
+    "mean_walk_w": 3.519046229731194,
+    "ess": 944.5403414622992
+   },
+   "refit": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 2.0,
+    "mean_walk_w": 4.064993630165059,
+    "ess": 722.0679142954547
+   }
+  },
+  {
+   "table": "SUZUKI",
+   "ti": 11,
+   "target": "Cl|BF3K",
+   "fixed": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 2.0,
+    "mean_walk_w": 3.201429959430831,
+    "ess": 2293.8191794571226
+   },
+   "refit": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 1.909090909090909,
+    "mean_walk_w": 3.493158217570901,
+    "ess": 1088.6765459154906
+   }
+  },
+  {
+   "table": "BH",
+   "ti": 0,
+   "target": "1-chloro-4-(trifluoromethyl)benzene",
+   "fixed": {
+    "steps": 9.0,
+    "per_seed": [
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    "walk": 14,
+    "min_mean_walk": 2.857142857142857,
+    "mean_walk_w": 4.029015834684422,
+    "ess": 2643.932942786042
+   },
+   "refit": {
+    "steps": 4.0,
+    "per_seed": [
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "walk": 7,
+    "min_mean_walk": 3.4285714285714284,
+    "mean_walk_w": 4.931078614370644,
+    "ess": 3680.1067133349725
+   }
+  },
+  {
+   "table": "BH",
+   "ti": 1,
+   "target": "1-bromo-4-(trifluoromethyl)benzene",
+   "fixed": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 3.357142857142857,
+    "mean_walk_w": 5.323226660743883,
+    "ess": 4119.735849673827
+   },
+   "refit": {
+    "steps": 2.0,
+    "per_seed": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "walk": 2,
+    "min_mean_walk": 4.785714285714286,
+    "mean_walk_w": 6.238003407995382,
+    "ess": 5180.2440816911485
+   }
+  },
+  {
+   "table": "BH",
+   "ti": 2,
+   "target": "1-iodo-4-(trifluoromethyl)benzene",
+   "fixed": {
+    "steps": 6.0,
+    "per_seed": [
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    "walk": 7,
+    "min_mean_walk": 3.285714285714286,
+    "mean_walk_w": 4.6841465944262275,
+    "ess": 2988.788219556493
+   },
+   "refit": {
+    "steps": 7.0,
+    "per_seed": [
+     7,
+     7,
+     7,
+     7,
+     7
+    ],
+    "walk": 9,
+    "min_mean_walk": 4.428571428571429,
+    "mean_walk_w": 5.818511076988468,
+    "ess": 4887.748698744611
+   }
+  },
+  {
+   "table": "BH",
+   "ti": 3,
+   "target": "4-chloroanisole",
+   "fixed": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 4.0,
+    "mean_walk_w": 5.597638552927853,
+    "ess": 1258.4926327114638
+   },
+   "refit": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 4.571428571428571,
+    "mean_walk_w": 6.410628551407087,
+    "ess": 1203.782982833172
+   }
+  },
+  {
+   "table": "BH",
+   "ti": 4,
+   "target": "4-bromoanisole",
+   "fixed": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 3.285714285714286,
+    "mean_walk_w": 5.0896202273202595,
+    "ess": 3765.552148295982
+   },
+   "refit": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 4.5,
+    "mean_walk_w": 6.3299890123232005,
+    "ess": 5237.431252474571
+   }
+  },
+  {
+   "table": "BH",
+   "ti": 5,
+   "target": "4-iodoanisole",
+   "fixed": {
+    "steps": 2.0,
+    "per_seed": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "walk": 2,
+    "min_mean_walk": 3.7857142857142856,
+    "mean_walk_w": 5.366768227542047,
+    "ess": 4407.4023257879635
+   },
+   "refit": {
+    "steps": 2.0,
+    "per_seed": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "walk": 2,
+    "min_mean_walk": 4.857142857142858,
+    "mean_walk_w": 6.436812751075255,
+    "ess": 3649.1922460687033
+   }
+  },
+  {
+   "table": "BH",
+   "ti": 6,
+   "target": "1-chloro-4-ethylbenzene",
+   "fixed": {
+    "steps": 21.0,
+    "per_seed": [
+     21,
+     21,
+     21,
+     21,
+     21
+    ],
+    "walk": 21,
+    "min_mean_walk": 2.2142857142857144,
+    "mean_walk_w": 3.57300093984985,
+    "ess": 3044.697734670314
+   },
+   "refit": {
+    "steps": 21.0,
+    "per_seed": [
+     21,
+     21,
+     21,
+     21,
+     21
+    ],
+    "walk": 21,
+    "min_mean_walk": 2.357142857142857,
+    "mean_walk_w": 4.083795390523133,
+    "ess": 2053.8350881270535
+   }
+  },
+  {
+   "table": "BH",
+   "ti": 7,
+   "target": "1-bromo-4-ethylbenzene",
+   "fixed": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 3.7142857142857144,
+    "mean_walk_w": 5.387646076788093,
+    "ess": 3546.841734791376
+   },
+   "refit": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 4.214285714285714,
+    "mean_walk_w": 5.822029334790313,
+    "ess": 3399.001106859937
+   }
+  },
+  {
+   "table": "BH",
+   "ti": 8,
+   "target": "1-ethyl-4-iodobenzene",
+   "fixed": {
+    "steps": 7.0,
+    "per_seed": [
+     7,
+     7,
+     7,
+     7,
+     7
+    ],
+    "walk": 9,
+    "min_mean_walk": 3.285714285714286,
+    "mean_walk_w": 4.834702850171427,
+    "ess": 7183.765573427164
+   },
+   "refit": {
+    "steps": 11.0,
+    "per_seed": [
+     11,
+     11,
+     11,
+     11,
+     11
+    ],
+    "walk": 21,
+    "min_mean_walk": 4.571428571428571,
+    "mean_walk_w": 5.823863180828122,
+    "ess": 7081.905954503839
+   }
+  },
+  {
+   "table": "BH",
+   "ti": 9,
+   "target": "2-chloropyridine",
+   "fixed": {
+    "steps": 5.0,
+    "per_seed": [
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    "walk": 4,
+    "min_mean_walk": 3.0714285714285716,
+    "mean_walk_w": 4.491138795457726,
+    "ess": 2569.4159654336877
+   },
+   "refit": {
+    "steps": 5.0,
+    "per_seed": [
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    "walk": 3,
+    "min_mean_walk": 3.8571428571428568,
+    "mean_walk_w": 5.227469072818628,
+    "ess": 3562.852497084947
+   }
+  },
+  {
+   "table": "BH",
+   "ti": 10,
+   "target": "2-bromopyridine",
+   "fixed": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 3.5000000000000004,
+    "mean_walk_w": 5.24961869547468,
+    "ess": 4267.440697521484
+   },
+   "refit": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 4.214285714285714,
+    "mean_walk_w": 5.785044855579544,
+    "ess": 6027.986653879492
+   }
+  },
+  {
+   "table": "BH",
+   "ti": 11,
+   "target": "2-iodopyridine",
+   "fixed": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 3.7142857142857144,
+    "mean_walk_w": 5.301480221275009,
+    "ess": 2427.725064498903
+   },
+   "refit": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 4.714285714285714,
+    "mean_walk_w": 5.9971443758912315,
+    "ess": 3186.4760905963144
+   }
+  },
+  {
+   "table": "BH",
+   "ti": 12,
+   "target": "3-chloropyridine",
+   "fixed": {
+    "steps": 21.0,
+    "per_seed": [
+     21,
+     21,
+     21,
+     21,
+     21
+    ],
+    "walk": 21,
+    "min_mean_walk": 2.7142857142857144,
+    "mean_walk_w": 4.150160452220122,
+    "ess": 2629.937701793682
+   },
+   "refit": {
+    "steps": 21.0,
+    "per_seed": [
+     21,
+     21,
+     21,
+     21,
+     21
+    ],
+    "walk": 21,
+    "min_mean_walk": 3.357142857142857,
+    "mean_walk_w": 4.744986813181224,
+    "ess": 4134.832131452855
+   }
+  },
+  {
+   "table": "BH",
+   "ti": 13,
+   "target": "3-bromopyridine",
+   "fixed": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 3.3571428571428577,
+    "mean_walk_w": 5.036819853917954,
+    "ess": 1989.8282693012802
+   },
+   "refit": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 4.428571428571429,
+    "mean_walk_w": 6.004948000768109,
+    "ess": 3006.2475207697507
+   }
+  },
+  {
+   "table": "BH",
+   "ti": 14,
+   "target": "3-iodopyridine",
+   "fixed": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 3.5,
+    "mean_walk_w": 4.869031186187097,
+    "ess": 3171.0439580531806
+   },
+   "refit": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 4.785714285714286,
+    "mean_walk_w": 6.080103774145673,
+    "ess": 5628.782806278441
+   }
+  },
+  {
+   "table": "AMIDE",
+   "ti": 0,
+   "target": "n1",
+   "fixed": {
+    "steps": 6.0,
+    "per_seed": [
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    "walk": 3,
+    "min_mean_walk": 5.111111111111111,
+    "mean_walk_w": 7.227789485902449,
+    "ess": 863.4338343626887
+   },
+   "refit": {
+    "steps": 4.0,
+    "per_seed": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "walk": 4,
+    "min_mean_walk": 7.222222222222222,
+    "mean_walk_w": 9.181350367938393,
+    "ess": 573.6735830890648
+   }
+  },
+  {
+   "table": "AMIDE",
+   "ti": 1,
+   "target": "n2",
+   "fixed": {
+    "steps": 6.0,
+    "per_seed": [
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    "walk": 13,
+    "min_mean_walk": 3.8888888888888897,
+    "mean_walk_w": 5.739498867738876,
+    "ess": 4897.912292129512
+   },
+   "refit": {
+    "steps": 6.0,
+    "per_seed": [
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    "walk": 9,
+    "min_mean_walk": 6.777777777777779,
+    "mean_walk_w": 8.499642061545101,
+    "ess": 3189.7724575168672
+   }
+  },
+  {
+   "table": "AMIDE",
+   "ti": 2,
+   "target": "n3",
+   "fixed": {
+    "steps": 17.0,
+    "per_seed": [
+     17,
+     17,
+     17,
+     17,
+     17,
+     17,
+     17,
+     17,
+     17,
+     17
+    ],
+    "walk": 19,
+    "min_mean_walk": 4.555555555555555,
+    "mean_walk_w": 6.410437703257268,
+    "ess": 2480.37738141783
+   },
+   "refit": {
+    "steps": 14.0,
+    "per_seed": [
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14
+    ],
+    "walk": 18,
+    "min_mean_walk": 5.444444444444445,
+    "mean_walk_w": 7.415443869277622,
+    "ess": 2402.390335044092
+   }
+  },
+  {
+   "table": "AMIDE",
+   "ti": 3,
+   "target": "n4",
+   "fixed": {
+    "steps": 21.0,
+    "per_seed": [
+     21,
+     21,
+     21,
+     21,
+     21,
+     21,
+     21,
+     21,
+     21,
+     21
+    ],
+    "walk": 21,
+    "min_mean_walk": 3.3333333333333335,
+    "mean_walk_w": 5.052639652313062,
+    "ess": 2236.593123793616
+   },
+   "refit": {
+    "steps": 21.0,
+    "per_seed": [
+     21,
+     21,
+     21,
+     21,
+     21,
+     21,
+     21,
+     21,
+     21,
+     21
+    ],
+    "walk": 21,
+    "min_mean_walk": 5.333333333333334,
+    "mean_walk_w": 7.54030102622133,
+    "ess": 874.8797859714375
+   }
+  },
+  {
+   "table": "AMIDE",
+   "ti": 4,
+   "target": "n5",
+   "fixed": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 5.444444444444445,
+    "mean_walk_w": 7.291138314509569,
+    "ess": 3940.3203980733365
+   },
+   "refit": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 6.0,
+    "mean_walk_w": 8.287865189903563,
+    "ess": 1280.8173230669663
+   }
+  },
+  {
+   "table": "AMIDE",
+   "ti": 5,
+   "target": "n6",
+   "fixed": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 6.666666666666666,
+    "mean_walk_w": 8.49702603582484,
+    "ess": 1755.6855487554274
+   },
+   "refit": {
+    "steps": 2.0,
+    "per_seed": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "walk": 2,
+    "min_mean_walk": 5.333333333333334,
+    "mean_walk_w": 7.252713086286831,
+    "ess": 1202.7850695239697
+   }
+  },
+  {
+   "table": "AMIDE",
+   "ti": 6,
+   "target": "n7",
+   "fixed": {
+    "steps": 3.0,
+    "per_seed": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    "walk": 6,
+    "min_mean_walk": 5.222222222222223,
+    "mean_walk_w": 6.958617405447043,
+    "ess": 9429.353464897004
+   },
+   "refit": {
+    "steps": 3.0,
+    "per_seed": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    "walk": 6,
+    "min_mean_walk": 5.888888888888889,
+    "mean_walk_w": 8.138139167361043,
+    "ess": 2482.1922437997355
+   }
+  },
+  {
+   "table": "AMIDE",
+   "ti": 7,
+   "target": "n8",
+   "fixed": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 5.333333333333334,
+    "mean_walk_w": 7.597600751139536,
+    "ess": 2533.9450446097526
+   },
+   "refit": {
+    "steps": 1.0,
+    "per_seed": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "walk": 1,
+    "min_mean_walk": 7.333333333333333,
+    "mean_walk_w": 9.228843803672433,
+    "ess": 2073.4344019315545
+   }
+  },
+  {
+   "table": "AMIDE",
+   "ti": 8,
+   "target": "n9",
+   "fixed": {
+    "steps": 7.0,
+    "per_seed": [
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7
+    ],
+    "walk": 10,
+    "min_mean_walk": 4.777777777777778,
+    "mean_walk_w": 6.411121242374046,
+    "ess": 3144.0317992006594
+   },
+   "refit": {
+    "steps": 7.0,
+    "per_seed": [
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7
+    ],
+    "walk": 13,
+    "min_mean_walk": 5.888888888888889,
+    "mean_walk_w": 7.951086969282572,
+    "ess": 3699.437288553425
+   }
+  },
+  {
+   "table": "AMIDE",
+   "ti": 9,
+   "target": "n10",
+   "fixed": {
+    "steps": 21.0,
+    "per_seed": [
+     21,
+     21,
+     21,
+     21,
+     21,
+     21,
+     21,
+     21,
+     21,
+     21
+    ],
+    "walk": 21,
+    "min_mean_walk": 4.111111111111111,
+    "mean_walk_w": 6.217507224845273,
+    "ess": 4537.8490953056635
+   },
+   "refit": {
+    "steps": 14.0,
+    "per_seed": [
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14
+    ],
+    "walk": 21,
+    "min_mean_walk": 4.777777777777778,
+    "mean_walk_w": 6.365424505470906,
+    "ess": 3756.701598592043
+   }
+  }
+ ],
+ "sec": 480.4,
+ "paired": {
+  "SUZUKI": {
+   "refit-v3": [
+    -0.33,
+    [
+     -1.0833333333333333,
+     0.25
+    ],
+    0.516
+   ],
+   "refit-fixed": [
+    -1.0,
+    [
+     -2.0833333333333335,
+     -0.08333333333333333
+    ],
+    0.125
+   ]
+  },
+  "BH": {
+   "refit-v3": [
+    0.47,
+    [
+     0.0,
+     1.0666666666666667
+    ],
+    0.129
+   ],
+   "refit-fixed": [
+    0.07,
+    [
+     -0.9333333333333333,
+     0.8666666666666667
+    ],
+    0.713
+   ]
+  },
+  "AMIDE": {
+   "refit-v3": [
+    -2.9,
+    [
+     -7.1,
+     1.3
+    ],
+    0.219
+   ],
+   "refit-fixed": [
+    -1.1,
+    [
+     -2.6,
+     0.1
+    ],
+    0.25
+   ]
+  },
+  "pooled": {
+   "refit-v3": [
+    -0.7,
+    [
+     -1.945945945945946,
+     0.43243243243243246
+    ]
+   ],
+   "refit-fixed": [
+    -0.59,
+    [
+     -1.2702702702702702,
+     -0.02702702702702703
+    ]
+   ]
+  }
+ }
+}
