@@ -1,0 +1,2201 @@
+{
+ "K": {
+  "file": "ord_dataset-ac635aec48874e5baa28470ea59f0996.parquet",
+  "n_rows": 984,
+  "n_outcome_recorded": 984,
+  "factors": [
+   "catalyst",
+   "base",
+   "solvent"
+  ],
+  "grid": {
+   "rule": "catalyst x base x solvent, if complete",
+   "factors": [
+    "catalyst",
+    "base",
+    "solvent"
+   ],
+   "levels": {
+    "catalyst": [
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "tBuXPhos Pd G3",
+     "type-specific 1",
+     "type-specific 2",
+     "type-specific 3"
+    ],
+    "base": [
+     "caesium carbonate (Cs2CO3)",
+     "potassium tert butanolate (KOtBu)"
+    ],
+    "solvent": [
+     "1,4-Dioxane",
+     "2-Methyltetrahydrofuran"
+    ]
+   },
+   "n_cells": 24
+  },
+  "N": 24,
+  "budget": 8,
+  "tasks": [
+   {
+    "name": "BH01",
+    "task": "CC(OC(N1CC2CC(C1)N2)=O)(C)C",
+    "attrs": {
+     "rtype": "amine (Buchwald-Hartwig)",
+     "carbon": "non-aromatic",
+     "ring": "N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Buchwald-Hartwig coupling",
+    "electrophile": [
+     "BrC(C=C1)=CC2=C1C(N(C(OC(C)(C)C)=O)C(OC(C)(C)C)=O)=NN2C(OC(C)(C)C)=O"
+    ],
+    "aqueous_base": [
+     false
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "BrettPhos Pd G3",
+     "RuPhos Pd G3",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "rac-BINAP Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "BH02",
+    "task": "CC(OC(N1C[C@@H]2CNC[C@@H]2C1)=O)(C)C",
+    "attrs": {
+     "rtype": "amine (Buchwald-Hartwig)",
+     "carbon": "non-aromatic",
+     "ring": "N/O/S in ring",
+     "ortho": "ortho substituent"
+    },
+    "reaction_type_record": "Buchwald-Hartwig coupling",
+    "electrophile": [
+     "BrC(C=C1)=CC2=C1C(N(C(OC(C)(C)C)=O)C(OC(C)(C)C)=O)=NN2C(OC(C)(C)C)=O"
+    ],
+    "aqueous_base": [
+     false
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "BrettPhos Pd G3",
+     "RuPhos Pd G3",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "rac-BINAP Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "BH03",
+    "task": "CN(c1cnc(N)cc1)C",
+    "attrs": {
+     "rtype": "amine (Buchwald-Hartwig)",
+     "carbon": "aromatic",
+     "ring": "N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Buchwald-Hartwig coupling",
+    "electrophile": [
+     "BrC(C=C1)=CC2=C1C(N(C(OC(C)(C)C)=O)C(OC(C)(C)C)=O)=NN2C(OC(C)(C)C)=O"
+    ],
+    "aqueous_base": [
+     false
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "BrettPhos Pd G3",
+     "RuPhos Pd G3",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "rac-BINAP Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "BH04",
+    "task": "CNCC#N",
+    "attrs": {
+     "rtype": "amine (Buchwald-Hartwig)",
+     "carbon": "non-aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Buchwald-Hartwig coupling",
+    "electrophile": [
+     "BrC(C=C1)=CC2=C1C(N(C(OC(C)(C)C)=O)C(OC(C)(C)C)=O)=NN2C(OC(C)(C)C)=O"
+    ],
+    "aqueous_base": [
+     false
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "BrettPhos Pd G3",
+     "RuPhos Pd G3",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "rac-BINAP Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "BH05",
+    "task": "COc1c(C#N)c(N)ncc1",
+    "attrs": {
+     "rtype": "amine (Buchwald-Hartwig)",
+     "carbon": "aromatic",
+     "ring": "N/O/S in ring",
+     "ortho": "ortho substituent"
+    },
+    "reaction_type_record": "Buchwald-Hartwig coupling",
+    "electrophile": [
+     "BrC(C=C1)=CC2=C1C(N(C(OC(C)(C)C)=O)C(OC(C)(C)C)=O)=NN2C(OC(C)(C)C)=O"
+    ],
+    "aqueous_base": [
+     false
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "BrettPhos Pd G3",
+     "RuPhos Pd G3",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "rac-BINAP Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "BH06",
+    "task": "COc1cc(N)cnc1",
+    "attrs": {
+     "rtype": "amine (Buchwald-Hartwig)",
+     "carbon": "aromatic",
+     "ring": "N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Buchwald-Hartwig coupling",
+    "electrophile": [
+     "BrC(C=C1)=CC2=C1C(N(C(OC(C)(C)C)=O)C(OC(C)(C)C)=O)=NN2C(OC(C)(C)C)=O"
+    ],
+    "aqueous_base": [
+     false
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "BrettPhos Pd G3",
+     "RuPhos Pd G3",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "rac-BINAP Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "BH07",
+    "task": "COc1ccc(N)cc1",
+    "attrs": {
+     "rtype": "amine (Buchwald-Hartwig)",
+     "carbon": "aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Buchwald-Hartwig coupling",
+    "electrophile": [
+     "BrC(C=C1)=CC2=C1C(N(C(OC(C)(C)C)=O)C(OC(C)(C)C)=O)=NN2C(OC(C)(C)C)=O"
+    ],
+    "aqueous_base": [
+     false
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "BrettPhos Pd G3",
+     "RuPhos Pd G3",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "rac-BINAP Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "BH08",
+    "task": "Cc1sc2cc(N)ccc2n1",
+    "attrs": {
+     "rtype": "amine (Buchwald-Hartwig)",
+     "carbon": "aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Buchwald-Hartwig coupling",
+    "electrophile": [
+     "BrC(C=C1)=CC2=C1C(N(C(OC(C)(C)C)=O)C(OC(C)(C)C)=O)=NN2C(OC(C)(C)C)=O"
+    ],
+    "aqueous_base": [
+     false
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "BrettPhos Pd G3",
+     "RuPhos Pd G3",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "rac-BINAP Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "BH09",
+    "task": "NC(Cc1ccc(N)cc1)=O",
+    "attrs": {
+     "rtype": "amine (Buchwald-Hartwig)",
+     "carbon": "aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Buchwald-Hartwig coupling",
+    "electrophile": [
+     "BrC(C=C1)=CC2=C1C(N(C(OC(C)(C)C)=O)C(OC(C)(C)C)=O)=NN2C(OC(C)(C)C)=O"
+    ],
+    "aqueous_base": [
+     false
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "BrettPhos Pd G3",
+     "RuPhos Pd G3",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "rac-BINAP Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "BH10",
+    "task": "NC1=CC=C(NC(OC(C)(C)C)=O)C=C1",
+    "attrs": {
+     "rtype": "amine (Buchwald-Hartwig)",
+     "carbon": "aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Buchwald-Hartwig coupling",
+    "electrophile": [
+     "BrC(C=C1)=CC2=C1C(N(C(OC(C)(C)C)=O)C(OC(C)(C)C)=O)=NN2C(OC(C)(C)C)=O"
+    ],
+    "aqueous_base": [
+     false
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "BrettPhos Pd G3",
+     "RuPhos Pd G3",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "rac-BINAP Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "BH11",
+    "task": "NC1CCC(O)CC1",
+    "attrs": {
+     "rtype": "amine (Buchwald-Hartwig)",
+     "carbon": "non-aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Buchwald-Hartwig coupling",
+    "electrophile": [
+     "BrC(C=C1)=CC2=C1C(N(C(OC(C)(C)C)=O)C(OC(C)(C)C)=O)=NN2C(OC(C)(C)C)=O"
+    ],
+    "aqueous_base": [
+     false
+    ],
+    "subset": [
+     "ambiguous product determination"
+    ],
+    "catalysts": [
+     "BrettPhos Pd G3",
+     "RuPhos Pd G3",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "rac-BINAP Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "BH12",
+    "task": "Nc1c(Cl)cc(O)cc1",
+    "attrs": {
+     "rtype": "amine (Buchwald-Hartwig)",
+     "carbon": "aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "ortho substituent"
+    },
+    "reaction_type_record": "Buchwald-Hartwig coupling",
+    "electrophile": [
+     "BrC(C=C1)=CC2=C1C(N(C(OC(C)(C)C)=O)C(OC(C)(C)C)=O)=NN2C(OC(C)(C)C)=O"
+    ],
+    "aqueous_base": [
+     false
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "BrettPhos Pd G3",
+     "RuPhos Pd G3",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "rac-BINAP Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "BH13",
+    "task": "Nc1c2cnccc2ccc1",
+    "attrs": {
+     "rtype": "amine (Buchwald-Hartwig)",
+     "carbon": "aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "ortho substituent"
+    },
+    "reaction_type_record": "Buchwald-Hartwig coupling",
+    "electrophile": [
+     "BrC(C=C1)=CC2=C1C(N(C(OC(C)(C)C)=O)C(OC(C)(C)C)=O)=NN2C(OC(C)(C)C)=O"
+    ],
+    "aqueous_base": [
+     false
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "BrettPhos Pd G3",
+     "RuPhos Pd G3",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "rac-BINAP Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "BH14",
+    "task": "Nc1cc(S(N)(=O)=O)ccc1",
+    "attrs": {
+     "rtype": "amine (Buchwald-Hartwig)",
+     "carbon": "aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Buchwald-Hartwig coupling",
+    "electrophile": [
+     "BrC(C=C1)=CC2=C1C(N(C(OC(C)(C)C)=O)C(OC(C)(C)C)=O)=NN2C(OC(C)(C)C)=O"
+    ],
+    "aqueous_base": [
+     false
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "BrettPhos Pd G3",
+     "RuPhos Pd G3",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "rac-BINAP Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "BH15",
+    "task": "Nc1ccc(C(F)(F)F)cc1",
+    "attrs": {
+     "rtype": "amine (Buchwald-Hartwig)",
+     "carbon": "aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Buchwald-Hartwig coupling",
+    "electrophile": [
+     "BrC(C=C1)=CC2=C1C(N(C(OC(C)(C)C)=O)C(OC(C)(C)C)=O)=NN2C(OC(C)(C)C)=O"
+    ],
+    "aqueous_base": [
+     false
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "BrettPhos Pd G3",
+     "RuPhos Pd G3",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "rac-BINAP Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "BH16",
+    "task": "Nc1ccc(CO)cc1",
+    "attrs": {
+     "rtype": "amine (Buchwald-Hartwig)",
+     "carbon": "aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Buchwald-Hartwig coupling",
+    "electrophile": [
+     "BrC(C=C1)=CC2=C1C(N(C(OC(C)(C)C)=O)C(OC(C)(C)C)=O)=NN2C(OC(C)(C)C)=O"
+    ],
+    "aqueous_base": [
+     false
+    ],
+    "subset": [
+     "ambiguous product determination"
+    ],
+    "catalysts": [
+     "BrettPhos Pd G3",
+     "RuPhos Pd G3",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "rac-BINAP Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "BH17",
+    "task": "Nc1ccc(Cn2cccn2)cc1",
+    "attrs": {
+     "rtype": "amine (Buchwald-Hartwig)",
+     "carbon": "aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Buchwald-Hartwig coupling",
+    "electrophile": [
+     "BrC(C=C1)=CC2=C1C(N(C(OC(C)(C)C)=O)C(OC(C)(C)C)=O)=NN2C(OC(C)(C)C)=O"
+    ],
+    "aqueous_base": [
+     false
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "BrettPhos Pd G3",
+     "RuPhos Pd G3",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "rac-BINAP Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "BH18",
+    "task": "Nc1ccc(O)c2ccccc12",
+    "attrs": {
+     "rtype": "amine (Buchwald-Hartwig)",
+     "carbon": "aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "ortho substituent"
+    },
+    "reaction_type_record": "Buchwald-Hartwig coupling",
+    "electrophile": [
+     "BrC(C=C1)=CC2=C1C(N(C(OC(C)(C)C)=O)C(OC(C)(C)C)=O)=NN2C(OC(C)(C)C)=O"
+    ],
+    "aqueous_base": [
+     false
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "BrettPhos Pd G3",
+     "RuPhos Pd G3",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "rac-BINAP Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "BH19",
+    "task": "Nc1ccc(S(N)(=O)=O)cc1",
+    "attrs": {
+     "rtype": "amine (Buchwald-Hartwig)",
+     "carbon": "aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Buchwald-Hartwig coupling",
+    "electrophile": [
+     "BrC(C=C1)=CC2=C1C(N(C(OC(C)(C)C)=O)C(OC(C)(C)C)=O)=NN2C(OC(C)(C)C)=O"
+    ],
+    "aqueous_base": [
+     false
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "BrettPhos Pd G3",
+     "RuPhos Pd G3",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "rac-BINAP Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "BH20",
+    "task": "Nc1ncccc1CO",
+    "attrs": {
+     "rtype": "amine (Buchwald-Hartwig)",
+     "carbon": "aromatic",
+     "ring": "N/O/S in ring",
+     "ortho": "ortho substituent"
+    },
+    "reaction_type_record": "Buchwald-Hartwig coupling",
+    "electrophile": [
+     "BrC(C=C1)=CC2=C1C(N(C(OC(C)(C)C)=O)C(OC(C)(C)C)=O)=NN2C(OC(C)(C)C)=O"
+    ],
+    "aqueous_base": [
+     false
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "BrettPhos Pd G3",
+     "RuPhos Pd G3",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "rac-BINAP Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "BH21",
+    "task": "O=C1NCCNC1",
+    "attrs": {
+     "rtype": "amine (Buchwald-Hartwig)",
+     "carbon": "non-aromatic",
+     "ring": "N/O/S in ring",
+     "ortho": "ortho substituent"
+    },
+    "reaction_type_record": "Buchwald-Hartwig coupling",
+    "electrophile": [
+     "BrC(C=C1)=CC2=C1C(N(C(OC(C)(C)C)=O)C(OC(C)(C)C)=O)=NN2C(OC(C)(C)C)=O"
+    ],
+    "aqueous_base": [
+     false
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "BrettPhos Pd G3",
+     "RuPhos Pd G3",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "rac-BINAP Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "SM01",
+    "task": "CC(C)(C(C)(O1)C)OB1c2ccc(CNC(OC(C)(C)C)=O)cc2",
+    "attrs": {
+     "rtype": "boronate (Suzuki)",
+     "carbon": "aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Suzuki-Miyaura coupling",
+    "electrophile": [
+     "NC1=NNC2=C1C=CC(Br)=C2"
+    ],
+    "aqueous_base": [
+     true
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "APhos Pd G3",
+     "PEPPSI-IPr",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "dppf Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "SM02",
+    "task": "CC(C)(C(C)(O1)C)OB1c2ccc(NC(OC(C)(C)C)=O)cc2",
+    "attrs": {
+     "rtype": "boronate (Suzuki)",
+     "carbon": "aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Suzuki-Miyaura coupling",
+    "electrophile": [
+     "NC1=NNC2=C1C=CC(Br)=C2"
+    ],
+    "aqueous_base": [
+     true
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "APhos Pd G3",
+     "PEPPSI-IPr",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "dppf Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "SM03",
+    "task": "CC(C)(C(C)(O1)C)OB1c2cccc(CNC(OC(C)(C)C)=O)c2",
+    "attrs": {
+     "rtype": "boronate (Suzuki)",
+     "carbon": "aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Suzuki-Miyaura coupling",
+    "electrophile": [
+     "NC1=NNC2=C1C=CC(Br)=C2"
+    ],
+    "aqueous_base": [
+     true
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "APhos Pd G3",
+     "PEPPSI-IPr",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "dppf Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "SM04",
+    "task": "CC(C)(C(C)(O1)C)OB1c2cccc(NC(OC(C)(C)C)=O)c2",
+    "attrs": {
+     "rtype": "boronate (Suzuki)",
+     "carbon": "aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Suzuki-Miyaura coupling",
+    "electrophile": [
+     "NC1=NNC2=C1C=CC(Br)=C2"
+    ],
+    "aqueous_base": [
+     true
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "APhos Pd G3",
+     "PEPPSI-IPr",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "dppf Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "SM05",
+    "task": "CC1(OB(OC1(C)C)C(CC2)=CC2=O)C",
+    "attrs": {
+     "rtype": "boronate (Suzuki)",
+     "carbon": "non-aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Suzuki-Miyaura coupling",
+    "electrophile": [
+     "NC1=NNC2=C1C=CC(Br)=C2"
+    ],
+    "aqueous_base": [
+     true
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "APhos Pd G3",
+     "PEPPSI-IPr",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "dppf Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "SM06",
+    "task": "CC1(OB(OC1(C)C)C(CCC2)=CC2=O)C",
+    "attrs": {
+     "rtype": "boronate (Suzuki)",
+     "carbon": "non-aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Suzuki-Miyaura coupling",
+    "electrophile": [
+     "NC1=NNC2=C1C=CC(Br)=C2"
+    ],
+    "aqueous_base": [
+     true
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "APhos Pd G3",
+     "PEPPSI-IPr",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "dppf Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "SM07",
+    "task": "CC1(OB(OC1(C)C)C2=CC(C=NN3)=C3C=C2)C",
+    "attrs": {
+     "rtype": "boronate (Suzuki)",
+     "carbon": "aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Suzuki-Miyaura coupling",
+    "electrophile": [
+     "NC1=NNC2=C1C=CC(Br)=C2"
+    ],
+    "aqueous_base": [
+     true
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "APhos Pd G3",
+     "PEPPSI-IPr",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "dppf Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "SM08",
+    "task": "CC1(OB(OC1(C)C)C2=CC=NC=C2)C",
+    "attrs": {
+     "rtype": "boronate (Suzuki)",
+     "carbon": "aromatic",
+     "ring": "N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Suzuki-Miyaura coupling",
+    "electrophile": [
+     "NC1=NNC2=C1C=CC(Br)=C2"
+    ],
+    "aqueous_base": [
+     true
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "APhos Pd G3",
+     "PEPPSI-IPr",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "dppf Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "SM09",
+    "task": "CC1(OB(OC1(C)C)C2=CON=C2)C",
+    "attrs": {
+     "rtype": "boronate (Suzuki)",
+     "carbon": "aromatic",
+     "ring": "N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Suzuki-Miyaura coupling",
+    "electrophile": [
+     "NC1=NNC2=C1C=CC(Br)=C2"
+    ],
+    "aqueous_base": [
+     true
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "APhos Pd G3",
+     "PEPPSI-IPr",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "dppf Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "SM10",
+    "task": "CC1(OB(OC1(C)C)c(cc2)cc3c2cc(O)cc3)C",
+    "attrs": {
+     "rtype": "boronate (Suzuki)",
+     "carbon": "aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Suzuki-Miyaura coupling",
+    "electrophile": [
+     "NC1=NNC2=C1C=CC(Br)=C2"
+    ],
+    "aqueous_base": [
+     true
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "APhos Pd G3",
+     "PEPPSI-IPr",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "dppf Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "SM11",
+    "task": "CC1(OB(OC1(C)C)c2cc(S(N)(=O)=O)ccc2)C",
+    "attrs": {
+     "rtype": "boronate (Suzuki)",
+     "carbon": "aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Suzuki-Miyaura coupling",
+    "electrophile": [
+     "NC1=NNC2=C1C=CC(Br)=C2"
+    ],
+    "aqueous_base": [
+     true
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "APhos Pd G3",
+     "PEPPSI-IPr",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "dppf Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "SM12",
+    "task": "CC1(OB(OC1(C)C)c2cc3c(OCO3)cc2)C",
+    "attrs": {
+     "rtype": "boronate (Suzuki)",
+     "carbon": "aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Suzuki-Miyaura coupling",
+    "electrophile": [
+     "NC1=NNC2=C1C=CC(Br)=C2"
+    ],
+    "aqueous_base": [
+     true
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "APhos Pd G3",
+     "PEPPSI-IPr",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "dppf Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "SM13",
+    "task": "CC1(OB(OC1(C)C)c2cc3ccoc3cc2)C",
+    "attrs": {
+     "rtype": "boronate (Suzuki)",
+     "carbon": "aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Suzuki-Miyaura coupling",
+    "electrophile": [
+     "NC1=NNC2=C1C=CC(Br)=C2"
+    ],
+    "aqueous_base": [
+     true
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "APhos Pd G3",
+     "PEPPSI-IPr",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "dppf Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "SM14",
+    "task": "CC1(OB(OC1(C)C)c2ccc(C#N)s2)C",
+    "attrs": {
+     "rtype": "boronate (Suzuki)",
+     "carbon": "aromatic",
+     "ring": "N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Suzuki-Miyaura coupling",
+    "electrophile": [
+     "NC1=NNC2=C1C=CC(Br)=C2"
+    ],
+    "aqueous_base": [
+     true
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "APhos Pd G3",
+     "PEPPSI-IPr",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "dppf Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "SM15",
+    "task": "CC1(OB(OC1(C)C)c2ccc(CO)cc2)C",
+    "attrs": {
+     "rtype": "boronate (Suzuki)",
+     "carbon": "aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Suzuki-Miyaura coupling",
+    "electrophile": [
+     "NC1=NNC2=C1C=CC(Br)=C2"
+    ],
+    "aqueous_base": [
+     true
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "APhos Pd G3",
+     "PEPPSI-IPr",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "dppf Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "SM16",
+    "task": "CC1(OB(OC1(C)C)c2ccc(S(N)(=O)=O)cc2)C",
+    "attrs": {
+     "rtype": "boronate (Suzuki)",
+     "carbon": "aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Suzuki-Miyaura coupling",
+    "electrophile": [
+     "NC1=NNC2=C1C=CC(Br)=C2"
+    ],
+    "aqueous_base": [
+     true
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "APhos Pd G3",
+     "PEPPSI-IPr",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "dppf Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "SM17",
+    "task": "CC1(OB(OC1(C)C)c2cccc(CO)c2)C",
+    "attrs": {
+     "rtype": "boronate (Suzuki)",
+     "carbon": "aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Suzuki-Miyaura coupling",
+    "electrophile": [
+     "NC1=NNC2=C1C=CC(Br)=C2"
+    ],
+    "aqueous_base": [
+     true
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "APhos Pd G3",
+     "PEPPSI-IPr",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "dppf Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "SM18",
+    "task": "CC1(OB(OC1(C)C)c2oc(C)cc2)C",
+    "attrs": {
+     "rtype": "boronate (Suzuki)",
+     "carbon": "aromatic",
+     "ring": "N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Suzuki-Miyaura coupling",
+    "electrophile": [
+     "NC1=NNC2=C1C=CC(Br)=C2"
+    ],
+    "aqueous_base": [
+     true
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "APhos Pd G3",
+     "PEPPSI-IPr",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "dppf Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "SM19",
+    "task": "CN(C1)CC(OB(OC1=O)c2ccc(O)cc2)=O",
+    "attrs": {
+     "rtype": "boronate (Suzuki)",
+     "carbon": "aromatic",
+     "ring": "no N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Suzuki-Miyaura coupling",
+    "electrophile": [
+     "NC1=NNC2=C1C=CC(Br)=C2"
+    ],
+    "aqueous_base": [
+     true
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "APhos Pd G3",
+     "PEPPSI-IPr",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "dppf Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   },
+   {
+    "name": "SM20",
+    "task": "OB(O)c1ccc(C(F)(F)F)nc1",
+    "attrs": {
+     "rtype": "boronate (Suzuki)",
+     "carbon": "aromatic",
+     "ring": "N/O/S in ring",
+     "ortho": "no ortho substituent"
+    },
+    "reaction_type_record": "Suzuki-Miyaura coupling",
+    "electrophile": [
+     "NC1=NNC2=C1C=CC(Br)=C2"
+    ],
+    "aqueous_base": [
+     true
+    ],
+    "subset": [
+     "confirmed product determination"
+    ],
+    "catalysts": [
+     "APhos Pd G3",
+     "PEPPSI-IPr",
+     "SPhos Pd G3",
+     "XPhos Pd G3",
+     "dppf Pd G3",
+     "tBuXPhos Pd G3"
+    ],
+    "completeness": 1.0,
+    "replicates": {
+     "1": 24
+    }
+   }
+  ],
+  "kept_by_grid": [
+   "BH01",
+   "BH02",
+   "BH03",
+   "BH04",
+   "BH05",
+   "BH06",
+   "BH07",
+   "BH08",
+   "BH09",
+   "BH10",
+   "BH11",
+   "BH12",
+   "BH13",
+   "BH14",
+   "BH15",
+   "BH16",
+   "BH17",
+   "BH18",
+   "BH19",
+   "BH20",
+   "BH21",
+   "SM01",
+   "SM02",
+   "SM03",
+   "SM04",
+   "SM05",
+   "SM06",
+   "SM07",
+   "SM08",
+   "SM09",
+   "SM10",
+   "SM11",
+   "SM12",
+   "SM13",
+   "SM14",
+   "SM15",
+   "SM16",
+   "SM17",
+   "SM18",
+   "SM19",
+   "SM20"
+  ],
+  "levels_all": {
+   "catalyst": [
+    "SPhos Pd G3",
+    "XPhos Pd G3",
+    "tBuXPhos Pd G3",
+    "type-specific 1",
+    "type-specific 2",
+    "type-specific 3"
+   ],
+   "base": [
+    "caesium carbonate (Cs2CO3)",
+    "potassium tert butanolate (KOtBu)"
+   ],
+   "solvent": [
+    "1,4-Dioxane",
+    "2-Methyltetrahydrofuran"
+   ]
+  }
+ },
+ "C": {
+  "file": "ord_dataset-5c9a10329a8a48968d18879a48bb8ab2.parquet",
+  "n_rows": 9632,
+  "n_outcome_recorded": 9632,
+  "factors": [
+   "copper",
+   "base",
+   "solvent"
+  ],
+  "grid": {
+   "rule": "largest fully crossed factorial (>= 2 factors, >= 20 cells) >= 90% complete for >= 90% of tasks; largest = most factors, ties by more cells",
+   "factors": [
+    "copper",
+    "base",
+    "solvent"
+   ],
+   "levels": {
+    "copper": [
+     "Cu(MeCN)4PF6",
+     "Cu(OAc)2",
+     "Cu(OTf)2",
+     "[Cu(OH)(TMEDA)]2Cl2"
+    ],
+    "base": [
+     "DIPEA",
+     "DMAP",
+     "Et3N",
+     "K2CO3",
+     "K3PO4",
+     "none"
+    ],
+    "solvent": [
+     "DCE",
+     "EtOAc",
+     "MeCN",
+     "MeOH"
+    ]
+   },
+   "held_fixed": {},
+   "n_cells": 96,
+   "share_tasks_complete": 1.0,
+   "max_cells_alternative": {
+    "factors": [
+     "copper",
+     "base",
+     "solvent"
+    ],
+    "levels": {
+     "copper": [
+      "Cu(MeCN)4PF6",
+      "Cu(OAc)2",
+      "Cu(OTf)2",
+      "[Cu(OH)(TMEDA)]2Cl2"
+     ],
+     "base": [
+      "DIPEA",
+      "DMAP",
+      "Et3N",
+      "K2CO3",
+      "K3PO4",
+      "none"
+     ],
+     "solvent": [
+      "DCE",
+      "EtOAc",
+      "MeCN",
+      "MeOH"
+     ]
+    },
+    "held_fixed": {},
+    "n_cells": 96,
+    "share_tasks_complete": 1.0
+   },
+   "by_n_factors": {
+    "3": {
+     "factors": [
+      "copper",
+      "base",
+      "solvent"
+     ],
+     "n_cells": 96,
+     "levels": {
+      "copper": [
+       "Cu(MeCN)4PF6",
+       "Cu(OAc)2",
+       "Cu(OTf)2",
+       "[Cu(OH)(TMEDA)]2Cl2"
+      ],
+      "base": [
+       "DIPEA",
+       "DMAP",
+       "Et3N",
+       "K2CO3",
+       "K3PO4",
+       "none"
+      ],
+      "solvent": [
+       "DCE",
+       "EtOAc",
+       "MeCN",
+       "MeOH"
+      ]
+     },
+     "held_fixed": {}
+    },
+    "2": {
+     "factors": [
+      "copper",
+      "base"
+     ],
+     "n_cells": 24,
+     "levels": {
+      "copper": [
+       "Cu(MeCN)4PF6",
+       "Cu(OAc)2",
+       "Cu(OTf)2",
+       "[Cu(OH)(TMEDA)]2Cl2"
+      ],
+      "base": [
+       "DIPEA",
+       "DMAP",
+       "Et3N",
+       "K2CO3",
+       "K3PO4",
+       "none"
+      ]
+     },
+     "held_fixed": {
+      "solvent": "DCE"
+     }
+    }
+   }
+  },
+  "N": 96,
+  "budget": 20,
+  "tasks": [
+   {
+    "name": "S01/4-CF3",
+    "task": [
+     "BrC1=CC(S(=O)(N)=O)=CC(C(OC)=O)=C1",
+     "OB(O)C1=CC=C(C(F)(F)F)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-CF3",
+     "carbon": "aromatic",
+     "hetaryl": "no heteroaromatic ring",
+     "ortho": "no ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S01/4-OMe",
+    "task": [
+     "BrC1=CC(S(=O)(N)=O)=CC(C(OC)=O)=C1",
+     "OB(O)C1=CC=C(OC)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-OMe",
+     "carbon": "aromatic",
+     "hetaryl": "no heteroaromatic ring",
+     "ortho": "no ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S02/4-CF3",
+    "task": [
+     "CC1=C(OC(S(=O)(N)=O)=C1)C(OC)=O",
+     "OB(O)C1=CC=C(C(F)(F)F)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-CF3",
+     "carbon": "aromatic",
+     "hetaryl": "heteroaromatic ring",
+     "ortho": "no ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S02/4-OMe",
+    "task": [
+     "CC1=C(OC(S(=O)(N)=O)=C1)C(OC)=O",
+     "OB(O)C1=CC=C(OC)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-OMe",
+     "carbon": "aromatic",
+     "hetaryl": "heteroaromatic ring",
+     "ortho": "no ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S03/4-CF3",
+    "task": [
+     "CC1=CC(CS(=O)(N)=O)=NO1",
+     "OB(O)C1=CC=C(C(F)(F)F)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-CF3",
+     "carbon": "non-aromatic",
+     "hetaryl": "no heteroaromatic ring",
+     "ortho": "no ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S03/4-OMe",
+    "task": [
+     "CC1=CC(CS(=O)(N)=O)=NO1",
+     "OB(O)C1=CC=C(OC)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-OMe",
+     "carbon": "non-aromatic",
+     "hetaryl": "no heteroaromatic ring",
+     "ortho": "no ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S04/4-OMe",
+    "task": [
+     "CN1C=C(S(=O)(N)=O)C2=CC=CC=C21",
+     "OB(O)C1=CC=C(OC)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-OMe",
+     "carbon": "aromatic",
+     "hetaryl": "heteroaromatic ring",
+     "ortho": "ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S05/4-OMe",
+    "task": [
+     "COCCCCS(=O)(N)=O",
+     "OB(O)C1=CC=C(OC)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-OMe",
+     "carbon": "non-aromatic",
+     "hetaryl": "no heteroaromatic ring",
+     "ortho": "no ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S06/4-CF3",
+    "task": [
+     "COCCOC1=CC=CC=C1S(=O)(N)=O",
+     "OB(O)C1=CC=C(C(F)(F)F)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-CF3",
+     "carbon": "aromatic",
+     "hetaryl": "no heteroaromatic ring",
+     "ortho": "ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S06/4-OMe",
+    "task": [
+     "COCCOC1=CC=CC=C1S(=O)(N)=O",
+     "OB(O)C1=CC=C(OC)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-OMe",
+     "carbon": "aromatic",
+     "hetaryl": "no heteroaromatic ring",
+     "ortho": "ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S07/4-OMe",
+    "task": [
+     "ClC(C(F)=C1)=CC(S(=O)(N)=O)=C1Cl",
+     "OB(O)C1=CC=C(OC)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-OMe",
+     "carbon": "aromatic",
+     "hetaryl": "no heteroaromatic ring",
+     "ortho": "ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S08/4-OMe",
+    "task": [
+     "FC(C1=CC(CS(=O)(N)=O)=CC=C1)(F)F",
+     "OB(O)C1=CC=C(OC)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-OMe",
+     "carbon": "non-aromatic",
+     "hetaryl": "no heteroaromatic ring",
+     "ortho": "no ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S09/4-CF3",
+    "task": [
+     "FC1=NC(S(=O)(N)=O)=CC=C1",
+     "OB(O)C1=CC=C(C(F)(F)F)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-CF3",
+     "carbon": "aromatic",
+     "hetaryl": "heteroaromatic ring",
+     "ortho": "no ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S09/4-OMe",
+    "task": [
+     "FC1=NC(S(=O)(N)=O)=CC=C1",
+     "OB(O)C1=CC=C(OC)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-OMe",
+     "carbon": "aromatic",
+     "hetaryl": "heteroaromatic ring",
+     "ortho": "no ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S10/4-CF3",
+    "task": [
+     "IC1=CC=CC=C1S(=O)(N)=O",
+     "OB(O)C1=CC=C(C(F)(F)F)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-CF3",
+     "carbon": "aromatic",
+     "hetaryl": "no heteroaromatic ring",
+     "ortho": "ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S10/4-OMe",
+    "task": [
+     "IC1=CC=CC=C1S(=O)(N)=O",
+     "OB(O)C1=CC=C(OC)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-OMe",
+     "carbon": "aromatic",
+     "hetaryl": "no heteroaromatic ring",
+     "ortho": "ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S11/4-OMe",
+    "task": [
+     "O=S(C(CC1)CCN1C(OC(C)(C)C)=O)(N)=O",
+     "OB(O)C1=CC=C(OC)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-OMe",
+     "carbon": "non-aromatic",
+     "hetaryl": "no heteroaromatic ring",
+     "ortho": "no ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S12/4-OMe",
+    "task": [
+     "O=S(C1=C2C(C(OC)=CC=C2)=CC=C1)(N)=O",
+     "OB(O)C1=CC=C(OC)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-OMe",
+     "carbon": "aromatic",
+     "hetaryl": "no heteroaromatic ring",
+     "ortho": "ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S13/4-OMe",
+    "task": [
+     "O=S(C1=CC(CCC2)=C2C=C1)(N)=O",
+     "OB(O)C1=CC=C(OC)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-OMe",
+     "carbon": "aromatic",
+     "hetaryl": "no heteroaromatic ring",
+     "ortho": "no ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S14/4-OMe",
+    "task": [
+     "O=S(C1=CC=C(C2=NC=CC=C2)S1)(N)=O",
+     "OB(O)C1=CC=C(OC)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-OMe",
+     "carbon": "aromatic",
+     "hetaryl": "heteroaromatic ring",
+     "ortho": "no ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S15/4-CF3",
+    "task": [
+     "O=S(C1=CC=C(N2N=C(C(F)(F)F)C=C2C3=CC=C(C)C=C3)C=C1)(N)=O",
+     "OB(O)C1=CC=C(C(F)(F)F)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-CF3",
+     "carbon": "aromatic",
+     "hetaryl": "no heteroaromatic ring",
+     "ortho": "no ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S15/4-OMe",
+    "task": [
+     "O=S(C1=CC=C(N2N=C(C(F)(F)F)C=C2C3=CC=C(C)C=C3)C=C1)(N)=O",
+     "OB(O)C1=CC=C(OC)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-OMe",
+     "carbon": "aromatic",
+     "hetaryl": "no heteroaromatic ring",
+     "ortho": "no ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S16/4-OMe",
+    "task": [
+     "O=S(C1=CC=C(OCC)C(OCC)=C1)(N)=O",
+     "OB(O)C1=CC=C(OC)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-OMe",
+     "carbon": "aromatic",
+     "hetaryl": "no heteroaromatic ring",
+     "ortho": "no ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S17/4-CF3",
+    "task": [
+     "O=S(C1=CC=CC=C1C(OCC)=O)(N)=O",
+     "OB(O)C1=CC=C(C(F)(F)F)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-CF3",
+     "carbon": "aromatic",
+     "hetaryl": "no heteroaromatic ring",
+     "ortho": "ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S17/4-OMe",
+    "task": [
+     "O=S(C1=CC=CC=C1C(OCC)=O)(N)=O",
+     "OB(O)C1=CC=C(OC)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-OMe",
+     "carbon": "aromatic",
+     "hetaryl": "no heteroaromatic ring",
+     "ortho": "ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S18/4-OMe",
+    "task": [
+     "O=S(C1=NC=CC=C1C(N(C)C)=O)(N)=O",
+     "OB(O)C1=CC=C(OC)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-OMe",
+     "carbon": "aromatic",
+     "hetaryl": "heteroaromatic ring",
+     "ortho": "ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S19/4-OMe",
+    "task": [
+     "O=S(CCC1=CC=CC=C1)(N)=O",
+     "OB(O)C1=CC=C(OC)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-OMe",
+     "carbon": "non-aromatic",
+     "hetaryl": "no heteroaromatic ring",
+     "ortho": "no ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S20/4-CF3",
+    "task": [
+     "O=S(CCCC#N)(N)=O",
+     "OB(O)C1=CC=C(C(F)(F)F)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-CF3",
+     "carbon": "non-aromatic",
+     "hetaryl": "no heteroaromatic ring",
+     "ortho": "no ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "2": 95,
+     "3": 1
+    }
+   },
+   {
+    "name": "S20/4-OMe",
+    "task": [
+     "O=S(CCCC#N)(N)=O",
+     "OB(O)C1=CC=C(OC)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-OMe",
+     "carbon": "non-aromatic",
+     "hetaryl": "no heteroaromatic ring",
+     "ortho": "no ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S21/4-CF3",
+    "task": [
+     "O=S(CCN(C)C)(N)=O",
+     "OB(O)C1=CC=C(C(F)(F)F)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-CF3",
+     "carbon": "non-aromatic",
+     "hetaryl": "no heteroaromatic ring",
+     "ortho": "no ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S21/4-OMe",
+    "task": [
+     "O=S(CCN(C)C)(N)=O",
+     "OB(O)C1=CC=C(OC)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-OMe",
+     "carbon": "non-aromatic",
+     "hetaryl": "no heteroaromatic ring",
+     "ortho": "no ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   },
+   {
+    "name": "S22/4-OMe",
+    "task": [
+     "O=[N+](C1=CC=C(S(=O)(N)=O)C=C1)[O-]",
+     "OB(O)C1=CC=C(OC)C=C1"
+    ],
+    "attrs": {
+     "boronic_acid": "4-OMe",
+     "carbon": "aromatic",
+     "hetaryl": "no heteroaromatic ring",
+     "ortho": "no ortho substituent"
+    },
+    "completeness": 1.0,
+    "replicates": {
+     "3": 95,
+     "4": 1
+    }
+   }
+  ],
+  "kept_by_grid": [
+   "S01/4-CF3",
+   "S01/4-OMe",
+   "S02/4-CF3",
+   "S02/4-OMe",
+   "S03/4-CF3",
+   "S03/4-OMe",
+   "S04/4-OMe",
+   "S05/4-OMe",
+   "S06/4-CF3",
+   "S06/4-OMe",
+   "S07/4-OMe",
+   "S08/4-OMe",
+   "S09/4-CF3",
+   "S09/4-OMe",
+   "S10/4-CF3",
+   "S10/4-OMe",
+   "S11/4-OMe",
+   "S12/4-OMe",
+   "S13/4-OMe",
+   "S14/4-OMe",
+   "S15/4-CF3",
+   "S15/4-OMe",
+   "S16/4-OMe",
+   "S17/4-CF3",
+   "S17/4-OMe",
+   "S18/4-OMe",
+   "S19/4-OMe",
+   "S20/4-CF3",
+   "S20/4-OMe",
+   "S21/4-CF3",
+   "S21/4-OMe",
+   "S22/4-OMe"
+  ],
+  "levels_all": {
+   "copper": [
+    "Cu(MeCN)4PF6",
+    "Cu(OAc)2",
+    "Cu(OTf)2",
+    "[Cu(OH)(TMEDA)]2Cl2"
+   ],
+   "base": [
+    "2,6-lutidine",
+    "4-picoline",
+    "Cs2CO3",
+    "CsF",
+    "CsOPiv",
+    "DBU",
+    "DIPEA",
+    "DMAP",
+    "Et3N",
+    "K2CO3",
+    "K3PO4",
+    "KOAc",
+    "KOH",
+    "KOTMS",
+    "KOtBu",
+    "Li2CO3",
+    "Na2CO3",
+    "NaOTMS",
+    "NaOtBu",
+    "none",
+    "urea"
+   ],
+   "solvent": [
+    "DCE",
+    "EtOAc",
+    "MeCN",
+    "MeOH"
+   ]
+  }
+ }
+}
