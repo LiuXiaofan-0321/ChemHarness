@@ -25,6 +25,7 @@ MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 # figure -> (source file, heading after which to insert it or None, caption).
 # Entries with heading None are placed by an inline marker in the draft:  @@FIG <file>|<Figure N. caption>@@
 FIGURES = [
+    ("fig_familiarity.png", PAPER / "fig_familiarity.png", None, ""),
     ("fig_arcgp.png", PAPER / "fig_arcgp.png", None, ""),
     ("synthetic_main.png", ROOT / "runs/results/arcgp/synthetic_main.png", None, ""),
     ("stream_curve.png", ROOT / "runs/results/arcgp/stream_curve.png", None, ""),
@@ -331,7 +332,7 @@ def build_icml(md: str) -> Path:
         body = body.replace(m.group(0), "\\begin{abstract}\n" + abs_txt + "\n\\end{abstract}\n")
     # drop the draft-status line under the title
     body = re.sub(r"^(\\emph\{|\*)Draft v.*$", "", body, flags=re.M)
-    running = "Separable, Not Similar"
+    running = "Similar in Description, Not in Effect"
     shutil.copy(PAPER / "refs.bib", ICML_DIR / "refs.bib")
     appendix = ""
     if "\\section*{Appendix}" in body:          # ICML: appendix goes after the references
