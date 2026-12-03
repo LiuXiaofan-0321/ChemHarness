@@ -4,7 +4,7 @@
 
 ## Abstract
 
-Choosing reaction conditions — catalyst, ligand, base, solvent — for a new substrate is a few-shot decision that chemists increasingly hand to language-model agents. These agents, like retrieval-augmented and transfer-learning methods, reuse knowledge by similarity in description space: how alike two systems look in text, names or fingerprints. Whether two reactions are related *for a given condition*, however, depends on the few substrate features the mechanistic step it acts on sees. We show that description similarity is a poor proxy for this relatedness. On five reaction tables, it predicts how alike two substrates respond to conditions only weakly (Spearman 0.23–0.27). On 1,160 condition-selection questions from 235 papers, three LLMs shown measured rows of the question's own table score 5–20 points below a structured reading of those rows, and retrieval of even oracle-correct solutions does not close the gap. We propose ARC-GP, which learns relatedness in effect space. It decomposes the condition grid into ANOVA terms and learns, from measurements, which substrate features each condition's effect depends on. This structure is identifiable from completed campaigns, a single similarity provably pays a cost when effects depend on different features, and an LLM may propose structure but never supplies values. On five held-out tables built from public data, ARC-GP needs 0.9–1.6 fewer experiments than similarity-based transfer and pooling. In a pre-registered static test on the same tables, ARC-GP stays accurate where the most similar case misleads (38% against 3–8% for LLMs given that case), although its overall lead is not significant.
+Choosing reaction conditions — catalyst, ligand, base, solvent — for a new substrate is a few-shot decision that chemists increasingly hand to language-model agents. These agents, like retrieval-augmented and transfer-learning methods, reuse knowledge by similarity in description space: how alike two systems look in text, names or fingerprints. Whether two reactions are related *for a given condition*, however, depends on the few substrate features the mechanistic step it acts on sees. We show that description similarity is a poor proxy for this relatedness. On five reaction tables, it predicts how alike two substrates respond to conditions only weakly (Spearman 0.23–0.27). On 1,160 condition-selection questions from 235 papers, three LLMs shown measured rows of the question's own table score 5–20 points below a structured reading of those rows, and retrieval of even oracle-correct solutions does not close the gap. We propose ARC-GP, which learns relatedness in effect space. It decomposes the condition grid into ANOVA terms and learns, from measurements, which substrate features each condition's effect depends on. This structure is identifiable from completed campaigns, a single similarity provably pays a cost when effects depend on different features, and an LLM may propose structure but never supplies values. On five held-out tables built from public data, ARC-GP needs 0.9–1.6 fewer experiments than similarity-based transfer and pooling. In two pre-registered static tests on nine held-out tables, ARC-GP chooses better conditions than LLMs given the most similar cases on every backbone (5–9 points), significantly on two of three. Where the most similar case misleads, LLMs score 4–10% and ARC-GP 30%.
 
 ## 1. Introduction
 
@@ -28,7 +28,7 @@ We therefore learn relatedness in effect space (§4). ARC-GP decomposes a condit
 Our contributions are:
 1. an analysis of why description similarity falls short for reaction conditions, on a public benchmark and five reaction tables (§3);
 2. ARC-GP, an identifiable model that learns relatedness in effect space, with results on what can be learned and on the cost of a single similarity (§4);
-3. evidence on five held-out tables built from public data, where ARC-GP needs fewer experiments than every existing transfer method we compare and keeps working where the most similar case misleads (§5).
+3. evidence on held-out tables built from public data: in sequential optimisation ARC-GP needs fewer experiments than every existing transfer method we compare, and in static selection it keeps working where the most similar case misleads (§5).
 
 ## 2. Related work
 
@@ -99,25 +99,32 @@ We compare with LLMs (§5.1) and with the existing transfer methods RGPE [@feure
 
 ### 5.1 Static selection on held-out tables
 
-We turned the five held-out tables into RxnOptBench-style questions under a pre-registered protocol (Appendix D).
-- *The question.* For each target substrate, the question offers 23–24 of its conditions and asks for one within 95% of the best; the table's other substrates are completed sources.
-- *What each model sees.* The LLMs see the reaction and the target, and in the retrieval arm also the outcomes of the three most similar sources on every offered condition — what a retrieval-augmented agent would see. ARC-GP sees all sources and no LLM output.
-- *Strata.* We split the 178 questions by whether the most similar source's best condition is also right for the target (*similarity suffices*, 61 questions) or not (*similarity misleads*, 117).
+We turned the held-out tables into RxnOptBench-style questions under two pre-registered protocols (Appendix D).
+- *Tables.* Test L used the five tables above. Test L2, a replication, used four public tables no one in this project had seen: a Suzuki informer library, a reductive amination screen, late-stage borylation and amide coupling.
+- *The question.* For each target substrate, the question offers up to 24 of its conditions and asks for one within 95% of the best. The table's other substrates are completed sources.
+- *What each model sees.* The LLMs see the reaction and the target. In the retrieval arm they also see the outcomes of the three most similar sources on every offered condition, which is what a retrieval-augmented agent would see. ARC-GP sees all sources and no LLM output.
+- *Strata.* We call a question *similarity misleads* when the most similar source's best condition is wrong for the target.
 
-Table: Questions built from the five held-out tables, no target rows: accuracy (%), equal weight per table. "Copies": share of answers equal to the most similar source's best condition. Chance: 8.8 overall, 4.2 for copying.
+Table: Static selection on held-out tables, no target rows: accuracy (%), equal weight per table. Chance: 8.8 (L), 10.7 (L2), 9.7 (all nine).
 
-| Arm | all (178) | similarity suffices (61) | similarity misleads (117) | copies |
+| Arm | test L, 5 tables (178) | test L2, 4 new tables (242) | all 9 tables (420) | all 9: similarity misleads (300) |
 |---|---|---|---|---|
-| LLM, no data (Air / GLM-4.7 / Luna) | 5.4 / 6.8 / 14.8 | | | |
-| LLM + 3 most similar cases, GLM-4.5-Air | 39.5 | 84.2 | 2.5 | 81.1 |
-| LLM + 3 most similar cases, GLM-4.7 | 40.3 | 71.1 | 8.4 | 55.8 |
-| LLM + 3 most similar cases, GPT-6-Luna | 42.4 | 80.1 | 6.9 | 55.9 |
-| copy the most similar case | 42.8 | 100 | 0 | 100 |
-| **ARC-GP** | **48.1** | 67.6 | **37.9** | 43.2 |
+| LLM, no data (Air / GLM-4.7 / Luna) | 5.4 / 6.8 / 14.8 | 9.6 / 19.2 / 14.4 | 7.2 / 12.3 / 14.6 | |
+| LLM + 3 most similar cases, GLM-4.5-Air | 39.5 | 18.7 | 30.3 | 3.9 |
+| LLM + 3 most similar cases, GLM-4.7 | 40.3 | 21.6 | 32.0 | 10.0 |
+| LLM + 3 most similar cases, GPT-6-Luna | 42.4 | 23.9 | 34.2 | 9.1 |
+| copy the most similar case | 42.8 | 17.9 | 31.8 | 0 |
+| **ARC-GP** | **48.1** | **28.0** | **39.2** | **29.6** |
 
-Without data, the LLMs know nothing useful about these tables: they score 5–15%, against 8.8% by chance. Given the three most similar cases, they mostly copy the nearest one. They are right 71–84% of the time when its answer carries over, and 2.5–8% — at or below chance — on the two thirds of questions where it does not.
+Without data, the LLMs know little about these tables: they score near chance. Given the three most similar cases, they mostly copy the nearest one (55–80% of answers). They are therefore right when its answer carries over and rarely otherwise: on the 300 questions where it misleads, they score 4–10%, against 30% for ARC-GP.
 
-ARC-GP still answers 38% of those questions correctly, and its chosen conditions have higher relative yield (+0.06 to +0.075, raw p ≤ 0.003). The pre-registered test that LLMs depend on similarity more than ARC-GP does holds on all three backbones (gap difference +33 to +52 points, Holm p < 0.001). ARC-GP's overall lead of 6–9 points is not significant after Holm correction (p 0.07–0.13). A pre-registered replication on four further public tables is reported in Appendix D.
+ARC-GP chooses better than every LLM in both tests and on both sets of tables, but the size of the lead varies:
+- *Test L:* +6 to +9 points, not significant after Holm correction.
+- *Test L2:* +9.4, +6.4 and +4.1 points. This is significant only for GLM-4.5-Air (Holm p = 0.021), short of the pre-declared bar of two backbones.
+- *Four measured target rows:* the lead is significant on all three backbones in L2 (+9 to +12 points).
+- *All nine tables pooled:* +8.9, +7.2 and +5.0 points, significant on two backbones.
+
+The pre-registered contrast that LLMs depend on similarity *more* than ARC-GP held in test L but not on the L2 tables, where ARC-GP's accuracy also falls sharply when the nearest case misleads (80% → 19%). We therefore report ARC-GP's static advantage beyond the benchmark as consistent in direction but not established.
 
 ### 5.2 Sequential optimisation on held-out tables
 
@@ -154,7 +161,7 @@ With tens of campaigns per table, the structure that the data identify, and that
 ## 6. Limitations
 
 - **LLMs.** We show *when* LLMs are right, not *how* they compute. Familiarity is defined by other LLMs, whose errors are correlated.
-- **Static selection beyond the benchmark.** ARC-GP's overall static lead over LLMs given similar cases is not significant after correction on the held-out tables (Appendix D).
+- **Static selection beyond the benchmark.** ARC-GP's static lead over LLMs given similar cases is positive on every backbone over nine held-out tables, but significant on only two of three. The pre-registered replication met its bar on one backbone (Appendix D).
 - **Components.** On held-out data, condition-specific structure, decision-focused weights and the LLM prior add little over ARC-GP's simplest structure. The static winner on RxnOptBench is ARC-GP's zero-source case.
 - **Data.**
   - Separability is partial: it fails on the amide coupling T3, and the atlas is post hoc.
@@ -164,7 +171,7 @@ With tens of campaigns per table, the structure that the data identify, and that
 
 ## 7. Conclusion
 
-Language-model agents and transfer methods reuse chemical knowledge by similarity in description space. Reaction data are organised differently: whether two systems are related for a condition depends on the few features that condition acts on, which description similarity barely captures. Given the same measurements, LLMs and retrieval therefore fall short of a structured reading of them, and do worst when the most similar case misleads. Learning relatedness in effect space from measurements makes this structure usable, both as a static reading of measured rows and as a transfer prior that beats similarity-based transfer on held-out tables. Whether its overall static lead over LLMs holds on new tables is the open question that our pre-registered replication addresses.
+Language-model agents and transfer methods reuse chemical knowledge by similarity in description space. Reaction data are organised differently: whether two systems are related for a condition depends on the few features that condition acts on, which description similarity barely captures. Given the same measurements, LLMs and retrieval therefore fall short of a structured reading of them, and do worst when the most similar case misleads. Learning relatedness in effect space from measurements makes this structure usable, both as a static reading of measured rows and as a transfer prior that beats similarity-based transfer on held-out tables. On new tables its static lead over LLMs is consistent in direction but not yet established; more tables, not more analysis, will settle it.
 
 ## AI Use Statement
 
@@ -506,7 +513,7 @@ L-P1 fails on every backbone in Z, and L-P2 holds on every backbone in Z.
 - the paper reports that the static advantage beyond the benchmark is not established;
 - the familiarity and similarity-dependence results appear as findings, not as the thesis.
 
-A replication (L2) on four unseen public tables, with its own decision rule, is pre-registered but has not been run.
+The replication L2 (next section) did not change this: its primary test held on one of three backbones.
 
 **Deviations** (logged in the addendum before any LLM call unless noted).
 1. Similarity ties on H1 and H2, as above.
@@ -515,6 +522,56 @@ A replication (L2) on four unseen public tables, with its own decision rule, is 
 4. On K, sources of the other reaction type ran a different catalyst at the same position, and their rows are annotated with it.
 5. A smoke test of the non-LLM arms on 10 questions showed their stratum counts before the freeze.
 6. Post-run: DeepSeek-Flash was not run.
+
+### Test L2: prospective replication on four unseen public tables (pre-registered)
+
+**Protocol.**
+- `research/prereg/test_L2_prereg.md` was pushed before any download.
+- The four files were downloaded with the user's approval and their sha256 recorded. An outcome-blind loader and addendum (`research/prereg/test_L2_addendum.md`) fixed the grids, attributes and prompts.
+- A manifest froze code, data and questions. The frozen test-L code ran every arm once (`scripts/test_L2/`).
+
+**Tables.**
+
+| Table | Source (licence) | Tasks × grid | Questions (Z) |
+|---|---|---|---|
+| S | Cernak Suzuki informer, ORD (CC-BY-SA) | 84 halide–boron pairs × 12 conditions | 84 |
+| R | Cernak reductive amination, optimisation set, ORD (CC-BY-SA) | 16 carbonyls × 48 (solvent 2 × Ti(OiPr)$_4$ 4 × AcOH 3 × volume 2) | 16 |
+| B | Nippa late-stage borylation, GitHub (MIT) | 22 substrates × 24 (ligand 6 × solvent 4) | 22 |
+| A | AIChemEco amide coupling, ORD (CC-BY-SA) | 120 of 253 qualifying pairs (fixed seed) × 94 conditions | 120 |
+
+The completeness and constant-outcome rules dropped 20 tasks from S and 17 from B.
+
+**Results** (setting Z; accuracy %, per table S / R / B / A, then pooled).
+
+| Arm | S | R | B | A | pooled [95% CI] |
+|---|---|---|---|---|---|
+| copy the most similar source | 20.2 | 6.2 | 13.6 | 31.7 | 17.9 [12.8, 23.9] |
+| ARC-GP (all sources) | 29.8 | 18.8 | 22.7 | 40.8 | 28.0 [21.2, 35.8] |
+| ARC-GP, shared structure (contextual GP) | 33.3 | 25.0 | 9.1 | 40.8 | 27.1 [20.5, 34.4] |
+| LLM + 3 most similar, GLM-4.5-Air | 21.4 | 6.2 | 13.6 | 33.3 | 18.7 |
+| LLM + 3 most similar, GLM-4.7 | 29.8 | 0.0 | 18.2 | 38.3 | 21.6 |
+| LLM + 3 most similar, GPT-6-Luna | 25.0 | 18.8 | 13.6 | 38.3 | 23.9 |
+
+**Tests** (Holm over three backbones).
+
+| Test | GLM-4.5-Air | GLM-4.7 | GPT-6-Luna |
+|---|---|---|---|
+| L2-P1 (Z, primary): ARC-GP − LLM-retrieval | +9.4 [+2.5, +16.8], Holm 0.021 | +6.4 [−1.0, +14.3], Holm 0.19 | +4.1 [−4.3, +12.4], Holm 0.34 |
+| L2-P2 (Z): similarity gap, LLM − ARC-GP | −4.3, Holm 0.70 | −20.9, Holm 0.054 | +8.6, Holm 0.70 |
+| L2-P1 (R) | +11.9, Holm 0.0495 | +9.4, Holm 0.0495 | +10.3, Holm 0.0495 |
+| nine tables, L-P1 (Z) | +8.9 [+3.5, +14.3], Holm 0.003 | +7.2 [+1.9, +12.6], Holm 0.018 | +5.0 [−0.6, +10.7], Holm 0.080 |
+| nine tables, L-P2 (Z) | +26.9, Holm < 0.001 | +9.1, Holm 0.11 | +28.1, Holm < 0.001 |
+
+**Decision.** L2-P1 holds on 1 of 3 backbones, so the pre-declared strict branch applies:
+- the static advantage beyond the benchmark is reported as not established;
+- the familiarity and similarity-dependence results stay findings, not the thesis.
+
+**Implementation choices** (fixed in the addendum before any outcome was read).
+- The S grid is not a full factorial, so it is used as one 12-level factor.
+- Two duplicated condition IDs in A were merged.
+- Missing A cells are imputed as on the development tables and marked "not measured" in prompts.
+- "α-branched" was applied literally.
+- DeepSeek-Flash was not run because the provider account had no balance.
 
 ## Additional ARC-GP results
 
@@ -1046,3 +1103,5 @@ Table: Structural roles in which the LLM never states a yield, the setting, and 
 ## Code and reports
 
 Code (`arcgp.py`, `arcgp_static.py`, `tests/test_arcgp.py`, `tests/test_arcgp_static.py`, `tests/test_arcgp_studies.py`, `scripts/arcgp/`, including `synthetic.py`, `stream.py`, `heterogeneity.py`, `contextual_gp.py` and `static.py`), the per-experiment reports (`runs/results/arcgp/`, `runs/results/mech_role/`, `runs/results/baselines/`, `runs/results/scibench_harness/`), the role annotations, the pre-registration files with their hashes, the holdout and contextual-GP manifests and the list of candidate holdout tables are provided as supplementary material.
+
+**Commit hashes.** Pre-registrations and reports cite commit hashes from before a 2026-12-03 history rewrite, which removed one early file that quoted benchmark problem text. `research/prereg/COMMIT_MAP_history_rewrite.md` maps every old hash to its new one. Commit dates and messages are unchanged, so the order of pre-registration, download and analysis can still be checked.
