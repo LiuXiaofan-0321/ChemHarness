@@ -1,10 +1,10 @@
-# Similar in Description, Not in Effect: Why Language Models Fail at Reaction-Condition Selection, and Learning Relatedness in Effect Space
+# Similar in Description, Not in Effect: Learning How Reaction-Condition Effects Transfer
 
-*Draft v8 — 2026-12-03. Code: `chemharness/arcgp.py`, `chemharness/arcgp_static.py`, `scripts/similarity/`, `scripts/test_L/`, `scripts/a3/`, `scripts/holdout_v2/`; results: `runs/results/similarity/`, `runs/results/test_L/`, `runs/results/a3/`, `runs/results/arcgp/`, `runs/results/holdout_v2/`, `runs/results/heldout_pooled/`.*
+*Draft v8.1 — 2026-12-03 (framing set by the pre-declared rule: test L's primary test failed and the replication L2 has not been run). Code: `chemharness/arcgp.py`, `chemharness/arcgp_static.py`, `scripts/similarity/`, `scripts/test_L/`, `scripts/a3/`, `scripts/holdout_v2/`; results: `runs/results/similarity/`, `runs/results/test_L/`, `runs/results/a3/`, `runs/results/arcgp/`, `runs/results/holdout_v2/`, `runs/results/heldout_pooled/`.*
 
 ## Abstract
 
-Language-model agents are increasingly asked to choose reaction conditions — catalyst, ligand, base, solvent — for new substrates. They reuse knowledge by similarity in description space: what the model has read, what a retriever finds near the question, how alike two systems look. We show that on condition selection this amounts to recall rather than inference. On 1,160 questions from 235 papers, three LLMs do well on questions that other LLMs also know. On questions that no other LLM answers without data, they score at chance (0.24 against 0.25) even when shown the measured rows that bear on the answer, while a structured reading of the same rows scores 0.43–0.45. We argue that the cause is a mismatch of spaces: whether two reactions are related for a condition depends on the few features that condition acts on. On five reaction tables, how alike two substrates look — by fingerprint, name or attributes — predicts only weakly how alike they respond to conditions (Spearman 0.23–0.27). We therefore learn relatedness in effect space. ARC-GP models the condition grid by its ANOVA terms and learns from measurements which substrate features each effect depends on. This structure is identifiable from completed campaigns, a single similarity provably pays a cost when effects depend on different features, and an LLM may propose structure but never supplies values. On questions built from five held-out tables, LLMs given the most similar cases copy them: they are right on 71–84% of questions where the nearest case carries over and on 3–8% of the two thirds where it does not, against 38% for ARC-GP (pre-registered; ARC-GP's overall lead of 6–9 points is not significant after correction). In sequential optimisation ARC-GP needs 0.9–1.6 fewer experiments than similarity-based transfer.
+Choosing reaction conditions — catalyst, ligand, base, solvent — for a new substrate is a few-shot decision that chemists increasingly hand to language-model agents. These agents, like retrieval-augmented and transfer methods, reuse knowledge by similarity in description space: how alike two systems look in text, names or fingerprints. Whether two reactions are related for a condition, however, depends on the few features that condition acts on. On five reaction tables, how alike two substrates look predicts only weakly how alike they respond to conditions (Spearman 0.23–0.27). On 1,160 condition-selection questions from 235 papers, three LLMs shown measured rows of the same table score 5–20 points below a structured reading of those rows, and retrieving even oracle-correct solutions of similar questions does not close the gap. We therefore learn relatedness in effect space. ARC-GP models the condition grid by its ANOVA terms and learns from measurements which substrate features each effect depends on. This structure is identifiable from completed campaigns, a single similarity provably pays a cost when effects depend on different features, and an LLM may propose structure but never supplies values. One model covers the static reading, hand-designed transfer rules and the contextual GP as special cases. On five held-out tables, ARC-GP needs 0.9–1.6 fewer experiments than similarity-based transfer and pooling in sequential optimisation. In a pre-registered static test on the same tables, its 6–9 point lead over LLMs given the most similar cases is not significant after correction.
 
 ## 1. Introduction
 
@@ -12,16 +12,18 @@ Optimising a reaction for a new substrate means choosing among combinations of d
 
 **Existing approaches reuse knowledge by similarity in description space.** An LLM answers from associations learned over text [@schwaller2021yields]; retrieval-augmented generation and agent memories add the documents or solved problems closest to the question in a text or embedding space [@lewis2020rag; @tang2025chemagent]; transfer Bayesian optimisation weights past campaigns by one task-level relatedness [@feurer2018rgpe; @swersky2013multitask]. In each case relatedness is a single number computed from how systems are *described* — their names, their text, their fingerprints — and every part of the description counts alike.
 
-**The problem: in chemistry, relatedness lives in a different space.** Two substrates are related for a given condition when that condition acts on them in the same way, which is decided by the few features the condition's mechanistic step touches: in a Suzuki–Miyaura coupling the ligand acts mainly on oxidative addition and the base on transmetalation, so the ligand's effect follows the leaving group and the base's follows the boron reagent, whatever the rest of the molecule looks like. Description similarity weights these features no more than any other part of the name. We find that current models fail exactly where this matters (§3): LLMs are accurate on questions whose answer they already know, but when they do not, reading the measured rows leaves them at chance, while a reading of the same rows as separable condition effects recovers the answer on nearly half of these questions. Retrieving even oracle-correct solutions of similar questions does not close the gap, because the information lies in the question's own measurements.
+**The problem: in chemistry, relatedness lives in a different space.** Two substrates are related for a given condition when that condition acts on them in the same way, which is decided by the few features the condition's mechanistic step touches: in a Suzuki–Miyaura coupling the ligand acts mainly on oxidative addition and the base on transmetalation, so the ligand's effect follows the leaving group and the base's follows the boron reagent, whatever the rest of the molecule looks like. Description similarity weights these features no more than any other part of the name. Current models fall short where this matters (§3). Shown measured rows of the same table, LLMs score 5–20 points below a reading of those rows as separable condition effects. Retrieving even oracle-correct solutions of similar questions does not close the gap. Pre-registered strata add that LLM accuracy tracks whether other LLMs already know the answer.
 
 **Our approach: learn relatedness in effect space.** We model a condition grid by the ANOVA terms of its factors and give each term a task covariance that mixes universal, attribute-match, description-similarity and campaign-specific kernels; the learned weights say which features decide how an effect transfers (§4). The structure is identifiable from completed campaigns before any target experiment, because the levels of a factor act as replicates of its covariance (Theorem 1), and any model that uses one similarity for every condition pays a provable cost when conditions depend on different features (Proposition 1). ARC-GP learns the structure with a generalised-Bayes posterior on decision loss (§5). What it stores is not cases but effects — which are universal and which features they depend on — admitted only from measurements and recalled by the features that matter, so the store stays correct and is used efficiently. An LLM may propose which feature an effect depends on, but never supplies values. With no completed campaigns ARC-GP reduces to the separable reading of the measured rows used in §3, and hand-designed transfer rules and the contextual GP are other special cases, so one model runs every task.
 
 **Contributions.**
-1. *A diagnosis* (§3): on RxnOptBench, LLM accuracy is governed by familiarity — whether other LLMs already know the answer — not by the information in the question; on unfamiliar questions three LLMs given the measurements perform at chance. Description similarity is a weak proxy for effect similarity (Spearman 0.23–0.27 on five tables), consistent with the failure of recall and retrieval; the relatedness ARC-GP learns from measurements does better.
+1. *An analysis of where description similarity falls short* (§3):
+   - Description similarity is a weak proxy for effect similarity (Spearman 0.23–0.27 on five tables), and the relatedness ARC-GP learns from measurements does better.
+   - LLMs and retrieval underuse the measured rows that a separable reading exploits; their accuracy tracks familiarity (pre-registered strata).
 2. *A model and its theory* (§4–5): an identifiable class of structured multi-task GPs that learns relatedness in effect space, and the proved cost of transferring with one similarity.
-3. *Evidence beyond the benchmark* (§6), on five held-out tables built from public high-throughput data:
-   - LLMs given retrieved similar cases fail where similarity misleads (3–8% against 38% for ARC-GP; their overall gap of 6–9 points is not significant after correction);
-   - in sequential optimisation ARC-GP needs 0.9–1.6 fewer experiments than similarity-based transfer and pooling.
+3. *Evidence on held-out tables* (§6), built from public high-throughput data:
+   - in sequential optimisation ARC-GP needs 0.9–1.6 fewer experiments than similarity-based transfer and pooling;
+   - in a pre-registered static test, its lead over LLMs given similar cases is not established.
 
 ## 2. Related work
 
@@ -29,11 +31,11 @@ Optimising a reaction for a new substrate means choosing among combinations of d
 - **Transfer and multi-task BO.** ICM and LMC [@bonilla2007multitask; @alvarez2012kernels] and multi-task BO [@swersky2013multitask; @taylor2023mtbo] learn a free coregionalisation; RGPE [@feurer2018rgpe] weights source GPs by ranking loss; meta-learned priors [@perrone2018ablr; @wistuba2021fsbo; @wang2024hyperbo] need many i.i.d. tasks, whereas reaction tables have 9–66.
 - **Contextual, categorical and additive GPs.** Task-feature kernels [@bonilla2007kernel] and contextual GP bandits [@krause2011contextual] use one context kernel for the whole response. Exchangeable categorical kernels [@oh2019combo; @ru2020cocabo] fall under Lemma 1; additive and ANOVA kernels [@duvenaud2011additive; @durrande2013anova; @kandasamy2015addbo; @lu2022oak] decompose one task, whereas we give each component its own coregionalisation. Structure search [@duvenaud2013structure; @gardner2017additive] averages input-side structures; ours are task-side and weighted by generalised Bayes [@bissiri2016general].
 
-## 3. Diagnosis: language models recall, they do not read
+## 3. Where description similarity falls short
 
 **Setting.** RxnOptBench v0.2.6 [@ge2026rxnoptbench] asks, for a reaction from a 2025 condition-screening table, which of 2–10 candidate conditions gives the best outcome. We use its precedent questions: 850 single-factor questions (199 papers), in which the candidates differ in one condition, and 310 all-factor questions (182 papers). Each question shows 2–5 rows of the same table that were already measured. The rows carry information about the answer: comparing rows that differ in one condition gives that condition's effect, so the rows can be read as separable main effects. The *separable reading* does exactly this, with no LLM and no other data (§5, $C = 0$). We query three backbones, GLM-4.5-Air, GLM-4.7 and GPT-6-Luna, with the benchmark's prompt, with and without the rows.
 
-**Familiarity, not information, decides LLM accuracy.** We ask whether an LLM answers a question by reading it or by recalling the answer. A question is *familiar* to a backbone if at least three of the four *other* LLMs among DeepSeek-Flash, GLM-4.5-Air, GLM-4.7, GPT-6.2-Sol and GPT-6-Luna answer it correctly without any rows, and *unfamiliar* if none does. The backbone's own answers never define its stratum. This test was pre-registered before any stratified number was computed (Appendix D).
+**LLM accuracy tracks familiarity.** We ask whether an LLM answers a question by reading it or by recalling the answer. A question is *familiar* to a backbone if at least three of the four *other* LLMs among DeepSeek-Flash, GLM-4.5-Air, GLM-4.7, GPT-6.2-Sol and GPT-6-Luna answer it correctly without any rows, and *unfamiliar* if none does. The backbone's own answers never define its stratum. This test was pre-registered before any stratified number was computed (Appendix D).
 
 @@FIG fig_familiarity.png|Figure 1. Accuracy on RxnOptBench questions that other LLMs answer correctly without data (familiar) or not at all (unfamiliar), for three LLMs shown the measured rows and for the separable reading of the same rows, which uses no LLM. Dashed: chance. Pre-registered strata; n = 381–413 familiar and 315–338 unfamiliar questions per backbone (Appendix D).@@
 
@@ -45,7 +47,7 @@ Figure 1 shows that accuracy depends on familiarity:
   - by +6.5 [−3.8, +16.9] on GLM-4.5-Air;
   - by 19–39 points on all three backbones on single-factor questions.
 
-On these questions, therefore, an LLM is right when it already knows the answer and does not extract the answer from measurements when it does not.
+On these questions LLMs are right mainly when the answer is already known, and the measured rows do not make up for it. We report this as a pre-registered finding; it does not show how LLMs compute.
 
 **Retrieval of similar solved questions does not fix it.** Agent memories add the solved questions closest to the new one [@tang2025chemagent]. Table 1 adds them to the prompt: the top three by TF-IDF, either the model's own judged solutions or, as an upper bound, only correct ones.
 
@@ -222,9 +224,7 @@ What transfers is therefore a few-feature structure learned from measurements, w
 - **LLMs.** We show *when* LLMs are right, not *how* they compute.
   - Familiarity is defined by other LLMs, whose errors are correlated, and the familiarity test is not informative on all-factor questions.
   - On GLM-4.7 the separable reading ties oracle retrieval.
-- **Static transfer beyond the benchmark is not established.**
-  - On the held-out tables, ARC-GP's lead over LLMs given similar cases is not significant after correction, and with four target rows the picture is mixed.
-  - Our pre-declared decision rule tied the paper's "LLMs answer by similarity" framing to that test. We keep the framing because its own pre-registered tests (familiarity on RxnOptBench, similarity dependence on the held-out tables) held, and we disclose this departure (Appendix D).
+- **Static transfer beyond the benchmark is not established.** On the held-out tables, ARC-GP's lead over LLMs given similar cases is not significant after correction, and with four target rows the results are mixed. Under our pre-declared rule, the paper therefore does not present "LLMs answer by similarity" as its thesis. A prospective replication on four unseen public tables is pre-registered (`research/prereg/test_L2_prereg.md`) but has not been run.
 - **The method's specific components.** On held-out data, condition-specific structure, decision-focused weights and the LLM prior do not improve on ARC-GP's shared-structure special case. The static winner is ARC-GP's zero-source corner.
 - **Data.**
   - Separability is partial: it fails on the amide coupling T3, and the atlas is post hoc.
@@ -234,9 +234,9 @@ What transfers is therefore a few-feature structure learned from measurements, w
 
 ## 8. Conclusion
 
-Language models and retrieval-based agents reuse chemical knowledge by similarity in description space. On condition selection this works for questions whose answers they already know and fails on those they do not, even when the measurements that decide the answer are in front of them. Our measurements point to a reason: relatedness in chemistry is set by the few features a condition acts on, and description similarity does not single them out.
+Language-model agents and transfer methods reuse chemical knowledge by similarity in description space. In reaction data, whether two systems are related for a condition depends on the few features that condition acts on, and description similarity predicts it only weakly. Given the same measurements, LLMs and retrieval fall short of a separable reading of them.
 
-Learning that relatedness from measurements turns the same data into decisions. It does so as a static reading of measured rows that does not hinge on whether the answer is already known, and as a transfer prior that beats similarity-based transfer on held-out tables. Unlike LLMs, it does not collapse where the most similar case misleads, although its overall static lead on new tables is not yet significant.
+Learning relatedness from measurements makes this structure usable. It serves as a static reading of measured rows on the benchmark, and as a transfer prior that beats similarity-based transfer on held-out tables. Whether its static advantage over LLMs carries over to new tables is not yet established. The structure the data identify today is simple: a few features, shared across conditions.
 
 ## AI Use Statement
 
@@ -572,10 +572,11 @@ L-P1 fails on every backbone in Z, and L-P2 holds on every backbone in Z.
 
 **Exploratory.** The contextual GP has the best overall accuracy (50.4% in Z, 53.7% in R). Where similarity misleads, however, it scores 17.8% in Z against 37.9% for ARC-GP. In R, ARC-GP falls to 17.0% on these questions and the contextual GP reaches 23.1%.
 
-**Decision rule.**
-- The pre-declared rule made the "LLMs answer by similarity" diagnosis conditional on A1 or A2 holding on two backbones *and* on L-P1.
-- If L-P1 failed, the rule required reporting that the remedy's static advantage does not transfer.
-- A2 and L-P2 held, but L-P1 failed. We report the static result as not established (§6.2, §7) and keep the diagnosis framing on the strength of A2 and L-P2. This is a departure from the rule as written.
+**Decision rule.** The pre-declared rule made the "LLMs answer by similarity" framing conditional on A1 or A2 holding on two backbones *and* on L-P1. A2 and L-P2 held, but L-P1 failed. The rule's third branch therefore applies:
+- the paper reports that the static advantage beyond the benchmark is not established;
+- the familiarity and similarity-dependence results appear as findings, not as the thesis.
+
+A replication (L2) on four unseen public tables, with its own decision rule, is pre-registered but has not been run.
 
 **Deviations** (logged in the addendum before any LLM call unless noted).
 1. Similarity ties on H1 and H2, as above.
