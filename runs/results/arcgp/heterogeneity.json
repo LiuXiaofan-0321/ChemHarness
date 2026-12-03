@@ -140907,7 +140907,7 @@
    }
   }
  },
- "finished": "2026-12-03 00:22:05",
+ "finished": "2026-12-03 00:30:01",
  "synthetic_analysis": {
   "n_stage1": 900,
   "estimation": {
@@ -140958,20 +140958,20 @@
    "n": 900,
    "spearman": 0.35101558726701665,
    "spearman_boot_ci": [
-    0.29077942504919513,
-    0.4110549292358337
+    0.29752392881969303,
+    0.41265231989219525
    ],
    "within": {
     "slope": 1.5842679924676857,
     "slope_boot_ci": [
-     1.1426626888835363,
-     1.992040383110338
+     1.1626390061977712,
+     2.024303177956763
     ],
     "slope_perm_p": 0.0,
     "spearman_within": 0.28150983355140863,
     "spearman_within_boot_ci": [
-     0.2045719754213143,
-     0.3410897963435858
+     0.20048141652286466,
+     0.3409671455383097
     ],
     "spearman_within_perm_p": 0.0,
     "n": 900,
@@ -140984,22 +140984,22 @@
     "n": 8000,
     "spearman": 0.00024837673413714335,
     "spearman_boot_ci": [
-     -0.02403529045402313,
-     0.023548464304111717
+     -0.024494440549547344,
+     0.0235872770877893
     ],
     "within": {
      "slope": -4.375681797817779,
      "slope_boot_ci": [
-      -7.515287538120656,
-      -1.023491089951594
+      -7.368306226192908,
+      -1.2716610289488242
      ],
-     "slope_perm_p": 0.0035,
+     "slope_perm_p": 0.003,
      "spearman_within": -0.035275814965221246,
      "spearman_within_boot_ci": [
-      -0.054618119568688304,
-      -0.009778481413719073
+      -0.05387739091892241,
+      -0.006568247121583541
      ],
-     "spearman_within_perm_p": 0.004,
+     "spearman_within_perm_p": 0.003,
      "n": 8000,
      "n_with_variation": 6400
     }
@@ -141008,22 +141008,22 @@
     "n": 6000,
     "spearman": 0.0028580814509358366,
     "spearman_boot_ci": [
-     -0.02506662606153062,
-     0.02755664339520868
+     -0.02302584314539566,
+     0.027549210740097228
     ],
     "within": {
      "slope": -5.8488168867808055,
      "slope_boot_ci": [
-      -9.734354367478346,
-      -1.6911741597575436
+      -10.077920130689213,
+      -1.4122292538384211
      ],
-     "slope_perm_p": 0.005,
+     "slope_perm_p": 0.007,
      "spearman_within": -0.039859273628627866,
      "spearman_within_boot_ci": [
-      -0.06301059305923194,
-      -0.011789130519277036
+      -0.06157326258807695,
+      -0.00869294992164084
      ],
-     "spearman_within_perm_p": 0.0045,
+     "spearman_within_perm_p": 0.005,
      "n": 6000,
      "n_with_variation": 4800
     }
@@ -141032,22 +141032,22 @@
     "n": 8000,
     "spearman": 0.010264138702039752,
     "spearman_boot_ci": [
-     -0.011815318122103438,
-     0.03349437496135889
+     -0.011535989955253862,
+     0.03390441979591986
     ],
     "within": {
      "slope": 0.6146990435327023,
      "slope_boot_ci": [
-      -0.866245502682458,
-      2.1492616995913694
+      -1.0266836847231595,
+      2.2126108040063457
      ],
-     "slope_perm_p": 0.4365,
+     "slope_perm_p": 0.444,
      "spearman_within": 0.019710660821081985,
      "spearman_within_boot_ci": [
-      -0.006490713241841431,
-      0.036628980464102186
+      -0.005762132932515629,
+      0.03737668797573101
      ],
-     "spearman_within_perm_p": 0.2495,
+     "spearman_within_perm_p": 0.246,
      "n": 8000,
      "n_with_variation": 8000
     }
@@ -141056,22 +141056,22 @@
     "n": 6000,
     "spearman": 0.009491257158832615,
     "spearman_boot_ci": [
-     -0.017036303413319163,
-     0.03584495508780529
+     -0.0144047164438238,
+     0.035739268913153314
     ],
     "within": {
      "slope": 0.6937884553158155,
      "slope_boot_ci": [
-      -2.794203762261763,
-      4.017508388485381
+      -2.5665102324499056,
+      4.021184924233324
      ],
-     "slope_perm_p": 0.6755,
+     "slope_perm_p": 0.688,
      "spearman_within": -0.002651206364725966,
      "spearman_within_boot_ci": [
-      -0.026432168819901094,
-      0.022495639059181477
+      -0.026184478061108723,
+      0.02377197204515661
      ],
-     "spearman_within_perm_p": 0.8245,
+     "spearman_within_perm_p": 0.829,
      "n": 6000,
      "n_with_variation": 6000
     }
@@ -141080,22 +141080,22 @@
     "n": 8000,
     "spearman": -0.069117100321199,
     "spearman_boot_ci": [
-     -0.0919066102433787,
-     -0.04673099085752331
+     -0.09309477882095386,
+     -0.0481952956204553
     ],
     "within": {
      "slope": -7.154418853142776,
      "slope_boot_ci": [
-      -12.63295930553111,
-      -2.00598955785734
+      -12.07420198812295,
+      -2.323758978000114
      ],
-     "slope_perm_p": 0.006,
+     "slope_perm_p": 0.012,
      "spearman_within": -0.02247149986806907,
      "spearman_within_boot_ci": [
-      -0.04358675216918211,
-      -0.00017124500319310013
+      -0.04459637254313649,
+      -0.0017139589283302263
      ],
-     "spearman_within_perm_p": 0.055,
+     "spearman_within_perm_p": 0.046,
      "n": 8000,
      "n_with_variation": 6400
     }
@@ -141104,22 +141104,22 @@
     "n": 6000,
     "spearman": -0.08433398883308851,
     "spearman_boot_ci": [
-     -0.1103551054435989,
-     -0.06063794428411008
+     -0.11108129502456687,
+     -0.061077602410695306
     ],
     "within": {
      "slope": -9.56097894127649,
      "slope_boot_ci": [
-      -16.026945842964917,
-      -2.317703907319032
+      -15.626390796958512,
+      -2.36221969831344
      ],
      "slope_perm_p": 0.005,
      "spearman_within": -0.0258422472311487,
      "spearman_within_boot_ci": [
-      -0.048912722587827966,
-      0.001781934105443153
+      -0.04897019831402616,
+      0.002233951624401412
      ],
-     "spearman_within_perm_p": 0.0535,
+     "spearman_within_perm_p": 0.046,
      "n": 6000,
      "n_with_variation": 4800
     }
@@ -141128,22 +141128,22 @@
     "n": 8000,
     "spearman": -0.051206506609269585,
     "spearman_boot_ci": [
-     -0.07230701977955696,
-     -0.028910655436150106
+     -0.0727918859804239,
+     -0.028766803293344387
     ],
     "within": {
      "slope": -0.24027142092974038,
      "slope_boot_ci": [
-      -2.777203341458496,
-      2.2321873291344954
+      -2.753528418586889,
+      2.108942684455995
      ],
-     "slope_perm_p": 0.8435,
+     "slope_perm_p": 0.857,
      "spearman_within": 0.012070735823041351,
      "spearman_within_boot_ci": [
-      -0.009348355491812831,
-      0.0285821442759274
+      -0.01182286525863363,
+      0.028358983205250283
      ],
-     "spearman_within_perm_p": 0.855,
+     "spearman_within_perm_p": 0.833,
      "n": 8000,
      "n_with_variation": 8000
     }
@@ -141152,22 +141152,22 @@
     "n": 6000,
     "spearman": -0.05538759910570632,
     "spearman_boot_ci": [
-     -0.07986272151518461,
-     -0.030817113299642998
+     -0.08255529545713466,
+     -0.030510234158960925
     ],
     "within": {
      "slope": -0.04947483793445249,
      "slope_boot_ci": [
-      -5.044959457106507,
-      5.3574767267852135
+      -4.6483115142318825,
+      5.494699907185632
      ],
-     "slope_perm_p": 0.9865,
+     "slope_perm_p": 0.982,
      "spearman_within": 0.0020870677363371425,
      "spearman_within_boot_ci": [
-      -0.022664766980424102,
-      0.02635826207741278
+      -0.02194063929533577,
+      0.024588841028887972
      ],
-     "spearman_within_perm_p": 0.9065,
+     "spearman_within_perm_p": 0.912,
      "n": 6000,
      "n_with_variation": 6000
     }
@@ -141176,22 +141176,22 @@
     "n": 8000,
     "spearman": -0.07029847003098981,
     "spearman_boot_ci": [
-     -0.0915184054946977,
-     -0.04899361743912022
+     -0.09057567581339408,
+     -0.05046022904647488
     ],
     "within": {
      "slope": -7.450655935220357,
      "slope_boot_ci": [
-      -11.959425317564431,
-      -3.0758120254796015
+      -11.45465845300416,
+      -2.974773779763503
      ],
      "slope_perm_p": 0.001,
      "spearman_within": -0.031769827908373,
      "spearman_within_boot_ci": [
-      -0.051641529734594356,
-      -0.009279558330647667
+      -0.0521995979439445,
+      -0.012049597243838289
      ],
-     "spearman_within_perm_p": 0.0035,
+     "spearman_within_perm_p": 0.001,
      "n": 8000,
      "n_with_variation": 6400
     }
@@ -141200,22 +141200,22 @@
     "n": 6000,
     "spearman": -0.08110372633797115,
     "spearman_boot_ci": [
-     -0.10591857762249343,
-     -0.055351311588368576
+     -0.10532761971773676,
+     -0.055640336966936994
     ],
     "within": {
      "slope": -9.883007442518563,
      "slope_boot_ci": [
-      -15.738794064854268,
-      -4.292696897147317
+      -15.430716582312911,
+      -4.5571360281444235
      ],
      "slope_perm_p": 0.002,
      "spearman_within": -0.037911346847253544,
      "spearman_within_boot_ci": [
-      -0.0620693817684394,
-      -0.010309441134205228
+      -0.05885217123510845,
+      -0.011466694121375987
      ],
-     "spearman_within_perm_p": 0.0005,
+     "spearman_within_perm_p": 0.001,
      "n": 6000,
      "n_with_variation": 4800
     }
@@ -141224,22 +141224,22 @@
     "n": 8000,
     "spearman": -0.0461585697994356,
     "spearman_boot_ci": [
-     -0.06793735576933735,
-     -0.023902070686109
+     -0.06723011931172555,
+     -0.02564945856123161
     ],
     "within": {
      "slope": -0.763337439063507,
      "slope_boot_ci": [
-      -3.114538080867889,
-      1.4499653723700425
+      -3.0047906602601238,
+      1.6375786961166363
      ],
-     "slope_perm_p": 0.5045,
+     "slope_perm_p": 0.488,
      "spearman_within": 0.009491653629629308,
      "spearman_within_boot_ci": [
-      -0.011783430178299449,
-      0.02684812537766823
+      -0.01364660016127868,
+      0.027707690281638234
      ],
-     "spearman_within_perm_p": 0.8645,
+     "spearman_within_perm_p": 0.863,
      "n": 8000,
      "n_with_variation": 8000
     }
@@ -141248,22 +141248,22 @@
     "n": 6000,
     "spearman": -0.04550596975942708,
     "spearman_boot_ci": [
-     -0.0702005697658017,
-     -0.022058351410492876
+     -0.07072890420452718,
+     -0.021780578003112453
     ],
     "within": {
      "slope": -1.0969686614226937,
      "slope_boot_ci": [
-      -5.941318377599962,
-      3.7647565056697494
+      -5.694744698229356,
+      4.907834483156362
      ],
-     "slope_perm_p": 0.6335,
+     "slope_perm_p": 0.65,
      "spearman_within": 0.0002102444705092224,
      "spearman_within_boot_ci": [
-      -0.024822242992888946,
-      0.024937572428265557
+      -0.02272555738464272,
+      0.0259575520273182
      ],
-     "spearman_within_perm_p": 0.9935,
+     "spearman_within_perm_p": 0.993,
      "n": 6000,
      "n_with_variation": 6000
     }
@@ -141272,20 +141272,20 @@
     "n": 8000,
     "spearman": -0.04504057419008424,
     "spearman_boot_ci": [
-     -0.06864363193227323,
-     -0.022941404040284618
+     -0.06825602914680144,
+     -0.020928934886370695
     ],
     "within": {
      "slope": -6.729825972281165,
      "slope_boot_ci": [
-      -10.854094019891543,
-      -2.7075120926678
+      -10.54385500724714,
+      -2.8844009430824773
      ],
-     "slope_perm_p": 0.002,
+     "slope_perm_p": 0.0,
      "spearman_within": -0.038554641533934696,
      "spearman_within_boot_ci": [
-      -0.057357066261016644,
-      -0.014390338524877592
+      -0.05786614130592771,
+      -0.01514290970721379
      ],
      "spearman_within_perm_p": 0.001,
      "n": 8000,
@@ -141296,20 +141296,20 @@
     "n": 6000,
     "spearman": -0.05569638608740732,
     "spearman_boot_ci": [
-     -0.0822939642107085,
-     -0.030770970442302155
+     -0.07915249454422142,
+     -0.03182662633224996
     ],
     "within": {
      "slope": -9.090676166933152,
      "slope_boot_ci": [
-      -14.426774100947155,
-      -3.4960654881582602
+      -14.298103751046119,
+      -3.8908554265017012
      ],
      "slope_perm_p": 0.0,
      "spearman_within": -0.04638929501668271,
      "spearman_within_boot_ci": [
-      -0.0686095508552423,
-      -0.017470161825987464
+      -0.0668944988881734,
+      -0.016229741101234492
      ],
      "spearman_within_perm_p": 0.0,
      "n": 6000,
@@ -141320,22 +141320,22 @@
     "n": 8000,
     "spearman": -0.022151282375696777,
     "spearman_boot_ci": [
-     -0.04243209203763275,
-     -0.0008514790979250154
+     -0.04399087189281409,
+     -0.0006061073165476748
     ],
     "within": {
      "slope": 0.05161606828041609,
      "slope_boot_ci": [
-      -1.9679057638166355,
-      2.0757561000533187
+      -1.8660851943818706,
+      1.941990499289777
      ],
-     "slope_perm_p": 0.958,
+     "slope_perm_p": 0.956,
      "spearman_within": 0.024728518636688013,
      "spearman_within_boot_ci": [
-      -0.0003770841746540856,
-      0.03930249955705679
+      0.0008802430747929149,
+      0.037870265786400376
      ],
-     "spearman_within_perm_p": 0.565,
+     "spearman_within_perm_p": 0.581,
      "n": 8000,
      "n_with_variation": 8000
     }
@@ -141344,22 +141344,118 @@
     "n": 6000,
     "spearman": -0.029374484295495367,
     "spearman_boot_ci": [
-     -0.05513942311375136,
-     -0.005823386443287446
+     -0.054785715797376434,
+     -0.006914470003550572
     ],
     "within": {
      "slope": -0.05504604522747047,
      "slope_boot_ci": [
-      -4.633962834795679,
-      3.825085306555101
+      -4.4754845452385785,
+      4.1899604298651925
      ],
-     "slope_perm_p": 0.9745,
+     "slope_perm_p": 0.984,
      "spearman_within": 0.0021529108215296564,
      "spearman_within_boot_ci": [
-      -0.023009017560046287,
-      0.024792726022845022
+      -0.023695093476049985,
+      0.024949446533274296
      ],
-     "spearman_within_perm_p": 0.904,
+     "spearman_within_perm_p": 0.89,
+     "n": 6000,
+     "n_with_variation": 6000
+    }
+   },
+   "v3-contextual_gp|het_tie_tgt (exploratory)|L>=4": {
+    "n": 6000,
+    "spearman": -0.057945578970954904,
+    "spearman_boot_ci": [
+     -0.08352263988530105,
+     -0.03333112880095859
+    ],
+    "within": {
+     "slope": -7.01478242311188,
+     "slope_boot_ci": [
+      -10.742802256832137,
+      -3.4481461934626054
+     ],
+     "slope_perm_p": 0.0,
+     "spearman_within": -0.053998812394906046,
+     "spearman_within_boot_ci": [
+      -0.07703943240819745,
+      -0.02350861113108811
+     ],
+     "spearman_within_perm_p": 0.0,
+     "n": 6000,
+     "n_with_variation": 6000
+    }
+   },
+   "v3-shared|het_tie_tgt (exploratory)|L>=4": {
+    "n": 6000,
+    "spearman": -0.06599800326900472,
+    "spearman_boot_ci": [
+     -0.0900383293171128,
+     -0.04034818923268953
+    ],
+    "within": {
+     "slope": -9.510280493351972,
+     "slope_boot_ci": [
+      -14.590687378955616,
+      -4.481563362383377
+     ],
+     "slope_perm_p": 0.0,
+     "spearman_within": -0.0641011830858319,
+     "spearman_within_boot_ci": [
+      -0.08813255536887168,
+      -0.03472935189342045
+     ],
+     "spearman_within_perm_p": 0.0,
+     "n": 6000,
+     "n_with_variation": 6000
+    }
+   },
+   "v3-rgpe|het_tie_tgt (exploratory)|L>=4": {
+    "n": 6000,
+    "spearman": -0.023885810927506836,
+    "spearman_boot_ci": [
+     -0.047208758699016085,
+     0.0013204308103210295
+    ],
+    "within": {
+     "slope": -6.446352398265034,
+     "slope_boot_ci": [
+      -12.043440193050023,
+      -0.7806690558654928
+     ],
+     "slope_perm_p": 0.017,
+     "spearman_within": -0.023377236242371223,
+     "spearman_within_boot_ci": [
+      -0.04995712665352358,
+      0.00019558746303081827
+     ],
+     "spearman_within_perm_p": 0.068,
+     "n": 6000,
+     "n_with_variation": 6000
+    }
+   },
+   "v3-mtgp|het_tie_tgt (exploratory)|L>=4": {
+    "n": 6000,
+    "spearman": -0.030658011336412834,
+    "spearman_boot_ci": [
+     -0.05326626658266846,
+     -0.006150778976554182
+    ],
+    "within": {
+     "slope": -8.103119986382616,
+     "slope_boot_ci": [
+      -13.176994158774516,
+      -3.451927843145864
+     ],
+     "slope_perm_p": 0.001,
+     "spearman_within": -0.037464500377149636,
+     "spearman_within_boot_ci": [
+      -0.06246336564024001,
+      -0.011798000408090613
+     ],
+     "spearman_within_perm_p": 0.003,
      "n": 6000,
      "n_with_variation": 6000
     }
@@ -141368,20 +141464,20 @@
     "n": 6000,
     "spearman": 0.06561119318072738,
     "spearman_boot_ci": [
-     0.03862636740109401,
-     0.09083346489023086
+     0.038856477414840294,
+     0.09050416169135282
     ],
     "within": {
      "slope": 12.715656488023162,
      "slope_boot_ci": [
-      6.606855825459294,
-      18.93212049134382
+      6.778237224328724,
+      19.551075153951942
      ],
      "slope_perm_p": 0.0,
      "spearman_within": 0.05109696564462553,
      "spearman_within_boot_ci": [
-      0.024435437508777944,
-      0.07407088961027788
+      0.021055531325154846,
+      0.07232084246539748
      ],
      "spearman_within_perm_p": 0.0,
      "n": 6000,
@@ -141392,6 +141488,7 @@
   "campaign_by_kind": {
    "single": {
     "het_tgt_mean": 0.02712796782037433,
+    "het_tie_tgt_mean": 0.03983660415937997,
     "v3-contextual_gp": -0.29083333333333333,
     "v3-rgpe": -2.6458333333333335,
     "v3-mtgp": -2.3583333333333334,
@@ -141400,6 +141497,7 @@
    },
    "additive": {
     "het_tgt_mean": 0.010197091908935349,
+    "het_tie_tgt_mean": 0.015688377379701714,
     "v3-contextual_gp": -0.185,
     "v3-rgpe": -2.5575,
     "v3-mtgp": -2.464166666666667,
@@ -141408,6 +141506,7 @@
    },
    "similarity": {
     "het_tgt_mean": 0.02784078233542285,
+    "het_tie_tgt_mean": 0.03982078049533117,
     "v3-contextual_gp": -0.44916666666666666,
     "v3-rgpe": -2.598333333333333,
     "v3-mtgp": -2.335,
@@ -141416,6 +141515,7 @@
    },
    "private": {
     "het_tgt_mean": 0.0,
+    "het_tie_tgt_mean": 0.033366275178585585,
     "v3-contextual_gp": -0.5041666666666667,
     "v3-rgpe": -1.5791666666666666,
     "v3-mtgp": -1.6183333333333334,
@@ -141424,6 +141524,7 @@
    },
    "interaction": {
     "het_tgt_mean": 0.026096918077875925,
+    "het_tie_tgt_mean": 0.03843140528028663,
     "v3-contextual_gp": -0.2991666666666667,
     "v3-rgpe": -2.035,
     "v3-mtgp": -1.5875,
@@ -141431,5 +141532,34 @@
     "n": 1200
    }
   }
- }
+ },
+ "reading": [
+  "**Real tables.**",
+  "- H is small everywhere: at most 0.0112 nats per contrast column.",
+  "- The debiased H_cv has a CI covering 0 on every table, so no table shows routing heterogeneity distinguishable from selection noise.",
+  "- T1, the one table where v3 clearly beats the contextual GP, ranks 4 of 6 multi-factor tables by H. T2, T3 and H3 have higher H and no significant gain over the contextual GP.",
+  "- v3 - contextual GP: Spearman -0.54 (exact p 0.176), WLS slope -40 (perm p 0.103). On the 6 multi-factor tables only: Spearman -0.20 (p 0.714).",
+  "- v3 - RGPE: Spearman -0.18 (exact p 0.672), WLS slope -76 (perm p 0.180). On the 6 multi-factor tables only: Spearman +0.31 (p 0.564).",
+  "- v3 - MTGP: Spearman -0.61 (exact p 0.118), WLS slope -130 (perm p 0.040). On the 6 multi-factor tables only: Spearman -0.09 (p 0.919).",
+  "- The negative 8-table sign comes from the two one-factor tables, where H = 0 by construction and the gain is about 0. Among tables where H can vary, there is no association.",
+  "- Table-level tests with permutation p < 0.05, over all 7 indices x 3 references x 3 statistics: plug / MTGP / wls -130.43 (p 0.040, predicted sign); supp / RGPE / spearman +0.73 (p 0.048, WRONG sign); supp / MTGP / spearman +0.80 (p 0.022, WRONG sign); supp / MTGP / wls +151.98 (p 0.018, WRONG sign). Uncorrected; with this many indices and n = 8, none survives multiplicity.",
+  "- Target level: no fixed-effects slope reaches permutation p < 0.05. The smallest is src:plug vs MTGP: slope +100.7, p 0.056, wrong sign.",
+  "",
+  "**Synthetic worlds (exact Het).**",
+  "- The estimator works: H vs exact Het on the sources, Spearman +0.77. In the 'private' kind, Het = 0 exactly and H is about 0.",
+  "- The proposition's own prediction holds: exact Het predicts the shared fit's excess zero-shot loss over ARC's per-term fit (within-cell Spearman +0.28, perm p <0.001).",
+  "- Steps are a different matter. Within cells, exact target Het has a significant but very small association with v3 - contextual GP (Spearman -0.04, p 0.005), v3 - shared (-0.05) and v3 - MTGP (-0.04).",
+  "- The source-only estimate H has no within-cell association with steps (v3 - contextual GP -0.00).",
+  "- Across world kinds, the 'private' kind (Het = 0) shows the LARGEST mean gain of v3 over the contextual GP. v3's gain over the contextual GP is therefore not explained by routing heterogeneity in these worlds.",
+  "- Exploratory, added after these results were seen: a share-tied Het, where the shared class also ties the transferred share, as the synthetic 'shared' arm does and the contextual GP nearly does.",
+  "  - Within cells it is again only weakly associated: v3 - contextual GP -0.05, v3 - shared -0.06.",
+  "  - It does not explain the across-kind pattern either: 'private' worlds have mid-range tied Het but the largest gain.",
+  "  - So most of v3's synthetic step gain over the contextual GP comes from channels outside both indices: inference, the target phase, interaction handling and the kernel family.",
+  "",
+  "**Verdict.**",
+  "- The proposition is a correct statement about zero-shot log-score / MSE risk, and H is a good estimator of its quantity.",
+  "- The data do not support 'ARC-GP's step gain appears where H is large' as a prediction confirmed by these 8 tables. The synthetic worlds show the routing-heterogeneity channel exists but is a minor part of the step gain.",
+  "- It is presented honestly as 'Corollary 1 quantified, plus a zero-shot test'. It is not a claim that steps scale with H.",
+  "- This is a post hoc analysis: the gains were seen before H was defined."
+ ]
 }

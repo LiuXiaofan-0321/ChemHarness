@@ -1158,9 +1158,15 @@ def reading(res: dict) -> list:
                   "- Across world kinds, the 'private' kind (Het = 0) shows the LARGEST mean gain of v3 over the contextual "
                   "GP. v3's gain over the contextual GP is therefore not explained by routing heterogeneity in these "
                   "worlds.",
-                  "- The exploratory share-tied Het asks whether the gain instead comes from tying the transferred share "
-                  "across terms (which the contextual GP effectively does): see its rows above. It was added after these "
-                  "results were seen."]
+                  "- Exploratory, added after these results were seen: a share-tied Het, where the shared class also "
+                  "ties the transferred share, as the synthetic 'shared' arm does and the contextual GP nearly does.",
+                  f"  - Within cells it is again only weakly associated: v3 - contextual GP "
+                  f"{g('v3-contextual_gp|het_tie_tgt (exploratory)|L>=4')['spearman_within']:+.2f}, v3 - shared "
+                  f"{g('v3-shared|het_tie_tgt (exploratory)|L>=4')['spearman_within']:+.2f}.",
+                  "  - It does not explain the across-kind pattern either: 'private' worlds have mid-range tied Het but "
+                  "the largest gain.",
+                  "  - So most of v3's synthetic step gain over the contextual GP comes from channels outside both "
+                  "indices: inference, the target phase, interaction handling and the kernel family."]
         L.append("")
     L += ["**Verdict.**",
           "- The proposition is a correct statement about zero-shot log-score / MSE risk, and H is a good estimator of "

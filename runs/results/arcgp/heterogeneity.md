@@ -22,41 +22,47 @@ Real-table evidence: n = 8 tables (two of them one-factor, where H = 0 by constr
 
 **Loss.** A model with task covariance s²T predicts task j's column from the other tasks by the Gaussian conditional
 (mean −Λ_{j,−j} b_{−j} / Λ_jj, variance s² / Λ_jj, Λ = T⁻¹). Its expected log-score deficit per column, minimised
-over the scale, is
+over the scale separately for each held-out task, is
 
   D_j(Σ* ‖ T) = min_{s²} E KL(p*(b_j | b_{−j}) ‖ q_{s²T}(b_j | b_{−j})) = ½ log(1 + δ_j(T) / v*_j).
 
 Here δ_j(T) is the excess mean-squared error of T's kriging mean over the Bayes predictor, and v*_j = 1 / (Σ*⁻¹)_jj is
 the Bayes risk. Let R_e(T) = mean_j D_j(Σ*_e ‖ T) (or D_t for one target t), and let w_e ≥ 0 be variance shares.
 
-**Proposition.** For every shared assignment (T_e)_e ∈ 𝒮, in particular the contextual GP's,
+**Proposition.** Assume every Σ*_e lies in 𝒯 up to scale (well-specified, as in Theorem 1). For every shared assignment
+(T_e)_e ∈ 𝒮 (in particular the contextual GP's) and any per-term scales s_e²:
 
-  Σ_e w_e R_e(T_e) − Σ_e w_e min_{T∈𝒯} R_e(T)  ≥  Het := min_φ Σ_e w_e [ min_ρ R_e(T(φ, ρ)) − min_{T∈𝒯} R_e(T) ]  ≥  0,
+  Σ_e w_e mean_j E KL(p*_e(b_j | b_{−j}) ‖ q_{s_e² T_e}(b_j | b_{−j}))  ≥  Σ_e w_e R_e(T_e)  ≥  Het := min_φ Σ_e w_e min_ρ R_e(T(φ, ρ))  ≥  0.
 
-with equality for the best shared assignment. Moreover:
-1. Het = 0 iff one direction φ attains every positively weighted term's per-term optimum. That is, all terms prefer
-   the same support and weights, or are private (ρ_e = 0 is allowed with any φ).
-2. If every Σ*_e ∈ 𝒯 and (A3) holds, Het > 0 whenever two terms with w_e > 0 and ρ_e > 0 have different (S, φ).
-3. In squared loss, the best shared member's excess zero-shot MSE for term e at task j is v*_j (e^{2 D_j} − 1) ≥ 2 v*_j D_j.
+The true per-term model has deficit 0, so Het lower-bounds the excess zero-shot log-score risk of every shared
+coregionalisation over per-term structure. Moreover:
+1. Het = 0 iff one direction φ gives R_e = 0 for every positively weighted term. That is, all terms with a non-zero
+   transferred share use the same support and weights; private terms (ρ_e = 0) fit any φ.
+2. Under (A3), Het > 0 as soon as two such terms differ in (S, φ).
+3. In squared loss, the excess zero-shot MSE of the kriging mean is v*_j (e^{2 D_j} − 1) ≥ 2 v*_j D_j.
+
+*Misspecified case / finite grid.* Het_𝒯 := min_φ Σ_e w_e [min_ρ R_e(T(φ, ρ)) − min_{T∈𝒯} R_e(T)] is exactly the
+profiled-risk excess of the best shared member over the best per-term member of 𝒯. It reduces to Het when Σ*_e is on
+the grid. This class-relative version is what H estimates and what the synthetic study computes exactly.
 
 **Proof sketch.**
 1. By Lemma 1 the terms are independent and the predictive of task j factorises over terms. The log score is therefore
    a sum over terms and over the d_e i.i.d. columns, and per column it depends on T_e only.
 2. For Gaussians, E KL(N(m*, v*) ‖ N(m, v)) = ½[(v* + δ)/v − 1 + log(v/v*)] with δ = E(m − m*)². Minimising over v
-   (the free scale) gives v = v* + δ and the value ½ log(1 + δ/v*). The same identity gives part 3.
-3. Over 𝒮 the per-term transferred shares ρ_e enter different terms, so min over 𝒮 = min_φ Σ_e w_e min_ρ R_e(T(φ, ρ)).
-   Subtracting the per-term optimum gives Het. Every other member of 𝒮 is larger.
-4. Het ≥ 0 because the per-term covariances of 𝒮 lie in 𝒯. It is 0 iff a common φ attains each per-term minimum
-   (part 1).
-5. If Σ*_e ∈ 𝒯, then R_e = 0 only at T ∝ Σ*_e: the full conditionals fix the precision matrix up to scale when the
-   tasks are coupled, as by π_0 > 0. Under (A3), two different (S, φ) with ρ > 0 give non-proportional T, so no common
-   φ makes both risks zero (part 2). This is SYNTHESIS Corollary 1 in quantitative form: Het is the excess risk that
-   a shared coregionalisation cannot remove.
-6. **Estimation.** Replace E KL by the LOSO empirical log score: the Student-t predictive with the scale integrated
-   on the other tasks, which estimates −(entropy + KL), so entropies cancel in differences. Maximise over the same
-   finite grid. This gives the plug-in H. Per column the LOSO score is a mean over d_e i.i.d. columns, so for fixed n,
-   H → Het (LOSO version over the sources) as d_e → ∞ (concentration as in Theorem 1(ii)). The in-sample max adds an
-   upward bias of order log|grid| / d_e (H_cv removes it), and the Student-t correction is O(1 / (n d_e)).
+   gives v = v* + δ and the value ½ log(1 + δ/v*). One scale per term cannot do better than the per-task minimum,
+   which gives the first inequality; the same identity gives part 3.
+3. Over 𝒮 the shares ρ_e enter different terms, so min over 𝒮 = min_φ Σ_e w_e min_ρ R_e(T(φ, ρ)) = Het.
+4. Het ≥ 0 because KL ≥ 0. All D_j vanish iff the conditional-mean coefficients Λ_{jk}/Λ_jj match for every j. Then
+   Λ = DΛ* with D diagonal, and symmetry forces D ∝ I when the precision graph is connected (π_0 > 0 couples all
+   tasks). So R_e = 0 iff T ∝ Σ*_e, which gives part 1.
+5. By (A3), different (S, φ) with ρ > 0 give non-proportional T, so no common φ zeroes both risks (part 2). This is
+   SYNTHESIS Corollary 1 in quantitative form: Het is the excess risk a shared coregionalisation cannot remove.
+6. **Estimation.** Replace E KL by the LOSO empirical log score: the Student-t predictive with one scale per term
+   integrated on the other tasks, which estimates −(entropy + KL), so entropies cancel in differences. Optimise over
+   the same finite grid. This gives the plug-in H of Het_𝒯 (LOSO over the sources). Per column the LOSO score is a
+   mean over d_e i.i.d. columns, so for fixed n, H → Het_𝒯 as d_e → ∞ (concentration as in Theorem 1(ii)), up to the
+   per-task vs per-term scale difference above. The in-sample max adds an upward bias of order log|grid| / d_e;
+   H_cv removes it.
 
 **What the proposition does not say.**
 - It is about a zero-shot log-score / MSE gap, not about steps to 95 %. The steps metric depends on the top of the
@@ -198,7 +204,7 @@ Estimation (Spearman over worlds):
 - n = 900.
 
 Zero-shot prediction (part b data): Het (target) vs the variance-weighted excess zero-shot loss (1 − cos²) of the shared fit over ARC's per-term fit:
-- Spearman +0.35 [+0.29, +0.41].
+- Spearman +0.35 [+0.30, +0.41].
 - Within-cell Spearman +0.28 [+0.20, +0.34] (perm p <0.001).
 - n = 900.
 
@@ -206,33 +212,64 @@ Campaign gains (part c, 8000 worlds). Within-cell = fixed effects for (kind, C, 
 
 | gain | x | worlds | n | Spearman [CI] | within-cell Spearman [CI] (perm p) | within slope [CI] |
 |---|---|---|---|---|---|---|
-| v3-contextual_gp | het_tgt | all | 8000 | +0.00 [-0.02, +0.02] | -0.04 [-0.05, -0.01] (0.004) | -4.4 [-7.5, -1.0] |
-| v3-contextual_gp | het_tgt | L>=4 | 6000 | +0.00 [-0.03, +0.03] | -0.04 [-0.06, -0.01] (0.004) | -5.8 [-9.7, -1.7] |
-| v3-contextual_gp | H | all | 8000 | +0.01 [-0.01, +0.03] | +0.02 [-0.01, +0.04] (0.249) | +0.6 [-0.9, +2.1] |
-| v3-contextual_gp | H | L>=4 | 6000 | +0.01 [-0.02, +0.04] | -0.00 [-0.03, +0.02] (0.825) | +0.7 [-2.8, +4.0] |
-| v3-rgpe | het_tgt | all | 8000 | -0.07 [-0.09, -0.05] | -0.02 [-0.04, -0.00] (0.055) | -7.2 [-12.6, -2.0] |
-| v3-rgpe | het_tgt | L>=4 | 6000 | -0.08 [-0.11, -0.06] | -0.03 [-0.05, +0.00] (0.053) | -9.6 [-16.0, -2.3] |
-| v3-rgpe | H | all | 8000 | -0.05 [-0.07, -0.03] | +0.01 [-0.01, +0.03] (0.855) | -0.2 [-2.8, +2.2] |
-| v3-rgpe | H | L>=4 | 6000 | -0.06 [-0.08, -0.03] | +0.00 [-0.02, +0.03] (0.906) | -0.0 [-5.0, +5.4] |
-| v3-mtgp | het_tgt | all | 8000 | -0.07 [-0.09, -0.05] | -0.03 [-0.05, -0.01] (0.004) | -7.5 [-12.0, -3.1] |
-| v3-mtgp | het_tgt | L>=4 | 6000 | -0.08 [-0.11, -0.06] | -0.04 [-0.06, -0.01] (<0.001) | -9.9 [-15.7, -4.3] |
-| v3-mtgp | H | all | 8000 | -0.05 [-0.07, -0.02] | +0.01 [-0.01, +0.03] (0.865) | -0.8 [-3.1, +1.4] |
-| v3-mtgp | H | L>=4 | 6000 | -0.05 [-0.07, -0.02] | +0.00 [-0.02, +0.02] (0.994) | -1.1 [-5.9, +3.8] |
-| v3-shared | het_tgt | all | 8000 | -0.05 [-0.07, -0.02] | -0.04 [-0.06, -0.01] (0.001) | -6.7 [-10.9, -2.7] |
-| v3-shared | het_tgt | L>=4 | 6000 | -0.06 [-0.08, -0.03] | -0.05 [-0.07, -0.02] (<0.001) | -9.1 [-14.4, -3.5] |
-| v3-shared | H | all | 8000 | -0.02 [-0.04, -0.00] | +0.02 [-0.00, +0.04] (0.565) | +0.1 [-2.0, +2.1] |
-| v3-shared | H | L>=4 | 6000 | -0.03 [-0.06, -0.01] | +0.00 [-0.02, +0.02] (0.904) | -0.1 [-4.6, +3.8] |
-| shared-oracle | het_tgt | L>=4 | 6000 | +0.07 [+0.04, +0.09] | +0.05 [+0.02, +0.07] (<0.001) | +12.7 [+6.6, +18.9] |
+| v3-contextual_gp | het_tgt | all | 8000 | +0.00 [-0.02, +0.02] | -0.04 [-0.05, -0.01] (0.003) | -4.4 [-7.4, -1.3] |
+| v3-contextual_gp | het_tgt | L>=4 | 6000 | +0.00 [-0.02, +0.03] | -0.04 [-0.06, -0.01] (0.005) | -5.8 [-10.1, -1.4] |
+| v3-contextual_gp | H | all | 8000 | +0.01 [-0.01, +0.03] | +0.02 [-0.01, +0.04] (0.246) | +0.6 [-1.0, +2.2] |
+| v3-contextual_gp | H | L>=4 | 6000 | +0.01 [-0.01, +0.04] | -0.00 [-0.03, +0.02] (0.829) | +0.7 [-2.6, +4.0] |
+| v3-rgpe | het_tgt | all | 8000 | -0.07 [-0.09, -0.05] | -0.02 [-0.04, -0.00] (0.046) | -7.2 [-12.1, -2.3] |
+| v3-rgpe | het_tgt | L>=4 | 6000 | -0.08 [-0.11, -0.06] | -0.03 [-0.05, +0.00] (0.046) | -9.6 [-15.6, -2.4] |
+| v3-rgpe | H | all | 8000 | -0.05 [-0.07, -0.03] | +0.01 [-0.01, +0.03] (0.833) | -0.2 [-2.8, +2.1] |
+| v3-rgpe | H | L>=4 | 6000 | -0.06 [-0.08, -0.03] | +0.00 [-0.02, +0.02] (0.912) | -0.0 [-4.6, +5.5] |
+| v3-mtgp | het_tgt | all | 8000 | -0.07 [-0.09, -0.05] | -0.03 [-0.05, -0.01] (0.001) | -7.5 [-11.5, -3.0] |
+| v3-mtgp | het_tgt | L>=4 | 6000 | -0.08 [-0.11, -0.06] | -0.04 [-0.06, -0.01] (0.001) | -9.9 [-15.4, -4.6] |
+| v3-mtgp | H | all | 8000 | -0.05 [-0.07, -0.03] | +0.01 [-0.01, +0.03] (0.863) | -0.8 [-3.0, +1.6] |
+| v3-mtgp | H | L>=4 | 6000 | -0.05 [-0.07, -0.02] | +0.00 [-0.02, +0.03] (0.993) | -1.1 [-5.7, +4.9] |
+| v3-shared | het_tgt | all | 8000 | -0.05 [-0.07, -0.02] | -0.04 [-0.06, -0.02] (0.001) | -6.7 [-10.5, -2.9] |
+| v3-shared | het_tgt | L>=4 | 6000 | -0.06 [-0.08, -0.03] | -0.05 [-0.07, -0.02] (<0.001) | -9.1 [-14.3, -3.9] |
+| v3-shared | H | all | 8000 | -0.02 [-0.04, -0.00] | +0.02 [+0.00, +0.04] (0.581) | +0.1 [-1.9, +1.9] |
+| v3-shared | H | L>=4 | 6000 | -0.03 [-0.05, -0.01] | +0.00 [-0.02, +0.02] (0.890) | -0.1 [-4.5, +4.2] |
+| v3-contextual_gp | het_tie_tgt (exploratory) | L>=4 | 6000 | -0.06 [-0.08, -0.03] | -0.05 [-0.08, -0.02] (<0.001) | -7.0 [-10.7, -3.4] |
+| v3-shared | het_tie_tgt (exploratory) | L>=4 | 6000 | -0.07 [-0.09, -0.04] | -0.06 [-0.09, -0.03] (<0.001) | -9.5 [-14.6, -4.5] |
+| v3-rgpe | het_tie_tgt (exploratory) | L>=4 | 6000 | -0.02 [-0.05, +0.00] | -0.02 [-0.05, +0.00] (0.068) | -6.4 [-12.0, -0.8] |
+| v3-mtgp | het_tie_tgt (exploratory) | L>=4 | 6000 | -0.03 [-0.05, -0.01] | -0.04 [-0.06, -0.01] (0.003) | -8.1 [-13.2, -3.5] |
+| shared-oracle | het_tgt | L>=4 | 6000 | +0.07 [+0.04, +0.09] | +0.05 [+0.02, +0.07] (<0.001) | +12.7 [+6.8, +19.6] |
 
-| world kind (L >= 4) | mean Het (target) | v3 - CGP | v3 - RGPE | v3 - MTGP | v3 - shared | n |
-|---|---|---|---|---|---|---|
-| single | 0.0271 | -0.29 | -2.65 | -2.36 | -1.35 | 1200 |
-| additive | 0.0102 | -0.18 | -2.56 | -2.46 | -1.41 | 1200 |
-| similarity | 0.0278 | -0.45 | -2.60 | -2.33 | -1.47 | 1200 |
-| private | 0.0000 | -0.50 | -1.58 | -1.62 | -0.89 | 1200 |
-| interaction | 0.0261 | -0.30 | -2.04 | -1.59 | -0.61 | 1200 |
+| world kind (L >= 4) | mean Het (target) | mean Het, share tied (exploratory) | v3 - CGP | v3 - RGPE | v3 - MTGP | v3 - shared | n |
+|---|---|---|---|---|---|---|---|
+| single | 0.0271 | 0.0398 | -0.29 | -2.65 | -2.36 | -1.35 | 1200 |
+| additive | 0.0102 | 0.0157 | -0.18 | -2.56 | -2.46 | -1.41 | 1200 |
+| similarity | 0.0278 | 0.0398 | -0.45 | -2.60 | -2.33 | -1.47 | 1200 |
+| private | 0.0000 | 0.0334 | -0.50 | -1.58 | -1.62 | -0.89 | 1200 |
+| interaction | 0.0261 | 0.0384 | -0.30 | -2.04 | -1.59 | -0.61 | 1200 |
 
 ![H vs gain](heterogeneity_scatter.png)
 
 ## Reading
 
+**Real tables.**
+- H is small everywhere: at most 0.0112 nats per contrast column.
+- The debiased H_cv has a CI covering 0 on every table, so no table shows routing heterogeneity distinguishable from selection noise.
+- T1, the one table where v3 clearly beats the contextual GP, ranks 4 of 6 multi-factor tables by H. T2, T3 and H3 have higher H and no significant gain over the contextual GP.
+- v3 - contextual GP: Spearman -0.54 (exact p 0.176), WLS slope -40 (perm p 0.103). On the 6 multi-factor tables only: Spearman -0.20 (p 0.714).
+- v3 - RGPE: Spearman -0.18 (exact p 0.672), WLS slope -76 (perm p 0.180). On the 6 multi-factor tables only: Spearman +0.31 (p 0.564).
+- v3 - MTGP: Spearman -0.61 (exact p 0.118), WLS slope -130 (perm p 0.040). On the 6 multi-factor tables only: Spearman -0.09 (p 0.919).
+- The negative 8-table sign comes from the two one-factor tables, where H = 0 by construction and the gain is about 0. Among tables where H can vary, there is no association.
+- Table-level tests with permutation p < 0.05, over all 7 indices x 3 references x 3 statistics: plug / MTGP / wls -130.43 (p 0.040, predicted sign); supp / RGPE / spearman +0.73 (p 0.048, WRONG sign); supp / MTGP / spearman +0.80 (p 0.022, WRONG sign); supp / MTGP / wls +151.98 (p 0.018, WRONG sign). Uncorrected; with this many indices and n = 8, none survives multiplicity.
+- Target level: no fixed-effects slope reaches permutation p < 0.05. The smallest is src:plug vs MTGP: slope +100.7, p 0.056, wrong sign.
+
+**Synthetic worlds (exact Het).**
+- The estimator works: H vs exact Het on the sources, Spearman +0.77. In the 'private' kind, Het = 0 exactly and H is about 0.
+- The proposition's own prediction holds: exact Het predicts the shared fit's excess zero-shot loss over ARC's per-term fit (within-cell Spearman +0.28, perm p <0.001).
+- Steps are a different matter. Within cells, exact target Het has a significant but very small association with v3 - contextual GP (Spearman -0.04, p 0.005), v3 - shared (-0.05) and v3 - MTGP (-0.04).
+- The source-only estimate H has no within-cell association with steps (v3 - contextual GP -0.00).
+- Across world kinds, the 'private' kind (Het = 0) shows the LARGEST mean gain of v3 over the contextual GP. v3's gain over the contextual GP is therefore not explained by routing heterogeneity in these worlds.
+- Exploratory, added after these results were seen: a share-tied Het, where the shared class also ties the transferred share, as the synthetic 'shared' arm does and the contextual GP nearly does.
+  - Within cells it is again only weakly associated: v3 - contextual GP -0.05, v3 - shared -0.06.
+  - It does not explain the across-kind pattern either: 'private' worlds have mid-range tied Het but the largest gain.
+  - So most of v3's synthetic step gain over the contextual GP comes from channels outside both indices: inference, the target phase, interaction handling and the kernel family.
+
+**Verdict.**
+- The proposition is a correct statement about zero-shot log-score / MSE risk, and H is a good estimator of its quantity.
+- The data do not support 'ARC-GP's step gain appears where H is large' as a prediction confirmed by these 8 tables. The synthetic worlds show the routing-heterogeneity channel exists but is a minor part of the step gain.
+- It is presented honestly as 'Corollary 1 quantified, plus a zero-shot test'. It is not a claim that steps scale with H.
+- This is a post hoc analysis: the gains were seen before H was defined.
