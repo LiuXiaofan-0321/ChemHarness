@@ -1,0 +1,963 @@
+{
+ "started": "2026-12-03 07:42:26",
+ "protocol": "research/prereg/similarity_vs_structure_prereg.md, Amendment 1 (A3)",
+ "seed": 20261204,
+ "n_perm": 4000,
+ "tables": {
+  "H1": {
+   "n_tasks": 31,
+   "n_pairs": 465,
+   "info": {
+    "a": "not available: components are anonymised ids, no SMILES",
+    "b": {
+     "example": "e2 n13",
+     "vocabulary_size": 17
+    },
+    "c": [
+     "electrophile",
+     "nucleophile"
+    ]
+   },
+   "pairs": {
+    "a": null,
+    "b": {
+     "spearman": 0.240121258690058,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_pairs": 465
+    },
+    "c": {
+     "spearman": 0.23981197366526735,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_pairs": 465
+    },
+    "d": {
+     "spearman": -0.012565702473420634,
+     "p_one_sided": 0.5918520369907523,
+     "p_two_sided": 0.8277930517370657,
+     "n_pairs": 465
+    },
+    "e": {
+     "spearman": 0.02519036411463381,
+     "p_one_sided": 0.3256685828542864,
+     "p_two_sided": 0.6455886028492877,
+     "n_pairs": 465
+    }
+   },
+   "targets": {
+    "a": null,
+    "b": {
+     "mean_spearman": 0.2280193641568072,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_targets": 31,
+     "median_spearman": 0.2066628797439299
+    },
+    "c": {
+     "mean_spearman": 0.2266700305704601,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_targets": 31,
+     "median_spearman": 0.23110671736639785
+    },
+    "d": {
+     "mean_spearman": 0.22596104488517868,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_targets": 31,
+     "median_spearman": 0.2116846728962929
+    },
+    "e": {
+     "mean_spearman": 0.22960314876572935,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_targets": 31,
+     "median_spearman": 0.2116846728962929
+    }
+   },
+   "sensitivity": {
+    "d_equal_terms": {
+     "pairs_spearman": -0.0030161075491604884,
+     "pairs_p_one_sided": 0.5218695326168458,
+     "pairs_p_two_sided": 0.9610097475631092,
+     "targets_mean_spearman": 0.22596104488517868,
+     "targets_p_one_sided": 0.00024993751562109475,
+     "targets_p_two_sided": 0.00024993751562109475
+    }
+   },
+   "check_against_runs": {
+    "v3_walk_equal": "31/31",
+    "cgp_theta_equal": "31/31"
+   },
+   "effect_similarity": {
+    "median": 0.12493318941701916,
+    "iqr": [
+     -0.05678269884476409,
+     0.3453384962557419
+    ]
+   },
+   "missing_cells": 0,
+   "grid_cells": 48,
+   "arc_main_terms": [
+    "catalyst",
+    "base"
+   ],
+   "arc_energy_share_median": {
+    "catalyst": 0.5215765517804205,
+    "base": 0.4784234482195796
+   },
+   "cgp_theta_median": {
+    "0": 0.07584392663822667,
+    "a:electrophile": 0.15126747292179474,
+    "a:nucleophile": 0.25701378265613645,
+    "I": 0.4126944399040339
+   },
+   "arc_map_main": {
+    "catalyst=route:electrophile+nucleophile; base=route:electrophile+nucleophile": 25,
+    "catalyst=route:nucleophile; base=route:electrophile+nucleophile": 6
+   },
+   "sec": 9.3
+  },
+  "H2": {
+   "n_tasks": 66,
+   "n_pairs": 2145,
+   "info": {
+    "a": "not available: components are anonymised ids, no SMILES",
+    "b": {
+     "example": "s1 EtOH",
+     "vocabulary_size": 35
+    },
+    "c": [
+     "substrate",
+     "solvent"
+    ]
+   },
+   "pairs": {
+    "a": null,
+    "b": {
+     "spearman": 0.11051347758897614,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_pairs": 2145
+    },
+    "c": {
+     "spearman": 0.09112799286122442,
+     "p_one_sided": 0.000999750062484379,
+     "p_two_sided": 0.000999750062484379,
+     "n_pairs": 2145
+    },
+    "d": {
+     "spearman": -0.05874193843185094,
+     "p_one_sided": 0.9525118720319921,
+     "p_two_sided": 0.09922519370157461,
+     "n_pairs": 2145
+    },
+    "e": {
+     "spearman": 0.037793323575618994,
+     "p_one_sided": 0.2184453886528368,
+     "p_two_sided": 0.445888527868033,
+     "n_pairs": 2145
+    }
+   },
+   "targets": {
+    "a": null,
+    "b": {
+     "mean_spearman": 0.12281252951474515,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_targets": 66,
+     "median_spearman": 0.16614078628508244
+    },
+    "c": {
+     "mean_spearman": 0.10310891300222783,
+     "p_one_sided": 0.0007498125468632841,
+     "p_two_sided": 0.0007498125468632841,
+     "n_targets": 66,
+     "median_spearman": 0.14597776692578607
+    },
+    "d": {
+     "mean_spearman": 0.12281252951474515,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_targets": 66,
+     "median_spearman": 0.16614078628508244
+    },
+    "e": {
+     "mean_spearman": 0.12281252951474515,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_targets": 66,
+     "median_spearman": 0.16614078628508244
+    }
+   },
+   "sensitivity": {
+    "d_equal_terms": {
+     "pairs_spearman": -0.05874193843185094,
+     "pairs_p_one_sided": 0.9525118720319921,
+     "pairs_p_two_sided": 0.09922519370157461,
+     "targets_mean_spearman": 0.12281252951474515,
+     "targets_p_one_sided": 0.00024993751562109475,
+     "targets_p_two_sided": 0.00024993751562109475
+    }
+   },
+   "check_against_runs": {
+    "v3_walk_equal": "66/66",
+    "cgp_theta_equal": "66/66"
+   },
+   "effect_similarity": {
+    "median": 0.44295638355828054,
+    "iqr": [
+     0.1976333311218534,
+     0.604128315873036
+    ]
+   },
+   "missing_cells": 0,
+   "grid_cells": 23,
+   "arc_main_terms": [
+    "ligand_name"
+   ],
+   "arc_energy_share_median": {
+    "ligand_name": 1.0
+   },
+   "cgp_theta_median": {
+    "0": 0.3663605354378925,
+    "a:substrate": 0.3841064524526755,
+    "a:solvent": 0.029603954276091877,
+    "I": 0.046922816774131904
+   },
+   "arc_map_main": {
+    "ligand_name=route:substrate+solvent": 66
+   },
+   "sec": 90.4
+  },
+  "H3": {
+   "n_tasks": 9,
+   "n_pairs": 36,
+   "info": {
+    "a": "not available: tasks are (concentration, temperature), no varying substrate",
+    "b": {
+     "example": "0.057 90",
+     "vocabulary_size": 5
+    },
+    "c": [
+     "conc",
+     "temp"
+    ]
+   },
+   "pairs": {
+    "a": null,
+    "b": {
+     "spearman": 0.5261682654053836,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_pairs": 36
+    },
+    "c": {
+     "spearman": 0.44922355437109684,
+     "p_one_sided": 0.0007498125468632841,
+     "p_two_sided": 0.0012496875781054736,
+     "n_pairs": 36
+    },
+    "d": {
+     "spearman": 0.6743886743886743,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_pairs": 36
+    },
+    "e": {
+     "spearman": 0.7894465894465894,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_pairs": 36
+    }
+   },
+   "targets": {
+    "a": null,
+    "b": {
+     "mean_spearman": 0.6021683319124742,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_targets": 9,
+     "median_spearman": 0.6781326902444914
+    },
+    "c": {
+     "mean_spearman": 0.4606822127204284,
+     "p_one_sided": 0.000999750062484379,
+     "p_two_sided": 0.003749062734316421,
+     "n_targets": 9,
+     "median_spearman": 0.545544725589981
+    },
+    "d": {
+     "mean_spearman": 0.7155723875904898,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_targets": 9,
+     "median_spearman": 0.7857142857142857
+    },
+    "e": {
+     "mean_spearman": 0.8055194775375797,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_targets": 9,
+     "median_spearman": 0.8607483448197477
+    }
+   },
+   "sensitivity": {
+    "d_equal_terms": {
+     "pairs_spearman": 0.667953667953668,
+     "pairs_p_one_sided": 0.00024993751562109475,
+     "pairs_p_two_sided": 0.00024993751562109475,
+     "targets_mean_spearman": 0.7155723875904898,
+     "targets_p_one_sided": 0.00024993751562109475,
+     "targets_p_two_sided": 0.00024993751562109475
+    }
+   },
+   "check_against_runs": {
+    "v3_walk_equal": "9/9",
+    "cgp_theta_equal": "9/9"
+   },
+   "effect_similarity": {
+    "median": 0.8586295057009886,
+    "iqr": [
+     0.80978250014466,
+     0.8924528926969661
+    ]
+   },
+   "missing_cells": 0,
+   "grid_cells": 192,
+   "arc_main_terms": [
+    "Base_SMILES",
+    "Ligand_SMILES",
+    "Solvent_SMILES"
+   ],
+   "arc_energy_share_median": {
+    "Base_SMILES": 0.02838254668925674,
+    "Ligand_SMILES": 0.8209531275152403,
+    "Solvent_SMILES": 0.15029756664838745
+   },
+   "cgp_theta_median": {
+    "0": 0.4530246872293909,
+    "a:conc": 0.00010000000000000009,
+    "a:temp": 0.01620484046344974,
+    "s": 0.1422163923521444,
+    "I": 0.00010000000000000009
+   },
+   "arc_map_main": {
+    "Base_SMILES=route:conc+temp+sim; Ligand_SMILES=route:conc+temp+sim; Solvent_SMILES=route:conc+temp+sim": 9
+   },
+   "sec": 6.6
+  },
+  "K": {
+   "n_tasks": 40,
+   "n_pairs": 780,
+   "info": {
+    "a": "sequential-run kernel: coupling-partner Tanimoto",
+    "b": {
+     "example": "CC(OC(N1CC2CC(C1)N2)=O)(C)C BrC(C=C1)=CC2=C1C(N(C(OC(C)(C)C)=O)C(OC(C)(C)C)=O)=NN2C(OC(C)(C)C)=O",
+     "vocabulary_size": 58
+    },
+    "c": [
+     "rtype",
+     "carbon",
+     "ring",
+     "ortho"
+    ],
+    "k_electrophile_vs_rtype": {
+     "amine (Buchwald-Hartwig) -> electrophile 1": 20,
+     "amine (Buchwald-Hartwig) -> electrophile 2": 0,
+     "boronate (Suzuki) -> electrophile 1": 0,
+     "boronate (Suzuki) -> electrophile 2": 20
+    }
+   },
+   "pairs": {
+    "a": {
+     "spearman": 0.2899068768782158,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_pairs": 780
+    },
+    "b": {
+     "spearman": 0.3372352889858024,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_pairs": 780
+    },
+    "c": {
+     "spearman": 0.3605326799399463,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_pairs": 780
+    },
+    "d": {
+     "spearman": 0.41441847309970037,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_pairs": 780
+    },
+    "e": {
+     "spearman": 0.37218386668566567,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_pairs": 780
+    }
+   },
+   "targets": {
+    "a": {
+     "mean_spearman": 0.25181424668575525,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_targets": 40,
+     "median_spearman": 0.32346928577004586
+    },
+    "b": {
+     "mean_spearman": 0.3587132544352374,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_targets": 40,
+     "median_spearman": 0.4441351422750934
+    },
+    "c": {
+     "mean_spearman": 0.33036572773767714,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_targets": 40,
+     "median_spearman": 0.4279962668200501
+    },
+    "d": {
+     "mean_spearman": 0.38223216484560035,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_targets": 40,
+     "median_spearman": 0.47969230666993
+    },
+    "e": {
+     "mean_spearman": 0.3552485662837888,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_targets": 40,
+     "median_spearman": 0.45523558942859976
+    }
+   },
+   "sensitivity": {
+    "d_equal_terms": {
+     "pairs_spearman": 0.40288987983214963,
+     "pairs_p_one_sided": 0.00024993751562109475,
+     "pairs_p_two_sided": 0.00024993751562109475,
+     "targets_mean_spearman": 0.3618563900534874,
+     "targets_p_one_sided": 0.00024993751562109475,
+     "targets_p_two_sided": 0.00024993751562109475
+    },
+    "a_two_reactants": {
+     "pairs_spearman": 0.3964717866024848,
+     "pairs_p_one_sided": 0.00024993751562109475,
+     "pairs_p_two_sided": 0.00024993751562109475,
+     "targets_mean_spearman": 0.35381710085547496,
+     "targets_p_one_sided": 0.00024993751562109475,
+     "targets_p_two_sided": 0.00024993751562109475
+    }
+   },
+   "check_against_runs": {
+    "v3_walk_equal": "40/40",
+    "cgp_theta_equal": "40/40"
+   },
+   "effect_similarity": {
+    "median": 0.08334102628224688,
+    "iqr": [
+     -0.10269278915433214,
+     0.31814267586978007
+    ]
+   },
+   "missing_cells": 0,
+   "grid_cells": 24,
+   "arc_main_terms": [
+    "catalyst",
+    "base",
+    "solvent"
+   ],
+   "arc_energy_share_median": {
+    "catalyst": 0.8247354493459291,
+    "base": 0.08920709952981126,
+    "solvent": 0.08716540068037204
+   },
+   "cgp_theta_median": {
+    "0": 0.00010000000000000009,
+    "a:rtype": 0.13788355895921228,
+    "a:carbon": 0.00010000000000000009,
+    "a:ring": 0.011852697097381536,
+    "a:ortho": 0.003956499714665132,
+    "s": 0.21378437832913846,
+    "I": 0.1365402314469101
+   },
+   "arc_map_main": {
+    "catalyst=route:rtype+carbon+ring+ortho+sim; base=route:rtype+carbon+ring+ortho+sim; solvent=route:rtype+carbon+ring+ortho+sim": 24,
+    "catalyst=route:rtype; base=route:rtype+carbon+ring+ortho+sim; solvent=route:rtype+carbon+ring+ortho+sim": 10,
+    "catalyst=route:rtype+ortho; base=route:rtype+carbon+ring+ortho+sim; solvent=route:rtype+carbon+ring+ortho+sim": 2
+   },
+   "sec": 1961.0
+  },
+  "C": {
+   "n_tasks": 32,
+   "n_pairs": 496,
+   "info": {
+    "a": "sequential-run kernel: mean of sulfonamide and boronic-acid Tanimoto",
+    "b": {
+     "example": "BrC1=CC(S(=O)(N)=O)=CC(C(OC)=O)=C1 OB(O)C1=CC=C(C(F)(F)F)C=C1",
+     "vocabulary_size": 32
+    },
+    "c": [
+     "boronic_acid",
+     "carbon",
+     "hetaryl",
+     "ortho"
+    ]
+   },
+   "pairs": {
+    "a": {
+     "spearman": 0.16882141905252132,
+     "p_one_sided": 0.014996250937265684,
+     "p_two_sided": 0.01799550112471882,
+     "n_pairs": 496
+    },
+    "b": {
+     "spearman": 0.026825289332174176,
+     "p_one_sided": 0.4131467133216696,
+     "p_two_sided": 0.8025493626593352,
+     "n_pairs": 496
+    },
+    "c": {
+     "spearman": 0.25829836496541475,
+     "p_one_sided": 0.0004998750312421895,
+     "p_two_sided": 0.0004998750312421895,
+     "n_pairs": 496
+    },
+    "d": {
+     "spearman": 0.2586260475856114,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_pairs": 496
+    },
+    "e": {
+     "spearman": 0.1777771221660363,
+     "p_one_sided": 0.012496875781054736,
+     "p_two_sided": 0.013996500874781305,
+     "n_pairs": 496
+    }
+   },
+   "targets": {
+    "a": {
+     "mean_spearman": 0.20665176104483737,
+     "p_one_sided": 0.0007498125468632841,
+     "p_two_sided": 0.0007498125468632841,
+     "n_targets": 32,
+     "median_spearman": 0.1695153025720028
+    },
+    "b": {
+     "mean_spearman": 0.032030439227207066,
+     "p_one_sided": 0.3586603349162709,
+     "p_two_sided": 0.7065733566608348,
+     "n_targets": 32,
+     "median_spearman": 0.02188130345360187
+    },
+    "c": {
+     "mean_spearman": 0.24760272141910433,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_targets": 32,
+     "median_spearman": 0.22643282578299548
+    },
+    "d": {
+     "mean_spearman": 0.25889616935483867,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_targets": 32,
+     "median_spearman": 0.21774193548387097
+    },
+    "e": {
+     "mean_spearman": 0.2910534274193548,
+     "p_one_sided": 0.00024993751562109475,
+     "p_two_sided": 0.00024993751562109475,
+     "n_targets": 32,
+     "median_spearman": 0.2901209677419355
+    }
+   },
+   "sensitivity": {
+    "d_equal_terms": {
+     "pairs_spearman": 0.26535075555975146,
+     "pairs_p_one_sided": 0.0004998750312421895,
+     "pairs_p_two_sided": 0.0004998750312421895,
+     "targets_mean_spearman": 0.256804435483871,
+     "targets_p_one_sided": 0.00024993751562109475,
+     "targets_p_two_sided": 0.00024993751562109475
+    }
+   },
+   "check_against_runs": {
+    "v3_walk_equal": "32/32",
+    "cgp_theta_equal": "32/32"
+   },
+   "effect_similarity": {
+    "median": 0.4938956861581197,
+    "iqr": [
+     0.34006942239562316,
+     0.6367674910089426
+    ]
+   },
+   "missing_cells": 0,
+   "grid_cells": 96,
+   "arc_main_terms": [
+    "copper",
+    "base",
+    "solvent"
+   ],
+   "arc_energy_share_median": {
+    "copper": 0.11148623901825881,
+    "base": 0.6740430145512617,
+    "solvent": 0.21519838101730948
+   },
+   "cgp_theta_median": {
+    "0": 0.21756097384459427,
+    "a:boronic_acid": 0.00010000000000000009,
+    "a:carbon": 0.00010000000000000009,
+    "a:hetaryl": 0.046269948231319996,
+    "a:ortho": 0.018295750793324645,
+    "s": 0.6122497702331707,
+    "I": 0.16892023909697873
+   },
+   "arc_map_main": {
+    "copper=route:boronic_acid+carbon+hetaryl+ortho+sim; base=route:boronic_acid+carbon+hetaryl+ortho+sim; solvent=route:boronic_acid+carbon+hetaryl+ortho+sim": 16,
+    "copper=route:boronic_acid+carbon+hetaryl+ortho+sim; base=route:boronic_acid+carbon+hetaryl+ortho+sim; solvent=private": 13,
+    "copper=route:boronic_acid+carbon+hetaryl+ortho+sim; base=sim; solvent=private": 3
+   },
+   "sec": 1727.3
+  }
+ },
+ "mean": {
+  "pairs": {
+   "a": {
+    "mean_spearman": 0.22936414796536858,
+    "p_one_sided": 0.00024993751562109475,
+    "p_two_sided": 0.00024993751562109475,
+    "tables": [
+     "K",
+     "C"
+    ]
+   },
+   "b": {
+    "mean_spearman": 0.24817271600047883,
+    "p_one_sided": 0.00024993751562109475,
+    "p_two_sided": 0.00024993751562109475,
+    "tables": [
+     "H1",
+     "H2",
+     "H3",
+     "K",
+     "C"
+    ]
+   },
+   "c": {
+    "mean_spearman": 0.2797989131605899,
+    "p_one_sided": 0.00024993751562109475,
+    "p_two_sided": 0.00024993751562109475,
+    "tables": [
+     "H1",
+     "H2",
+     "H3",
+     "K",
+     "C"
+    ]
+   },
+   "d": {
+    "mean_spearman": 0.25522511083374294,
+    "p_one_sided": 0.00024993751562109475,
+    "p_two_sided": 0.00024993751562109475,
+    "tables": [
+     "H1",
+     "H2",
+     "H3",
+     "K",
+     "C"
+    ]
+   },
+   "e": {
+    "mean_spearman": 0.2804782531977088,
+    "p_one_sided": 0.00024993751562109475,
+    "p_two_sided": 0.00024993751562109475,
+    "tables": [
+     "H1",
+     "H2",
+     "H3",
+     "K",
+     "C"
+    ]
+   },
+   "b_without_H3": {
+    "mean_spearman": 0.1786738286492527,
+    "tables": [
+     "H1",
+     "H2",
+     "K",
+     "C"
+    ]
+   }
+  },
+  "targets": {
+   "a": {
+    "mean_spearman": 0.22923300386529633,
+    "p_one_sided": 0.00024993751562109475,
+    "p_two_sided": 0.00024993751562109475,
+    "tables": [
+     "K",
+     "C"
+    ]
+   },
+   "b": {
+    "mean_spearman": 0.26874878384929424,
+    "p_one_sided": 0.00024993751562109475,
+    "p_two_sided": 0.00024993751562109475,
+    "tables": [
+     "H1",
+     "H2",
+     "H3",
+     "K",
+     "C"
+    ]
+   },
+   "c": {
+    "mean_spearman": 0.2736859210899796,
+    "p_one_sided": 0.00024993751562109475,
+    "p_two_sided": 0.00024993751562109475,
+    "tables": [
+     "H1",
+     "H2",
+     "H3",
+     "K",
+     "C"
+    ]
+   },
+   "d": {
+    "mean_spearman": 0.3410948592381705,
+    "p_one_sided": 0.00024993751562109475,
+    "p_two_sided": 0.00024993751562109475,
+    "tables": [
+     "H1",
+     "H2",
+     "H3",
+     "K",
+     "C"
+    ]
+   },
+   "e": {
+    "mean_spearman": 0.36084742990423957,
+    "p_one_sided": 0.00024993751562109475,
+    "p_two_sided": 0.00024993751562109475,
+    "tables": [
+     "H1",
+     "H2",
+     "H3",
+     "K",
+     "C"
+    ]
+   },
+   "b_without_H3": {
+    "mean_spearman": 0.18539389683349922,
+    "tables": [
+     "H1",
+     "H2",
+     "K",
+     "C"
+    ]
+   }
+  }
+ },
+ "A3_1": {
+  "mean_a": 0.22936414796536858,
+  "mean_b": 0.24817271600047883,
+  "tables_a": [
+   "K",
+   "C"
+  ],
+  "holds_a": true,
+  "holds_b": true,
+  "holds": true,
+  "rule": "equal-weight mean over tables of the pair-level Spearman < 0.3, for (a) and (b) each"
+ },
+ "A3_2": {
+  "comparisons": {
+   "d - a": {
+    "diff": 0.09133116323492324,
+    "ci": [
+     0.04912051944316848,
+     0.13793680304014672
+    ],
+    "tables": [
+     "K",
+     "C"
+    ],
+    "per_table": {
+     "K": 0.13041791815984513,
+     "C": 0.052244408310001336
+    }
+   },
+   "d - b": {
+    "diff": 0.07234607538887633,
+    "ci": [
+     0.041606233406444315,
+     0.10324140813730591
+    ],
+    "tables": [
+     "H1",
+     "H2",
+     "H3",
+     "K",
+     "C"
+    ],
+    "per_table": {
+     "H1": -0.002058319271628494,
+     "H2": 0.0,
+     "H3": 0.11340405567801552,
+     "K": 0.02351891041036302,
+     "C": 0.22686573012763162
+    }
+   },
+   "d - c": {
+    "diff": 0.06740893814819097,
+    "ci": [
+     0.050174947728388604,
+     0.08456937310999342
+    ],
+    "tables": [
+     "H1",
+     "H2",
+     "H3",
+     "K",
+     "C"
+    ],
+    "per_table": {
+     "H1": -0.000708985685281394,
+     "H2": 0.0197036165125173,
+     "H3": 0.2548901748700614,
+     "K": 0.05186643710792323,
+     "C": 0.011293447935734398
+    }
+   },
+   "d - e": {
+    "diff": -0.01975257066606904,
+    "ci": [
+     -0.03328826683363804,
+     -0.006737002683677916
+    ],
+    "tables": [
+     "H1",
+     "H2",
+     "H3",
+     "K",
+     "C"
+    ],
+    "per_table": {
+     "H1": -0.0036421038805506713,
+     "H2": 0.0,
+     "H3": -0.08994708994708994,
+     "K": 0.026983598561811546,
+     "C": -0.03215725806451614
+    }
+   }
+  },
+  "comparisons_without_H3": {
+   "d - a": {
+    "diff": 0.09133116323492324,
+    "ci": [
+     0.04912051944316848,
+     0.13793680304014672
+    ],
+    "tables": [
+     "K",
+     "C"
+    ],
+    "per_table": {
+     "K": 0.13041791815984513,
+     "C": 0.052244408310001336
+    }
+   },
+   "d - b": {
+    "diff": 0.062081580316591535,
+    "ci": [
+     0.03278915288275025,
+     0.09197643991132672
+    ],
+    "tables": [
+     "H1",
+     "H2",
+     "K",
+     "C"
+    ],
+    "per_table": {
+     "H1": -0.002058319271628494,
+     "H2": 0.0,
+     "K": 0.02351891041036302,
+     "C": 0.22686573012763162
+    }
+   },
+   "d - c": {
+    "diff": 0.020538628967723384,
+    "ci": [
+     0.005713774032444844,
+     0.035836639876519145
+    ],
+    "tables": [
+     "H1",
+     "H2",
+     "K",
+     "C"
+    ],
+    "per_table": {
+     "H1": -0.000708985685281394,
+     "H2": 0.0197036165125173,
+     "K": 0.05186643710792323,
+     "C": 0.011293447935734398
+    }
+   },
+   "d - e": {
+    "diff": -0.0022039408458138154,
+    "ci": [
+     -0.010867954059996222,
+     0.006031120408292463
+    ],
+    "tables": [
+     "H1",
+     "H2",
+     "K",
+     "C"
+    ],
+    "per_table": {
+     "H1": -0.0036421038805506713,
+     "H2": 0.0,
+     "K": 0.026983598561811546,
+     "C": -0.03215725806451614
+    }
+   }
+  },
+  "per_table_d_best_of_abc": {
+   "H1": false,
+   "H2": false,
+   "H3": true,
+   "K": true,
+   "C": true
+  },
+  "holds_point": true,
+  "holds_ci": true,
+  "holds_point_without_H3": true,
+  "holds_ci_without_H3": true,
+  "rule": "per-target Spearman (target vs its sources) averaged over targets, equal weight over the tables where both are computable; d - x > 0 for x in (a), (b), (c)"
+ },
+ "deviations": [
+  "(a) is not available for H1 and H2 (the CSVs give anonymised component ids such as e2 / n13 / s1, no SMILES or names) nor for H3 (tasks are (concentration, temperature); the substrate does not vary). Its mean is over K and C.",
+  "(a) for K is the coupling-partner Tanimoto (the sequential runs' kernel). The indazole electrophile also varies between K tasks, one per reaction type; the mean of the partner and electrophile Tanimoto is reported as a sensitivity (a_two_reactants).",
+  "(b) name strings: the ORD records of K and C identify the reactants by SMILES only (no NAME identifier), so the strings are the reactant SMILES (K: partner + electrophile; C: sulfonamide + boronic acid); H1: the electrophile and nucleophile ids; H2: substrate id + solvent; H3: the concentration and temperature values. With sklearn's default token pattern (two or more word characters), the concentration '0.1' of H3 yields no token, so in H3 (b) credits matches of concentration 0.057 and 0.153 and of temperature only.",
+  "(d) is not exposed as a single quantity by chemharness/arcgp.py; implemented as the closest faithful version: the fitted per-term task kernel K^(e)(t, j) = sum_h w_e(h) sum_b pibar_{h,b} G_b(t, j) (correlation-normalised; every dictionary kernel has unit diagonal), with w_e(h) the zero-shot marginal of hypothesis h for main term e under the Stage-2 structure weights of v3 (decision-focused Gibbs weights, top-512 plan, eps0 cold-start structure included) and pibar_h the Stage-1 node-posterior mean of h's simplex weights. Main terms are combined by their share of the sources' standardised variance (term energy), i.e. the main-effect part of the implied grid covariance; the equal-weight combination is reported as a sensitivity (d_equal_terms). H2 has one main term.",
+  "(d) and (e) are leave-one-task-out: row t holds target t vs its sources from the fit without t. Their primary measure is the per-target Spearman averaged over targets; the pair-level Spearman uses (M + M^T) / 2. For A3-2 the per-target measure is computed for (a)-(c) too.",
+  "Permutation p-values: one-sided (upper, Mantel convention) with +1 correction; two-sided values are in the JSON. The same 4000 label permutations (seed 20261204, one generator per table) serve every similarity of a table; the mean over tables averages permutation-aligned statistics.",
+  "The target bootstrap for A3-2 resamples targets within each table as if independent; leave-one-task-out targets share sources, so the CIs are optimistic.",
+  "Effect similarity is computed over the cells observed in both tasks; no retained task of the five tables has a missing grid cell, so this is the full grid. Disclosure: every outcome of these tables was seen in the sequential runs; nothing is tuned here."
+ ],
+ "finished": "2026-12-03 07:50:37"
+}
