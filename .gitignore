@@ -36,3 +36,5 @@ paper/icml/*.log
 paper/icml/*.aux
 paper/icml/*.out
 runs/results/arcgp/*.json.gz
+# test L per-question records (questions, model-arm and LLM records; pre-registration: aggregates only are committed)
+runs/test_L/

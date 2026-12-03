@@ -1,0 +1,114 @@
+{
+ "tables": {
+  "H1": {
+   "n_tasks": 31,
+   "cells_per_task": [
+    48
+   ],
+   "budget": 10,
+   "n_options_Z": {
+    "24": 31
+   },
+   "n_options_R": {
+    "21": 14,
+    "22": 12,
+    "23": 3,
+    "24": 1
+   },
+   "dropped_R": 1,
+   "near_options_capped": 0,
+   "top1_ties_broken_by_loader_order": 30,
+   "top3_boundary_ties_broken_by_loader_order": 31,
+   "n_questions_Z": 31,
+   "n_questions_R": 30
+  },
+  "H2": {
+   "n_tasks": 66,
+   "cells_per_task": [
+    23
+   ],
+   "budget": 8,
+   "n_options_Z": {
+    "23": 66
+   },
+   "n_options_R": {
+    "19": 62
+   },
+   "dropped_R": 4,
+   "near_options_capped": 0,
+   "top1_ties_broken_by_loader_order": 0,
+   "top3_boundary_ties_broken_by_loader_order": 66,
+   "questions_with_same_substrate_sibling_as_top1": 66,
+   "n_questions_Z": 66,
+   "n_questions_R": 62
+  },
+  "H3": {
+   "n_tasks": 9,
+   "cells_per_task": [
+    192
+   ],
+   "budget": 20,
+   "n_options_Z": {
+    "24": 9
+   },
+   "n_options_R": {
+    "22": 1,
+    "23": 5,
+    "24": 3
+   },
+   "dropped_R": 0,
+   "near_options_capped": 0,
+   "top1_ties_broken_by_loader_order": 1,
+   "top3_boundary_ties_broken_by_loader_order": 0,
+   "n_questions_Z": 9,
+   "n_questions_R": 9
+  },
+  "K": {
+   "n_tasks": 40,
+   "cells_per_task": [
+    24
+   ],
+   "budget": 8,
+   "n_options_Z": {
+    "24": 40
+   },
+   "n_options_R": {
+    "20": 33
+   },
+   "dropped_R": 7,
+   "near_options_capped": 0,
+   "top1_ties_broken_by_loader_order": 1,
+   "top3_boundary_ties_broken_by_loader_order": 3,
+   "questions_with_cross_type_source_in_top3": 11,
+   "n_questions_Z": 40,
+   "n_questions_R": 33
+  },
+  "C": {
+   "n_tasks": 32,
+   "cells_per_task": [
+    96
+   ],
+   "budget": 20,
+   "n_options_Z": {
+    "24": 32
+   },
+   "n_options_R": {
+    "21": 2,
+    "22": 4,
+    "23": 17,
+    "24": 9
+   },
+   "dropped_R": 0,
+   "near_options_capped": 0,
+   "top1_ties_broken_by_loader_order": 0,
+   "top3_boundary_ties_broken_by_loader_order": 2,
+   "n_questions_Z": 32,
+   "n_questions_R": 32
+  }
+ },
+ "total": {
+  "n_questions_Z": 178,
+  "n_questions_R": 166,
+  "dropped_R": 12
+ }
+}
