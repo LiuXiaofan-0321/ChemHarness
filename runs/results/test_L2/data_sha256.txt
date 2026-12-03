@@ -1,0 +1,12 @@
+# Test L2 step 1: sha256 of the four downloaded files (research/prereg/test_L2_prereg.md section 3, step 1).
+# downloaded 2026-12-03 09:07:31 EST; files are git-ignored under data/raw/l2/<source>/.
+# S: https://media.githubusercontent.com/media/open-reaction-database/ord-data/main/data/3b/ord_dataset-3b8a2ef300e145468579027f206a3ac8.parquet (CC-BY-SA-4.0)
+# R: https://media.githubusercontent.com/media/open-reaction-database/ord-data/main/data/2b/ord_dataset-2be11f57f3304e678ea8469baf6dd1bc.parquet (CC-BY-SA-4.0)
+# B: https://raw.githubusercontent.com/ETHmodlab/lsfml/master/lsfml/data/experimental_rxndata.csv (MIT; default branch master)
+# A: https://media.githubusercontent.com/media/open-reaction-database/ord-data/main/data/47/ord_dataset-47eaacc46c3a4487bbdf99adb1a15e41.parquet (CC-BY-SA-4.0)
+# sizes (bytes): S 189018, R 114911, B 239590, A 8355467; types checked (Parquet magic PAR1 / ASCII CSV).
+
+e18e7f7afa6639bbec35c2f52ccace4ecc39eb0994814984e53cf8b3b569579e  data/raw/l2/S_cernak_suzuki/ord_dataset-3b8a2ef300e145468579027f206a3ac8.parquet
+d968dedeac6e3448410bf792ef5031ac5795b8e2a352f7b2a836ff0125de49f7  data/raw/l2/R_cernak_redam/ord_dataset-2be11f57f3304e678ea8469baf6dd1bc.parquet
+be76bee796d4ba3b06b5c1b71d904212e5f52e2a64491b0aeb5544b32435999c  data/raw/l2/B_nippa_borylation/experimental_rxndata.csv
+6e8751a2c72b267a4dcb512bdc670db6d043fdbac5dc28d7bbbcb36134716760  data/raw/l2/A_aichemeco_amide/ord_dataset-47eaacc46c3a4487bbdf99adb1a15e41.parquet
