@@ -5,7 +5,8 @@ model-free rule and precedents in the prompt, for five backbones from cached LLM
 
 Split. Papers of the precedent subsets ordered by publication date (data/derived/paper_dates.json, as in the stream
 experiments); the earliest 30 % of papers are the development split, the rest the test split. Every hyperparameter
-(scope of the design, s, sigma, gate g, alpha, alpha_r, beta) is chosen on the development questions only, separately
+(scope of the design, definition of the centre score, s, sigma, gate g, alpha, alpha_r, beta) is chosen on the
+development questions only, separately
 per backbone and subset, by the highest expected accuracy (ties: higher mean posterior probability on the answer set,
 then grid order). Test accuracy is reported on the remaining 70 % of papers and, for reference, on the full set (which
 contains the development questions).
@@ -21,6 +22,10 @@ Comparators (as published: s8_final / s11_partial_eval, decode.DesignStructuredD
   in prompt        the with-precedents output (argmax, prior tie-break)
 ARC-GP-static accuracies are expected accuracies over exact ties of the decision score; DSD and the LLM arms use their
 published deterministic tie-breaks.
+v1 / v2. The first run offered only the candidate-only centre score (DSD's centre). v2 (this script) adds the
+table-design centre (candidates and measured rows) as a second definition, after a development-split diagnosis made
+once the v1 test numbers had been seen; v1 is reproduced exactly as the restriction of the grid to the candidate
+centre ('|v1' arms).
 
 Outputs: per-question records only under runs/arcgp_static/ (git-ignored); aggregates without question text or ids in
 runs/results/arcgp/static.{json,md}. CPU only, at most 8 processes.
