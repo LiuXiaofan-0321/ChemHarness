@@ -1,0 +1,62 @@
+# ARC-GP per-term-routing ablation manifest (sha256). Written by scripts/arcgp/ablation_shared.py freeze.
+# created 2026-12-03 01:35:25
+# A new entry next to holdout_manifest.txt and contextual_manifest.txt (both left unchanged). chemharness/arcgp.py differs from the hash in those two manifests: the ablation options were added to decision_weights; v3 itself is reproduced seed by seed (checked on T1-T5 before this freeze and again in the holdout run).
+
+c82befb5bdb96f7852ba3b770984ca5433087ca30efea394fccb023c9123ab71  chemharness/arcgp.py
+2d465b0c7056d10144529965d84ddabe45248086594f3c031bd823670df8885d  chemharness/harness.py
+6b5299dbc74b2ed78a166db626c32b727864ff9190820cafcbb3a41404f28bcc  chemharness/structure.py
+4dd1ae6026309c0b13a8244836309d01415127f7f18ac493792f3f8bfe77666a  chemharness/memory.py
+63c86f8a0b76430458104289c6368382447f79794316955e6de44b49f5302d93  chemharness/mechrole.py
+81ae0578c671263985e751bd4dd4afc65cb6396df5d8b84fd624d6ac68e60f88  chemharness/acquire.py
+9bfd0aaa617533f59506f88cfdc140824e39da8849280e47a50c44a1429ac078  chemharness/types.py
+bc0e1695bf9f0b935b529eb885a0f2da06c47c8767ba136b44d36b06ee424ddc  scripts/arcgp/run_holdout.py
+7798726cae342264be4666fafe92b9cc642da807c2603df9eb72e8092dbd801f  scripts/arcgp/run_dev.py
+f6cc6afd2dbde3f6e72e2a6907128e83f5425c5d23f3fd42f1203aab57fa6cb6  scripts/arcgp/run_loco.py
+e6b971afcea086a0f7b2a5a2136c658504a1da6321e899c5a929462e4416cb84  scripts/mech_role/transfer_bo.py
+d49bd862c83fef5618e46591ae29f46bb07aa479a06d1837c6ca8f27b2228f88  scripts/mech_role/seq_eval.py
+1ce536bb0184e559e2dc24382df8e6fd13337ede02791ea899eec54a26968155  scripts/mech_role/tables.py
+bebe46558f132e17076edb13d570033e51ffe790ce85bc35c377a71d534fbdca  scripts/mech_role/kernel.py
+9f081133dfe11ade286e5a963923dfa7f3af05aaf21c2a4438d35d50c8e35f90  tests/test_arcgp.py
+ccece2bd8f60f261c40bd874382108b79234a8ee2c0a0c9083cf472ced576293  runs/results/arcgp/dev_v3.json
+18b758e6381613e2512f3b180e0e121b2e8796267e0238098f0e7d1239994c53  scripts/arcgp/ablation_shared.py
+9ec97ab0e2f1826b80c848aaa408023bcdbfa7033fa57f325f1817569555aedb  tests/test_arcgp_shared.py
+b083cc9fd723552f09f55a8d35f096baaedf4eda9457ea9cb19a91aa9a55ea35  scripts/arcgp/contextual_gp.py
+66a68c4607a48d21a4a42d6828f9358fcbe84c8d53a3778c724060119dac36b4  runs/results/arcgp/ablation_shared_dev.json
+c9ca778d8505d9494b0a7d49616eabd92ce7182106e0c4136185370fd93031a8  runs/results/arcgp/holdout.json
+3a3a4a50a6318b958b0c0d7d617556b974caf67ca09a438da272aaccf510f4ea  runs/results/arcgp/holdout_manifest.txt
+f255b062d9263990cc3f5ba535ad7a0708dcd828dd64b1b6baa1d5001cea2857  runs/results/arcgp/contextual.json
+d9cae8f8456e4aea240b5ba2ad536094efd65b1abcc77f4a7a948e54b93a8e3f  runs/results/arcgp/contextual_manifest.txt
+aee7489f19590dcb3c222269f8cbe614fb08f79544c108f8bbf236e2e339bf3d  data/raw/hte3_bandit_opt/datasets_merck-cn.csv
+d5216a673eefbaacc4ae961f4ff6acb73dbc1c83e37d0548fa7eaf84bbe5607c  data/raw/hte3_bandit_opt/datasets_nib-etoh.csv
+be9fccf4c4bee7fa2b868cbbf5e813d2a29765e4ffc1f92c84b450c8381d5f99  data/raw/hte3_bandit_opt/datasets_nib-meoh.csv
+2e07b31fdc537098feb11cbf53dacdbaeffcb946b565144d77edaeb8d97bddfd  data/raw/hte_arylation/experiment_index.csv
+
+ARC-GP per-term-routing ablation: holdout protocol (fixed after the development run on T1-T5 and before any ablation
+arm was run on a holdout table)
+Question: does per-term (per-factor) routing carry v3's gains, or does the rest of the model?
+Arms (new; each run once on H1, H2, H2a, H3 with run_holdout's loaders, budgets 10 / 8 / 10 / 20, 5 seeds, every other
+  task as a source, transfer_bo.pick tie-break; metric = steps to the first relative response >= 0.95, budget + 1 if
+  never; secondary: mean simple regret, first-pick relative response, zero-shot walk):
+  shared_support        preset('shared_support'): v3 with every main term on ONE common support (each main term that
+                        support or private), per-term kriging weights inside it; same lattice, size prior, LOSO walk
+                        loss, eta = sqrt(8 log K / n) with the arm's own K, Stage 2 and EI as v3.
+  shared_no_private     preset('shared_no_private'): one common support, no per-term private option.
+  shared_tied           preset('shared_tied'): one common support and one common simplex posterior (identical source
+                        weights for every main term), no per-term private option.
+  shared_tied_evidence  shared_tied with Stage-1 evidence weights (eta = 1) instead of the walk loss.
+  v3_no_private         v3 without the per-term private option of the main terms.
+  v3_evidence           v3's structure space with Stage-1 evidence weights (eta = 1).
+  v3_main               v3 with every interaction term private.
+  v3 is re-run only as a reproduction check of the stored holdout.json rows (must agree seed by seed); not a new arm.
+By construction: on H2 (one factor) every common-support arm equals v3 exactly; on H2a (dictionary {0, I}, lattice
+  {private, pool}) shared_support has v3's structure space. Per-term routing can matter only on H1 and H3.
+Primary comparisons: d = v3 - shared_support and d = v3 - shared_tied on H1, H2, H3, paired by task; campaign-bootstrap
+  95% CIs (4000 resamples) and two-sided bootstrap p; Holm over these 6 tests. H2a and every other comparison
+  (other arms, the decomposition chain, references v2 / data / RGPE from holdout.json and the contextual GP from
+  contextual.json) are descriptive (raw CIs). Faster / slower / tied task counts reported for every comparison.
+Reading rule: per-term routing carries a measurable gain on a holdout table iff v3 - shared_support < 0 or
+  v3 - shared_tied < 0 with Holm-adjusted p < 0.05. Otherwise no gain from per-term routing is claimed for that table.
+Decomposition (descriptive): telescoping chain v3 -> shared_support (a1) -> shared_no_private (b) -> shared_tied (a2)
+  -> shared_tied_evidence (c) -> contextual GP (r), per table; alternative orders as listed in ablation_shared.py ALT.
+No re-runs after results are seen; a documented bug fix needs --rerun-reason and a new manifest (freeze --reason).
+

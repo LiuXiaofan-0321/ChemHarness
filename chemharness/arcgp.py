@@ -69,6 +69,12 @@ then re-weights the structures by its own observations exactly as in Stage 2 (pr
 (eta -> inf) over a restricted structure set with the heuristic's own LOO score is the transfer-form gate and the
 structure gate (gibbs_weights).
 
+Structure-space ablations of v3 (presets 'shared_support', 'shared_no_private', 'shared_tied'; ARCConfig.main_share,
+main_private, struct_loss): the same code path with the main terms constrained to ONE common support (each main term
+either that support or, with main_private, private), or additionally to one common simplex posterior (tied_fit: every
+main term gets the same kriging weights); struct_loss='evidence' replaces the LOSO walk loss by -log Stage-1 evidence
+with eta = 1 (Bayes weights on the same structure space). Interaction terms keep their transfer forms.
+
 Corners (§8.1): every heuristic arm of the harness is ARC-GP restricted to a corner -- source scaling 'max', kriging
 weights in a BLUP limit of one support (route: pi_0, pi_I -> 0; uniform: pool, pi_I -> 0; flat / similarity: nugget
 limit pi_I -> 1), a transfer form for the interaction terms, and Stage 2 = the GP posterior mean of the ridge corrector
@@ -93,7 +99,7 @@ __all__ = [
     # v2 / v3
     "simplex_nodes_k", "support_lattice", "support_size", "lattice_log_prior", "load_role_votes", "fit_rho",
     "nested_loso", "csl_gate", "amls_gate", "walk_steps", "eta_rule", "gibbs_weights", "decision_weights",
-    "StructurePlan", "preset", "PRESETS",
+    "StructurePlan", "preset", "PRESETS", "tied_fit", "main_structures",
     # corners
     "CORNERS", "SourceEffects", "source_effects", "CornerSpec", "Corner", "RidgeStage2", "blup_weights", "corner_spec",
 ]
@@ -669,6 +675,14 @@ class ARCConfig:
     structure: str = "evidence"    # 'evidence' (spec / v2: Stage-1 BMA) | 'decision' (v3: Gibbs weights on LOSO walk)
     eta_dec: float = -1.0          # v3 learning rate on the normalised cumulative walk loss; < 0 = eta_rule(K, n)
     eta_scale: float = 1.0         # multiplier on eta_rule (ablation only; primary 1)
+    # ---- v3 structure-space ablations (defaults = v3; see decision_weights, presets 'shared_*')
+    main_share: str = "none"       # main terms: 'none' (own support per term, v3) | 'support' (one common support for
+                                   # every main term; kriging weights still per term) | 'tied' (one common support AND one
+                                   # simplex posterior: identical source weights for every main term)
+    main_private: bool = True      # per-term private option of the main terms (False: no per-term opt-out; a common
+                                   # support may still be 'private' for every main term at once)
+    struct_loss: str = "walk"      # v3 structure loss: 'walk' (LOSO decision loss, eta rule) | 'evidence' (-log Stage-1
+                                   # evidence with eta = 1: Bayes weights on the same structure space)
 
     def as_dict(self) -> dict:
         return dict(self.__dict__)
@@ -1223,13 +1237,113 @@ def _align(outer: list, inner_names: list) -> np.ndarray:
     return np.array(out, int)
 
 
+def tied_fit(terms: list, hyps: list, Ws: list, dictionary: Dictionary, n_src: int) -> dict:
+    """Common support AND common simplex posterior for several (main) terms: the shared-coregionalisation / context-ICM
+    restriction of ARC-GP to the main effects. For a support h the log evidence at a node pi is the sum over terms of
+    term_fit's Jeffreys-integrated node log evidence (one scale per term); log p(B | h) = log mean_pi exp(sum_e l_e);
+    the node posterior is shared, so every term gets the same kriging weights w_bar(h) (C,), while the residual
+    variances v_bar(h, e) keep each term's own scale. With one term the arithmetic is term_fit's.
+    Returns log_ev (H,), w (H, C) and v (H, E) (None without a target row)."""
+    C = n_src
+    has_t = dictionary.n > C
+    G_SS = dictionary.G[:, :C, :C]
+    G_St = dictionary.G[:, :C, C] if has_t else None
+    log_ev, wbar, vbar = [], [], []
+    for h in hyps:
+        T, k = _hyp_nodes(h, dictionary.names, G_SS, G_St)
+        L = np.linalg.cholesky(T)
+        logdet = 2 * np.log(np.diagonal(L, axis1=1, axis2=2)).sum(1)
+        ell, s2s, X0 = 0.0, [], None
+        for term, W in zip(terms, Ws):
+            d = term.d
+            rhs = W[None].repeat(len(T), 0) if k is None else np.concatenate([np.broadcast_to(W, (len(T), C, C)),
+                                                                              k[:, :, None]], 2)
+            X = np.linalg.solve(T, rhs)
+            Q = np.maximum(np.trace(X[:, :, :C], axis1=1, axis2=2), 1e-300)
+            s2s.append(Q / max(C * d - 2, 1))
+            ell = ell + (-(d / 2) * logdet - (C * d / 2) * np.log(Q))
+            X0 = X if X0 is None else X0
+        log_ev.append(float(logsumexp(ell) - np.log(len(ell))))
+        if not has_t:
+            continue
+        om = np.exp(ell - logsumexp(ell))
+        w = X0[:, :, C]
+        wb = om @ w
+        dw = w - wb
+        kw = np.einsum("nc,nc->n", k, w)
+        vv = [float(om @ np.maximum(s2 * (1 - kw), 0.0) + om @ (np.einsum("nc,cd,nd->n", dw, W, dw) / term.d))
+              for term, W, s2 in zip(terms, Ws, s2s)]
+        if h.private:                                                    # closed form (w = 0), as in term_fit
+            wb = np.zeros(C)
+            vv = [float(np.trace(W)) / max(C * term.d - 2, 1) for term, W in zip(terms, Ws)]
+        wbar.append(wb)
+        vbar.append(vv)
+    return {"log_ev": np.array(log_ev), "w": np.array(wbar) if has_t else None,
+            "v": np.array(vbar) if has_t else None}
+
+
+def main_structures(cfg: ARCConfig, hyps: list, log_priors: list) -> tuple:
+    """Main-term part of the v3 structure set: rows (R, m) of option indices into each main term's hypothesis list and
+    their log prior (R,), in the lexicographic order of the per-term product.
+      main_share 'none'               the product of the per-term lattices (v3); prior = product of the lattice priors.
+                                      main_private=False drops 'private' from every term (priors renormalised).
+      'support' / 'tied', private     one common non-private support S, each main term S or private (not all private),
+                                      plus the all-private row; prior p(S | non-private) x prod_e q(private_e) with
+                                      q(private) = the lattice prior of 'private' (for m = 1 this is the lattice).
+      'support' / 'tied', no private  one common support S (any lattice element, 'private' = all private); prior = the
+                                      lattice prior.
+    A common support needs identical main-term lattices and priors (no per-term LLM tilt)."""
+    m = len(hyps)
+    lpm = [np.asarray(lp, float) for lp in log_priors]
+    priv = [next(i for i, h in enumerate(H) if h.private) for H in hyps]
+    if cfg.main_share == "none":
+        opts = [list(range(len(H))) if cfg.main_private else [k for k in range(len(H)) if k != p]
+                for H, p in zip(hyps, priv)]
+        rows = np.array(list(itertools.product(*opts)), int).reshape(-1, m)
+        lq = lpm if cfg.main_private else [lp - np.log1p(-np.exp(lp[p])) for lp, p in zip(lpm, priv)]
+        return rows, sum(lq[i][rows[:, i]] for i in range(m))
+    if cfg.main_share not in ("support", "tied"):
+        raise ValueError(cfg.main_share)
+    names = [h.name for h in hyps[0]]
+    for H, lp in zip(hyps[1:], lpm[1:]):
+        if [h.name for h in H] != names or not np.allclose(lp, lpm[0]):
+            raise ValueError("a common support needs identical main-term lattices and priors")
+    l0, p = lpm[0], priv[0]
+    rows, lp = [], []
+    if not cfg.main_private:
+        for k in range(len(names)):
+            rows.append([k] * m)
+            lp.append(float(l0[k]))
+    else:
+        lq1, lq0 = float(l0[p]), float(np.log1p(-np.exp(l0[p])))
+        rows.append([p] * m)
+        lp.append(m * lq1)
+        for k in range(len(names)):
+            if k == p:
+                continue
+            for mask in itertools.product([0, 1], repeat=m):
+                if all(mask):
+                    continue
+                first = mask.index(0)
+                rows.append([p if b else k for b in mask])
+                lp.append(float(l0[k]) + sum((lq1 if b else lq0) for i, b in enumerate(mask) if i != first))
+    rows, lp = np.array(rows, int).reshape(-1, m), np.array(lp)
+    order = np.lexsort(rows.T[::-1])
+    return rows[order], lp[order]
+
+
 def decision_weights(arc: "ARCGP", walk_cap: float) -> dict:
     """v3 Stage-1 structure weights. Structures S = (support of every main term) x (transfer form of every interaction
     term: private / transferred with its evidence-averaged non-private support). L_dec(S) = sum over held-out sources
     of the normalised walk loss of S's zero-shot mean (nested_loso); w(S) ∝ pi(S) exp(-eta L_dec(S)) with
     pi(S) = prod_main lattice prior x prod_inter 1/2 and eta = eta_rule(K, n) (or cfg.eta_dec). Returns the full
     weight table (loss, log prior, log w over all K structures), the plan for Stage 2 (top cfg.cap structures) and
-    diagnostics."""
+    diagnostics.
+
+    Ablations (same path): cfg.main_share / main_private restrict the main-term part of S (main_structures); 'tied'
+    also replaces every main term's kriging weights by the common-simplex ones (tied_fit, outer fit and every held-out
+    fit). cfg.struct_loss = 'evidence' weights S by its Stage-1 evidence instead (eta = 1; interaction 'transfer' =
+    the non-private BMA evidence under the renormalised lattice prior); the walk loss is still reported."""
     cfg, fits, held = arc.cfg, arc.fits, arc.held
     E = len(fits)
     main = [e for e in range(E) if fits[e].term.kind == "main"]
@@ -1237,6 +1351,11 @@ def decision_weights(arc: "ARCGP", walk_cap: float) -> dict:
     n = len(held)
     near = np.stack([r["near"] for r in held])
     obs = np.stack([r["obs"] for r in held])
+    tied = cfg.main_share == "tied" and len(main) > 1                    # one main term: tied = per-term (exactly)
+    if cfg.main_share == "tied" and cfg.main_private:
+        raise ValueError("main_share='tied' is defined without the per-term private option (main_private=False)")
+    if cfg.struct_loss not in ("walk", "evidence"):
+        raise ValueError(cfg.struct_loss)
     # held-out zero-shot means per main option (H_e, n, N) and per transferred interaction (n, N)
     MU = {}
     for e in main:
@@ -1244,33 +1363,64 @@ def decision_weights(arc: "ARCGP", walk_cap: float) -> dict:
         for r in held:
             t = r["terms"][e]
             idx = _align(fits[e].hyps, t["names"])
-            cols.append((t["w"] @ t["PY"])[idx])
+            if tied:
+                inner = [i for i in range(arc.C) if i != r["j"]]
+                Dj = arc.dictionary.restrict(inner, r["j"])
+                tj = [r["terms"][q] for q in main]
+                assert all(x["names"] == t["names"] for x in tj)
+                tf = tied_fit([fits[q].term for q in main], t["hyps"], [x["PY"] @ x["PY"].T for x in tj], Dj,
+                              arc.C - 1)
+                cols.append((tf["w"] @ t["PY"])[idx])
+            else:
+                cols.append((t["w"] @ t["PY"])[idx])
         MU[e] = np.stack(cols, 1)
     MT = [np.stack([_bma(r["terms"][e], nonprivate=True)[0] for r in held]) for e in inter]
     taus = np.array(list(itertools.product([0, 1], repeat=len(inter))), int).reshape(2 ** len(inter), len(inter))
     Mtau = np.einsum("ti,ink->tnk", taus, np.stack(MT)) if inter else np.zeros((1, n, near.shape[1]))
-    Hs = [len(fits[e].hyps) for e in main]
-    loss = np.empty(Hs + [len(taus)])
+    rows, lp_rows = main_structures(cfg, [fits[e].hyps for e in main], [fits[e].log_prior for e in main])
+    R, nt = len(rows), len(taus)
     cap = float(walk_cap)
-    for idx in itertools.product(*[range(h) for h in Hs[:-1]]):
-        base = sum((MU[main[i]][k] for i, k in enumerate(idx)), np.zeros(near.shape))
-        A = base[None, None] + MU[main[-1]][:, None] + Mtau[None]
-        wk = walk_steps(A, near, obs, cap)
-        loss[idx] = ((wk - 1.0) / (cap - 1.0)).sum(-1)
+    loss = np.empty((R, nt))
+    per = max(1, int(2e7 // max(1, nt * near.size)))
+    for i0 in range(0, R, per):
+        rr = rows[i0:i0 + per]
+        base = np.zeros((len(rr),) + near.shape)
+        for i, e in enumerate(main):
+            base = base + MU[e][rr[:, i]]
+        wk = walk_steps(base[:, None] + Mtau[None], near, obs, cap)
+        loss[i0:i0 + per] = ((wk - 1.0) / (cap - 1.0)).sum(-1)
     loss = loss.reshape(-1)
-    grids = np.array(list(itertools.product(*[range(h) for h in Hs], range(len(taus)))), int)
-    lpm = [np.asarray(fits[e].log_prior, float) for e in main]
-    lprior = sum(lpm[i][grids[:, i]] for i in range(len(main))) + len(inter) * np.log(0.5)
+    grids = np.concatenate([np.repeat(rows, nt, 0), np.tile(np.arange(nt), R)[:, None]], 1)
+    lprior = np.repeat(lp_rows, nt) + len(inter) * np.log(0.5)
     K = len(loss)
-    eta = (cfg.eta_dec if cfg.eta_dec >= 0 else eta_rule(K, n) * cfg.eta_scale)
-    lw = gibbs_weights(lprior, loss, eta)
+    tf_out = None
+    if tied:
+        tf_out = tied_fit([fits[e].term for e in main], fits[main[0]].hyps, [arc.PY[e] @ arc.PY[e].T for e in main],
+                          arc.dictionary, arc.C)
+    if cfg.struct_loss == "evidence":
+        if tied:
+            le_main = tf_out["log_ev"][rows[:, 0]]
+        else:
+            le_main = sum(fits[e].log_ev[rows[:, i]] for i, e in enumerate(main))
+        le_int = np.zeros(nt)
+        for j, e in enumerate(inter):
+            f = fits[e]
+            pv = np.array([h.private for h in f.hyps])
+            lpn = np.where(pv, -np.inf, f.log_prior)
+            le_tr = float(logsumexp(lpn + f.log_ev) - logsumexp(lpn))
+            le_int = le_int + np.where(taus[:, j] == 1, le_tr, float(f.log_ev[pv][0]))
+        eta = 1.0
+        lw = gibbs_weights(lprior, -(le_main[:, None] + le_int[None, :]).reshape(-1), eta)
+    else:
+        eta = (cfg.eta_dec if cfg.eta_dec >= 0 else eta_rule(K, n) * cfg.eta_scale)
+        lw = gibbs_weights(lprior, loss, eta)
     # Stage-2 options: main = every lattice hypothesis; interaction = private / transferred (non-private BMA)
     names, ws, vs, priv = [None] * E, [None] * E, [None] * E, [None] * E
-    for e in main:
+    for i, e in enumerate(main):
         f = fits[e]
         names[e] = [h.name for h in f.hyps]
-        ws[e], vs[e] = f.w_bar, f.v_bar
-        priv[e] = next(i for i, h in enumerate(f.hyps) if h.private)
+        ws[e], vs[e] = (tf_out["w"], tf_out["v"][:, i]) if tied else (f.w_bar, f.v_bar)
+        priv[e] = next(j for j, h in enumerate(f.hyps) if h.private)
     for e in range(E):
         if e in main:
             continue
@@ -1298,10 +1448,26 @@ def decision_weights(arc: "ARCGP", walk_cap: float) -> dict:
         np.add.at(acc, full[:, e], pw)
         marg[fits[e].term.name] = {nm: float(a) for nm, a in zip(names[e], acc)}
     s_map = int(order[0])
+    # how much weight sits on structures without per-term routing: every main term on one support ('common'), or every
+    # non-private main term on one support ('common_np' = the shared_support space); prior masses for reference
+    fm = full[:, main]
+    pm = np.array([priv[e] for e in main])
+    same_lat = all(names[e] == names[main[0]] for e in main)
+    common = (fm == fm[:, :1]).all(1)
+    npm = fm != pm[None]
+    first = fm[np.arange(K), npm.argmax(1)]
+    common_np = (~npm | (fm == first[:, None])).all(1)
+    p0 = np.exp(lprior - logsumexp(lprior))
+    nan = float("nan")
     return {"plan": plan, "loss": loss, "log_prior": lprior, "log_w": lw, "eta": float(eta), "K": int(K), "n": int(n),
             "map": {fits[e].term.name: names[e][full[s_map, e]] for e in range(E)}, "map_w": float(pw[s_map]),
             "map_loss": float(loss[s_map] / n * (cap - 1) + 1), "min_mean_walk": float(loss.min() / n * (cap - 1) + 1),
-            "ess": float(1.0 / np.sum(pw ** 2)), "marginals": marg, "kept_mass": float(np.exp(logsumexp(lw[order])))}
+            "ess": float(1.0 / np.sum(pw ** 2)), "marginals": marg, "kept_mass": float(np.exp(logsumexp(lw[order]))),
+            "common_mass": float(pw[common].sum()) if same_lat else nan,
+            "common_np_mass": float(pw[common_np].sum()) if same_lat else nan,
+            "prior_common_mass": float(p0[common].sum()) if same_lat else nan,
+            "prior_common_np_mass": float(p0[common_np].sum()) if same_lat else nan,
+            "mean_walk_w": float(pw @ loss / n * (cap - 1) + 1)}
 
 
 # ================================================================================================ presets
@@ -1313,6 +1479,11 @@ PRESETS = {
     "v2-amls": {**_V2, "gate": "amls"},                           # v2 with the argmax-log-score gate (§8.3)
     "v2-main": {**_V2, "terms": "main", "gate": "none"},          # v2, interactions private
     "v3": {**_V2, "gate": "none", "structure": "decision"},       # v3: decision-focused Gibbs structure weights
+    # v3 structure-space ablations (same code path; scripts/arcgp/ablation_shared.py)
+    "shared_support": {**_V2, "gate": "none", "structure": "decision", "main_share": "support"},
+    "shared_no_private": {**_V2, "gate": "none", "structure": "decision", "main_share": "support",
+                          "main_private": False},
+    "shared_tied": {**_V2, "gate": "none", "structure": "decision", "main_share": "tied", "main_private": False},
 }
 
 
