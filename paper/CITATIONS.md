@@ -261,3 +261,79 @@ All URLs were fetched on 2026-12-02 and returned HTTP 200 directly, with no redi
   - GPT-6.2-Sol: Jun 01, 2026.
 
   These are not release dates, so item 2 stays open.
+
+---
+
+## 8. Additions of 2026-12-02 for `paper/draft_v5.md` (29 keys)
+
+These are the 29 keys that `draft_v5.md` (ARC-GP) cites but that were missing from `refs.bib`. Each paper was identified from the sentence that cites it. `refs.bib` now has 94 entries.
+- **Generator.** `make_additions3.py` in the session scratchpad copies authors, titles, venues and pages from the cached records in `refs3/cache/`.
+- **Compile check.** A scratch compile with tectonic, `icml2027.bst` and `\nocite{*}` gives 94 `\bibitem`s and no BibTeX warnings.
+- **No existing entry changed.** The sha256 of the original 65-entry prefix is unchanged.
+- **`paper/icml/refs.bib`.** It was a byte-identical copy of `paper/refs.bib`, and `paper/icml/main.tex` reads it. It was not updated: copy the file before the next ICML build.
+
+Abbreviations: **PMLR** = `proceedings.mlr.press` paper page (citation_* meta and PMLR BibTeX); **NIPS** = `papers.nips.cc` abstract page (citation_* meta and `-Bibtex.bib`); **OR** = OpenReview v1 API (`api.openreview.net/notes/search`).
+
+| Key | Paper (draft use) | Verified venue | Source |
+|---|---|---|---|
+| `alvarez2012kernels` | Kernels for vector-valued functions: a review (ICM/LMC) | Found. Trends Mach. Learn. 4(3):195–266, 2012 | CR 10.1561/2200000036 |
+| `bonilla2007multitask` | Multi-task GP prediction (ICM, MTGP baseline) | NeurIPS 20, 2007 | NIPS 2007 hash 66368270… |
+| `bonilla2007kernel` | Kernel multi-task learning using task-specific features (task-feature kernels) | AISTATS 2007, PMLR 2:43–50 | PMLR v2/bonilla07a |
+| `krause2011contextual` | Contextual GP bandit optimization | NeurIPS 24, 2011 | NIPS 2011 hash f3f1b7fc… |
+| `perrone2018ablr` | Scalable hyperparameter transfer learning (ABLR) | NeurIPS 31, 2018 | NIPS 2018 hash 14c879f3… |
+| `wistuba2021fsbo` | Few-shot BO with deep kernel surrogates (FSBO) | ICLR 2021 (OR venue "ICLR 2021 Poster") | AX 2101.07667; OR bJxgv5C3sYc |
+| `wang2024hyperbo` | Pre-trained GPs for BO (HyperBO) | JMLR 25(212):1–83, 2024 | https://jmlr.org/papers/v25/23-0269.bib |
+| `oh2019combo` | COMBO | NeurIPS 32, 2019 | NIPS 2019 hash 2cb6b103… |
+| `ru2020cocabo` | CoCaBO | ICML 2020, PMLR 119:8276–8285 | PMLR v119/ru20a |
+| `duvenaud2011additive` | Additive Gaussian processes | NeurIPS 24, 2011 | NIPS 2011 hash 4c5bde74… |
+| `durrande2013anova` | ANOVA kernels and RKHS of zero-mean functions | J. Multivariate Anal. 115:57–67, 2013 | CR 10.1016/j.jmva.2012.08.016 |
+| `kandasamy2015addbo` | Add-GP-UCB | ICML 2015, PMLR 37:295–304 | PMLR v37/kandasamy15 |
+| `lu2022oak` | Additive GPs revisited (OAK) | ICML 2022, PMLR 162:14358–14383 | PMLR v162/lu22b |
+| `duvenaud2013structure` | Compositional kernel search | ICML 2013, PMLR 28:1166–1174 | PMLR v28/duvenaud13; authors from AX 1302.4922 |
+| `gardner2017additive` | Additive structure for BO | AISTATS 2017, PMLR 54:1311–1319 | PMLR v54/gardner17a |
+| `bissiri2016general` | Generalised-Bayes belief updating | JRSS-B 78(5):1103–1130, 2016 | CR 10.1111/rssb.12158 |
+| `anderson1973covariance` | Covariance matrices with linear structure | Ann. Statist. 1(1):135–141, 1973 | CR 10.1214/aos/1193342389 |
+| `scott2010multiplicity` | Bayes multiplicity adjustment in variable selection | Ann. Statist. 38(5):2587–2619, 2010 | CR 10.1214/10-AOS792 |
+| `peters2016icp` | Invariant causal prediction | JRSS-B 78(5):947–1012, 2016 | CR 10.1111/rssb.12167 |
+| `hvarfner2022pibo` | πBO | ICLR 2022 (OR venue "ICLR 2022 Poster") | AX 2204.11051; OR MMAeCXIa89 |
+| `jones1998ego` | Expected improvement (EGO) | J. Global Optim. 13(4):455–492, 1998 | CR 10.1023/A:1008306431147 |
+| `srinivas2010gpucb` | GP-UCB regret | ICML 2010, pp. 1015–1022 (Omnipress) | Official ICML 2010 BibTeX, https://icml.cc/Conferences/2010/papers/icml2010.bib (entry `icml2010_129`); paper 422 on icml.cc |
+| `cesabianchi2006prediction` | Prediction, Learning, and Games (exponential weights) | Cambridge University Press, 2006 | CR 10.1017/CBO9780511546921; Cambridge Core book page |
+| `catoni2007pacbayes` | PAC-Bayesian supervised classification | IMS Lecture Notes Monograph Series 56, 2007 | AX 0712.0248 (title, author, DOI); its PDF title page (ISBN 978-0-940600-72-0); CR DOI record (series, volume, year) |
+| `mcallester1999pacbayes` | PAC-Bayesian model averaging (KL bound for all posteriors) | COLT 1999, pp. 164–170 (ACM) | CR 10.1145/307400.307435 |
+| `rudelson2013hansonwright` | Hanson–Wright inequality | Electron. Commun. Probab. 18:1–9, 2013 | CR 10.1214/ECP.v18-2865; AX 1306.2872 |
+| `diks2011tails` | Censored-likelihood scoring rule | J. Econometrics 163(2):215–230, 2011 | CR 10.1016/j.jeconom.2011.04.001 |
+| `santanilla2015nanomole` | H1 holdout: Merck C–N coupling (`datasets_merck-cn.csv`) | Science 347(6217):49–53, 2015 | CR 10.1126/science.1259203 |
+| `stevens2022nib` | H2 holdout: Ni-catalysed borylation (`datasets_nib-etoh.csv`, `datasets_nib-meoh.csv`) | Organometallics 41(14):1847–1864, 2022 | CR 10.1021/acs.organomet.2c00089 |
+
+**Dataset checks.** `data/raw/hte3_bandit_opt/datasets_README.md` (from the bandit-optimization repository, commit ae3e910) names the sources:
+- `merck-cn.csv` is Santanilla et al., *Science* 2015, DOI 10.1126/science.1259203.
+- `nib-etoh.csv` and `nib-meoh.csv` are Stevens et al., *Organometallics* 2022, DOI 10.1021/acs.organomet.2c00089.
+
+`SOURCE.txt` in the same folder agrees. The draft's dimensions match the files, parsed with pandas under `-I`:
+- **H1.** 32 electrophile–nucleophile pairs × 48 cells (6 catalysts × 8 bases). One pair, e5/n13, is all zero, which leaves the draft's 31 non-constant campaigns. The outcome is `relative_count`, the bounded ion-count ratio.
+- **H2.** 33 substrates × 2 solvents gives 66 tasks, each × 23 ligands.
+
+**Identification notes.**
+- **`bonilla2007kernel` vs `bonilla2007multitask`: not a duplicate.** The draft uses them for different things, and they are different papers.
+  - `bonilla2007kernel` is cited for "task-feature kernels" and contextual GPs: Bonilla, Agakov and Williams, AISTATS 2007.
+  - `bonilla2007multitask` is cited for ICM and the MTGP baseline: Bonilla, Chai and Williams, NeurIPS 2007.
+  - Both keys are kept. They render as Bonilla et al. (2007a) and (2007b).
+- **`mcallester1999pacbayes`.** McAllester published two PAC-Bayes papers in 1999. The draft (Prop. 1(b), App. A) cites this key for a bound that holds for all posteriors ρ in terms of KL(ρ‖π). That is the result of *PAC-Bayesian model averaging* (COLT 1999), so that paper is used.
+  - The other paper, *Some PAC-Bayesian theorems* (Machine Learning 37(3):355–363, CR 10.1023/A:1007618624809), states its bounds for single hypotheses and sets. Use it only if that was meant.
+  - Neither publisher abstract page could be fetched (ACM 403; Springer returned a stub), so this choice rests on the draft's usage.
+- **`srinivas2010gpucb`.** This is the ICML 2010 paper. The arXiv record 0912.3995 carries the DOI of the later IEEE Trans. Inf. Theory version, so no arXiv eprint is attached, to avoid mixing the two.
+
+**Record discrepancies.**
+- **Duvenaud 2013.** PMLR lists the last author as "Zoubin, Ghahramani", with given and family names swapped. The author list is taken from arXiv 1302.4922 ("Ghahramani, Zoubin"); venue and pages are from PMLR.
+- **πBO.** The OpenReview `authors` field and arXiv put Nardi last; OpenReview's generated `_bibtex` puts him fourth. The bib follows the first two.
+- **Catoni.** The Crossref record for DOI 10.1214/074921707000000391 has title "Preface" and no author. Title and author are taken from arXiv and the monograph's title page, which has "Pac-Bayesian" (sic) in the title.
+- **Name forms as recorded.**
+  - NeurIPS records give short given names ("Chai, Kian", "Ong, Cheng", "Rasmussen, Carl").
+  - Crossref and Cambridge Core give "Nicolo" and "Gabor" without accents. `auer2002exp3` has "Nicol{\`o}"; both render as "N." under `icml2027.bst`.
+  - PMLR gives "Poczos" without an accent.
+- **Formatting only.** "®" is dropped from the Foundations and Trends journal name. The COLT booktitle is title-cased from Crossref's lower-case form, with "(COLT)" added from the Crossref event acronym. Proper nouns are brace-protected.
+
+**No page numbers.** The NeurIPS proceedings records leave `pages` empty for `bonilla2007multitask`, `krause2011contextual`, `duvenaud2011additive`, `perrone2018ablr` and `oh2019combo`. dblp would have them, but it served a bot challenge today on dblp.org and both mirrors. ICLR has no pages. Project Euclid served a bot wall.
+
+**Keys not added.** None.
