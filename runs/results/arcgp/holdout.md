@@ -97,3 +97,5 @@ Comparator corner C* (chosen on the development tables): **data**. Holm family s
 - Before the freeze, `head -2` of the H1, H2 (EtOH) and H3 files displayed one data row each (one outcome value per file); no other outcome value or statistic was seen before the run.
 - v2's primary gate stays CSL (frozen recipe); the synthetic study meant to choose between CSL and AMLS (DIAGNOSIS_v2 §6.3) was not run; both gates are reported.
 - The LLM-prior variant and the role-routing / structure-gate corners are omitted: no role votes or annotations exist for the holdouts (no LLM calls allowed).
+
+**Correction (2026-12-03).** The line above understates what was seen before the freeze. In addition to the one data row per file shown by `head -2`, the dataset search (`research/algo_brainstorm/DIAGNOSIS_v2.md`) printed the overall outcome summaries (mean, sd, quantiles of the outcome column) of H1 and H2. No per-task, per-factor or transfer statistic was seen.
