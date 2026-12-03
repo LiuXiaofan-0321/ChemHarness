@@ -236,7 +236,7 @@ def build_tex(md: str, write: bool = True):
             tot = sum(lens)
             narrow = in_app or (tot <= 72 and ncol <= 4)  # fits one ICML column
             env, unit = ("table", "\\columnwidth") if narrow else ("table*", "\\textwidth")
-            widths = [max(0.08 if narrow else (0.06 if ncol >= 7 else 0.035), (0.99 - 0.052 * ncol if narrow else 0.99 - 0.025 * ncol) * l / tot) for l in lens]
+            widths = [max((0.08 if ncol <= 9 else 0.07) if narrow else (0.06 if ncol >= 7 else 0.035), (0.99 - 0.052 * ncol if narrow else 0.99 - 0.025 * ncol) * l / tot) for l in lens]
             spec = "".join("p{%.3f%s}" % (w, unit) for w in widths)
             sep = "\\setlength{\\tabcolsep}{4pt}" if ncol >= 7 else ""
             fsz = "\\footnotesize"
@@ -331,7 +331,7 @@ def build_icml(md: str) -> Path:
         body = body.replace(m.group(0), "\\begin{abstract}\n" + abs_txt + "\n\\end{abstract}\n")
     # drop the draft-status line under the title
     body = re.sub(r"^(\\emph\{|\*)Draft v.*$", "", body, flags=re.M)
-    running = "Which Past Campaign Should Inform Which Factor?"
+    running = "Separable, Not Similar"
     shutil.copy(PAPER / "refs.bib", ICML_DIR / "refs.bib")
     appendix = ""
     if "\\section*{Appendix}" in body:          # ICML: appendix goes after the references
