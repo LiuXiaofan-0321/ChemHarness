@@ -153,3 +153,28 @@ An addendum, written before any LLM call, gives the exact implementation for eac
 **If L-P1 fails:** the paper reports that the remedy does not transfer to new tables in the static setting.
 
 All results are reported whichever branch applies. Per-question records stay in gitignored directories; committed files contain aggregates only.
+
+## Amendment 1 (2026-12-03, before any analysis in this file is computed): A3, description-space vs effect-space similarity
+
+**Motivation.** Semantic similarity, the kind LLMs and retrieval use, reflects how humans name and describe molecules. Whether two reactions are scientifically related is a different question: do they respond to conditions in the same way? A3 asks how well the first predicts the second.
+
+**Tables.** The five held-out tables (H1, H2, H3, K, C), with the same tasks and grids as test L.
+
+**Effect-space similarity.** For tasks i and j, the Pearson correlation of their outcome profiles over the grid. Each profile is outcome divided by the task's maximum, then centred.
+
+**Description-space similarities.**
+- (a) Morgan Tanimoto of the varying substrate(s), where SMILES exist.
+- (b) TF-IDF cosine of the tasks' component names: the text an LLM or a retriever would see.
+- (c) Count of matching attribute values, using the attributes of the sequential runs.
+
+**Learned similarity (secondary).**
+- (d) Where the code exposes it, the main-term task correlation ARC-GP learns for the target, fitted on the sources only.
+- (e) As a reference, the same quantity from the contextual GP.
+
+**Measure.** Spearman correlation, over task pairs, between each similarity and effect-space similarity. A Mantel-style permutation of task labels gives p-values (4,000 permutations, seed 20261204). Results are reported per table and as an equal-weight mean.
+
+**Hypotheses (exploratory, no Holm).**
+- **A3-1.** The description-space similarities (a)–(b) predict effect-space similarity weakly: mean Spearman < 0.3.
+- **A3-2.** Where it is computable, the learned similarity (d) predicts effect-space similarity of held-out pairs better than (a)–(c).
+
+A3 changes no branch of the decision rule above. It is reported as the analysis behind the paper's "description similarity vs effect similarity" framing.
