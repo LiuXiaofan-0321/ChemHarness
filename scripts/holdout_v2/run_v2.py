@@ -239,20 +239,31 @@ def metadata(paths: dict):
 
 
 # ================================================================================================ tables (step >= 4)
-def build(tb: str, path) -> dict:
+def build(tb: str, path, synthetic: int | None = None) -> dict:
     """run_holdout.table_data-format dict of table tb (reads outcomes). Constant tasks are dropped (never targets or
-    sources), then attributes constant over the retained tasks are dropped; replicates averaged."""
+    sources), then attributes constant over the retained tasks are dropped; replicates averaged.
+    synthetic = seed: SMOKE TEST ONLY -- every outcome is replaced by a random additive + interaction surface (no
+    recorded outcome is read); used to check the pipeline end to end before the freeze."""
     import tables as T
     from chemharness import arcgp as A
     dz = design(tb, path)
-    rows = L.read_rows(path)
-    outc = L.outcome_k if tb == "K" else L.outcome_c
     vals = {}
-    for x, (_, r) in zip(dz["records"], rows):
-        v = outc(r)
-        if v is None:
-            continue
-        vals.setdefault((x["task"], tuple(x[f] for f in dz["factors"])), []).append(float(v))
+    if synthetic is None:
+        rows = L.read_rows(path)
+        outc = L.outcome_k if tb == "K" else L.outcome_c
+        for x, (_, r) in zip(dz["records"], rows):
+            v = outc(r)
+            if v is None:
+                continue
+            vals.setdefault((x["task"], tuple(x[f] for f in dz["factors"])), []).append(float(v))
+    else:
+        rng = np.random.default_rng(synthetic)
+        eff = {f: {lv: rng.normal() for lv in dz["grid"]["levels"][f]} for f in dz["factors"]}
+        for t in dz["order"]:
+            tw = rng.normal(size=len(dz["factors"]))
+            for c in dz["cells"]:
+                vals[(t, c)] = [float(np.exp(sum(w * eff[f][lv] for w, f, lv in zip(tw, dz["factors"], c))) +
+                                      0.1 * rng.random())]
     factors, cells = dz["factors"], dz["cells"]
     cs, dropped_const = [], []
     for t in dz["kept_by_grid"]:
@@ -308,13 +319,373 @@ def register(tb: str, d: dict):
     H.BUDGET[tb] = B
 
 
-def load_tables(paths: dict) -> dict:
+def load_tables(paths: dict, synthetic: int | None = None) -> dict:
     out = {}
     for tb in TABLES:
-        d = build(tb, paths[tb])
+        d = build(tb, paths[tb], synthetic)
         register(tb, d)
         out[tb] = d
     return out
+
+
+# ================================================================================================ arms (step 6)
+ARC_ARMS = ("v3", "shared_support", "shared_tied", "v3_evidence", "shared_tied_evidence")
+ARM_ORDER = ("v3", "contextual_gp", "shared_support", "shared_tied", "v3_evidence", "shared_tied_evidence", "rgpe",
+             "mtgp", "uniform", "cold", "random")
+PRIMARY = ("contextual_gp", "shared_support")
+SECONDARY = ("rgpe", "mtgp")
+DESCRIPTIVE = ("shared_tied", "v3_evidence", "shared_tied_evidence", "uniform", "cold", "random")
+
+
+def run_table(tb: str, workers: int, limit: int | None = None) -> list:
+    """Every arm once on every target of table tb (frozen jobs; fork pool)."""
+    import ablation_shared as AB
+    import contextual_gp as CG
+    import run_holdout as H
+    import run_loco as R
+    import transfer_bo as TB
+    d = R._DATA[tb]
+    cs = d["cs"]
+    n = len(cs) if limit is None else limit
+    ctx = mp.get_context("fork")
+    t0 = time.time()
+    TB.GRIDS[tb] = TB.build_grid(cs)
+    with ctx.Pool(workers) as p:
+        TB.SRC[tb] = dict(p.map(TB.fit_source, [(tb, i) for i in range(len(cs))], chunksize=1))
+    with ctx.Pool(workers) as p:
+        abl = p.map(AB.job, [("holdout", tb, i, ARC_ARMS) for i in range(n)], chunksize=1)
+        print(f"[run] {tb} ARC-GP arms {time.time() - t0:.0f}s", flush=True)
+        cgp = p.map(CG.job, [(tb, i, "holdout") for i in range(n)], chunksize=1)
+        tbo = p.map(H.tbo_job, [(tb, i) for i in range(n)], chunksize=1)
+        con = p.map(H.context_job, [(tb, i) for i in range(n)], chunksize=1)
+        cor = p.map(H.corner_job, [(tb, i, "uniform") for i in range(n)], chunksize=1)
+    rows = []
+    for i in range(n):
+        nm = cs[i].name
+        assert abl[i]["target"] == cgp[i]["target"] == tbo[i]["target"] == con[i]["target"] == cor[i]["target"] == nm
+        r = {"target": nm, "n_sources": abl[i]["n_sources"], "res": {}}
+        r["res"].update(abl[i]["res"])
+        r["res"]["contextual_gp"] = {k: cgp[i][k] for k in ("steps", "per_seed", "regret", "first_rel", "walk", "hyper",
+                                                             "kernels")}
+        r["res"].update(tbo[i]["res"])
+        r["res"]["uniform"] = {k: cor[i][k] for k in ("steps", "per_seed", "regret", "first_rel", "form",
+                                                       "harness_steps", "harness_form")}
+        r["res"].update(con[i]["res"])
+        r["res"] = {a: r["res"][a] for a in ARM_ORDER}
+        rows.append(r)
+    print(f"[run] {tb}: {n} targets, " + ", ".join(f"{a} {np.mean([r['res'][a]['steps'] for r in rows]):.2f}"
+                                                   for a in ARM_ORDER) + f"  {time.time() - t0:.0f}s", flush=True)
+    return rows
+
+
+# ================================================================================================ analysis
+def pair(a, b) -> dict:
+    """Paired campaign bootstrap of mean(a - b): 4000 resamples, fresh generators (seed 0 CI, seed 1 p), two-sided p."""
+    import run_loco as R
+    import seq_eval as SE
+    dd = np.asarray(a, float) - np.asarray(b, float)
+    return {"d": float(dd.mean()), "ci": SE.boot(dd, np.random.default_rng(0)),
+            "p": R.boot_p(dd, np.random.default_rng(1)), "n_fewer": int((dd < 0).sum()), "n_more": int((dd > 0).sum()),
+            "n_tie": int((dd == 0).sum()), "identical": bool(np.all(dd == 0))}
+
+
+def holm(ps: list) -> list:
+    order = sorted(range(len(ps)), key=lambda i: ps[i])
+    run, out = 0.0, [1.0] * len(ps)
+    for k, i in enumerate(order):
+        run = max(run, min(1.0, (len(ps) - k) * ps[i]))
+        out[i] = run
+    return out
+
+
+def spearman_exact(x, y) -> dict:
+    """Spearman rho with the exact two-sided permutation p over all orderings (vectorised)."""
+    from scipy.stats import rankdata
+    rx, ry = rankdata(x), rankdata(y)
+    rx, ry = (rx - rx.mean()) / np.sqrt(((rx - rx.mean()) ** 2).sum()), (ry - ry.mean()) / np.sqrt(((ry - ry.mean()) ** 2).sum())
+    obs = float(rx @ ry)
+    it = itertools.permutations(range(len(rx)))
+    hit = tot = 0
+    while True:
+        chunk = np.array(list(itertools.islice(it, 200000)), dtype=np.int64)
+        if not len(chunk):
+            break
+        vals = rx[chunk] @ ry
+        hit += int((np.abs(vals) >= abs(obs) - 1e-12).sum())
+        tot += len(chunk)
+    return {"spearman": obs, "perm_p": hit / tot, "n": len(rx)}
+
+
+def map_supports(rows: list, arm: str, factors: list) -> dict:
+    """MAP support per factor (main term) of an ARC arm's decision-focused structure, counted over targets, plus the
+    mean posterior marginal of each support."""
+    out = {"map_counts": {}, "marginal_mean": {}}
+    for f in factors:
+        out["map_counts"][f] = dict(Counter(r["res"][arm]["decision"]["map"][f] for r in rows).most_common())
+        mm = {}
+        for r in rows:
+            for h, p in r["res"][arm]["decision"]["marginals"].get(f, {}).items():
+                mm[h] = mm.get(h, 0.0) + p / len(rows)
+        out["marginal_mean"][f] = dict(sorted(((h, round(v, 4)) for h, v in mm.items()), key=lambda kv: -kv[1]))
+    pairs = {}
+    for a_, b_ in itertools.combinations(factors, 2):
+        pairs[f"{a_} vs {b_}"] = int(sum(r["res"][arm]["decision"]["map"][a_] != r["res"][arm]["decision"]["map"][b_]
+                                         for r in rows))
+    out["targets_with_different_map_support"] = pairs
+    out["joint_map_counts"] = dict(Counter("; ".join(f"{f}={r['res'][arm]['decision']['map'][f]}" for f in factors)
+                                           for r in rows).most_common(5))
+    return out
+
+
+def analyse(rows_by_tb: dict, data: dict, v1: dict) -> dict:
+    import heterogeneity as HZ
+    import seq_eval as SE
+    res = {"tables": {}}
+    for tb, rows in rows_by_tb.items():
+        d = data[tb]
+        cs = {c.name: c for c in d["cs"]}
+        steps = {a: np.array([r["res"][a]["steps"] for r in rows]) for a in ARM_ORDER}
+        s = {"n": len(rows), "budget": d["_info"]["budget"], "N": d["_info"]["N"], "means": {}, "paired": {}}
+        for a in ARM_ORDER:
+            e = {"mean": float(steps[a].mean()), "ci": SE.boot(steps[a], np.random.default_rng(0)),
+                 "regret": float(np.mean([r["res"][a]["regret"] for r in rows])),
+                 "first_rel": float(np.mean([r["res"][a]["first_rel"] for r in rows]))}
+            if "walk" in rows[0]["res"][a]:
+                e["walk"] = float(np.mean([r["res"][a]["walk"] for r in rows]))
+            s["means"][a] = e
+        for a in ARM_ORDER[1:]:
+            s["paired"][a] = pair(steps["v3"], steps[a])
+        v3, st, v3e, ste, cg = (steps[a] for a in ("v3", "shared_tied", "v3_evidence", "shared_tied_evidence",
+                                                   "contextual_gp"))
+        z = np.zeros(len(v3))
+        s["shapley"] = {
+            "S": {"label": "per-term main-term structure: 1/2[(v3 - shared_tied) + (v3_evidence - shared_tied_evidence)]",
+                  **pair(0.5 * ((v3 - st) + (v3e - ste)), z)},
+            "W": {"label": "decision vs evidence weights: 1/2[(v3 - v3_evidence) + (shared_tied - shared_tied_evidence)]",
+                  **pair(0.5 * ((v3 - v3e) + (st - ste)), z)},
+            "SxW": {"label": "interaction: (v3 - shared_tied) - (v3_evidence - shared_tied_evidence)",
+                    **pair((v3 - st) - (v3e - ste), z)},
+            "rest": {"label": "shared_tied_evidence - contextual GP", **pair(ste, cg)},
+            "total": {"label": "v3 - contextual GP", **pair(v3, cg)}}
+        assert np.isclose(s["shapley"]["S"]["d"] + s["shapley"]["W"]["d"] + s["shapley"]["rest"]["d"],
+                          s["shapley"]["total"]["d"])
+        s["map_v3"] = map_supports(rows, "v3", d["factors"])
+        s["map_shared_support"] = map_supports(rows, "shared_support", d["factors"])
+        s["diag_v3"] = {k: float(np.nanmean([r["res"]["v3"]["decision"][k] for r in rows]))
+                        for k in ("eta", "K", "map_w", "ess", "common_mass", "common_np_mass", "prior_common_mass")}
+        s["floor_near_optimal_cells"] = float(np.mean([int((cs[r["target"]].rel >= 0.95).sum()) for r in rows]))
+        s["n_cells"] = float(np.mean([len(cs[r["target"]].y) for r in rows]))
+        s["harness_agreement_uniform"] = f"{sum(r['res']['uniform']['steps'] == r['res']['uniform']['harness_steps'] for r in rows)}/{len(rows)}"
+        th = {}
+        for r in rows:
+            for k, val in r["res"]["contextual_gp"]["hyper"]["theta"].items():
+                th.setdefault(k, []).append(val)
+        s["cgp_theta_median"] = {k: float(np.median(x)) for k, x in th.items()}
+        res["tables"][tb] = s
+    for fam, arms in (("primary", PRIMARY), ("secondary", SECONDARY)):
+        items = [(tb, a) for tb in rows_by_tb for a in arms]
+        for (tb, a), q in zip(items, holm([res["tables"][tb]["paired"][a]["p"] for tb, a in items])):
+            res["tables"][tb]["paired"][a]["p_holm"] = q
+            res["tables"][tb]["paired"][a]["family"] = fam
+        res[f"{fam}_family"] = [f"v3 - {a} on {tb}" for tb, a in items]
+    # §6: V1 prediction check
+    pred = {}
+    for tb in rows_by_tb:
+        band = v1["tables"][tb]["band"]
+        p = res["tables"][tb]["paired"]["contextual_gp"]
+        held = (p["d"] <= -1.0 and p["ci"][1] < 0) if band == "high" else (abs(p["d"]) <= 0.5 if band == "low" else None)
+        pred[tb] = {"v1": v1["tables"][tb]["v1"], "band": band, "prediction": PRED[band], "d": p["d"], "ci": p["ci"],
+                    "held": held}
+    res["v1_prediction"] = pred
+    # §7: decision rule
+    holds = {tb: {k: bool(res["tables"][tb]["paired"][a]["d"] < 0 and res["tables"][tb]["paired"][a]["p_holm"] < 0.05)
+                  for k, a in (("P1", "contextual_gp"), ("P2", "shared_support"))} for tb in rows_by_tb}
+    worse = {tb: bool(res["tables"][tb]["paired"]["contextual_gp"]["d"] > 0.5 and
+                      res["tables"][tb]["paired"]["contextual_gp"]["ci"][0] > 0) for tb in rows_by_tb}
+    if any(h["P1"] and h["P2"] for h in holds.values()) and not any(worse.values()):
+        branch = "restore"
+        txt = ("Restore per-term structure learning as the centre of the method (P1 and P2 hold on a new table and "
+               "CGP is not clearly better on any).")
+    elif any(h["P1"] for h in holds.values()):
+        branch = "P1 only"
+        txt = ("Claim that learned structure with decision-focused weights beats a shared-context GP; per-term "
+               "structure stays a descriptive finding of the atlas.")
+    else:
+        branch = "A"
+        txt = ("Keep the conservative framing (A): the contribution is decision-focused structure learning; 'local "
+               "features beat global similarity' is supported jointly by ARC-GP and the contextual GP; 'different "
+               "features per condition' is descriptive only.")
+    res["decision"] = {"per_table": holds, "cgp_clearly_better": worse, "branch": branch, "text": txt}
+    # exploratory: 10-table Spearman of V1 with v3 - CGP (8 of 10 tables seen before)
+    stored = json.loads((ROOT / "runs" / "results" / "arcgp" / "heterogeneity.json").read_text())
+    Hs, Ds, labs = [], [], []
+    for k, (short, tbn, kind) in enumerate(HZ.TABLES):
+        Hs.append(stored["exploratory"]["tables"][k]["v1"])
+        Ds.append(float(np.mean(list(HZ.gains(tbn, kind)["cgp"].values()))))
+        labs.append(short)
+    for tb in rows_by_tb:
+        Hs.append(v1["tables"][tb]["v1"])
+        Ds.append(res["tables"][tb]["paired"]["contextual_gp"]["d"])
+        labs.append(tb)
+    multi = [i for i, l in enumerate(labs) if l not in ("T5", "H2")]
+    res["exploratory_v1_gain"] = {"tables": labs, "V1": Hs, "v3_minus_cgp": Ds, "all": spearman_exact(Hs, Ds),
+                                  "multi_factor": spearman_exact([Hs[i] for i in multi], [Ds[i] for i in multi]),
+                                  "note": "exploratory: 8 of the tables were seen before the prediction"}
+    return res
+
+
+def _fmt(e):
+    return f"{e['mean']:.2f} [{e['ci'][0]:.2f}, {e['ci'][1]:.2f}]"
+
+
+def _d(p, holm_=False):
+    s = f"{p['d']:+.2f} [{p['ci'][0]:+.2f}, {p['ci'][1]:+.2f}]"
+    if p.get("identical"):
+        return s + " (identical)"
+    return s + f" (p {p['p']:.3f}" + (f"; Holm {p['p_holm']:.3f}" if holm_ and "p_holm" in p else "") + ")"
+
+
+def write_md(res: dict, meta: dict):
+    tbs = list(res["tables"])
+    L_ = ["# Test B: ARC-GP v3 vs the contextual GP and the shared-support ablation on two new ORD tables (run once)",
+          "", "Generated by `scripts/holdout_v2/run_v2.py run` under `runs/results/holdout_v2/manifest.txt` "
+          "(pre-registration `research/prereg/holdout_v2_prereg.md`, addendum `holdout_v2_addendum.md`). Metric: "
+          "experiments to the first relative response >= 0.95 (budget + 1 if never), mean over 5 seeds per task; lower "
+          "is better. d = v3 - arm (negative = ARC-GP v3 faster). Paired campaign bootstrap (4,000), two-sided p. "
+          "Counts = v3 faster / slower / tied (tasks). Leave-one-task-out targets share sources, so the bootstrap "
+          "treats dependent tasks as independent.", ""]
+    L_ += ["| table | tasks | grid N | budget | floor (cells >= 95% of max, mean per task) | V1 |", "|---|---|---|---|---|---|"]
+    for tb in tbs:
+        s = res["tables"][tb]
+        L_.append(f"| {tb} | {s['n']} | {s['N']} | {s['budget']} | {s['floor_near_optimal_cells']:.2f} | "
+                  f"{res['v1_prediction'][tb]['v1']:.4f} |")
+    L_ += ["", "## Primary family (Holm over 4)", "", "| test | " + " | ".join(tbs) + " |", "|---|" + "---|" * len(tbs)]
+    for a, lab in (("contextual_gp", "P1: v3 - contextual GP"), ("shared_support", "P2: v3 - shared_support")):
+        L_.append(f"| {lab} | " + " | ".join(f"{_d(res['tables'][tb]['paired'][a], True)} "
+                                            f"{res['tables'][tb]['paired'][a]['n_fewer']}/"
+                                            f"{res['tables'][tb]['paired'][a]['n_more']}/"
+                                            f"{res['tables'][tb]['paired'][a]['n_tie']}" for tb in tbs) + " |")
+    L_ += ["", "## Secondary family (Holm over 4)", "", "| test | " + " | ".join(tbs) + " |", "|---|" + "---|" * len(tbs)]
+    for a in SECONDARY:
+        L_.append(f"| v3 - {a.upper()} | " + " | ".join(f"{_d(res['tables'][tb]['paired'][a], True)} "
+                                                       f"{res['tables'][tb]['paired'][a]['n_fewer']}/"
+                                                       f"{res['tables'][tb]['paired'][a]['n_more']}/"
+                                                       f"{res['tables'][tb]['paired'][a]['n_tie']}" for tb in tbs) + " |")
+    L_ += ["", "## Every arm (descriptive)", "", "| arm | " + " | ".join(f"{tb} steps [95% CI]" for tb in tbs) + " | " +
+           " | ".join(f"{tb} v3 - arm (p) f/s/t" for tb in tbs) + " | " + " | ".join(f"{tb} regret / first rel / walk"
+                                                                          for tb in tbs) + " |",
+           "|---|" + "---|" * (3 * len(tbs))]
+    for a in ARM_ORDER:
+        cells = [_fmt(res["tables"][tb]["means"][a]) for tb in tbs]
+        cells += ["-" if a == "v3" else f"{_d(res['tables'][tb]['paired'][a])} {res['tables'][tb]['paired'][a]['n_fewer']}/"
+                  f"{res['tables'][tb]['paired'][a]['n_more']}/{res['tables'][tb]['paired'][a]['n_tie']}" for tb in tbs]
+        cells += [f"{res['tables'][tb]['means'][a]['regret']:.3f} / {res['tables'][tb]['means'][a]['first_rel']:.2f} / "
+                  f"{res['tables'][tb]['means'][a].get('walk', float('nan')):.2f}" for tb in tbs]
+        L_.append(f"| {'**' + a + '**' if a == 'v3' else a} | " + " | ".join(cells) + " |")
+    L_ += ["", "Uniform corner vs the original harness code (campaigns with identical steps): " +
+           ", ".join(f"{tb} {res['tables'][tb]['harness_agreement_uniform']}" for tb in tbs), "",
+           "## Shapley split of v3 - contextual GP (descriptive)", "",
+           "S = per-term main-term structure, W = decision vs evidence structure weights; S + W + rest = total.", "",
+           "| part | meaning | " + " | ".join(tbs) + " |", "|---|---|" + "---|" * len(tbs)]
+    for k in ("S", "W", "SxW", "rest", "total"):
+        L_.append(f"| {k} | {res['tables'][tbs[0]]['shapley'][k]['label']} | " +
+                  " | ".join(_d(res["tables"][tb]["shapley"][k]) for tb in tbs) + " |")
+    L_ += ["", "## MAP supports per factor (v3, decision-focused MAP structure; counts over targets)", ""]
+    for tb in tbs:
+        m = res["tables"][tb]["map_v3"]
+        L_.append(f"**{tb}**")
+        L_.append("")
+        for f, c in m["map_counts"].items():
+            L_.append(f"- {f}: " + "; ".join(f"`{h}` x{n}" for h, n in c.items()) + " | mean marginal: " +
+                      "; ".join(f"`{h}` {p:.2f}" for h, p in list(m["marginal_mean"][f].items())[:4]))
+        L_.append("- targets whose MAP supports differ: " + ", ".join(f"{k}: {v}/{res['tables'][tb]['n']}"
+                                                                     for k, v in m["targets_with_different_map_support"].items()))
+        L_.append("- most frequent joint MAP: " + "; ".join(f"`{k}` x{v}" for k, v in m["joint_map_counts"].items()))
+        dg = res["tables"][tb]["diag_v3"]
+        L_.append(f"- v3 structure weights: ESS {dg['ess']:.1f} of K = {dg['K']:.0f}; mass on common-support structures "
+                  f"{dg['common_mass']:.3f} (prior {dg['prior_common_mass']:.3f}); eta {dg['eta']:.2f}")
+        L_.append("- contextual GP context-kernel weights (median theta): " + ", ".join(
+            f"{k} {v:.3g}" for k, v in res["tables"][tb]["cgp_theta_median"].items()))
+        L_.append("")
+    L_ += ["## §6 V1 prediction check", "", "| table | V1 | band | prediction | v3 - CGP [95% CI] | held |", "|---|---|---|---|---|---|"]
+    for tb, p in res["v1_prediction"].items():
+        L_.append(f"| {tb} | {p['v1']:.4f} | {p['band']} | {p['prediction']} | {p['d']:+.2f} [{p['ci'][0]:+.2f}, "
+                  f"{p['ci'][1]:+.2f}] | {p['held']} |")
+    ex = res["exploratory_v1_gain"]
+    L_ += ["", f"Exploratory ({ex['note']}): Spearman of V1 with v3 - CGP over {ex['all']['n']} tables = "
+           f"{ex['all']['spearman']:+.2f} (exact permutation p {ex['all']['perm_p']:.3f}); multi-factor tables only "
+           f"({ex['multi_factor']['n']}): {ex['multi_factor']['spearman']:+.2f} (p {ex['multi_factor']['perm_p']:.3f}). "
+           "Tables: " + ", ".join(f"{t} ({h:.4f}, {g:+.2f})" for t, h, g in zip(ex["tables"], ex["V1"], ex["v3_minus_cgp"])),
+           "", "## §7 decision rule", ""]
+    dc = res["decision"]
+    L_ += [f"- per table: " + "; ".join(f"{tb}: P1 {h['P1']}, P2 {h['P2']}, CGP clearly better "
+                                       f"{dc['cgp_clearly_better'][tb]}" for tb, h in dc["per_table"].items()),
+           f"- **branch: {dc['branch']}** -- {dc['text']}", ""]
+    if res.get("deviations"):
+        L_ += ["## Deviations / disclosures", ""] + [f"- {x}" for x in res["deviations"]]
+    RES_MD.write_text("\n".join(L_) + "\n")
+
+
+# ================================================================================================ manifest (step 5)
+DATA_FILES = [DEFAULT["K"], DEFAULT["C"]]
+DOCS = [PREREG, ADDENDUM, META_MD, META_JSON, V1_JSON]
+EXTRA_CODE = ["scripts/holdout_v2/reaction.proto", "tests/test_holdout_v2.py", "tests/test_arcgp.py",
+              "tests/test_arcgp_shared.py"]
+STORED = ["runs/results/arcgp/heterogeneity.json", "runs/results/arcgp/contextual.json",
+          "runs/results/arcgp/holdout.json", "runs/results/arcgp/dev_v3.json",
+          "runs/results/mech_role/transfer_bo.json"]
+
+
+def sha(p: Path) -> str:
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def code_files() -> list:
+    """Every repository module the run imports (frozen and new), found from sys.modules after importing them."""
+    import ablation_shared  # noqa: F401
+    import contextual_gp  # noqa: F401
+    import heterogeneity  # noqa: F401
+    import run_holdout  # noqa: F401
+    import protodec  # noqa: F401
+    mods = []
+    for m in list(sys.modules.values()):
+        f = getattr(m, "__file__", None)
+        if f and Path(f).resolve().is_relative_to(ROOT) and ".venv" not in Path(f).parts:
+            mods.append(str(Path(f).resolve().relative_to(ROOT)))
+    mods.append(str(Path(__file__).resolve().relative_to(ROOT)))
+    return sorted(set(mods) | set(EXTRA_CODE))
+
+
+def freeze(paths: dict, reason: str | None):
+    if MANIFEST.exists() and not reason:
+        raise SystemExit("manifest exists; re-freezing needs --reason")
+    Lm = ["# Test B manifest (sha256). Written by scripts/holdout_v2/run_v2.py freeze (step 5 of the pre-registration).",
+          f"# created {time.strftime('%Y-%m-%d %H:%M:%S')}" + (f"; re-freeze reason: {reason}" if reason else ""),
+          "# code (frozen at c717ba5 and new), data, pre-registration, addendum, step-2 / step-4 outputs, stored result",
+          "# files read by the exploratory V1 correlation.", ""]
+    for f in code_files():
+        Lm.append(f"{sha(ROOT / f)}  {f}")
+    for p in [paths["K"], paths["C"]]:
+        Lm.append(f"{sha(p)}  {Path(p).resolve().relative_to(ROOT)}")
+    for p in DOCS:
+        Lm.append(f"{sha(p)}  {p.relative_to(ROOT)}")
+    for f in STORED:
+        Lm.append(f"{sha(ROOT / f)}  {f}")
+    MANIFEST.write_text("\n".join(Lm) + "\n")
+    print(MANIFEST.read_text())
+
+
+def check_manifest():
+    if not MANIFEST.exists():
+        raise SystemExit("no manifest: run `freeze` first")
+    bad = []
+    for line in MANIFEST.read_text().splitlines():
+        parts = line.split("  ", 1)
+        if len(parts) == 2 and len(parts[0]) == 64:
+            if not (ROOT / parts[1]).exists() or sha(ROOT / parts[1]) != parts[0]:
+                bad.append(parts[1])
+    if bad:
+        raise SystemExit(f"manifest mismatch, refusing to run: {bad}")
 
 
 # ================================================================================================ V1 (step 4)
@@ -380,9 +751,14 @@ def v1_step(paths: dict):
 # ================================================================================================ main
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["metadata", "v1"])
+    ap.add_argument("cmd", choices=["metadata", "v1", "freeze", "run", "report", "smoke"])
     ap.add_argument("--k", default=str(DEFAULT["K"]))
     ap.add_argument("--c", default=str(DEFAULT["C"]))
+    ap.add_argument("--workers", type=int, default=7)
+    ap.add_argument("--reason", default=None, help="freeze: re-freeze reason")
+    ap.add_argument("--rerun-reason", default=None)
+    ap.add_argument("--limit", type=int, default=2, help="smoke: targets per table")
+    ap.add_argument("--out", default=None, help="smoke: output file (outside the repo)")
     a = ap.parse_args()
     warnings.simplefilter("ignore", RuntimeWarning)
     paths = {"K": Path(a.k), "C": Path(a.c)}
@@ -390,6 +766,47 @@ def main():
         metadata(paths)
     elif a.cmd == "v1":
         v1_step(paths)
+    elif a.cmd == "freeze":
+        freeze(paths, a.reason)
+    elif a.cmd == "smoke":
+        # synthetic outcomes only (no recorded outcome is read); checks the pipeline end to end
+        data = load_tables(paths, synthetic=12345)
+        rows = {tb: run_table(tb, a.workers, a.limit) for tb in TABLES}
+        v1 = {"tables": {tb: {"v1": 0.0, "band": "low"} for tb in TABLES}}
+        res = analyse(rows, data, v1)
+        txt = json.dumps({"rows": rows, "res": res}, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o))
+        Path(a.out).write_text(txt)
+        print("[smoke] ok:", {tb: {k: v["mean"] for k, v in res["tables"][tb]["means"].items()} for tb in TABLES})
+    elif a.cmd == "run":
+        check_manifest()
+        if ROWS_JSON.exists() and not a.rerun_reason:
+            raise SystemExit("rows.json exists: test B is run once (a documented crash fix needs --rerun-reason)")
+        v1 = json.loads(V1_JSON.read_text())
+        data = load_tables(paths)
+        started = time.strftime("%Y-%m-%d %H:%M:%S")
+        rows = {tb: run_table(tb, a.workers) for tb in TABLES}
+        out = {"started": started, "finished": time.strftime("%Y-%m-%d %H:%M:%S"), "manifest_sha256": sha(MANIFEST),
+               "rerun_reason": a.rerun_reason, "rows": rows}
+        ROWS_JSON.write_text(json.dumps(out, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o)))
+        report(paths, data)
+        print("STAGE testB-done", flush=True)
+    elif a.cmd == "report":
+        report(paths)
+
+
+DEVIATIONS: list = []
+
+
+def report(paths: dict, data: dict | None = None):
+    st = json.loads(ROWS_JSON.read_text())
+    v1 = json.loads(V1_JSON.read_text())
+    data = data or load_tables(paths)
+    res = analyse(st["rows"], data, v1)
+    res.update({"started": st["started"], "finished": st["finished"], "manifest_sha256": st["manifest_sha256"],
+                "rerun_reason": st["rerun_reason"], "deviations": DEVIATIONS})
+    RES_JSON.write_text(json.dumps(res, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o)))
+    write_md(res, {})
+    print(RES_MD.read_text())
 
 
 if __name__ == "__main__":
