@@ -273,3 +273,82 @@ Campaign gains (part c, 8000 worlds). Within-cell = fixed effects for (kind, C, 
 - The data do not support 'ARC-GP's step gain appears where H is large' as a prediction confirmed by these 8 tables. The synthetic worlds show the routing-heterogeneity channel exists but is a minor part of the step gain.
 - It is presented honestly as 'Corollary 1 quantified, plus a zero-shot test'. It is not a claim that steps scale with H.
 - This is a post hoc analysis: the gains were seen before H was defined.
+
+## Exploratory (post hoc) indices
+
+**These two variants were defined after the primary result (and the synthetic campaign result) had been seen**, at the coordinator's request. They are exploratory. 2 variants × 3 baselines = 6 table-level tests were run; no multiplicity correction is applied. Every result is reported whatever it shows.
+
+- **V1, full-covariance heterogeneity.** The shared class also ties the transferred share. Plug-in on the tables (nats per contrast column, variance-weighted); exact Het_full (target) in the synthetic worlds.
+- **V2, decision-based heterogeneity.** LOSO walk-loss gap in steps on the sources: steps to the first cell ≥ 95 % of the held-out source's maximum when cells are visited in decreasing order of the zero-shot mean, capped at budget + 1, comparing the best single shared node with the best per-term nodes.
+  - The per-term nodes are found by coordinate descent from the best shared node, so the gap is ≥ 0.
+  - Main terms only; interactions are private.
+  - The table CIs bootstrap held-out sources with the selection held fixed, so they ignore selection uncertainty, and the plug-in is biased upward.
+
+**Variant 1: proposition modification.**
+- Replace the shared class 𝒮 by 𝒮_full = {T_e = T for every main term} (one normalised task covariance, per-term
+  scale only). Define Het_full := min_T Σ_e w_e R_e(T) − Σ_e w_e min_{T'∈𝒯} R_e(T').
+- The proof is unchanged (steps 1–4 with the min taken over a single node). Every member of 𝒮_full has excess risk
+  ≥ Het_full, and Het_full ≥ Het because 𝒮_full ⊂ 𝒮.
+- Het_full = 0 iff one normalised covariance (same support, same weights and same transferred share) attains every
+  positively weighted term's optimum. One private term next to one transferring term therefore gives Het_full > 0,
+  while Het = 0.
+- Scope: ICM-type models (one coregionalisation matrix for every term, no term-specific nugget) and the synthetic
+  'shared' arm lie in 𝒮_full. The contextual GP does not quite: its K_e = λ_e k_z + σ²I lets the transferred share
+  vary with λ_e along a one-parameter path. Het_full is therefore a lower bound for ICM-type models, and only a
+  heuristic for the contextual GP.
+
+| table | V1 [95% CI] | V2 steps [95% CI] | v3 - CGP | v3 - RGPE | v3 - MTGP |
+|---|---|---|---|---|---|
+| T1 | +0.0183 [+0.0030, +0.0450] | +1.58 [+0.50, +2.92] | -3.67 | -7.12 | -7.42 |
+| T2 | +0.0112 [+0.0018, +0.0299] | +0.60 [-0.33, +1.80] | -0.47 | -1.03 | -1.60 |
+| T3 | +0.0101 [+0.0029, +0.0290] | +2.80 [-0.40, +6.60] | -0.40 | +1.19 | -0.70 |
+| T4 | +0.0068 [+0.0006, +0.0267] | +0.16 [-0.32, +0.65] | -0.43 | -0.95 | -0.62 |
+| T5 | +0.0000 [+0.0000, +0.0000] | +0.00 [+0.00, +0.00] | +0.05 | -0.13 | -0.25 |
+| H1 | +0.0044 [+0.0007, +0.0225] | +0.16 [-0.13, +0.45] | +0.42 | -1.39 | -1.68 |
+| H2 | +0.0000 [+0.0000, +0.0000] | +0.00 [+0.00, +0.00] | +0.06 | -0.26 | -0.53 |
+| H3 | +0.0083 [+0.0031, +0.0200] | +0.11 [+0.00, +0.33] | -0.22 | -0.67 | -1.89 |
+
+Table level, n = 8, Spearman with exact permutation p (all 8! orderings). In parentheses: the 6 multi-factor tables (both variants are 0 by construction on T5 and H2). Prediction: negative.
+
+| variant | v3 - contextual GP | v3 - RGPE | v3 - MTGP |
+|---|---|---|---|
+| V1 full-covariance | -0.85 (p 0.012); 6 tables -0.83 (p 0.058) | -0.44 (p 0.273); 6 tables -0.20 (p 0.714) | -0.73 (p 0.049); 6 tables -0.37 (p 0.497) |
+| V2 decision (walk) | -0.71 (p 0.060); 6 tables -0.60 (p 0.242) | -0.25 (p 0.547); 6 tables +0.03 (p 1.000) | -0.49 (p 0.222); 6 tables +0.20 (p 0.714) |
+
+Synthetic campaign worlds: 2400 worlds (C (3, 6, 12, 24), L (4, 8, 16), noise (0.1, 0.5), replicates 0–19 of part c). Gains are part c's steps. Within-cell means fixed effects for (kind, C, L, noise); prediction: negative.
+- `het_full_tgt`: exact V1 on the target.
+- `dec_H`: the V2 plug-in on the sources.
+- `dec_true_src`: V2 on the sources with the planted per-term covariances against the population-best single node (no structure estimation).
+- `dec_oracle_tgt`: the same on the target's own walk. This uses the target's grid, so it is an oracle and partly mechanical.
+
+| x | reference | n | within-cell Spearman [CI] (perm p) | overall Spearman |
+|---|---|---|---|---|
+| het_full_tgt | contextual_gp | 2400 | -0.07 [-0.11, -0.02] (0.002) | -0.07 |
+| het_full_tgt | rgpe | 2400 | -0.03 [-0.07, +0.01] (0.133) | -0.03 |
+| het_full_tgt | mtgp | 2400 | -0.05 [-0.10, -0.01] (0.005) | -0.04 |
+| dec_H | contextual_gp | 2400 | -0.04 [-0.08, +0.01] (0.127) | -0.03 |
+| dec_H | rgpe | 2400 | -0.03 [-0.07, +0.01] (0.144) | -0.06 |
+| dec_H | mtgp | 2400 | -0.03 [-0.08, +0.01] (0.198) | -0.07 |
+| dec_true_src | contextual_gp | 2400 | -0.01 [-0.05, +0.04] (0.700) | -0.01 |
+| dec_true_src | rgpe | 2400 | -0.06 [-0.11, -0.01] (0.010) | -0.07 |
+| dec_true_src | mtgp | 2400 | -0.02 [-0.07, +0.03] (0.306) | -0.04 |
+| dec_oracle_tgt | contextual_gp | 2400 | -0.14 [-0.18, -0.09] (<0.001) | -0.16 |
+| dec_oracle_tgt | rgpe | 2400 | -0.05 [-0.10, -0.01] (0.021) | -0.05 |
+| dec_oracle_tgt | mtgp | 2400 | -0.03 [-0.07, +0.02] (0.303) | -0.03 |
+
+| world kind | mean het_full_tgt | mean dec_H | mean dec_true_src | mean dec_oracle_tgt |
+|---|---|---|---|---|
+| single | 0.0401 | +0.90 | +0.40 | +0.48 |
+| additive | 0.0157 | +0.73 | +0.04 | +0.20 |
+| similarity | 0.0398 | +1.05 | +0.42 | +0.47 |
+| private | 0.0334 | +1.34 | +0.55 | +0.61 |
+| interaction | 0.0384 | +0.85 | +0.27 | +0.24 |
+
+**Reading (exploratory).**
+- V1 ranks the tables T1, T2, T3, H3, T4, H1, T5, H2. It is the only index that puts T1 first.
+- Against v3 - contextual GP, V1 gives Spearman -0.85 (exact p 0.012), and -0.83 (p 0.058) on the 6 multi-factor tables.
+- 2 of the 6 tests have p < 0.05 (uncorrected; p values 0.012, 0.273, 0.049, 0.060, 0.547, 0.222).
+- Both variants were chosen after seeing that T1 drives the gain and that 'private' worlds show the largest synthetic gain. So these p values are not confirmatory.
+- In the synthetic worlds, the structural quantities (exact V1, V2 plug-in, V2 with true structures) have within-cell |Spearman| ≤ 0.07 with every gain.
+- Only the oracle V2 on the target's own walk reaches -0.14 against v3 - contextual GP. That quantity uses the target's grid, so the association is partly mechanical.
+- V2 does reproduce the across-kind pattern: 'private' worlds have the largest V2.

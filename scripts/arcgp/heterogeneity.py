@@ -1095,7 +1095,309 @@ def write_md(res: dict):
             L += ["Campaign gains (part c): `synthetic_raw_campaign.json.gz` did not exist when this file was written "
                   "(the campaign stage was still running). Re-run `heterogeneity.py synthetic` then `report`.", ""]
     L += ["", "![H vs gain](heterogeneity_scatter.png)", "", "## Reading", ""] + res.get("reading", [])
+    if res.get("exploratory_analysis"):
+        L += expl_md(res)
     OUT_MD.write_text("\n".join(L) + "\n")
+
+
+# ================================================================================================ EXPLORATORY (post hoc)
+# Defined after the primary result (and the synthetic campaign result) was seen, at the coordinator's request.
+#   V1 full-covariance heterogeneity: the shared class ties the whole normalised task covariance (direction AND
+#      transferred share; one node for every main term, per-term scale only). Plug-in on the tables; exact Het_full in
+#      the synthetic worlds.
+#   V2 decision-based heterogeneity: LOSO walk-loss gap on the sources (steps to the first cell >= 95 % of the
+#      held-out source's max when its cells are visited in decreasing order of the zero-shot mean, capped at budget
+#      + 1) between the best single shared node and the best per-term nodes (coordinate descent started at the best
+#      shared node, so the gap is >= 0). Main terms only; interactions private (zero mean).
+EXPL_SYN = dict(C=(3, 6, 12, 24), L=(4, 8, 16), noise=(0.1, 0.5), reps=20)
+
+
+def plug_full(logq: list, eps, ds, Wt: np.ndarray) -> np.ndarray:
+    """V1 plug-in for each column of Wt: sum_e eps_e max_T Lhat_e(T) - max_T sum_e eps_e Lhat_e(T)."""
+    S = [lq @ Wt / d for lq, d in zip(logq, ds)]
+    return sum(e * s.max(0) for e, s in zip(eps, S)) - sum(e * s for e, s in zip(eps, S)).max(0)
+
+
+def _loso_mean(Lam: np.ndarray, Z: np.ndarray) -> np.ndarray:
+    """LOSO kriging means of every task's term contrasts (k, C, N) under task precisions Lam (k, C, C)."""
+    return Z[None] - (Lam @ Z) / np.diagonal(Lam, axis1=1, axis2=2)[:, :, None]
+
+
+def decision_gap(Zs: list, Lam: np.ndarray, near: np.ndarray, obs: np.ndarray, cap: float, chunk: int = 128):
+    """V2 on one task set. Zs: per main term the standardised projections (C, N); Lam: node precisions (n, C, C).
+    Returns (gap, per-held-out-task gap rows, shared node, per-term nodes)."""
+    def scan(base, Z):
+        out = []
+        for s in range(0, len(Lam), chunk):
+            out.append(A.walk_steps(base[None] + _loso_mean(Lam[s:s + chunk], Z), near, obs, cap))
+        return np.concatenate(out)                                    # (n, C)
+
+    E = len(Zs)
+    zero = np.zeros_like(Zs[0])
+    Wsh = scan(zero, sum(Zs))
+    nsh = int(np.argmin(Wsh.mean(1)))
+    sel = [nsh] * E
+    Mt = [_loso_mean(Lam[[nsh]], Z)[0] for Z in Zs]
+    cur = float(Wsh[nsh].mean())
+    for _ in range(6):
+        changed = False
+        for e in range(E):
+            W = scan(sum(Mt[f] for f in range(E) if f != e), Zs[e]).mean(1)
+            k = int(np.argmin(W))
+            if W[k] < cur - 1e-12:
+                sel[e], cur, changed = k, float(W[k]), True
+                Mt[e] = _loso_mean(Lam[[k]], Zs[e])[0]
+        if not changed:
+            break
+    wf = A.walk_steps(sum(Mt), near, obs, cap)
+    rows = Wsh[nsh] - wf
+    return float(rows.mean()), rows, nsh, sel
+
+
+def expl_table_job(k: int) -> dict:
+    """V1 and V2 on table k (all non-constant tasks)."""
+    warnings.simplefilter("ignore", RuntimeWarning)
+    t0 = time.time()
+    short, tb, kind = TABLES[k]
+    d = table_data(tb, kind)
+    basis, names = d["basis"], d["names"]
+    tasks = [i for i in range(len(names)) if not d["const"][i]]
+    C = len(tasks)
+    out = {"table": short, "held": [names[i] for i in tasks]}
+    main = [e for e, t in enumerate(basis.terms) if t.kind == "main"]
+    if len(main) == 1:
+        out.update({"v1": 0.0, "v1_boot": None, "v2": 0.0, "v2_rows": [0.0] * C, "sec": 0.0})
+        return out
+    Ys, _, _ = A.prepare_sources(d["Y"][tasks], basis)
+    Dset = d["D"].restrict(tasks)
+    Zs = [basis.project(Ys, basis.terms[e]) for e in main]
+    Ws = [Z @ Z.T for Z in Zs]
+    ds = np.array([basis.terms[e].d for e in main], float)
+    eps = np.array([np.trace(W) / (C * basis.N) for W in Ws])
+    LA, LJ = node_lml(Dset.G, Dset.names, Ws, list(ds.astype(int)))
+    lq = node_logq(LA, LJ)
+    out["v1"] = float(plug_full(lq, eps, ds, np.ones((C, 1)) / C)[0])
+    idx = boot_idx(k, C)
+    out["v1_boot"] = np.concatenate([plug_full(lq, eps, ds, np.stack([np.bincount(r, minlength=C) for r in idx[s:s + 250]],
+                                                                     1) / C) for s in range(0, NB, 250)]).tolist()
+    _, dirs, _, _, _ = direction_grid(Dset.names)
+    Lam = np.linalg.inv(node_matrices(Dset.G, Dset.names, dirs))
+    Yr = d["Y"][tasks]
+    obs = ~np.isnan(Yr)
+    near = obs & (np.where(obs, Yr, -np.inf) >= 0.95 * np.nanmax(Yr, axis=1, keepdims=True))
+    budget = (__import__("seq_eval").BUDGET[tb] if kind == "dev" else __import__("run_holdout").BUDGET[tb])
+    gap, rows, nsh, sel = decision_gap(Zs, Lam, near, obs, budget + 1.0)
+    out.update({"v2": gap, "v2_rows": rows.tolist(), "v2_shared_node": nsh, "v2_per_term_nodes": sel,
+                "budget": budget, "sec": round(time.time() - t0, 1)})
+    return out
+
+
+def expl_synth_job(args):
+    """Campaign world (seeds of synthetic.py part c): exact Het_full (target), V2 plug-in on the sources, and two
+    'true-structure' V2 quantities: LOSO walk gap on the sources with the planted per-term covariances vs the
+    population-best single node (dec_true_src), and the same on the target (dec_oracle_tgt; uses the target's grid)."""
+    kind, C, L, noise, rep = args
+    warnings.simplefilter("ignore")
+    import synthetic as SY
+    seed = [22, list(SY.WORLDS).index(kind), C, L, int(noise * 100), rep]
+    w = SY.make_world(kind, C, L, noise, int(np.random.SeedSequence(seed).generate_state(1)[0]))
+    B = w["basis"]
+    N = B.N
+    cap = SY.BUDGET[N] + 1.0
+    src, t = list(range(C)), C
+    Dt = w["D"].restrict(src, t)
+    main = [tt for tt in B.terms if tt.kind == "main"]
+    wts = np.array([(SY.SHARE[tt.name] + noise ** 2 * tt.d / N) / (1 + noise ** 2 * (N - 1) / N) for tt in main])
+    Sig = [w["K"][tt.name] + w["r"][tt.name] * np.eye(C + 1) for tt in main]
+    rec = {"kind": kind, "C": C, "L": L, "noise": noise, "rep": rep}
+    rec["het_full_tgt"] = het_exact(Sig, Dt.G, Dt.names, wts, target=C, tie_share=True)
+    _, dirs, _, _, _ = direction_grid(Dt.names)
+    Tall = node_matrices(Dt.G, Dt.names, dirs)                       # nodes on sources + target
+    Ys, _, keep = A.prepare_sources(w["Y"][src], B)
+    Zs = [B.project(Ys, tt) for tt in main]
+    Yr = w["Y"][src]
+    obs = np.ones_like(Yr, bool)
+    near = Yr >= 0.95 * Yr.max(1, keepdims=True)
+    Lam_src = np.linalg.inv(Tall[:, :C, :C])
+    rec["dec_H"] = decision_gap(Zs, Lam_src, near, obs, cap)[0] if (C >= 3 and keep.all()) else None
+
+    def best_node(Ss, target):
+        Lam = np.linalg.inv(Tall if target is not None else Tall[:, :C, :C])
+        R = 0.0
+        for S, wt in zip(Ss, wts):
+            Ls = np.linalg.inv(S)
+            if target is None:
+                M = Lam / np.diagonal(Lam, axis1=1, axis2=2)[:, :, None] - (Ls / np.diag(Ls)[:, None])[None]
+                dl = np.einsum("nij,jk,nik->ni", M, S, M)
+                R = R + wt * (0.5 * np.log1p(dl * np.diag(Ls)[None])).mean(1)
+            else:
+                m = Lam[:, target, :] / Lam[:, target, target][:, None] - (Ls[target] / Ls[target, target])[None]
+                R = R + wt * 0.5 * np.log1p(np.einsum("ni,ij,nj->n", m, S, m) * Ls[target, target])
+        return int(np.argmin(R))
+
+    if C >= 2:
+        nsrc = best_node([S[:C, :C] for S in Sig], None)
+        true_mean = sum(_loso_mean(np.linalg.inv(S[:C, :C])[None], Z)[0] for S, Z in zip(Sig, Zs))
+        sh_mean = _loso_mean(Lam_src[[nsrc]], sum(Zs))[0]
+        rec["dec_true_src"] = float((A.walk_steps(sh_mean, near, obs, cap) - A.walk_steps(true_mean, near, obs, cap)).mean())
+    else:
+        rec["dec_true_src"] = None
+    ntg = best_node(Sig, C)
+    y = w["Y"][t]
+    neart = y >= 0.95 * y.max()
+    mt = sum(np.linalg.solve(S[:C, :C], S[:C, C]) @ Z for S, Z in zip(Sig, Zs))
+    ms = np.linalg.solve(Tall[ntg][:C, :C], Tall[ntg][:C, C]) @ sum(Zs)
+    ot = np.ones(N, bool)
+    rec["dec_oracle_tgt"] = float(A.walk_steps(ms, neart, ot, cap) - A.walk_steps(mt, neart, ot, cap))
+    return rec
+
+
+def run_exploratory(workers: int) -> dict:
+    with mp.get_context("fork").Pool(workers) as pool:
+        tabs = pool.map(expl_table_job, range(len(TABLES)), chunksize=1)
+        import synthetic as SY
+        jobs = [(k, C, L, nz, r) for k in SY.WORLDS for C in EXPL_SYN["C"] for L in EXPL_SYN["L"]
+                for nz in EXPL_SYN["noise"] for r in range(EXPL_SYN["reps"])]
+        syn = pool.map(expl_synth_job, jobs, chunksize=4)
+    return {"tables": tabs, "synthetic": syn}
+
+
+def analyse_exploratory(ex: dict, raw: dict) -> dict:
+    G = {s: gains(tb, kind) for s, tb, kind in TABLES}
+    out = {"tables": {}, "corr": {}, "synthetic": {}}
+    keep = [s for s, _, _ in TABLES]
+    for v in ("v1", "v2"):
+        H, D = [], {ref: [] for ref in REFS}
+        for k, (s, _, _) in enumerate(TABLES):
+            t = ex["tables"][k]
+            held = t["held"]
+            if v == "v1":
+                h0 = t["v1"]
+                hb = np.zeros(NB) if t["v1_boot"] is None else np.array(t["v1_boot"])
+            else:
+                rows = np.array(t["v2_rows"])
+                h0 = float(rows.mean())
+                hb = rows[boot_idx(k, len(held))].mean(1)
+            out["tables"].setdefault(s, {})[v] = {"H": h0, "ci": _ci(hb)}
+            H.append(h0)
+            for ref in REFS:
+                D[ref].append(float(np.mean(list(G[s][ref].values()))))
+        H = np.array(H)
+        for ref in REFS:
+            dd = np.array(D[ref])
+            out["corr"][f"{v}|{ref}"] = {"spearman": _spearman(H, dd), "perm_p": perm_p(_spearman, H, dd),
+                                         "multi_factor_spearman": _spearman(H[[0, 1, 2, 3, 5, 7]], dd[[0, 1, 2, 3, 5, 7]]),
+                                         "multi_factor_perm_p": perm_p(_spearman, H[[0, 1, 2, 3, 5, 7]],
+                                                                       dd[[0, 1, 2, 3, 5, 7]])}
+    rawc = {(r["kind"], r["C"], r["L"], r["noise"], r["rep"]): r
+            for r in json.loads(gzip.decompress((OUT / "synthetic_raw_campaign.json.gz").read_bytes()))}
+    syn = ex["synthetic"]
+    out["synthetic"]["n"] = len(syn)
+    for x in ("het_full_tgt", "dec_H", "dec_true_src", "dec_oracle_tgt"):
+        for ref in ("contextual_gp", "rgpe", "mtgp"):
+            rr = [r for r in syn if r[x] is not None]
+            key = lambda r: (r["kind"], r["C"], r["L"], r["noise"], r["rep"])  # noqa: E731
+            out["synthetic"][f"{x}|{ref}"] = _strat(
+                [r[x] for r in rr], [rawc[key(r)]["steps"]["v3"] - rawc[key(r)]["steps"][ref] for r in rr],
+                [(r["kind"], r["C"], r["L"], r["noise"]) for r in rr], np.random.default_rng(11))
+    out["synthetic"]["by_kind"] = {}
+    import synthetic as SY
+    for kd in SY.WORLDS:
+        rr = [r for r in syn if r["kind"] == kd]
+        out["synthetic"]["by_kind"][kd] = {x: float(np.mean([r[x] for r in rr if r[x] is not None]))
+                                           for x in ("het_full_tgt", "dec_H", "dec_true_src", "dec_oracle_tgt")}
+    return out
+
+
+EXPL_PROP = """**Variant 1: proposition modification.**
+- Replace the shared class 𝒮 by 𝒮_full = {T_e = T for every main term} (one normalised task covariance, per-term
+  scale only). Define Het_full := min_T Σ_e w_e R_e(T) − Σ_e w_e min_{T'∈𝒯} R_e(T').
+- The proof is unchanged (steps 1–4 with the min taken over a single node). Every member of 𝒮_full has excess risk
+  ≥ Het_full, and Het_full ≥ Het because 𝒮_full ⊂ 𝒮.
+- Het_full = 0 iff one normalised covariance (same support, same weights and same transferred share) attains every
+  positively weighted term's optimum. One private term next to one transferring term therefore gives Het_full > 0,
+  while Het = 0.
+- Scope: ICM-type models (one coregionalisation matrix for every term, no term-specific nugget) and the synthetic
+  'shared' arm lie in 𝒮_full. The contextual GP does not quite: its K_e = λ_e k_z + σ²I lets the transferred share
+  vary with λ_e along a one-parameter path. Het_full is therefore a lower bound for ICM-type models, and only a
+  heuristic for the contextual GP.
+"""
+
+
+def expl_md(res: dict) -> list:
+    an = res["exploratory_analysis"]
+    ex = res["exploratory"]
+    L = ["", "## Exploratory (post hoc) indices", "",
+         "**These two variants were defined after the primary result (and the synthetic campaign result) had been "
+         "seen**, at the coordinator's request. They are exploratory. 2 variants × 3 baselines = 6 table-level tests "
+         "were run; no multiplicity correction is applied. Every result is reported whatever it shows.", "",
+         "- **V1, full-covariance heterogeneity.** The shared class also ties the transferred share. Plug-in on the "
+         "tables (nats per contrast column, variance-weighted); exact Het_full (target) in the synthetic worlds.",
+         "- **V2, decision-based heterogeneity.** LOSO walk-loss gap in steps on the sources: steps to the first cell "
+         "≥ 95 % of the held-out source's maximum when cells are visited in decreasing order of the zero-shot mean, "
+         "capped at budget + 1, comparing the best single shared node with the best per-term nodes.",
+         "  - The per-term nodes are found by coordinate descent from the best shared node, so the gap is ≥ 0.",
+         "  - Main terms only; interactions are private.",
+         "  - The table CIs bootstrap held-out sources with the selection held fixed, so they ignore selection "
+         "uncertainty, and the plug-in is biased upward.", "", EXPL_PROP,
+         "| table | V1 [95% CI] | V2 steps [95% CI] | v3 - CGP | v3 - RGPE | v3 - MTGP |", "|---|---|---|---|---|---|"]
+    G = res["analysis"]["gains_per_target"]
+    for s, _, _ in TABLES:
+        t = an["tables"][s]
+        g = [f"{np.mean(list(G[s][ref].values())):+.2f}" for ref in REFS]
+        L.append(f"| {s} | {t['v1']['H']:+.4f} {fci(t['v1']['ci'], 4)} | {t['v2']['H']:+.2f} {fci(t['v2']['ci'], 2)} | "
+                 + " | ".join(g) + " |")
+    L += ["", "Table level, n = 8, Spearman with exact permutation p (all 8! orderings). In parentheses: the 6 "
+          "multi-factor tables (both variants are 0 by construction on T5 and H2). Prediction: negative.", "",
+          "| variant | v3 - contextual GP | v3 - RGPE | v3 - MTGP |", "|---|---|---|---|"]
+    for v, lab in (("v1", "V1 full-covariance"), ("v2", "V2 decision (walk)")):
+        cells = []
+        for ref in REFS:
+            c = an["corr"][f"{v}|{ref}"]
+            cells.append(f"{c['spearman']:+.2f} (p {fp(c['perm_p'])}); 6 tables {c['multi_factor_spearman']:+.2f} "
+                         f"(p {fp(c['multi_factor_perm_p'])})")
+        L.append(f"| {lab} | " + " | ".join(cells) + " |")
+    sy = an["synthetic"]
+    L += ["", f"Synthetic campaign worlds: {sy['n']} worlds (C {EXPL_SYN['C']}, L {EXPL_SYN['L']}, noise "
+          f"{EXPL_SYN['noise']}, replicates 0–{EXPL_SYN['reps'] - 1} of part c). Gains are part c's steps. Within-cell "
+          "means fixed effects for (kind, C, L, noise); prediction: negative.",
+          "- `het_full_tgt`: exact V1 on the target.",
+          "- `dec_H`: the V2 plug-in on the sources.",
+          "- `dec_true_src`: V2 on the sources with the planted per-term covariances against the population-best "
+          "single node (no structure estimation).",
+          "- `dec_oracle_tgt`: the same on the target's own walk. This uses the target's grid, so it is an oracle and "
+          "partly mechanical.", "",
+          "| x | reference | n | within-cell Spearman [CI] (perm p) | overall Spearman |", "|---|---|---|---|---|"]
+    for k_, r in sy.items():
+        if "|" not in k_:
+            continue
+        x, ref = k_.split("|")
+        w = r["within"]
+        L.append(f"| {x} | {ref} | {r['n']} | {fnum(w['spearman_within'], 2)} {fci(w['spearman_within_boot_ci'], 2)} "
+                 f"({fp(w['spearman_within_perm_p'])}) | {r['spearman']:+.2f} |")
+    L += ["", "| world kind | mean het_full_tgt | mean dec_H | mean dec_true_src | mean dec_oracle_tgt |",
+          "|---|---|---|---|---|"]
+    for kd, v in sy["by_kind"].items():
+        L.append(f"| {kd} | {v['het_full_tgt']:.4f} | {v['dec_H']:+.2f} | {v['dec_true_src']:+.2f} | "
+                 f"{v['dec_oracle_tgt']:+.2f} |")
+    c = an["corr"]
+    ps = [c[f"{v}|{ref}"]["perm_p"] for v in ("v1", "v2") for ref in REFS]
+    order = sorted(an["tables"], key=lambda s: -an["tables"][s]["v1"]["H"])
+    L += ["", "**Reading (exploratory).**",
+          f"- V1 ranks the tables {', '.join(order)}. It is the only index that puts T1 first.",
+          f"- Against v3 - contextual GP, V1 gives Spearman {c['v1|cgp']['spearman']:+.2f} (exact p "
+          f"{fp(c['v1|cgp']['perm_p'])}), and {c['v1|cgp']['multi_factor_spearman']:+.2f} (p "
+          f"{fp(c['v1|cgp']['multi_factor_perm_p'])}) on the 6 multi-factor tables.",
+          f"- {sum(p_ < 0.05 for p_ in ps)} of the 6 tests have p < 0.05 (uncorrected; p values "
+          + ", ".join(fp(p_) for p_ in ps) + ").",
+          "- Both variants were chosen after seeing that T1 drives the gain and that 'private' worlds show the "
+          "largest synthetic gain. So these p values are not confirmatory.",
+          "- In the synthetic worlds, the structural quantities (exact V1, V2 plug-in, V2 with true structures) have "
+          "within-cell |Spearman| ≤ 0.07 with every gain.",
+          "- Only the oracle V2 on the target's own walk reaches -0.14 against v3 - contextual GP. That quantity uses "
+          "the target's grid, so the association is partly mechanical.",
+          "- V2 does reproduce the across-kind pattern: 'private' worlds have the largest V2."]
+    return L
 
 
 def reading(res: dict) -> list:
@@ -1182,7 +1484,7 @@ def reading(res: dict) -> list:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["run", "synthetic", "report", "selfcheck", "plot"])
+    ap.add_argument("cmd", choices=["run", "synthetic", "report", "selfcheck", "plot", "exploratory"])
     ap.add_argument("--workers", type=int, default=8)
     a = ap.parse_args()
     warnings.simplefilter("ignore", RuntimeWarning)
@@ -1191,6 +1493,14 @@ def main():
         return
     if a.cmd == "plot":
         plot(json.loads(OUT_JSON.read_text()))
+        return
+    if a.cmd == "exploratory":                     # post hoc variants; appended, primary results untouched
+        res = json.loads(OUT_JSON.read_text())
+        res["exploratory"] = run_exploratory(min(a.workers, 8))
+        res["exploratory_analysis"] = analyse_exploratory(res["exploratory"], res["raw"])
+        OUT_JSON.write_text(json.dumps(res, indent=1, default=float))
+        write_md(res)
+        print(f"wrote {OUT_JSON}, {OUT_MD}")
         return
     res = json.loads(OUT_JSON.read_text()) if OUT_JSON.exists() and a.cmd != "run" else {}
     if a.cmd == "run":
