@@ -434,3 +434,210 @@ components comp₁/comp₂ = `electrophile`/`nucleophile`). T2 = `BH` (F1/F2/F3 
 - `abl.json`, `abl2.json`: all single-change variants with per-target vectors; `loso.json`: per-hypothesis LOSO per
   term for all five tables; `loso_extra.json`: π₀, conjunctions, calibration; `csl*.json` (incl. per-term gate `csl3.json`); `betalpd.json`;
   `synth.json`; `v2full.json` (frozen-recipe development run with per-target gate weights).
+
+---
+
+## 8. Addendum (coordinator brief): v2 as the one model that replaces every heuristic arm
+
+Added after the brief "v2 must subsume attribute routing, flat attributes, data-learned routing, the transfer-form
+gate, the structure gate and the ridge corrector; target ≤ best heuristic + 0.3 on every table". New source-side runs
+for this section: `llmprior.py/json` (structural prior in a task stream, held-out LPD), `amls.py/json` (argmax log
+score). No setting below was chosen by target steps.
+
+### 8.1 Every heuristic is a corner of v2 (so the heuristics become ablations)
+
+Notation: for a main term e with support S, the target's transferred mean is Σ_c w_c P_e ỹ_c with BLUP weights
+w = T⁻¹k, T = Σ_b π_b G_b[src, src], k = Σ_b π_b G_b[src, t].
+
+| Heuristic arm | v2 component | Corner that reproduces it exactly |
+|---|---|---|
+| Attribute routing r(f) (hard mask, uniform fallback) | main-term support lattice | S = {r(f)}, π₀ → 0⁺, π_I = δ → 0⁺, source scaling "centre and divide by max" (instead of sd). Then w_c = 1/(n_a + δ) on the n_a matched sources → their simple mean; with no matched source, k ∝ π₀1 → equal weights (the uniform fallback). |
+| Flat attributes (weight = share of shared attributes, floor) | lattice support "all attributes" | S = all attributes, equal fixed π, **nugget limit** π_I → 1: T⁻¹k → k/π_I, so w ∝ kernel row = share of matching attributes; π₀ plays the floor. |
+| Similarity weighting (power γ) | similarity member of the lattice | S = {s^∘γ} (elementwise power; PSD by the Schur product theorem), nugget limit → w ∝ s^γ. |
+| Uniform pooling | pool support | T = 11ᵀ + δI → equal weights (exact). |
+| Data-learned routing | structure posterior | hard MAP over {pool} ∪ {route(a)} with the same-minus-different correlation statistic in place of the evidence (the method-of-moments estimator of the same covariance model); vertices only. |
+| Structure gate (accept proposal iff LOO agreement ≥ fallback) | structure posterior with the structural prior | H_e = {proposal, fallback}, hard selection by LOO correlation; v2's soft posterior with an LLM-tilted prior is the Bayesian version. |
+| Transfer-form gate (main / hybrid / full by LOO top-5 mean) | per-interaction-term weights w_e (C3) | main: all w_e = 0; full: every term transferred with one shared support (the context-ICM corner); hybrid: main terms routed, interaction terms transferred with the factor-averaged source weights; selection by the gate's top-5 statistic instead of a proper score. |
+| Ridge corrector (α = 10, one-hot + prior-as-feature + intercept, starts after 2) | Stage-2 target model | Kernel ridge = GP posterior mean with K = α⁻¹(Σ_f O_f + m mᵀ) and unit noise, where the one-hot Gram O_f = (N/L_f)(P_f + 11ᵀ/N). So: main-term variances v_f = N/(αL_f) (in noise units), interaction variances 0, target scale learned linearly through the prior feature (Gaussian, variance α⁻¹, around 1) instead of the β grid, intercept by sample centring (≈ flat prior), acquisition = prior mean until n = 2. Exact up to the intercept treatment. |
+| Greedy planner | acquisition | greedy posterior mean. |
+| Observing y / max_target | observation scale | fixed β = 1/max_target. This uses the target maximum, which is unavailable when deploying, so it is an oracle corner, not an option. |
+
+Implementation consequence: `ARCConfig.corner ∈ {None, "route", "flat", "similarity", "uniform", "data", "gate",
+"forms", "ridge"}` presets, plus unit tests showing that each corner's zero-shot prior equals the heuristic's prior to
+1e-9 (route, flat, similarity, uniform) and that the ridge corner matches `OnlineCorrector` up to the intercept
+treatment. In the paper every heuristic arm then appears as "v2 restricted to corner X". These are ablations with
+one code path.
+
+### 8.2 The structural (LLM role-vote) prior
+
+**Votes on disk** (`runs/results/mech_role/llm_roles/`, pooled over three backbones, 9 votes per factor):
+- T1: F1 ← A 9/9, F2 ← B 9/9, F3 ← B 8/9.
+- T2: F1 ← A 9/9, F2 "none" 9/9, F3 ← C 7/9.
+- T3: F1 "none" 8/9, F2 ← elec 8/9, F3 ← steric 6/9.
+- T4: F1 ← degree 8/9, F2 split.
+- T5: imid_c2 5/9, arbr_class 4/9.
+
+**How it enters v2.** The prior is an *inclusion tilt* on the lattice:
+p_ρ(S) ∝ p_size(S) · [(1 − ρ) + ρ · q(S)/E_{p_size}[q]], where q(S) is the vote share of attributes contained in S
+(the "none" share goes to pool). A vote for A therefore supports every support that contains A, including {A, B}. The
+structural prior can never remove private or the floors. ρ is fitted by leave-one-table-out empirical Bayes (the
+spec's θ fit), with a default of ρ = 0.25.
+
+**Source-side value** (`llmprior.json`): k random completed tasks plus one held-out task, 40 draws. The figure is the
+held-out LPD gain over ρ = 0, summed over main terms, in nats per task.
+
+| | k = 3 | k = 4 | k = 6 | k = 10 |
+|---|---|---|---|---|
+| T1, ρ = 0.5 | +0.08 [+0.01, +0.16] | +0.11 [+0.02, +0.19] | +0.18 [+0.09, +0.26] | +0.02 |
+| T1, votes moved to the wrong attribute | −0.04 | −0.03 | +0.17 | +0.08 |
+| T2, ρ = 0.5 | −0.15 [−0.38, +0.06] | −0.07 | −0.08 | −0.01 |
+| T3, ρ = 0.5 | +0.05 | +0.10 [+0.04, +0.16] | +0.12 [+0.06, +0.19] | — |
+| T5, ρ = 0.5 | −0.05 | −0.05 | +0.03 | 0.00 |
+
+The prior is worth at most 0.1–0.25 nats per task, only when few tasks are complete, and it vanishes by k ≈ 10, as
+Theorem 2 predicts. On T1 the "wrong" votes help almost as much. Both attributes matter there, so any tilt away from
+pool helps. On T2 the votes are partly wrong (F2, F3) and cost up to 0.15 nats, which is bounded and not significant.
+The prior is principled and cheap. It is not a source of large step gains on LOTO tables with 9–63 sources; its
+place is the task-stream protocol.
+
+**How much prior mass would force route(A) on T1?** On all 12 tasks of the T1 main term:
+- log evidence of `sim` exceeds route(A) by 16.6 nats.
+- In the v2 lattice, {A, B} exceeds {A} by 20.3 nats.
+
+Reaching even a 50 % posterior on route(A) needs prior odds of e^16.6 ≈ 1.6 × 10⁷ against `sim`, or e^20.3 ≈ 6 × 10⁸
+against {A, B}. That means ρ within about 10⁻⁷ of 1. This is a hard constraint dressed as a prior, i.e. a hack.
+
+It would also be wrong. Out of sample, route(A) predicts held-out tasks 3.8 nats per task *worse* than {A, B} and
+3.8 worse than `sim` (Section 3.1). **`sim` is the better structure than route(A), and {A, B} is better still (by
+0.06 nats over `sim`).** The heuristic's T1 advantage does not come from route(A) being the right structure. It comes
+from the hard mask's π₀ = 0, which avoids diluting the matched sources under a misspecified single-attribute model
+(Section 2.3). The lattice removes that misspecification without forcing anything. The textbook vote "F1 ← A" is
+*consistent* with the data's answer {A, B}; under the inclusion tilt it supports it.
+
+### 8.3 Raw vs normalised, acquisition, interaction over-transfer: decisions
+
+**Response scale.** v2 observes raw responses with an integrated unknown affine map: intercept with a vague prior,
+and scale β on the wide grid (C4). Reasons:
+- The normalised responses used by the heuristic arms divide by the target's true maximum, which is oracle
+  information. Section 2.1 shows ARC does not gain from it (+0.59 [+0.11, +1.22] worse with it).
+- For a fair paper table, also report the heuristic arms with the ridge corrector fed y / (running max of
+  observations). This is the deployable version of their normalisation.
+
+**Acquisition.**
+- Default is EI over the structure × scale mixture, fixed by the synthetic study: EI − NOP −0.32 [−0.55, −0.07];
+  greedy − NOP +0.55 [+0.38, +0.74].
+- NOP and greedy are ablations.
+- The phase-1 switch to greedy was decided on T1+T2 steps and is withdrawn.
+
+**Interaction over-transfer (C3).** No proper score computed from 9–15 completed tasks reproduces "main-only on
+T1/T2, transfer on T3/T4" cleanly:
+
+| Gate weight on transferring all interaction terms (σ of the summed LOSO score difference) | T1 | T2 | T3 | T4 |
+|---|---|---|---|---|
+| tail censored likelihood, r = 1.645 (C3 as frozen) | 0.00 | 0.00 | 0.21 | 0.90 |
+| argmax log score, log P(argmax ∈ near-optimal set) (`amls.json`) | 0.45 | 0.21 | **0.99** | 0.94 |
+| whole-grid log score / evidence (spec G3) | 1.00 | 1.00 | 1.00 | 1.00 |
+
+The argmax log score is the proper log score of the decision variable itself, so it is the better-founded criterion.
+It also prefers the v2 class to the spec class (T2 +0.14 [+0.01, +0.29] nats/task). Its T1/T2 signal, however, is
+near 0, giving roughly 50/50 mixtures.
+
+**Pre-registered resolution, fixed now.** Both gates are implemented. The *synthetic study* decides the primary one
+before any holdout run, by the pass criteria in Section 6.3 (bulk-shared/tail-private worlds must not over-transfer;
+fully-shared worlds must transfer). Both are reported on the holdouts.
+
+Disclosure: the argmax score was introduced after the development run showed the tail-score gate under-transferring
+on T3. That is a forking path, which is why it is not adopted on development data.
+
+### 8.4 Can v2 meet "≤ best heuristic + 0.3 on every table"?
+
+The target compares v2 with the minimum over 9–11 heuristic arms on 10–37 targets. That minimum is optimistic.
+Resampling targets, re-selecting the best arm and evaluating it on an independent resample gives an expected optimism
+of +0.13, +0.69, +1.40, +0.19, +0.16 steps on T1–T5.
+
+| | best heuristic arm (recorded) | its optimism | frozen v2 (development, Section 5.1) | target ≤ best + 0.3 | target ≤ best + optimism + 0.3 |
+|---|---|---|---|---|---|
+| T1 | 2.92 (textbook routing, gated) | +0.13 | 3.83 | missed (+0.91) | missed |
+| T2 | 4.47 (descriptor similarity) | +0.69 | 4.73 | met (+0.26) | met |
+| T3 | 8.10 (fingerprint similarity, whole-condition) | +1.40 | 12.90 | missed (+4.80) | missed |
+| T4 | 2.53 (textbook routing) | +0.19 | **2.05** | met | met |
+| T5 | 2.95 (textbook routing) | +0.16 | 2.92 | met | met |
+
+Large wins over RGPE/ICM are kept: −5.95 and −6.25 on T1, −0.92 and −0.59 on T4, all with CIs excluding 0 except
+ICM on T4.
+
+**Honest assessment.**
+- **T1:** the remaining +0.9 is one gate-rescued target plus 2–3 targets with near-threshold plateaus. Nothing in
+  the source-side toolbox targets it without tuning on T1.
+- **T3:** the miss is the interaction gate. With interaction transfer on, the v2 class reached 7.70 (diagnostic,
+  `full_diag`), and the argmax-score gate (weight 0.99) would turn it on. But that gate was found after seeing T3, so
+  T3 can no longer certify it.
+
+The coordinator's target is therefore met on 3/5 tables by the frozen recipe. It is *possibly* met on 4/5 with the
+argmax gate, which only the synthetic study and the holdouts may decide. It is unlikely on T1 without step-tuning.
+Report it this way.
+
+### 8.5 Implementable v2 spec (pseudocode-level changes to `chemharness/arcgp.py`)
+
+```
+# --- dictionary / hypotheses --------------------------------------------------------------------------
+def simplex_nodes(kind, step, pi_min, k=1)       # NEW: generic k named elements (compositions; see lab.simplex)
+def support_lattice(term, D, include_sim=True, max_size=None, conj=False):
+    named = ([a for a in D.names if a.startswith("a:")] if term.kind != "remainder" else []) \
+            + (["s"] if include_sim and "s" in D.names else [])
+    H = [Hypothesis("private", ("I",)), Hypothesis("pool", ("0","I"), simplex_nodes("pool"))]
+    for k in 1..min(len(named), max_size or ∞):
+        for S in combinations(named, k):
+            H.append(Hypothesis("route:"+"+".join(S), ("0",)+S+("I",), simplex_nodes("named", k=k)))
+    if conj: add {0,a,b,a⊙b,I} for identifiable a⊙b with a,b in S   (strong heredity; off by default)
+    return H                                          # replaces hypotheses_for (kept as corner "spec")
+
+def lattice_log_prior(H, votes=None, rho=0.0):     # replaces hypothesis_log_prior
+    size-uniform: p(H) = 1/n_sizes · 1/|{h: |S_h| = |S_H|}|      (pool = size 0; private keeps 1/|H| share)
+    if votes: p ← p · ((1-rho) + rho · q(S)/E_p[q]),  q(S) = Σ_{a∈S} vote(a) + vote(none)·[S = pool]
+
+# --- Stage 1: term_fit unchanged (already support-generic). ARCGP.fit:
+for term in basis.terms:
+    H = support_lattice(term, D, cfg.include_sim); lp = lattice_log_prior(H, votes[term], rho)
+    fit = term_fit(term, H, W, D, C, lp, "evidence")
+    if term.kind != "main" and cfg.gate != "none":
+        w_e = interaction_gate(term, sources, D, cfg.gate, cfg.gate_r)   # NEW, below
+        fit.log_post = log(w_e · exp(fit.log_post) + (1 - w_e) · [h == private])
+
+def interaction_gate(term, sources, D, kind, r):   # nested leave-one-source-out on the target's sources only
+    s = 0
+    for j in sources:
+        fit Stage 1 on sources \ {j} (main terms + this term), zero-shot predictive N(m_j, diag s2_j) or joint draws
+        if kind == "csl":   s += CSL_r(transfer e) - CSL_r(e private)          # censored likelihood, r = 1.645
+        if kind == "amls":  s += log P(argmax ∈ A_j | transfer e) - log P(... | e private)   # 2-4k joint draws
+    return sigmoid(s)
+
+# --- Stage 2 (TargetModel): unchanged except defaults
+ARCConfig: hset="lattice", include_sim=True, prior="size", rho=fitted LOTO (default 0.25 if degenerate),
+           gate="csl"|"amls" (chosen by the synthetic study), gate_r=1.645,
+           n_beta=21, beta_halfwidth=2.5, sigma_beta=1.0, acquisition="ei", cap=512, prune=1e-2,
+           eps0=0.05, eps1=0.01, eta=1.0, step=0.1, pi_min=0.1, standardise="sd"
+ARCConfig.corner presets (8.1): "route", "flat", "similarity", "uniform", "data", "gate", "forms", "ridge", "spec"
+
+# --- tests (tests/test_arcgp_v2.py)
+lattice nodes sum to 1, floors respected; size prior normalised; corner priors == heuristic priors (1e-9);
+ridge corner == OnlineCorrector (intercept-treatment tolerance); gate == 0/1 reproduces main/full forms;
+lab.py numbers reproduced: spec 4.67/4.40, pilot 3.25/4.00, LOSO tables of Sections 3-4.
+```
+
+Cost: Stage 1 grows to at most 32 supports × 210 nodes per term (< 1 s per target on 63 sources). The nested gate
+costs about C × (number of interaction terms) Stage-1 fits per target (seconds). The full LOTO pass on T1–T5 takes
+about 10 min on 4 processes (measured with `v2full.py`).
+
+### 8.6 Final test
+
+The held-out tables of Section 6.2 (H1 32 × 48, H2b 66 × 23 / H2a 33 × 46, H3 secondary) are run once under the
+Section 6.4 protocol. Additions:
+- (i) every heuristic arm is run as its v2 corner and as the original code, so the "one model" claim is checked on
+  untouched data;
+- (ii) both interaction gates are reported, with the primary chosen by the synthetic study beforehand;
+- (iii) the structural prior is reported in the task stream on H1/H2b, with votes elicited and hashed before the
+  stream runs.
+
+Success for the coordinator's goal is defined now: on each holdout, v2 − (best corner chosen on the *development*
+tables) ≤ +0.3 steps, and v2 − RGPE < 0 with Holm-adjusted p < 0.05 on at least one of H1/H2b.
