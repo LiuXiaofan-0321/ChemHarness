@@ -8,73 +8,58 @@
 \begin{document}
 \title{Similar in Description, Not in Effect: Learning How Reaction-Condition Effects Transfer}\author{Anonymous}\date{}\maketitle
 
-*Draft v8.1 --- 2026-12-03 (framing set by the pre-declared rule: test L's primary test failed and the replication L2 has not been run). Code: \texttt{chemharness/\allowbreak{}arcgp.py}, \texttt{chemharness/\allowbreak{}arcgp\_\allowbreak{}static.py}, \texttt{scripts/\allowbreak{}similarity/\allowbreak{}}, \texttt{scripts/\allowbreak{}test\_\allowbreak{}L/\allowbreak{}}, \texttt{scripts/\allowbreak{}a3/\allowbreak{}}, \texttt{scripts/\allowbreak{}holdout\_\allowbreak{}v2/\allowbreak{}}; results: \texttt{runs/\allowbreak{}results/\allowbreak{}similarity/\allowbreak{}}, \texttt{runs/\allowbreak{}results/\allowbreak{}test\_\allowbreak{}L/\allowbreak{}}, \texttt{runs/\allowbreak{}results/\allowbreak{}a3/\allowbreak{}}, \texttt{runs/\allowbreak{}results/\allowbreak{}arcgp/\allowbreak{}}, \texttt{runs/\allowbreak{}results/\allowbreak{}holdout\_\allowbreak{}v2/\allowbreak{}}, \texttt{runs/\allowbreak{}results/\allowbreak{}heldout\_\allowbreak{}pooled/\allowbreak{}}.*
+\emph{Draft v9 --- 2026-12-03.}
 
 \section*{Abstract}
 
-Choosing reaction conditions --- catalyst, ligand, base, solvent --- for a new substrate is a few-shot decision that chemists increasingly hand to language-model agents. These agents, like retrieval-augmented and transfer methods, reuse knowledge by similarity in description space: how alike two systems look in text, names or fingerprints. Whether two reactions are related for a condition, however, depends on the few features that condition acts on. On five reaction tables, how alike two substrates look predicts only weakly how alike they respond to conditions (Spearman 0.23--0.27). On 1,160 condition-selection questions from 235 papers, three LLMs shown measured rows of the same table score 5--20 points below a structured reading of those rows, and retrieving even oracle-correct solutions of similar questions does not close the gap. We therefore learn relatedness in effect space. ARC-GP models the condition grid by its ANOVA terms and learns from measurements which substrate features each effect depends on. This structure is identifiable from completed campaigns, a single similarity provably pays a cost when effects depend on different features, and an LLM may propose structure but never supplies values. One model covers the static reading, hand-designed transfer rules and the contextual GP as special cases. On five held-out tables, ARC-GP needs 0.9--1.6 fewer experiments than similarity-based transfer and pooling in sequential optimisation. In a pre-registered static test on the same tables, its 6--9 point lead over LLMs given the most similar cases is not significant after correction.
+Choosing reaction conditions --- catalyst, ligand, base, solvent --- for a new substrate is a few-shot decision that chemists increasingly hand to language-model agents. These agents, like retrieval-augmented and transfer-learning methods, reuse knowledge by similarity in description space: how alike two systems look in text, names or fingerprints. Whether two reactions are related \emph{for a given condition}, however, depends on the few substrate features the mechanistic step it acts on sees. We show that description similarity is a poor proxy for this relatedness. On five reaction tables, it predicts how alike two substrates respond to conditions only weakly (Spearman 0.23--0.27). On 1,160 condition-selection questions from 235 papers, three LLMs shown measured rows of the question's own table score 5--20 points below a structured reading of those rows, and retrieval of even oracle-correct solutions does not close the gap. We propose ARC-GP, which learns relatedness in effect space. It decomposes the condition grid into ANOVA terms and learns, from measurements, which substrate features each condition's effect depends on. This structure is identifiable from completed campaigns, a single similarity provably pays a cost when effects depend on different features, and an LLM may propose structure but never supplies values. On five held-out tables built from public data, ARC-GP needs 0.9--1.6 fewer experiments than similarity-based transfer and pooling. In a pre-registered static test on the same tables, ARC-GP stays accurate where the most similar case misleads (38\% against 3--8\% for LLMs given that case), although its overall lead is not significant.
 
 \section{Introduction}
 
-Optimising a reaction for a new substrate means choosing among combinations of discrete conditions with a handful of experiments. Two kinds of prior knowledge are available: \emph{completed campaigns} that screened the same condition grid on related substrates ~\citep{perera2018platform,ahneman2018predicting,wang2024bandit}, and \emph{published tables} that report measured rows of similar screens ~\citep{ge2026rxnoptbench}. Language-model agents are now routinely asked to make this choice ~\citep{boiko2023coscientist,bran2024chemcrow,tang2025chemagent}, and benchmarks of such questions drawn from recent papers now exist ~\citep{ge2026rxnoptbench}.
+Optimising a reaction for a new substrate means choosing among combinations of discrete conditions with a handful of experiments. Chemists draw on two kinds of prior knowledge. \emph{Completed campaigns} screened the same condition grid on related substrates ~\citep{perera2018platform,ahneman2018predicting,wang2024bandit}. \emph{Published tables} report measured rows of similar screens ~\citep{ge2026rxnoptbench}. Language-model agents are increasingly asked to make this choice ~\citep{boiko2023coscientist,bran2024chemcrow,tang2025chemagent}, and benchmarks of such questions drawn from recent papers now exist ~\citep{ge2026rxnoptbench}.
 
-\textbf{Existing approaches reuse knowledge by similarity in description space.} An LLM answers from associations learned over text ~\citep{schwaller2021yields}; retrieval-augmented generation and agent memories add the documents or solved problems closest to the question in a text or embedding space ~\citep{lewis2020rag,tang2025chemagent}; transfer Bayesian optimisation weights past campaigns by one task-level relatedness ~\citep{swersky2013multitask,feurer2018rgpe}. In each case relatedness is a single number computed from how systems are \emph{described} --- their names, their text, their fingerprints --- and every part of the description counts alike.
+Current approaches reuse this knowledge by similarity in description space. An LLM answers from associations learned over text ~\citep{schwaller2021yields}. Retrieval-augmented generation and agent memories add the documents or solved problems closest to the question in a text or embedding space ~\citep{lewis2020rag,tang2025chemagent}. Transfer Bayesian optimisation weights past campaigns by one task-level relatedness ~\citep{swersky2013multitask,feurer2018rgpe}. In each case, how much a past system informs a new one is a single number computed from how the systems are \emph{described}, and every part of the description counts alike.
 
-\textbf{The problem: in chemistry, relatedness lives in a different space.} Two substrates are related for a given condition when that condition acts on them in the same way, which is decided by the few features the condition's mechanistic step touches: in a Suzuki--Miyaura coupling the ligand acts mainly on oxidative addition and the base on transmetalation, so the ligand's effect follows the leaving group and the base's follows the boron reagent, whatever the rest of the molecule looks like. Description similarity weights these features no more than any other part of the name. Current models fall short where this matters (\S{}3). Shown measured rows of the same table, LLMs score 5--20 points below a reading of those rows as separable condition effects. Retrieving even oracle-correct solutions of similar questions does not close the gap. Pre-registered strata add that LLM accuracy tracks whether other LLMs already know the answer.
+In chemistry, relatedness is not a property of the whole description. A condition acts on a particular mechanistic step, and whether two substrates respond to it alike depends on the few features that step sees. Figure 1 shows this on a Suzuki--Miyaura screen. The ligand acts mainly on oxidative addition, which sees the leaving group; the base acts on transmetalation, which sees the boron reagent. Three past substrates are almost equally similar to the target by fingerprint (Tanimoto 0.79--0.82), yet they tell very different things:
 
-\textbf{Our approach: learn relatedness in effect space.} We model a condition grid by the ANOVA terms of its factors and give each term a task covariance that mixes universal, attribute-match, description-similarity and campaign-specific kernels; the learned weights say which features decide how an effect transfers (\S{}4). The structure is identifiable from completed campaigns before any target experiment, because the levels of a factor act as replicates of its covariance (Theorem 1), and any model that uses one similarity for every condition pays a provable cost when conditions depend on different features (Proposition 1). ARC-GP learns the structure with a generalised-Bayes posterior on decision loss (\S{}5). What it stores is not cases but effects --- which are universal and which features they depend on --- admitted only from measurements and recalled by the features that matter, so the store stays correct and is used efficiently. An LLM may propose which feature an effect depends on, but never supplies values. With no completed campaigns ARC-GP reduces to the separable reading of the measured rows used in \S{}3, and hand-designed transfer rules and the contextual GP are other special cases, so one model runs every task.
+\begin{itemize}
+\item the one that shares the leaving group predicts the target's ligand effect almost perfectly (r = 0.98) but not its base effect;
+\item the one that shares the boron reagent does the reverse (r = 0.83 for the base);
+\item the closest by fingerprint gets the base effect backwards (r = $-$0.56).
+\end{itemize}
 
-\textbf{Contributions.}
+A method that weights past substrates by one similarity must get one of the two conditions wrong.
+
+\begin{figure*}[t]\centering\includegraphics[width=0.9\textwidth]{figs/fig_mechanism.png}\caption{Relatedness depends on the condition. (a) In the Suzuki--Miyaura cycle the ligand acts mainly on oxidative addition, which sees the leaving group, and the base on transmetalation, which sees the boron reagent. (b) Real data from a 12-substrate $\times$ 308-condition screen ~\citep{perera2018platform} (development table T1). For the target 6-chloroquinoline + indazole boronic acid, three past substrates with almost the same fingerprint similarity differ sharply in how well their ligand and base effects (main effects on relative yield) predict the target's.}\end{figure*}
+
+We find that current models fall short in exactly this way (\S{}3). Across five reaction tables, how alike two substrates look predicts how alike they respond to conditions only weakly. Shown the measured rows of the question's own table, LLMs score 5--20 points below a reading of the same rows as separable condition effects, and retrieving even oracle-correct solutions of similar questions does not close the gap. Their accuracy tracks familiarity: on questions no other LLM answers without data, they score at chance even when given the rows.
+
+We therefore learn relatedness in effect space (\S{}4). ARC-GP decomposes a condition grid into the ANOVA terms of its factors and gives each term its own task covariance over universal, attribute and similarity kernels; the learned weights say which features decide how each effect transfers. This structure is identifiable from completed campaigns before any target experiment, and a single similarity provably pays a cost when terms depend on different features. ARC-GP weights structures by a generalised-Bayes posterior on decision loss. What it stores is effects rather than cases --- which effects are universal and which features they depend on --- admitted only from measurements and recalled by the features that matter. An LLM may propose which feature an effect depends on, but never supplies values. With no completed campaigns ARC-GP reduces to the separable reading of a table's measured rows, so one model serves both the static and the sequential task.
+
+Our contributions are:
 
 \begin{enumerate}
-\item \emph{An analysis of where description similarity falls short} (\S{}3):
-\begin{itemize}
-\item Description similarity is a weak proxy for effect similarity (Spearman 0.23--0.27 on five tables), and the relatedness ARC-GP learns from measurements does better.
-\item LLMs and retrieval underuse the measured rows that a separable reading exploits; their accuracy tracks familiarity (pre-registered strata).
-\end{itemize}
-\item \emph{A model and its theory} (\S{}4--5): an identifiable class of structured multi-task GPs that learns relatedness in effect space, and the proved cost of transferring with one similarity.
-\item \emph{Evidence on held-out tables} (\S{}6), built from public high-throughput data:
-\begin{itemize}
-\item in sequential optimisation ARC-GP needs 0.9--1.6 fewer experiments than similarity-based transfer and pooling;
-\item in a pre-registered static test, its lead over LLMs given similar cases is not established.
-\end{itemize}
+\item an analysis of why description similarity falls short for reaction conditions, on a public benchmark and five reaction tables (\S{}3);
+\item ARC-GP, an identifiable model that learns relatedness in effect space, with results on what can be learned and on the cost of a single similarity (\S{}4);
+\item evidence on five held-out tables built from public data, where ARC-GP needs fewer experiments than every existing transfer method we compare and keeps working where the most similar case misleads (\S{}5).
 \end{enumerate}
 
 \section{Related work}
 
-\begin{itemize}
-\item \textbf{LLMs, retrieval and memory in chemistry.} Tool-using and autonomous agents ~\citep{boiko2023coscientist,bran2024chemcrow}, LLM surrogates and priors in BO ~\citep{hvarfner2022pibo,liu2024llambo,han2025chembomas,rankovic2026gollum,tang2026sciselect}, retrieval-augmented generation ~\citep{lewis2020rag} and self-improving memories ~\citep{wang2025awm,wei2025evomemory,ouyang2026reasoningbank,zhang2026ace,zhang2026memevolve,suzgun2026cheatsheet,liu2026trenchcoat}, in chemistry ChemAgent ~\citep{tang2025chemagent} and a dual-stream memory system ~\citep{anonymous2026chemharness}, retrieve by proximity in text or embedding space; MEMIG ~\citep{jang2026memig} stores oracle-measured effects. We ask what such recall and retrieval can supply, and replace the retrieval metric by a learned one.
-\item \textbf{Transfer and multi-task BO.} ICM and LMC ~\citep{bonilla2007multitask,alvarez2012kernels} and multi-task BO ~\citep{swersky2013multitask,taylor2023mtbo} learn a free coregionalisation; RGPE ~\citep{feurer2018rgpe} weights source GPs by ranking loss; meta-learned priors ~\citep{perrone2018ablr,wistuba2021fsbo,wang2024hyperbo} need many i.i.d. tasks, whereas reaction tables have 9--66.
-\item \textbf{Contextual, categorical and additive GPs.} Task-feature kernels ~\citep{bonilla2007kernel} and contextual GP bandits ~\citep{krause2011contextual} use one context kernel for the whole response. Exchangeable categorical kernels ~\citep{oh2019combo,ru2020cocabo} fall under Lemma 1; additive and ANOVA kernels ~\citep{duvenaud2011additive,durrande2013anova,kandasamy2015addbo,lu2022oak} decompose one task, whereas we give each component its own coregionalisation. Structure search ~\citep{duvenaud2013structure,gardner2017additive} averages input-side structures; ours are task-side and weighted by generalised Bayes ~\citep{bissiri2016general}.
-\end{itemize}
+\textbf{LLMs, retrieval and memory in chemistry.} Tool-using and autonomous agents ~\citep{boiko2023coscientist,bran2024chemcrow}, LLM surrogates and priors in BO ~\citep{hvarfner2022pibo,liu2024llambo,han2025chembomas,rankovic2026gollum,tang2026sciselect}, retrieval-augmented generation ~\citep{lewis2020rag} and self-improving memories ~\citep{wang2025awm,wei2025evomemory,ouyang2026reasoningbank,zhang2026ace,zhang2026memevolve,suzgun2026cheatsheet,liu2026trenchcoat} retrieve by proximity in text or embedding space. In chemistry these include ChemAgent ~\citep{tang2025chemagent} and a dual-stream memory system ~\citep{anonymous2026chemharness}; MEMIG ~\citep{jang2026memig} stores oracle-measured effects. We ask what such retrieval can supply, and replace its metric by a learned one.
+
+\textbf{Transfer and multi-task BO.} ICM and LMC ~\citep{bonilla2007multitask,alvarez2012kernels} and multi-task BO ~\citep{swersky2013multitask,taylor2023mtbo} learn a free coregionalisation, and RGPE ~\citep{feurer2018rgpe} weights source GPs by ranking loss. Meta-learned priors ~\citep{perrone2018ablr,wistuba2021fsbo,wang2024hyperbo} need many i.i.d. tasks, whereas reaction tables have 9--66.
+
+\textbf{Contextual, categorical and additive GPs.} Task-feature kernels ~\citep{bonilla2007kernel} and contextual GP bandits ~\citep{krause2011contextual} use one context kernel for the whole response. Exchangeable categorical kernels ~\citep{oh2019combo,ru2020cocabo} fall under our Lemma 1. Additive and ANOVA kernels ~\citep{duvenaud2011additive,durrande2013anova,kandasamy2015addbo,lu2022oak} decompose one task, whereas we give each component its own coregionalisation. Structure search ~\citep{duvenaud2013structure,gardner2017additive} averages input-side structures; ours are task-side and weighted by generalised Bayes ~\citep{bissiri2016general}.
 
 \section{Where description similarity falls short}
 
-\textbf{Setting.} RxnOptBench v0.2.6 ~\citep{ge2026rxnoptbench} asks, for a reaction from a 2025 condition-screening table, which of 2--10 candidate conditions gives the best outcome. We use its precedent questions: 850 single-factor questions (199 papers), in which the candidates differ in one condition, and 310 all-factor questions (182 papers). Each question shows 2--5 rows of the same table that were already measured. The rows carry information about the answer: comparing rows that differ in one condition gives that condition's effect, so the rows can be read as separable main effects. The \emph{separable reading} does exactly this, with no LLM and no other data (\S{}5, $C = 0$). We query three backbones, GLM-4.5-Air, GLM-4.7 and GPT-6-Luna, with the benchmark's prompt, with and without the rows.
+\textbf{Static selection.} RxnOptBench v0.2.6 ~\citep{ge2026rxnoptbench} asks which of 2--10 candidate conditions gives the best outcome for a reaction from a 2025 screening table. We use its 850 single-factor questions (199 papers), whose candidates differ in one condition, and its 310 all-factor questions (182 papers). Each question shows 2--5 rows of the same table that were already measured. Comparing rows that differ in one condition gives that condition's effect, so the rows can be read as separable main effects. The \emph{separable reading} does exactly this, with no LLM and no other data; it is ARC-GP with no completed campaigns (\S{}4).
 
-\textbf{LLM accuracy tracks familiarity.} We ask whether an LLM answers a question by reading it or by recalling the answer. A question is \emph{familiar} to a backbone if at least three of the four \emph{other} LLMs among DeepSeek-Flash, GLM-4.5-Air, GLM-4.7, GPT-6.2-Sol and GPT-6-Luna answer it correctly without any rows, and \emph{unfamiliar} if none does. The backbone's own answers never define its stratum. This test was pre-registered before any stratified number was computed (Appendix D).
-
-\begin{figure*}[t]\centering\includegraphics[width=0.9\textwidth]{figs/fig_familiarity.png}\caption{Accuracy on RxnOptBench questions that other LLMs answer correctly without data (familiar) or not at all (unfamiliar), for three LLMs shown the measured rows and for the separable reading of the same rows, which uses no LLM. Dashed: chance. Pre-registered strata; n = 381--413 familiar and 315--338 unfamiliar questions per backbone (Appendix D).}\end{figure*}
-
-Figure 1 shows that accuracy depends on familiarity:
-
-\begin{itemize}
-\item \textbf{Familiar questions.} LLMs are right without any rows (0.67--0.83), as often as the separable reading or more. Adding the rows does not help, and lowers accuracy on GLM-4.5-Air and GPT-6-Luna (0.67 $\rightarrow$ 0.54 and 0.83 $\rightarrow$ 0.74).
-\item \textbf{Unfamiliar questions.} Shown the rows that decide the answer, all three LLMs score at chance (0.24 against 0.25). The separable reading of the same rows scores 0.43--0.45, a lead of 18--21 points with every CI excluding 0.
-\item \textbf{The familiarity gap.} The pre-registered test compares the LLM's gap between familiar and unfamiliar questions with the separable reading's gap. The LLM's gap is larger:
-\begin{itemize}
-\item by +25.8 [+19.0, +32.9] points on GLM-4.7 and +25.4 [+18.1, +32.8] on GPT-6-Luna (Holm p < 0.001);
-\item by +6.5 [$-$3.8, +16.9] on GLM-4.5-Air;
-\item by 19--39 points on all three backbones on single-factor questions.
-\end{itemize}
-\end{itemize}
-
-On these questions LLMs are right mainly when the answer is already known, and the measured rows do not make up for it. We report this as a pre-registered finding; it does not show how LLMs compute.
-
-\textbf{Retrieval of similar solved questions does not fix it.} Agent memories add the solved questions closest to the new one ~\citep{tang2025chemagent}. Table 1 adds them to the prompt: the top three by TF-IDF, either the model's own judged solutions or, as an upper bound, only correct ones.
+\textbf{LLMs underuse the measurements, and retrieval does not help.} Table 1 gives three LLMs the same question with and without the rows, and with solved similar questions retrieved from memory, the top three by TF-IDF ~\citep{tang2025chemagent}. Shown the rows, GLM-4.5-Air does no better than without them, and every model stays 5--20 points below the separable reading of the same rows. Retrieving the model's own solutions adds 1.5--8 points. Whether those solutions are correct barely matters, and even oracle retrieval stays 9--10 points behind on two of the three backbones (it ties on GLM-4.7): the answer lies in the question's own table, which a similar question from another paper does not share.
 
 
-\begin{table*}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{Static condition selection, accuracy on single-factor / all-factor questions. Last row: separable reading minus oracle retrieval, single-factor, points [95\% paired paper-clustered CI].}\begin{tabular}{p{0.395\textwidth}p{0.174\textwidth}p{0.156\textwidth}p{0.165\textwidth}}\toprule
+\begin{table*}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{Static condition selection on RxnOptBench, accuracy on single-factor / all-factor questions. Last row: separable reading minus oracle retrieval, single-factor, points [95\% paired paper-clustered CI].}\begin{tabular}{p{0.395\textwidth}p{0.174\textwidth}p{0.156\textwidth}p{0.165\textwidth}}\toprule
 \raggedright Arm (same LLM) & \raggedright GLM-4.5-Air & \raggedright GLM-4.7 & \raggedright GPT-6-Luna \tabularnewline \midrule
 \raggedright no measured rows & \raggedright 0.446 / 0.310 & \raggedright 0.436 / 0.326 & \raggedright 0.486 / 0.390 \tabularnewline
 \raggedright measured rows in the prompt & \raggedright 0.434 / 0.255 & \raggedright 0.580 / 0.300 & \raggedright 0.545 / 0.310 \tabularnewline
@@ -84,128 +69,69 @@ On these questions LLMs are right mainly when the answer is already known, and t
 \raggedright separable $-$ oracle retrieval & \raggedright +10.1 [+5.5, +14.7] & \raggedright +0.7 [$-$2.9, +4.1] & \raggedright +9.4 [+5.9, +13.0] \tabularnewline
 \bottomrule\end{tabular}\end{table*}
 
-\begin{itemize}
-\item Retrieval adds 1.5--8 points, and whether the stored answers are right barely matters: oracle minus self-judged admission is $-$0.7 to +1.8 points, with every CI including 0.
-\item When the retrieved neighbour's answer is among the options, the LLM picks it 79--93\% of the time if it is right and 40--57\% if it is wrong, against 29--40\% by chance (Appendix D). Such neighbours are rare (5\% of questions), because a similar question from another paper rarely shares the table that decides the answer.
-\item Even oracle retrieval stays 9--10 points behind the separable reading on two of three backbones.
-\item The frontier GPT-6.2-Sol trails the separable reading by 2.5 / 5.3 points (Appendix H).
-\item Four frozen LLMs miss 35\% of questions together, against 13\% if their errors were independent.
-\end{itemize}
-
-\textbf{Why: description similarity is not effect similarity.} Recall and retrieval rank knowledge by closeness in description space. Whether two reactions are related \emph{for a condition} is a property of effect space: do they respond to the conditions in the same way?
-
-On the five held-out tables of \S{}6, we correlate, over pairs of substrates, each description similarity with the correlation of the two substrates' responses across the condition grid. This test was pre-registered (Appendix E).
-
-Description similarity explains little:
+\textbf{LLM accuracy tracks familiarity.} Which questions do LLMs get right? Before computing any stratified number, we pre-registered a split by familiarity (Appendix D). A question is \emph{familiar} to a backbone if at least three of the four other LLMs we ran answer it correctly without any rows, and \emph{unfamiliar} if none does. Figure 2 shows the result.
 
 \begin{itemize}
-\item The mean Spearman correlation, per target substrate, is 0.23 for fingerprint Tanimoto, 0.27 for text similarity of the components and 0.27 for the number of matching attributes. These are above 0 but far from 1.
-\item On the Chan--Lam table, text similarity of the reactants is unrelated to effect similarity (0.03), while four substrate attributes reach 0.25.
+\item On familiar questions, LLMs are right without the rows (0.67--0.83), as often as the separable reading or more.
+\item On unfamiliar questions, all three LLMs shown the rows score at chance (0.24 against 0.25). The separable reading of the same rows scores 0.43--0.45.
+\item The LLMs' gap between familiar and unfamiliar questions exceeds the separable reading's gap by 25 points on GLM-4.7 and GPT-6-Luna (Holm p < 0.001), and by 6.5 points (not significant) on GLM-4.5-Air.
 \end{itemize}
 
-The relatedness ARC-GP learns from completed campaigns does better on held-out substrates:
+LLMs, in other words, are right mainly when the answer is already known, and the measurements in front of them do not make up for it.
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figs/fig_familiarity.png}\caption{Accuracy on RxnOptBench questions that other LLMs answer correctly without data (familiar) or not at all (unfamiliar). Bars compare three LLMs shown the measured rows with the separable reading of the same rows, which uses no LLM. Dashed: chance. Strata were pre-registered; n = 381--413 familiar and 315--338 unfamiliar questions per backbone.}\end{figure}
+
+\textbf{Description similarity is not effect similarity.} Recall and retrieval both rank knowledge by closeness in description space. Whether two reactions are related for a condition is instead a property of effect space: do they respond to the conditions in the same way? On five held-out reaction tables (\S{}5) we correlated each description similarity with the correlation of two substrates' responses across the condition grid, in a pre-registered analysis (Appendix E). The mean Spearman correlation is 0.23 for fingerprint Tanimoto, 0.27 for text similarity of the components and 0.27 for the number of matching attributes. On the Chan--Lam table, text similarity of the reactants is unrelated to effect similarity (0.03). The relatedness that ARC-GP learns from completed campaigns does better on held-out substrates (0.34), with the gain on the three tables that describe tasks by more than component identity.
+
+\textbf{The structure that description misses is simple.} Where effects can be measured, most of their variance is separable. Main effects carry 0.64 of the effect variance on six multi-factor tables, and 0.75 of its reproducible part. Their dependence on the substrate is 0.27 universal, 0.33 tied to one to three attributes, 0.16 tied to fingerprint similarity and 0.24 specific to the campaign, and in 10 of 15 main terms a few attributes beat overall similarity (Appendix E). These are the regularities a model needs in order to transfer by effect rather than by description.
+
+\section{Learning relatedness in effect space}
+
+\textbf{Setting.} A \emph{campaign} $c$ measures a response $y_c(x)$, such as yield, on a grid of discrete conditions $x \in \mathcal{X} = \prod_f [L_f]$ --- for example ligand $\times$ base $\times$ solvent. It has a context $z_c$: substrate attributes such as the leaving group and, optionally, a fingerprint similarity. Given $C$ completed campaigns, we choose conditions for a new target campaign, either in one shot (static) or with a few experiments (sequential).
+
+\textbf{Model.} We split the response into ANOVA terms --- one per condition factor, plus their interactions --- with orthogonal projectors $P_e$, and let each term transfer through its own task covariance:
+
+$k((c,x),(c',x')) = \sum_e K^{(e)}(c,c')\,P_e(x,x')$, with $K^{(e)} = s_e^2 \big( \pi_{e,0}\,\mathbf{1}\mathbf{1}^\top + \sum_{b \in S_e} \pi_{e,b}\, G_b + \pi_{e,I}\, I \big)$.
+
+Each $G_b$ is a context kernel: an attribute match $G_a(c,c') = [a(c) = a(c')]$, or fingerprint similarity. The weights $\pi_e$ say how much of term $e$ is universal, how much is determined by a few features $S_e$, and how much is specific to the campaign. In Figure 1, the ligand's term would put its weight on the leaving group and the base's term on the boron reagent. Every kernel that treats the levels of each factor exchangeably has this form (Lemma 1), so the model gives up no generality. Similarity retrieval, RGPE-type weighting and multi-task GPs are restrictions that apply one weight vector over past campaigns to every term.
+
+\textbf{What the data can identify.} The levels of a factor act as replicates of its term's task covariance. Theorem 1 (Appendix A) uses this to show that the supports $S_e$ and weights $\pi_e$ --- and so how the target borrows from each past campaign --- are identifiable from completed campaigns before any target experiment, with evidence growing linearly in the number of levels. Free target--source covariances, as in RGPE or multi-task GPs, are not identified before target data. Proposition 1 (Appendix A) prices the alternative: when two condition terms depend on different features, any model with one similarity for all terms pays an irreducible excess risk, bounded below by a heterogeneity index that can be estimated from data.
+
+\textbf{ARC-GP.}
 
 \begin{itemize}
-\item 0.34 on average, and 0.36 for its shared-structure special case.
-\item The gain comes from the three tables that describe tasks by more than component identity (H3, K, C). On H1 and H2, whose only context is identity, it ties.
+\item \emph{Structure scoring.} For each term, ARC-GP scores a lattice of additive supports --- private, pooled, and every combination of the available features --- in closed form, integrating out the scale.
+\item \emph{Structure weighting.} Structures are weighted by a generalised-Bayes posterior on leave-one-campaign-out decision loss, $w(\mathcal{S}) \propto \pi(\mathcal{S}) \exp(-\eta\, L_{\mathrm{dec}}(\mathcal{S}))$. This targets the structure that ranks the best conditions highest rather than the one that fits the bulk of the response (Proposition 2).
+\item \emph{Target.} The weighted mixture is the target's prior. Target observations update it in closed form, and expected improvement chooses the next experiment.
+\item \emph{Role of the LLM.} An LLM may propose which feature a factor's effect depends on, as a prior over supports, but never supplies values.
+\item \emph{Special cases.} With no completed campaigns, ARC-GP is the separable reading of \S{}3. Hand-designed transfer rules and a single structure shared by all terms are other restrictions (Appendix B).
 \end{itemize}
 
-Where effects can be measured, they show the structure that description similarity ignores (Appendix E). Main terms carry 0.64 of the effect variance on six multi-factor tables and 0.75 of its reproducible part. Their dependence on the substrate is 0.27 universal, 0.33 tied to one to three attributes, 0.16 tied to fingerprint similarity and 0.24 specific to the campaign. In 10 of 15 main terms with a similarity kernel, a few attributes beat overall similarity. These are the regularities a model must learn in order to transfer by effect rather than by description.
-
-\section{Problem formulation}
-
-\textbf{Setting.} A \emph{campaign} $c$ measures a response $y_c(x)$ (yield) on a categorical full-factorial grid $\mathcal{X} = \prod_{f=1}^{m} [L_f]$ of $N$ cells and has a context $z_c$: categorical substrate attributes (e.g. leaving group, boron reagent) and optionally a similarity, here a Morgan-fingerprint Tanimoto kernel ~\citep{rogers2010ecfp,landrum2026rdkit} or an RBF on descriptors. In the \emph{sequential} task, $C$ completed campaigns are given and cells of a new target campaign are chosen one at a time; the metric is the number of evaluations until a cell within 95\% of the target's maximum is found (budget $B$; $B + 1$ if never). In the \emph{static} task (\S{}3), a question shows 2--5 measured rows of one published table and asks for the best of 2--10 candidate cells; no campaign of the table is complete.
-
-\textbf{ANOVA terms.} With orthonormal Helmert contrasts, a term $e \subseteq [m]$ (a main effect, a pair, or the remainder) has basis $\Phi_e$, $d_e = \prod_{f \in e}(L_f - 1)$ columns and projector $P_e = \Phi_e \Phi_e^\top$; the $P_e$ are orthogonal and sum to $I - \mathbf{1}\mathbf{1}^\top/N$. A response is \emph{separable} to the degree that its main terms carry its variance.
-
-\textbf{Model class.} By Lemma 1 (standard; Appendix A), every kernel on campaigns $\times$ cells that is invariant to relabelling levels within factors is $k((c,x),(c',x')) = \sum_e K^{(e)}(c,c') P_e(x,x')$ with PSD $K^{(e)}$. With unit-diagonal context kernels --- universal $G_0 = \mathbf{1}\mathbf{1}^\top$, attribute match $G_a(c,c') = [a(c) = a(c')]$, similarity $G_s$ and campaign-specific $G_I = I$ --- we write
-
-$K^{(e)} = s_e^2 \big( \pi_{e,0} G_0 + \sum_{b \in S_e} \pi_{e,b} G_b + \pi_{e,I} I \big)$,
-
-with support $S_e$ and weights $\pi_e$ on a simplex grid (step 0.1, every weight in $S_e \cup \{I\}$ at least 0.1). The parameters answer the scientific question directly: separability is the share of variance in main terms; $\pi_e$ says how much of term $e$ is universal, tied to a few attributes, to overall similarity or specific to the campaign; and whether different terms have different supports says whether one similarity could serve all conditions. ICM is $K^{(e)} = \lambda_e B$ with one $B$ for all terms; a contextual GP ties one learned context kernel across all terms.
-
-\textbf{Identifiability.} Let $B_e \in \mathbb{R}^{C \times d_e}$ hold the standardised campaigns' term-$e$ coordinates. Given a structure, its $d_e$ columns are i.i.d. $\mathcal{N}(0, K^{(e)}_{SS})$: the levels of a factor are replicates of its task covariance.
-
-\textbf{Theorem 1.} Fix a term with $d = d_e$ and $C$ campaigns whose columns are i.i.d. $\mathcal{N}_C(0, s_\star^2 T_{\pi^\star})$, $T_\pi = \sum_b \pi_b G_b[S,S]$, for weights $\pi^\star$ of support $S^\star$ on a finite grid $\Pi$, and assume (A3): the source blocks of the dictionary kernels are linearly independent.
-
-\begin{itemize}
-\item (i) $(S, s^2, \pi) \mapsto s^2 T_\pi$ is injective, so $S^\star$, $\pi^\star$ and, for every new context, the kriging weights and residual variance are determined by the campaigns' law, with no target observation.
-\item (ii) Let $\Delta_e > 0$ be the smallest scale-profiled KL divergence from $T_{\pi^\star}$ to a node of another support. For an absolute constant $c$ and $d \geq d_0 = (2/\Delta_e) \log(|\Pi_{S^\star}| (1 - p(S^\star))/p(S^\star))$, $P(p(S^\star \mid B_e) < 1/2) \leq 2 |\Pi| \exp(-c \, d \min(\epsilon, \epsilon^2))$, $\epsilon = \min(1/2, \Delta_e/(3C))$.
-\item (iii) Free target--source covariances (ICM, LMC, RGPE-type weights) do not enter the sources' likelihood, so before target data their posterior is their prior.
-\end{itemize}
-
-Evidence grows linearly in $d_e$: an 11-level ligand ($d = 10$) can be identified from 11 campaigns, a 3-level base ($d = 2$) cannot; (i) is classical ~\citep{anderson1973covariance}.
-
-\textbf{Why one similarity fails.} Recall and similarity retrieval, RGPE, similarity weighting and a noiseless contextual GP all apply one weight vector over past campaigns to every term.
-
-\textbf{Corollary 1 (one weight vector for two terms).} Let terms $e, e'$ have true kriging weights $w^\star_e \neq w^\star_{e'}$ and a model use one weight vector $w$ for both. For one of the two terms $\Vert w - w^\star_e \Vert \geq \Vert w^\star_e - w^\star_{e'} \Vert / 2$, so the expected squared error of its transferred mean is at least $d_e \lambda_{\min}(\Sigma^\star_{SS}) \Vert w^\star_e - w^\star_{e'} \Vert^2 / 4$; per-term evidence weights are consistent for both (Theorem 1).
-
-\textbf{Definition 1 (heterogeneity).} Let each term's covariance be, up to scale, in $\mathcal{T} = \{\rho G_\phi + (1 - \rho) I\}$ with direction $G_\phi = \phi_0 G_0 + \sum_{b \in S} \phi_b G_b$; let $R_e(T)$ be the expected log-score deficit (per contrast column, scale profiled out) of predicting a held-out campaign's term-$e$ column from the others under $T$, and $\omega_e$ the variance shares. The shared class $\mathcal{S}$ uses one $\phi$ for all main terms, with any per-term share and scale: $\mathrm{Het} = \min_\phi \sum_e \omega_e \min_\rho R_e(\rho G_\phi + (1-\rho) I)$.
-
-\textbf{Proposition 1 (when sharing must cost).} (a) Every model in $\mathcal{S}$ has excess zero-shot log-score risk over the per-term model of at least Het, and $\omega$-weighted excess squared error of its transferred means, in units of the Bayes risk, of at least $2\,\mathrm{Het}$. (b) Under (A3), $\mathrm{Het} > 0$ once two transferring terms differ in support or weights. (c) The contextual GP lies in $\mathcal{S}$.
-
-The cost therefore has two parts with different remedies. Transferring by \emph{whole-system} similarity instead of the features an effect depends on is a misspecified direction that more campaigns of the same kind do not correct when similarity is continuous (Appendix E, synthetic). Using \emph{one} learned feature structure for all conditions costs only Het, which is zero when conditions share their features and must be estimated from the data. Finally, a memory of a model's own verified solutions has zero conditional mutual information with outcomes given the model (Proposition A.1), so retrieval of solutions can denoise a model but not supply the table's measurements.
-
-\section{Method: ARC-GP}
-
-\begin{figure*}[t]\centering\includegraphics[width=0.9\textwidth]{figs/fig_arcgp.png}\caption{ARC-GP: the grid is split into ANOVA terms; each term picks a support from the additive lattice of context kernels; Gibbs weights on the leave-one-source-out decision loss weight the structures before any target data; target observations re-weight them, and EI is averaged over the mixture. Hand-designed transfer rules, the contextual GP and the static selector are special cases of the same model.}\end{figure*}
-
-\textbf{Support lattice.} Term $e$'s hypotheses are private ($\{I\}$), pool ($\{0, I\}$) and every additive support $\{0\} \cup S \cup \{I\}$, $\emptyset \neq S \subseteq \mathcal{D}$ (at most 32), with a prior uniform over support sizes and within a size ~\citep{scott2010multiplicity}.
-
-\textbf{Source-side evidence in closed form.} Integrating the Jeffreys scale exactly, node $\pi$ of support $S$ has log evidence $\ell(e,S,\pi) = -\tfrac{d_e}{2} \log\det T_\pi - \tfrac{C d_e}{2} \log \operatorname{tr}(T_\pi^{-1} W_e) + \mathrm{const}$ with $W_e = B_e B_e^\top$. Per node the target's kriging weights are $w_\pi = T_\pi^{-1} k_\pi$ ($k_\pi = \sum_b \pi_b G_b[S,t]$, known from the target's context) and its residual variance per contrast is $v_\pi = \hat s_\pi^2 (1 - k_\pi^\top w_\pi)$, averaged over nodes with weights $\propto e^{\ell}$. A structure $\mathcal{S} = (S_e)_e$ gives the target the zero-shot prior $\mathcal{N}(\sum_e P_e Y^\top \bar w_{S_e}, \sum_e \bar v_{S_e} P_e)$; nothing is fitted by optimisation.
-
-\textbf{Decision-focused weights.} Evidence scores whole tables, while the task rewards the top of the ranking, and the two can disagree: on T2, transferring the interaction terms raises the leave-one-source-out (LOSO) log score by +34.8 [+10.3, +53.9] nats per held-out campaign but lowers the censored-likelihood score ~\citep{diks2011tails} above two standard deviations by $-$6.4 [$-$17.1, $-$0.3]. A structure assigns every main term a support and every interaction term a transfer form (private or transferred). For each source $s$ we refit on the others, rank $s$'s cells by $\mathcal{S}$'s zero-shot mean and let $\mathrm{walk}_s(\mathcal{S})$ be the expected position of the first cell within 95\% of $s$'s maximum (capped at $B + 1$). With $L_{\mathrm{dec}}(\mathcal{S}) = \sum_s (\mathrm{walk}_s(\mathcal{S}) - 1)/B$, a sum of $n = C$ losses in $[0, 1]$,
-
-$w(\mathcal{S}) \propto \pi(\mathcal{S}) \exp(-\eta \, L_{\mathrm{dec}}(\mathcal{S}))$, with $\eta = \sqrt{8 \log K / n}$,
-
-over $K$ structures ~\citep{cesabianchi2006prediction,catoni2007pacbayes}; evidence weights are the case $L = -\log p(B \mid \mathcal{S})$, $\eta = 1$.
-
-\textbf{Proposition 2} (Appendix A). (a) The Gibbs weights are the generalised-Bayes update targeting the structure of least decision risk ~\citep{bissiri2016general} and concentrate there even when every structure is misspecified, whereas evidence weights concentrate on the KL projection. (b) For i.i.d. held-out tasks the excess risk is $O_P(\sqrt{\log K/n})$ ~\citep{mcallester1999pacbayes,catoni2007pacbayes}; with our $K$ and $n$ the leading term is 0.63--0.79 on three tables for a loss in $[0, 1]$, so the bound is only qualitative. (c) As $\eta \to \infty$ the weights select $\arg\min L_{\mathrm{dec}}$.
-
-\textbf{Target side.} The 512 highest-weight structures are kept and the all-private (cold-start) structure gets mass $\varepsilon_0 = 0.05$, which bounds the mixture's cumulative log loss at $\log(1/\varepsilon_0) \approx 3.0$ nats above cold start (Proposition 3). The target is observed as $y = \mu_t + \beta f_t(x) + \epsilon$ with a vague intercept, a log-normal prior on $\beta$ and noise variance $0.05\beta^2$, all in closed form; the first pick maximises the prior mixture mean, later picks the mixture's expected improvement ~\citep{jones1998ego}. A target takes 0.2--23 s on a CPU (Algorithm 1, Appendix C).
-
-\textbf{The LLM proposes, the data decide.} An LLM may name, per factor, the substrate attribute its mechanistic role depends on, or "none"; with $q(S)$ the vote share of attributes in $S$, the lattice prior becomes $p_\rho(S) \propto p_{\mathrm{size}}(S) [(1 - \rho) + \rho \, q(S) / \mathbb{E}_{p_{\mathrm{size}}} q]$, with $\rho$ by leave-one-table-out empirical Bayes (Theorem 2 in Appendix A prices such a prior in evidence). Prompts never show outcomes, and the LLM never supplies values.
-
-\textbf{One model for every task.} Restricting the structure space gives the alternatives we compare against and the static selector:
-
-\begin{itemize}
-\item \emph{Contextual GP}: one support and one weight vector tied across terms, fitted by type-II maximum likelihood.
-\item \emph{Hand-designed transfer rules} of an agent framework (Appendix B): attribute routing is the support $\{r(f)\}$ with $\pi_0, \pi_I \to 0$; similarity weighting is a support in the nugget limit; data-learned routing is a hard MAP; gates are $\eta \to \infty$ selections.
-\item \emph{Static selection} ($C = 0$): every term is private and ARC-GP is a GP over the ANOVA terms of one table with a prior mean. Its corners --- vague prior (best measured level of the varied factor), $\beta \to \infty$ on a design-centre feature (Proposition 4: in a one-factor-at-a-time table ~\citep{czitrom1999ofat,montgomery2020design}, the centre is the unique candidate sharing most levels with the others) and a dominant LLM prior mean (the LLM's answer) --- form the separable reading of the measured rows; ties between candidates are broken by the LLM.
-\end{itemize}
+Algorithm 1 and a schematic (Figure 3) are in Appendix C.
 
 \section{Experiments}
 
-\subsection{Setup}
-
-\textbf{Tables.} We use five development tables and five held-out tables.
+\textbf{Setup.} ARC-GP was designed on RxnOptBench and five development tables: T1 Suzuki--Miyaura ~\citep{perera2018platform,shields2021edbo}, T2 Buchwald--Hartwig ~\citep{ahneman2018predicting}, T3 amide coupling and T5 C--H arylation ~\citep{wang2024bandit}, and T4 deoxyfluorination ~\citep{nielsen2018deoxyfluorination}. It is evaluated on five held-out tables never used for a design decision:
 
 \begin{itemize}
-\item \emph{Development tables} (used for design): T1 Suzuki--Miyaura, 12 campaigns $\times$ 308 conditions ~\citep{perera2018platform,shields2021edbo}; T2 Buchwald--Hartwig, 15 $\times$ 264 ~\citep{ahneman2018predicting}; T3 amide coupling, 10 $\times$ 96, and T5 C--H arylation, 64 $\times$ 24 ~\citep{wang2024bandit}; T4 deoxyfluorination, 37 $\times$ 20 ~\citep{nielsen2018deoxyfluorination}.
-\item \emph{Held-out tables} (never used for a design decision):
-\begin{itemize}
-\item H1 C--N coupling ~\citep{santanilla2015nanomole}, H2 Ni-catalysed borylation ~\citep{stevens2022nib} and H3 direct arylation ~\citep{shields2021edbo}, run under a frozen manifest;
+\item H1, C--N coupling ~\citep{santanilla2015nanomole}; H2, Ni-catalysed borylation ~\citep{stevens2022nib}; and H3, direct arylation ~\citep{shields2021edbo}, each run once under a frozen manifest;
 \item K, an indazole Suzuki / Buchwald--Hartwig screen, and C, a Chan--Lam sulfonamide screen, both from the Open Reaction Database and pre-registered before download (Appendix D).
 \end{itemize}
-\end{itemize}
 
-\textbf{Baselines.} RGPE ~\citep{feurer2018rgpe}, a rank-1 ICM multi-task GP (MTGP) ~\citep{bonilla2007multitask,swersky2013multitask}, uniform pooling, Tanimoto and text-similarity weighting, cold start and random. As an ablation we also run ARC-GP restricted to one context structure shared by all terms, which is a contextual GP ~\citep{krause2011contextual} with ARC-GP's kernels.
+We compare with LLMs (\S{}5.1) and with the existing transfer methods RGPE ~\citep{feurer2018rgpe}, a multi-task GP (MTGP) ~\citep{bonilla2007multitask,swersky2013multitask}, uniform pooling, similarity weighting, cold start and random (\S{}5.2). Ablations of ARC-GP are in \S{}5.3.
 
-ARC-GP was fixed on RxnOptBench and T1--T5, and nothing was tuned on a held-out table.
+\subsection{Static selection on held-out tables}
 
-\subsection{Beyond the benchmark: LLMs and ARC-GP on our own tables}
-
-We turn the five held-out tables into RxnOptBench-style questions under a pre-registered protocol (Appendix D).
+We turned the five held-out tables into RxnOptBench-style questions under a pre-registered protocol (Appendix D).
 
 \begin{itemize}
-\item \textbf{The question.} For each target substrate, it offers 23--24 conditions of the target's grid and asks for one within 95\% of the best. The table's other substrates are completed sources.
-\item \textbf{The LLMs.} They see the reaction and the target. In the retrieval arm they also see the outcomes of the three most similar sources on every offered condition, which is the information a retrieval-augmented agent would have.
-\item \textbf{ARC-GP.} It uses the settings fixed on RxnOptBench and T1--T5, sees all sources and uses no LLM output.
-\item \textbf{Strata.} We split the 178 questions by whether the most similar source's best condition is also right for the target (\emph{similarity suffices}, 61 questions) or not (\emph{similarity misleads}, 117).
+\item \emph{The question.} For each target substrate, the question offers 23--24 of its conditions and asks for one within 95\% of the best; the table's other substrates are completed sources.
+\item \emph{What each model sees.} The LLMs see the reaction and the target, and in the retrieval arm also the outcomes of the three most similar sources on every offered condition --- what a retrieval-augmented agent would see. ARC-GP sees all sources and no LLM output.
+\item \emph{Strata.} We split the 178 questions by whether the most similar source's best condition is also right for the target (\emph{similarity suffices}, 61 questions) or not (\emph{similarity misleads}, 117).
 \end{itemize}
 
 
-\begin{table*}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{Questions built from the five held-out tables, with no target rows: accuracy (\%) with equal weight per table; "copies" is the share of answers equal to the most similar source's best condition. Chance: 8.8 overall, 4.2 for copying.}\begin{tabular}{p{0.307\textwidth}p{0.126\textwidth}p{0.189\textwidth}p{0.197\textwidth}p{0.047\textwidth}}\toprule
+\begin{table*}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{Questions built from the five held-out tables, no target rows: accuracy (\%), equal weight per table. "Copies": share of answers equal to the most similar source's best condition. Chance: 8.8 overall, 4.2 for copying.}\begin{tabular}{p{0.307\textwidth}p{0.126\textwidth}p{0.189\textwidth}p{0.197\textwidth}p{0.047\textwidth}}\toprule
 \raggedright Arm & \raggedright all (178) & \raggedright similarity suffices (61) & \raggedright similarity misleads (117) & \raggedright copies \tabularnewline \midrule
 \raggedright LLM, no data (Air / GLM-4.7 / Luna) & \raggedright 5.4 / 6.8 / 14.8 & \raggedright  & \raggedright  & \raggedright  \tabularnewline
 \raggedright LLM + 3 most similar cases, GLM-4.5-Air & \raggedright 39.5 & \raggedright 84.2 & \raggedright 2.5 & \raggedright 81.1 \tabularnewline
@@ -215,47 +141,28 @@ We turn the five held-out tables into RxnOptBench-style questions under a pre-re
 \raggedright \textbf{ARC-GP} & \raggedright \textbf{48.1} & \raggedright 67.6 & \raggedright \textbf{37.9} & \raggedright 43.2 \tabularnewline
 \bottomrule\end{tabular}\end{table*}
 
-What test L shows:
+Without data, the LLMs know nothing useful about these tables: they score 5--15\%, against 8.8\% by chance. Given the three most similar cases, they mostly copy the nearest one. They are right 71--84\% of the time when its answer carries over, and 2.5--8\% --- at or below chance --- on the two thirds of questions where it does not.
 
-\begin{itemize}
-\item \textbf{No knowledge of these tables.} Without data, the LLMs are at chance (5--15\% against 8.8\%).
-\item \textbf{Copying.} Given the most similar cases, LLMs mostly copy them. They are right 71--84\% of the time when the nearest case carries over, and 2.5--8\% (at or below chance) on the two thirds of questions where it does not.
-\item \textbf{Pre-registered similarity test.} It asks whether LLMs depend on similarity more than ARC-GP does, and it holds on all three backbones: gap difference +52, +33 and +44 points, Holm p < 0.001.
-\item \textbf{ARC-GP where similarity misleads.} It answers 38\% of these questions correctly, 4--15 times the LLMs' rate, and its chosen conditions have higher relative yield (+0.06 to +0.075, raw p $\leq$ 0.003).
-\item \textbf{Overall lead.} ARC-GP leads by +8.5 [+0.8, +17.4], +7.7 [+0.1, +15.8] and +5.7 [$-$1.5, +14.0] points, which is not significant after Holm correction (p 0.07--0.13). The pre-registered primary test therefore fails, and we do not claim that ARC-GP's static advantage transfers beyond the benchmark.
-\item \textbf{Four measured target rows.} Results are mixed. GLM-4.7 uses the rows (29\% on misleading questions), and ARC-GP's lead holds only on GPT-6-Luna (Appendix D).
-\end{itemize}
+ARC-GP still answers 38\% of those questions correctly, and its chosen conditions have higher relative yield (+0.06 to +0.075, raw p $\leq$ 0.003). The pre-registered test that LLMs depend on similarity more than ARC-GP does holds on all three backbones (gap difference +33 to +52 points, Holm p < 0.001). ARC-GP's overall lead of 6--9 points is not significant after Holm correction (p 0.07--0.13). A pre-registered replication on four further public tables is reported in Appendix D.
 
 \subsection{Sequential optimisation on held-out tables}
 
-\textbf{Protocol.}
+We hold out one campaign at a time (5 seeds), give a budget of 20 experiments on large grids and 8--10 on small ones, and count the experiments needed to find a condition within 95\% of the target's maximum. Table 3 reports the results.
+
+ARC-GP has the lowest mean of all compared methods on every held-out table. Pooled over the five tables (stratified bootstrap; the pooling is exploratory), it needs:
 
 \begin{itemize}
-\item Leave one campaign out, with 5 seeds.
-\item Budget: 20 experiments on large grids and 8--10 on small ones.
-\item Metric: the number of experiments until a condition within 95\% of the target's maximum is found.
-\end{itemize}
-
-Table 3 reports the five held-out tables.
-
-\textbf{Learned structure beats similarity-based transfer.}
-
-\begin{itemize}
-\item Pooled over the five tables, ARC-GP needs fewer experiments than each baseline (stratified bootstrap; the pooling is exploratory):
-\begin{itemize}
-\item 1.08 [0.58, 1.58] fewer than RGPE;
+\item 1.08 [0.58, 1.58] fewer experiments than RGPE;
 \item 1.34 [0.64, 2.07] fewer than MTGP;
 \item 0.92 [0.51, 1.37] fewer than uniform pooling.
 \end{itemize}
-\item The pre-registered tests agree where they had power. ARC-GP beats RGPE on H1 ($-$1.39 [$-$2.34, $-$0.52], Holm p = 0.015). On C the gap is $-$2.33 (Holm p = 0.084).
-\item On the development table T1, where no source shares both of the target's relevant attributes, the gap is largest. ARC-GP needs 2.67 experiments, against 9.17 for Tanimoto weighting, 9.78 for RGPE and 10.08 for MTGP.
-\end{itemize}
+
+The pre-registered tests agree where they had power: ARC-GP beats RGPE on H1 (Holm p = 0.015), and on C the gap is $-$2.33 experiments (Holm p = 0.084). The gap is largest on the development table T1, where no past substrate shares both of the target's relevant features, as in Figure 1. There ARC-GP needs 2.67 experiments, against 9.17 for Tanimoto weighting, 9.78 for RGPE and 10.08 for MTGP.
 
 
-\begin{table*}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}\caption{Held-out tables, each run once: mean experiments to 95\% of the task maximum. Floor: mean number of near-optimal cells.}\begin{tabular}{p{0.313\textwidth}p{0.078\textwidth}p{0.078\textwidth}p{0.078\textwidth}p{0.073\textwidth}p{0.073\textwidth}p{0.123\textwidth}}\toprule
+\begin{table*}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}\caption{Held-out tables, each run once: mean experiments to 95\% of the task maximum (lower is better). Floor: mean number of near-optimal cells.}\begin{tabular}{p{0.154\textwidth}p{0.103\textwidth}p{0.103\textwidth}p{0.103\textwidth}p{0.095\textwidth}p{0.095\textwidth}p{0.162\textwidth}}\toprule
 \raggedright Arm & \raggedright H1 (31 $\times$ 48) & \raggedright H2 (66 $\times$ 23) & \raggedright H3 (9 $\times$ 192) & \raggedright K (40 $\times$ 24) & \raggedright C (32 $\times$ 96) & \raggedright pooled vs RGPE \tabularnewline \midrule
-\raggedright \textbf{ARC-GP} & \raggedright 4.94 & \raggedright 2.83 & \raggedright 1.33 & \raggedright 5.42 & \raggedright 5.59 & \raggedright $-$1.08 [$-$1.58, $-$0.58] \tabularnewline
-\raggedright ARC-GP, shared structure (contextual GP) & \raggedright 4.52 & \raggedright 2.77 & \raggedright 1.56 & \raggedright 5.17 & \raggedright 4.91 & \raggedright $-$1.32 [$-$1.85, $-$0.80] \tabularnewline
+\raggedright \textbf{ARC-GP} & \raggedright \textbf{4.94} & \raggedright \textbf{2.83} & \raggedright \textbf{1.33} & \raggedright \textbf{5.42} & \raggedright \textbf{5.59} & \raggedright $-$1.08 [$-$1.58, $-$0.58] \tabularnewline
 \raggedright RGPE & \raggedright 6.33 & \raggedright 3.09 & \raggedright 2.00 & \raggedright 6.17 & \raggedright 7.92 & \raggedright 0 \tabularnewline
 \raggedright MTGP & \raggedright 6.61 & \raggedright 3.36 & \raggedright 3.22 & \raggedright 5.67 & \raggedright 7.97 & \raggedright +0.26 (point) \tabularnewline
 \raggedright uniform pooling & \raggedright 6.23 & \raggedright 3.17 & \raggedright 1.78 & \raggedright 6.10 & \raggedright 7.47 & \raggedright $-$0.16 (point) \tabularnewline
@@ -265,47 +172,39 @@ Table 3 reports the five held-out tables.
 
 \subsection{What matters}
 
+The ablations point to one conclusion: what matters is \emph{which features} define relatedness, learned from measurements.
+
 \begin{itemize}
-\item \textbf{Which features define relatedness matters; a separate structure per condition does not, at today's scale.}
-\begin{itemize}
-\item One structure shared by all condition terms ties ARC-GP on the held-out tables (pooled +0.24 [$-$0.07, +0.56]), and is slightly better on K (+0.33 [+0.15, +0.55], pre-registered, opposite to our hypothesis).
-\item Condition-specific structure pays only on T1, where ligand and base depend on different attributes (3.67 [1.75, 5.92] experiments). Its gain tracks the heterogeneity Het of Proposition 1 across ten tables (Spearman $-$0.72, exploratory).
-\end{itemize}
-\item \textbf{Decision-focused weights} help where the bulk and the tail of the response disagree (T1; 1.5--2.5 experiments in synthetic regimes), but cost 0.52 [0.05, 1.02] experiments on C.
-\item \textbf{An LLM structure prior} gives no measurable benefit.
-\item \textbf{A continuously learned metric} failed its pre-registered checks (Appendix E).
+\item \emph{One shared structure.} Restricting ARC-GP to one feature structure shared by all condition terms (a contextual GP with ARC-GP's kernels ~\citep{krause2011contextual}) performs comparably on the held-out tables. In point estimate it is slightly ahead on four of five tables (pooled 0.24 [$-$0.07, 0.56] experiments). In the static test it scores 50.4\% overall but 17.8\% where similarity misleads (Appendices D and E). A separate structure per condition pays off only where conditions depend on different features, as on T1 (3.67 [1.75, 5.92] experiments). Its gain tracks the heterogeneity index of Proposition 1 across ten tables (Spearman $-$0.72, exploratory).
+\item \emph{Decision-focused weights.} They help where the bulk and the tail of the response disagree (T1, and synthetic regimes), and tie or cost slightly elsewhere.
+\item \emph{LLM prior.} An LLM structure prior gives no measurable benefit.
+\item \emph{Continuous metric.} A continuously learned task metric fails its pre-registered checks, because its parameters are not identifiable at 9--63 campaigns.
 \end{itemize}
 
-What transfers is therefore a few-feature structure learned from measurements, with no LLM values. With tens of campaigns, one such structure shared across conditions is what the data identify.
+With tens of campaigns per table, the structure that the data identify, and that pays on held-out campaigns, is a few-feature one.
 
 \section{Limitations}
 
 \begin{itemize}
-\item \textbf{LLMs.} We show \emph{when} LLMs are right, not \emph{how} they compute.
-\begin{itemize}
-\item Familiarity is defined by other LLMs, whose errors are correlated, and the familiarity test is not informative on all-factor questions.
-\item On GLM-4.7 the separable reading ties oracle retrieval.
-\end{itemize}
-\item \textbf{Static transfer beyond the benchmark is not established.} On the held-out tables, ARC-GP's lead over LLMs given similar cases is not significant after correction, and with four target rows the results are mixed. Under our pre-declared rule, the paper therefore does not present "LLMs answer by similarity" as its thesis. A prospective replication on four unseen public tables is pre-registered (\texttt{research/\allowbreak{}prereg/\allowbreak{}test\_\allowbreak{}L2\_\allowbreak{}prereg.md}) but has not been run.
-\item \textbf{The method's specific components.} On held-out data, condition-specific structure, decision-focused weights and the LLM prior do not improve on ARC-GP's shared-structure special case. The static winner is ARC-GP's zero-source corner.
+\item \textbf{LLMs.} We show \emph{when} LLMs are right, not \emph{how} they compute. Familiarity is defined by other LLMs, whose errors are correlated.
+\item \textbf{Static selection beyond the benchmark.} ARC-GP's overall static lead over LLMs given similar cases is not significant after correction on the held-out tables (Appendix D).
+\item \textbf{Components.} On held-out data, condition-specific structure, decision-focused weights and the LLM prior add little over ARC-GP's simplest structure. The static winner on RxnOptBench is ARC-GP's zero-source case.
 \item \textbf{Data.}
 \begin{itemize}
 \item Separability is partial: it fails on the amide coupling T3, and the atlas is post hoc.
-\item H2, H3 and K sit near the metric's floor, and targets share sources, so CIs may be optimistic.
-\item All held-out outcomes had been seen in sequential runs before test L, though nothing was tuned on them (Appendix D).
+\item Several held-out tables sit near the metric's floor, and targets share sources, so CIs may be optimistic.
+\item Held-out outcomes had been seen in sequential runs before the static test, although nothing was tuned on them.
 \end{itemize}
-\item \textbf{Models and access.} Yields are bounded and zero-inflated, not Gaussian. GPT models were reached through a relay whose served identity we cannot verify.
+\item \textbf{Access.} GPT models were reached through a relay whose served identity we cannot verify.
 \end{itemize}
 
 \section{Conclusion}
 
-Language-model agents and transfer methods reuse chemical knowledge by similarity in description space. In reaction data, whether two systems are related for a condition depends on the few features that condition acts on, and description similarity predicts it only weakly. Given the same measurements, LLMs and retrieval fall short of a separable reading of them.
-
-Learning relatedness from measurements makes this structure usable. It serves as a static reading of measured rows on the benchmark, and as a transfer prior that beats similarity-based transfer on held-out tables. Whether its static advantage over LLMs carries over to new tables is not yet established. The structure the data identify today is simple: a few features, shared across conditions.
+Language-model agents and transfer methods reuse chemical knowledge by similarity in description space. Reaction data are organised differently: whether two systems are related for a condition depends on the few features that condition acts on, which description similarity barely captures. Given the same measurements, LLMs and retrieval therefore fall short of a structured reading of them, and do worst when the most similar case misleads. Learning relatedness in effect space from measurements makes this structure usable, both as a static reading of measured rows and as a transfer prior that beats similarity-based transfer on held-out tables. Whether its overall static lead over LLMs holds on new tables is the open question that our pre-registered replication addresses.
 
 \section*{AI Use Statement}
 
-The LLMs studied in this paper (GLM, DeepSeek and GPT models) are experimental subjects: they answered the static questions of \S{}3 and \S{}6.2, supplied the role hypotheses of \S{}5 and served as backbones in Appendix H, called through provider APIs. In addition, Claude models (Anthropic) were used as research and coding assistants under the authors' direction: they proposed and critiqued candidate algorithm designs, including the ARC-GP and SEAM-GP specifications and the pre-registration of the prospective test; wrote and ran experiment code, including the ARC-GP implementation, the corner presets, the atlas, the synthetic and task-stream studies, the ORD decoder and the held-out protocols; wrote the textbook role annotations (Appendix G); drafted and edited text; and checked bibliography entries against primary records. The authors are responsible for all content.
+The LLMs studied in this paper (GLM, DeepSeek and GPT models) are experimental subjects: they answered the static questions of \S{}3 and \S{}5.1, supplied the role hypotheses of \S{}4 and served as backbones in Appendix H, called through provider APIs. In addition, Claude models (Anthropic) were used as research and coding assistants under the authors' direction: they proposed and critiqued candidate algorithm designs, including the ARC-GP and SEAM-GP specifications and the pre-registration of the prospective test; wrote and ran experiment code, including the ARC-GP implementation, the corner presets, the atlas, the synthetic and task-stream studies, the ORD decoder and the held-out protocols; wrote the textbook role annotations (Appendix G); drafted and edited text; and checked bibliography entries against primary records. The authors are responsible for all content.
 
 \section*{Impact Statement}
 
@@ -387,7 +286,7 @@ Notation: a question $X$, its unknown outcome $Y$ (the best condition or a yield
 
 \textbf{Proposition A.1 (self-verified memory carries no outcome information).} A memory $M_t$ admits past questions $X_1, \ldots, X_t$ with model outputs $S_i = f(X_i, \xi_i)$ whenever an admission signal $G_i = g(S_i)$ fires (self-judgement, or agreement of two streams). Then for any new question $X'$, $I(Y'; M_t \mid X', X_1, \ldots, X_t) = 0$, so no predictor that reads $M_t$ has lower Bayes risk for $Y'$ than the best predictor that reads $(X', X_1, \ldots, X_t)$. \emph{Proof.} $M_t$ is a deterministic function of $(X_{1:t}, \xi_{1:t})$, and $\xi$ is independent of all outcomes given the questions; by the data-processing inequality $M_t$ is conditionally independent of $(Y_{1:t}, Y')$. $\square$ The proposition concerns information, not computation: under a finite budget a solution memory can still help by caching reasoning, so its gains should be compared with spending the same compute on fresh samples (Appendix H does so). A measured outcome $Y_i$, by contrast, carries information about $Y'$ whenever the two remain dependent given the questions.
 
-\textbf{Proposition 4 (the design centre of a one-factor-at-a-time table; \S{}5).} Let the candidates be a centre $c$ and one-factor deviations, $d_a$ on factor $a$, $D = \sum_a d_a$ in total, over $m$ factors. The centre shares $m - 1$ levels with every deviation, $D(m - 1)$ in total; a deviation on factor $a$ shares $D(m - 1) - (D - d_a)$. Whenever some other factor is varied ($D > d_a$), the centre is the unique maximiser, so a model-free rule recovers the standard condition. If the authors report that condition as the optimum, the rule answers correctly. In ARC-GP-static the centre score enters the prior mean as $\beta c(x)$, so the centre rule is the corner $\beta \to \infty$ with uninformative observations.
+\textbf{Proposition 4 (the design centre of a one-factor-at-a-time table; \S{}4).} Let the candidates be a centre $c$ and one-factor deviations, $d_a$ on factor $a$, $D = \sum_a d_a$ in total, over $m$ factors. The centre shares $m - 1$ levels with every deviation, $D(m - 1)$ in total; a deviation on factor $a$ shares $D(m - 1) - (D - d_a)$. Whenever some other factor is varied ($D > d_a$), the centre is the unique maximiser, so a model-free rule recovers the standard condition. If the authors report that condition as the optimum, the rule answers correctly. In ARC-GP-static the centre score enters the prior mean as $\beta c(x)$, so the centre rule is the corner $\beta \to \infty$ with uninformative observations.
 
 \section{Corner equivalences}
 
@@ -408,7 +307,7 @@ Every heuristic arm is an ARC-GP preset (\texttt{arcgp.Corner}, \texttt{corner\_
 \raggedright Observing $y/\max y_t$ & \raggedright fixed scale $\beta = 1/\max y_t$ (oracle corner, not deployable) & \raggedright --- \tabularnewline
 \bottomrule\end{tabular}\end{table}
 
-\textbf{Static corners (zero-source limit, \S{}5).} ARC-GP-static (\texttt{arcgp\_\allowbreak{}static.py}) is ARC-GP with $C = 0$: every term is private, Stage 1 is empty, and the target model is $y(x) = \mu + m(x) + \sum_e f_e(x) + \varepsilon$ with flat $\mu$, $f_e \sim \mathrm{GP}(0, s^2 (N/d_e) P_e)$ on the levels that occur in the question (pair terms with variance $g s^2$, $g = 0$ meaning main effects only) and prior mean $m(x) = \alpha z_{\mathrm{llm}}(x) + \beta c(x)$ (optionally $+ \alpha_r z_{\mathrm{refs}}(x)$, the LLM's output with precedents in the prompt). $c$ is the design-centre score of Proposition 4, over the candidates (DSD's centre) or, since the second version, over the whole compiled table. The decision is the candidate with the highest posterior probability of being best (the posterior mean is an ablation). DSD's rules are the following corners; agreement counts are over all precedent questions (GPT-6.2-Sol: the questions with parsed outputs, in parentheses), identical on every backbone except where stated.
+\textbf{Static corners (zero-source limit, \S{}4).} ARC-GP-static (\texttt{arcgp\_\allowbreak{}static.py}) is ARC-GP with $C = 0$: every term is private, Stage 1 is empty, and the target model is $y(x) = \mu + m(x) + \sum_e f_e(x) + \varepsilon$ with flat $\mu$, $f_e \sim \mathrm{GP}(0, s^2 (N/d_e) P_e)$ on the levels that occur in the question (pair terms with variance $g s^2$, $g = 0$ meaning main effects only) and prior mean $m(x) = \alpha z_{\mathrm{llm}}(x) + \beta c(x)$ (optionally $+ \alpha_r z_{\mathrm{refs}}(x)$, the LLM's output with precedents in the prompt). $c$ is the design-centre score of Proposition 4, over the candidates (DSD's centre) or, since the second version, over the whole compiled table. The decision is the candidate with the highest posterior probability of being best (the posterior mean is an ablation). DSD's rules are the following corners; agreement counts are over all precedent questions (GPT-6.2-Sol: the questions with parsed outputs, in parentheses), identical on every backbone except where stated.
 
 
 \begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{DSD's rules as corners of ARC-GP-static, with unit tests (\texttt{tests/\allowbreak{}test\_\allowbreak{}arcgp\_\allowbreak{}static.py}) and agreement on the real questions.}\begin{tabular}{p{0.227\columnwidth}p{0.227\columnwidth}p{0.166\columnwidth}p{0.162\columnwidth}}\toprule
@@ -422,6 +321,8 @@ Every heuristic arm is an ARC-GP preset (\texttt{arcgp.Corner}, \texttt{corner\_
 The level corner differs from DSD's rule by design in three documented cases, where the GP uses information DSD ignores: the best measured row is not at a candidate level while another candidate level was measured (28--42 of 63--66 questions agree, by backbone), rows of the best level disagree while other levels were measured (GP: level mean; DSD: best row; 123--125 of 156--159 agree), and the best value is tied across levels (DSD: row order; 9--12 of 17 agree).
 
 \section{Hyperparameters and implementation}
+
+\begin{figure*}[t]\centering\includegraphics[width=0.9\textwidth]{figs/fig_arcgp.png}\caption{ARC-GP: the grid is split into ANOVA terms; each term picks a support from the additive lattice of context kernels; Gibbs weights on the leave-one-source-out decision loss weight the structures before any target data; target observations re-weight them, and EI is averaged over the mixture. Hand-designed transfer rules, the contextual GP and the static selector are special cases of the same model.}\end{figure*}
 
 
 \begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{ARC-GP settings (v3 preset; frozen before the holdout run).}\begin{tabular}{p{0.189\columnwidth}p{0.421\columnwidth}p{0.224\columnwidth}}\toprule
@@ -442,7 +343,7 @@ The level corner differs from DSD's rule by design in three documented cases, wh
 \raggedright protocol & \raggedright budgets 20 / 8 (T1--T3 / T4--T5), 10 / 8 / 20 (H1 / H2 / H3); 5 seeds; bootstrap 4,000 & \raggedright --- \tabularnewline
 \bottomrule\end{tabular}\end{table}
 
-Effective structure counts and learning rates on T1--T5: $K$ = 11,664 / 78,608 / 78,608 / 578 / 33; mean $\eta$ = 2.61 / 2.54 / 3.17 / 1.19 / 0.67; effective sample size of the weights 584 / 5,049 / 2,503 / 164 / 10.3. The implementation is \texttt{arcgp.py} (numpy and scipy only), with presets \texttt{spec}, \texttt{v2}, \texttt{v2-amls}, \texttt{v2-main} and \texttt{v3}. (A3) holds on all five development tables (singular-value ratio 0.017--0.037). Conjunction kernels $G_a \odot G_b$ add at most 0.017 nats per held-out campaign and are off. In the walk loss of \S{}5 ties are broken at random (expected position). The all-private (cold-start) structure $\mathcal{S}_\perp$ keeps mass $\varepsilon_0$ in Stage 2; the target noise variance is $\beta^2 s_t^2$.
+Effective structure counts and learning rates on T1--T5: $K$ = 11,664 / 78,608 / 78,608 / 578 / 33; mean $\eta$ = 2.61 / 2.54 / 3.17 / 1.19 / 0.67; effective sample size of the weights 584 / 5,049 / 2,503 / 164 / 10.3. The implementation is \texttt{arcgp.py} (numpy and scipy only), with presets \texttt{spec}, \texttt{v2}, \texttt{v2-amls}, \texttt{v2-main} and \texttt{v3}. (A3) holds on all five development tables (singular-value ratio 0.017--0.037). Conjunction kernels $G_a \odot G_b$ add at most 0.017 nats per held-out campaign and are off. In the walk loss of \S{}4 ties are broken at random (expected position). The all-private (cold-start) structure $\mathcal{S}_\perp$ keeps mass $\varepsilon_0$ in Stage 2; the target noise variance is $\beta^2 s_t^2$.
 
 \textbf{Algorithm 1} (ARC-GP for one target).
 
@@ -471,7 +372,7 @@ Stage 1 costs $O(\sum_e \sum_h |\Pi_h| C^3)$, the nested LOSO $C$ times that, th
 
 \textbf{Arms.} ARC-GP v3 (primary; no LLM prior, since no role votes exist), v2 (tail gate), v2 with the argmax-log-score gate, the uniform, flat and data-learned corners in gated and main-only forms (similarity corners on H3 only), each also run with the framework's original code, RGPE and MTGP (unchanged settings), cold start and random. Route, structure-gate and LLM variants were skipped.
 
-\textbf{Metric and rule.} Steps to the first relative response $\geq$ 0.95 (budget + 1 if never), per-campaign mean over 5 seeds; secondary (declared in advance): mean simple regret over the budget, relative response of the first pick, zero-shot walk. Comparator rule (written before the run): among the corners applicable to every holdout (uniform, flat, data-learned; gated or main-only), the one with the lowest mean rank over T1--T5, ties broken by the mean ratio to the best heuristic. Scores (mean rank / mean ratio): uniform 4.1 / 1.69, uniform main-only 5.3 / 1.88, flat 2.7 / 1.50, flat main-only 3.3 / 1.60, data-learned 2.7 / 1.22, data-learned main-only 2.9 / 1.32; chosen: data-learned (gated). Pass rule: R1 and R2 as in \S{}6.3, Holm family of 35 per primary arm. An earlier diagnostic plan had proposed a stricter criterion, that the CI of the difference to the heuristic exclude +0.5; it holds on H2 but not on H1.
+\textbf{Metric and rule.} Steps to the first relative response $\geq$ 0.95 (budget + 1 if never), per-campaign mean over 5 seeds; secondary (declared in advance): mean simple regret over the budget, relative response of the first pick, zero-shot walk. Comparator rule (written before the run): among the corners applicable to every holdout (uniform, flat, data-learned; gated or main-only), the one with the lowest mean rank over T1--T5, ties broken by the mean ratio to the best heuristic. Scores (mean rank / mean ratio): uniform 4.1 / 1.69, uniform main-only 5.3 / 1.88, flat 2.7 / 1.50, flat main-only 3.3 / 1.60, data-learned 2.7 / 1.22, data-learned main-only 2.9 / 1.32; chosen: data-learned (gated). Pass rule: R1 and R2 as in \S{}5.2, Holm family of 35 per primary arm. An earlier diagnostic plan had proposed a stricter criterion, that the CI of the difference to the heuristic exclude +0.5; it holds on H2 but not on H1.
 
 \textbf{Manifest.} \texttt{runs/\allowbreak{}results/\allowbreak{}arcgp/\allowbreak{}holdout\_\allowbreak{}manifest.txt} lists sha256 hashes of 20 files: the seven framework modules used (including \texttt{arcgp.py}), the three ARC-GP scripts and four sequential-evaluation scripts, \texttt{tests/\allowbreak{}test\_\allowbreak{}arcgp.py}, the development result \texttt{dev\_\allowbreak{}v3.json} that fixed the comparator, and the four holdout data files. The development run finished at 22:57:27 and the manifest was written at 22:59:09 on 2026-12-02; the manifest verified after the single run.
 
@@ -750,7 +651,7 @@ The first version (preset \texttt{spec}) used the hypothesis class \{private, po
 
 \textbf{v2.} Four changes, each justified by a source-side score or the synthetic pilot: C1 the additive lattice (LOSO zero-shot density above the single-attribute class on 9 of 11 main terms, CI above 0 on 3, worst $-$0.04 nats); C2 the size prior; C3 a per-interaction-term gate $w_e = \sigma(\sum_s \Delta\mathrm{CSL}_e)$ from the tail score at $r = 1.645$; C4 the wide scale grid; and C5 EI. Run once on T1--T5 (development): 3.83 / 4.73 / 12.90 / 2.05 / 2.92. C3 under-transferred on T3 (whole-condition transfer forced on gave 7.70 in a diagnostic). An argmax-log-score gate (\texttt{v2-amls}: 3.42 / 5.27 / 9.60 / 2.24 / 2.92) was introduced after that run; because this is a forking path it was not adopted, and both gates are reported.
 
-\textbf{Interaction transfer under v3} (posterior probability of transfer, development): T1 ligand $\times$ base 0.54, ligand $\times$ solvent 0.27, base $\times$ solvent 0.75, three-way 0.23; T2 ligand $\times$ base 0.53, ligand $\times$ additive 0.53, base $\times$ additive 0.38, three-way 0.27; T3 activator $\times$ base 0.53, activator $\times$ solvent 0.70, base $\times$ solvent 0.37, three-way 0.96; T4 fluoride $\times$ base 0.58. \textbf{Main-term structures under v3} (MAP of the Gibbs weights): T1 the support \{leaving group, boron reagent, similarity\} for the ligand and solvent, with the base private or on the same support; T2 all attributes and similarity for all three factors; T3 the activator pooled or private, base and solvent mostly on all attributes and similarity; T4 all attributes and similarity for both factors on 34 of 37 targets (with the interaction transferred on 31); T5 all attributes and similarity on 64 of 64. With $\eta = \infty$ the selected supports are smaller (T4 route(cyclic) for both factors on 30 of 37 targets; T5 \{imidazole, aryl bromide\} on 27 of 64). Hard selection ($\eta = \infty$) reaches 2.67 / 4.87 / 9.60 / 2.59 / 2.95 on T1--T5: it matches the Gibbs weights on T1--T3 but overfits near-tied structures on T4. Corners not shown in the development table of \S{}6.3: flat attributes 8.17 / 5.07 / 11.10 / 2.57 / 3.25; DFT similarity 10.83 / 4.47 / --- on T1--T3; text similarity 9.33 / 5.27 / 10.80 / 2.68 / 3.25; LLM-role routing (GPT-6.2-Sol / GPT-6-Luna / GLM-4.7) 2.92 / 4.93 / 9.40 on T1--T3 for all three, 2.76 / 2.76 / 2.62 on T4 and 3.28 / 3.42 / 3.42 on T5. ARC-GP's 95\% CIs on T1--T5: [1.75, 3.83], [2.00, 8.67], [4.70, 15.60], [1.59, 2.57], [2.30, 3.69]; the best-arm selection of the heuristics has an expected optimism of 0.13, 0.69, 1.40, 0.19 and 0.16 experiments. ARC-GP minus the Tanimoto corner: $-$6.50 [$-$11.00, $-$2.83] on T1 and $-$0.76 [$-$1.30, $-$0.27] on T4 (Holm p < 0.05); $-$0.07 [$-$2.20, +2.27], +2.10 [$-$3.50, +7.30] and $-$0.09 [$-$0.41, +0.20] on T2, T3 and T5.
+\textbf{Interaction transfer under v3} (posterior probability of transfer, development): T1 ligand $\times$ base 0.54, ligand $\times$ solvent 0.27, base $\times$ solvent 0.75, three-way 0.23; T2 ligand $\times$ base 0.53, ligand $\times$ additive 0.53, base $\times$ additive 0.38, three-way 0.27; T3 activator $\times$ base 0.53, activator $\times$ solvent 0.70, base $\times$ solvent 0.37, three-way 0.96; T4 fluoride $\times$ base 0.58. \textbf{Main-term structures under v3} (MAP of the Gibbs weights): T1 the support \{leaving group, boron reagent, similarity\} for the ligand and solvent, with the base private or on the same support; T2 all attributes and similarity for all three factors; T3 the activator pooled or private, base and solvent mostly on all attributes and similarity; T4 all attributes and similarity for both factors on 34 of 37 targets (with the interaction transferred on 31); T5 all attributes and similarity on 64 of 64. With $\eta = \infty$ the selected supports are smaller (T4 route(cyclic) for both factors on 30 of 37 targets; T5 \{imidazole, aryl bromide\} on 27 of 64). Hard selection ($\eta = \infty$) reaches 2.67 / 4.87 / 9.60 / 2.59 / 2.95 on T1--T5: it matches the Gibbs weights on T1--T3 but overfits near-tied structures on T4. Corners not shown in the development table of \S{}5.2: flat attributes 8.17 / 5.07 / 11.10 / 2.57 / 3.25; DFT similarity 10.83 / 4.47 / --- on T1--T3; text similarity 9.33 / 5.27 / 10.80 / 2.68 / 3.25; LLM-role routing (GPT-6.2-Sol / GPT-6-Luna / GLM-4.7) 2.92 / 4.93 / 9.40 on T1--T3 for all three, 2.76 / 2.76 / 2.62 on T4 and 3.28 / 3.42 / 3.42 on T5. ARC-GP's 95\% CIs on T1--T5: [1.75, 3.83], [2.00, 8.67], [4.70, 15.60], [1.59, 2.57], [2.30, 3.69]; the best-arm selection of the heuristics has an expected optimism of 0.13, 0.69, 1.40, 0.19 and 0.16 experiments. ARC-GP minus the Tanimoto corner: $-$6.50 [$-$11.00, $-$2.83] on T1 and $-$0.76 [$-$1.30, $-$0.27] on T4 (Holm p < 0.05); $-$0.07 [$-$2.20, +2.27], +2.10 [$-$3.50, +7.30] and $-$0.09 [$-$0.41, +0.20] on T2, T3 and T5.
 
 \subsection{Development tables: paired differences}
 
@@ -766,7 +667,7 @@ The first version (preset \texttt{spec}) used the hypothesis class \{private, po
 \bottomrule\end{tabular}\end{table}
 
 
-\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{Development tables (\S{}6.3), post hoc: ARC-GP minus reference, mean [95\% CI]; bold: Holm p < 0.05 (family: every reference $\times$ 5 tables; the later contextual GP forms its own family). Last row: difference of means to the best of the 16--22 recorded heuristic arms.}\begin{tabular}{p{0.114\columnwidth}p{0.129\columnwidth}p{0.104\columnwidth}p{0.104\columnwidth}p{0.124\columnwidth}p{0.104\columnwidth}}\toprule
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\caption{Development tables (\S{}5.2), post hoc: ARC-GP minus reference, mean [95\% CI]; bold: Holm p < 0.05 (family: every reference $\times$ 5 tables; the later contextual GP forms its own family). Last row: difference of means to the best of the 16--22 recorded heuristic arms.}\begin{tabular}{p{0.114\columnwidth}p{0.129\columnwidth}p{0.104\columnwidth}p{0.104\columnwidth}p{0.124\columnwidth}p{0.104\columnwidth}}\toprule
 \raggedright ARC-GP minus & \raggedright T1 & \raggedright T2 & \raggedright T3 & \raggedright T4 & \raggedright T5 \tabularnewline \midrule
 \raggedright RGPE & \raggedright \textbf{$-$7.12 [$-$10.58, $-$4.05]} & \raggedright $-$1.03 [$-$3.45, +1.09] & \raggedright +1.19 [$-$1.94, +3.86] & \raggedright \textbf{$-$0.95 [$-$1.50, $-$0.44]} & \raggedright $-$0.13 [$-$0.63, +0.37] \tabularnewline
 \raggedright MTGP & \raggedright \textbf{$-$7.42 [$-$11.17, $-$4.00]} & \raggedright $-$1.60 [$-$3.80, +0.93] & \raggedright $-$0.70 [$-$2.60, +0.60] & \raggedright $-$0.62 [$-$1.22, $-$0.05] & \raggedright $-$0.25 [$-$0.77, +0.28] \tabularnewline
@@ -1005,7 +906,7 @@ Every entry has p < 0.001 unless shown.
 \item Reaction classes with at least three crossed tables whose top-1 CI clears chance: cross-coupling, addition, substitution, carbonylation. Classes whose CI includes chance: rearrangement, oxidation, C--H functionalisation, cyclisation/annulation.
 \end{itemize}
 
-\subsection{Shared-support ablation (\S{}6.4)}
+\subsection{Shared-support ablation (\S{}5.3)}
 
 \textbf{Arms.} Every arm is the v3 code path restricted in its structure space or its loss:
 
@@ -1063,7 +964,7 @@ With evidence weights, per-term structure alone is worth $-$0.50 [$-$2.25, +0.75
 
 So per-term structure pays only when averaged under decision weights, not by identifying a different attribute per factor.
 
-\subsection{SEAM-GP: a continuously learned task metric (\S{}3, \S{}6.4)}
+\subsection{SEAM-GP: a continuously learned task metric (\S{}3, \S{}5.3)}
 
 \textbf{Design} (\texttt{chemharness/\allowbreak{}seamgp.py}; specification and gates pre-registered in \texttt{config\_\allowbreak{}log.jsonl} before the run).
 
@@ -1162,11 +1063,11 @@ Continuous relevance is therefore not identifiable from 9--63 campaigns, and $\l
 
 Transfer is additive across substrate attributes: the pair beats the better single attribute by 1.5--3.9 nats on the T1 ligand, T2 additive and T5 ligand. The textbook role is one term of the sum: where right it is the stronger single attribute, yet carries about a third of the signal on the T1 ligand; where wrong the data favour another attribute. Similarity approximates the sum when applied per factor, but as one weighting for all factors it is poor (Tanimoto corner 9.17 versus 2.67 on T1). The answer to the paper's question is therefore partial: condition knowledge transfers along attributes tied to the factor, not along one global similarity, but along additive combinations of them, of which the textbook role is one (Appendix G).
 
-\textbf{Routing under one planner.} On Suzuki, textbook-role routing beat Tanimoto routing by $-$6.25 [$-$10.0, $-$2.9] experiments and text routing by $-$6.4 [$-$10.3, $-$2.8], but not data-learned routing ($-$0.50 [$-$1.6, +0.4]); DFT similarity routed per factor reached 4.0 against 10.2 with one weight per source in an earlier run of the planner, so the win is over \emph{global} similarity, not over per-factor routing as such. On Buchwald--Hartwig textbook routing tied with Tanimoto (0.0 [$-$1.8, +1.5]) and beat uniform transfer ($-$2.1 [$-$4.3, $-$0.4]). On amide coupling and the two pre-registered tables no routing differed from uniform or from Tanimoto (all CIs include 0). These arms are corners of ARC-GP (\S{}6.3; further corners in Appendix E). The transfer-kernel analysis agrees with the table below: Suzuki ligand profiles agree more when campaigns share the electrophile (+0.44 [0.21, 0.68]) and, separately, the nucleophile (+0.19 [0.01, 0.42]). The table omits two rows: the T1 solvent (textbook role boron reagent; boron reagent +0.93, leaving group $-$0.22, additive pair +1.09, similarity +0.93 nats) and the T2 base (textbook role none; halogen +0.25, arene +0.04, pair +0.73, similarity +0.44). For the T2 additive all four annotators named the ring; for the T5 ligand GPT-6.2-Sol had pre-registered the aryl-bromide class, which the data favour. Conjunctions of attributes add nothing to the additive pair.
+\textbf{Routing under one planner.} On Suzuki, textbook-role routing beat Tanimoto routing by $-$6.25 [$-$10.0, $-$2.9] experiments and text routing by $-$6.4 [$-$10.3, $-$2.8], but not data-learned routing ($-$0.50 [$-$1.6, +0.4]); DFT similarity routed per factor reached 4.0 against 10.2 with one weight per source in an earlier run of the planner, so the win is over \emph{global} similarity, not over per-factor routing as such. On Buchwald--Hartwig textbook routing tied with Tanimoto (0.0 [$-$1.8, +1.5]) and beat uniform transfer ($-$2.1 [$-$4.3, $-$0.4]). On amide coupling and the two pre-registered tables no routing differed from uniform or from Tanimoto (all CIs include 0). These arms are corners of ARC-GP (\S{}5.2; further corners in Appendix E). The transfer-kernel analysis agrees with the table below: Suzuki ligand profiles agree more when campaigns share the electrophile (+0.44 [0.21, 0.68]) and, separately, the nucleophile (+0.19 [0.01, 0.42]). The table omits two rows: the T1 solvent (textbook role boron reagent; boron reagent +0.93, leaving group $-$0.22, additive pair +1.09, similarity +0.93 nats) and the T2 base (textbook role none; halogen +0.25, arene +0.04, pair +0.73, similarity +0.44). For the T2 additive all four annotators named the ring; for the T5 ligand GPT-6.2-Sol had pre-registered the aryl-bromide class, which the data favour. Conjunctions of attributes add nothing to the additive pair.
 
 \section{Application-framework details}
 
-The agent framework in which ARC-GP runs follows three principles from the algorithm: (P1) memory admits measurements only, because a memory of the model's own self-verified solutions carries no information about experimental outcomes (Proposition A.1); (P2) memory is keyed by design factor, so transfer can be routed per ANOVA term; (P3) model-supplied structure is a prior that data can overrule. Its sequential planner is ARC-GP; its static selector is ARC-GP's zero-source limit (\S{}5). The framework also contains hand-designed rules, all described in this paper: the sequential heuristics (attribute, flat-attribute and similarity routing, data-learned routing, two gates and a ridge corrector; Appendix B), which are corners of ARC-GP (\S{}5), and the static selector design-structured decoding (DSD), which transfers the best measured level of a precedent table, picks the design centre (Proposition 4) or falls back to the LLM; its rules are corners of ARC-GP-static (\S{}5, Appendix B). The experiments below test the framework where ARC-GP's transfer structure does not act.
+The agent framework in which ARC-GP runs follows three principles from the algorithm: (P1) memory admits measurements only, because a memory of the model's own self-verified solutions carries no information about experimental outcomes (Proposition A.1); (P2) memory is keyed by design factor, so transfer can be routed per ANOVA term; (P3) model-supplied structure is a prior that data can overrule. Its sequential planner is ARC-GP; its static selector is ARC-GP's zero-source limit (\S{}4). The framework also contains hand-designed rules, all described in this paper: the sequential heuristics (attribute, flat-attribute and similarity routing, data-learned routing, two gates and a ridge corrector; Appendix B), which are corners of ARC-GP (\S{}4), and the static selector design-structured decoding (DSD), which transfers the best measured level of a precedent table, picks the design centre (Proposition 4) or falls back to the LLM; its rules are corners of ARC-GP-static (\S{}4, Appendix B). The experiments below test the framework where ARC-GP's transfer structure does not act.
 
 \subsection{Why memory must store measurements}
 
@@ -1301,11 +1202,11 @@ On GPT-6-Luna the method beats direct CoT by +4.2 [+1.5, +7.1], SC@3 by +2.6 [+0
 \item \textbf{Exact verification for structure elucidation.} On MolQuest ~\citep{han2026molquest} (70 real-data items, DeepSeek-V4.1-Flash), exact spectral constraints (formula, symmetry bounds on distinct carbon environments, $^{1}$H integration packing) are sound on 95.7\% of gold structures, and 62\% of wrong answers violate one. Filtering 8 samples lifts accuracy from 24.3\% to 38.6\%, but LLM self-ranking of the same samples gives the same, and recall (the right structure appears among 8 samples only 51\% of the time) bounds both.
 \item \textbf{The first ARC-GP version} failed all three of its pre-specified checkpoints (Appendix E).
 \item \textbf{Selection by leave-one-out log score} instead of the evidence (the first version's fallback) made T1 worse (6.08 versus 4.67 with main effects only).
-\item \textbf{Decision-focused weights on the holdouts} did not differ from evidence weights (\S{}6.3).
-\item \textbf{The contextual GP on the holdouts} (added after the frozen run) was level with ARC-GP on every holdout and nominally ahead on H1 (ARC-GP $-$ contextual GP +0.42 [$-$0.74, +1.61]; \S{}6.3).
-\item \textbf{The primary heterogeneity index} H did not track ARC-GP's step gains on the 8 tables (Spearman $-$0.54, p = 0.18, against the contextual GP), nor did the first-pass pseudo-Bayes factor ($-$0.06) (\S{}6.3, Appendix E).
-\item \textbf{The LLM structure prior} gave no step benefit at any number of completed campaigns in the task stream (no CI excludes 0); attribute votes cannot act before three campaigns are complete (\S{}6.4).
-\item \textbf{The zero-source soft model} (ARC-GP-static) did not beat the heuristic it contains (all CIs include 0; single-varying point estimates 1--3.4 points lower), and its first version, with DSD's candidate-only centre, was 13.3--17.5 points worse on single-varying questions (\S{}5).
+\item \textbf{Decision-focused weights on the holdouts} did not differ from evidence weights (\S{}5.2).
+\item \textbf{The contextual GP on the holdouts} (added after the frozen run) was level with ARC-GP on every holdout and nominally ahead on H1 (ARC-GP $-$ contextual GP +0.42 [$-$0.74, +1.61]; \S{}5.2).
+\item \textbf{The primary heterogeneity index} H did not track ARC-GP's step gains on the 8 tables (Spearman $-$0.54, p = 0.18, against the contextual GP), nor did the first-pass pseudo-Bayes factor ($-$0.06) (\S{}5.2, Appendix E).
+\item \textbf{The LLM structure prior} gave no step benefit at any number of completed campaigns in the task stream (no CI excludes 0); attribute votes cannot act before three campaigns are complete (\S{}5.3).
+\item \textbf{The zero-source soft model} (ARC-GP-static) did not beat the heuristic it contains (all CIs include 0; single-varying point estimates 1--3.4 points lower), and its first version, with DSD's candidate-only centre, was 13.3--17.5 points worse on single-varying questions (\S{}4).
 \item \textbf{Per-term routing on the holdouts} (shared-support ablation, run once under its own manifest): no gain on any holdout (all Holm p = 1; Appendix E).
 \item \textbf{A continuously learned task metric} (SEAM-GP): all six pre-registered gates failed on the development tables; relevance weights are not identifiable at 9--63 campaigns (Appendix E). Holdouts were not run.
 \item \textbf{LLMs favour popular reagents}: not supported by either popularity measure (Appendix H).

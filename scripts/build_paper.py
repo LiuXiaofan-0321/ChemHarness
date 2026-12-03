@@ -24,7 +24,9 @@ MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 
 # figure -> (source file, heading after which to insert it or None, caption).
 # Entries with heading None are placed by an inline marker in the draft:  @@FIG <file>|<Figure N. caption>@@
+NARROW_FIGS = {"fig_familiarity.png"}
 FIGURES = [
+    ("fig_mechanism.png", PAPER / "fig_mechanism.png", None, ""),
     ("fig_familiarity.png", PAPER / "fig_familiarity.png", None, ""),
     ("fig_arcgp.png", PAPER / "fig_arcgp.png", None, ""),
     ("synthetic_main.png", ROOT / "runs/results/arcgp/synthetic_main.png", None, ""),
@@ -210,8 +212,13 @@ def build_tex(md: str, write: bool = True):
         if ln.startswith("@@FIG "):
             close_list()
             name, cap = ln[6:-2].split("|", 1)
-            out.append("\\begin{figure*}[t]\\centering\\includegraphics[width=0.9\\textwidth]{figs/%s}"
-                       "\\caption{%s}\\end{figure*}" % (name, inline(cap.split(". ", 1)[1] if ". " in cap else cap)))
+            capt = inline(cap.split(". ", 1)[1] if ". " in cap else cap)
+            if name in NARROW_FIGS:                  # single-column figure
+                out.append("\\begin{figure}[t]\\centering\\includegraphics[width=\\columnwidth]{figs/%s}"
+                           "\\caption{%s}\\end{figure}" % (name, capt))
+            else:
+                out.append("\\begin{figure*}[t]\\centering\\includegraphics[width=0.9\\textwidth]{figs/%s}"
+                           "\\caption{%s}\\end{figure*}" % (name, capt))
         elif ln.startswith("# "):
             out.append("\\title{%s}\\author{Anonymous}\\date{}\\maketitle" % inline(ln[2:]))
         elif ln.startswith("## "):
