@@ -1,0 +1,32 @@
+# Test L3 manifest (sha256). Written by scripts/test_L3/analyze_l3.py freeze (step 3 of the pre-registration).
+# created 2026-12-04 08:14:32. L3 adds no tables (addendum section 3): no L3 questions; the primary test reads the per-question records of tests L and L2 (git-ignored) listed here.
+# code, the seven candidate data files, L / L2 per-question records, L / L2 manifests, pre-registration, addendum, metadata.
+
+6bc36fd7beb934a5f73036b78aea1f7cab92de9282dcfd3ae3f40b44cf250f1e  scripts/test_L3/analyze_l3.py
+c2da1e53fe7f01cb45e0acd7cc07c15e4f00ee312f5a9ebfacdf50fa797c1895  scripts/test_L3/load.py
+42a0179ad479875bad1630a17ee2e08393f756ec07e2b484e19a66326fda86ed  scripts/test_L2/analyze_l2.py
+90aa89f07f6ca9c6a97d19b3f209c5e032466e8ca6211698993e45f7f3f6611e  scripts/test_L/analyze.py
+f873aa352781edfef742a1e14e46e8d6c960bb7f5c9e47e7397ca2d6af1901ca  data/raw/l3/10b940e7/ord_dataset-10b940e7982c4622b1e1ac879394aba6.parquet
+3da99773dd237932accd6f47784b49576ba8e9ae865ee9bf7384ee817ab49d9f  data/raw/l3/3b5db90e/ord_dataset-3b5db90e337942ea886b8f5bc5e3aa72.parquet
+ed089a3a975a18c2781aff65ab8978cea1bff9bd60457b5dd0e74a771755cdfd  data/raw/l3/a12fa15d/ord_dataset-a12fa15d036d489c971b0b514caeae52.parquet
+3942d8d49f7f7178d1476a4e36c51d41fbf99581f3bbc307975698e08774e894  data/raw/l3/ac784568/ord_dataset-ac78456835404910b3a4c840248b6ac9.parquet
+b450ca96ece33006aca68a30f761495b891a7030ff91e227740f8719cda40e13  data/raw/l3/cbcc4048/ord_dataset-cbcc4048add7468e850b6ec42549c70d.parquet
+4215eb2ed8d3630b074beff50d0f4a0e6ccba1a00f4305d3c46717d99731f3d7  data/raw/l3/d319c2a2/ord_dataset-d319c2a22ecf4ce59db1a18ae71d529c.parquet
+7ea395b3583eb5e8e9f82429772905d5703e35fb0e5ad97ce5da386b83921c99  data/raw/l3/eeba974d/ord_dataset-eeba974d3c284aed86d1c1d442260a1e.parquet
+f7b75b31e8d51d35d565a194e5aa376db805d9557ecca84b2ce095e0a4ab3270  runs/test_L/questions.json
+500d7c640678a807b51f2ff4d17b15f2a154da5c4ea29467dcf5dab264c9f93a  runs/test_L/models.json
+b237a309bf4177bd88c7c7b1c7d3f1d080fd964d91d9a09dc7b947da67a2668e  runs/test_L/llm__glm-4.5-air.jsonl
+84f9a9db7ffbb4e5157be36d3437dd0c865dc249eb1292e873e455e89b16dfc1  runs/test_L/llm__glm-4.7.jsonl
+b5d1c238f00872eb5b7a17854224c6537aafacc4b04be6bf65c725af9ffda065  runs/test_L/llm__gpt-6-luna.jsonl
+e1b6e79b3da53e3d90fae9a014ba0a3b52e47865dca5fcb7481564b008059b4f  runs/test_L2/questions.json
+ca4aa3d9ba49f320a100cf14b72188956cf8e72c28867036cf11ef09a4975551  runs/test_L2/models.json
+0310b0d04a514148f187b95273671879dfdea472b74689b998a887934700ef84  runs/test_L2/llm__glm-4.5-air.jsonl
+5e889e0acaa5dce1d58917e8fbf7e6f9bfa0fbf6312e19e61ad588d443daf685  runs/test_L2/llm__glm-4.7.jsonl
+bfbdbeae0d3941d557fa84eeb251c586abf74b31d1065890c7c393eac2ecd67e  runs/test_L2/llm__gpt-6-luna.jsonl
+03013b8654a465294fbf13e9f6adfe56a2417fd583fc5c847d68b2d1bb255f63  research/prereg/test_L3_prereg.md
+cc9c24f2e6bc3cc1bcb7b18060749d284a731e02cc0c7ea8173e042cfd03ff9a  research/prereg/test_L3_addendum.md
+3343c6083e033f5cb8441bb991d5a1f62d13f56f521d7780e47c70b2d3ec17b4  runs/results/test_L3/metadata.json
+2838ce37b7dd252e421065a8fb60502d0cbd9bab7a679de396fa12450a61c56c  runs/results/test_L3/metadata.md
+99298f541032cd81539580f21fc7580e6c4fb0e96fd368e4cc51550fd57448c2  runs/results/test_L3/data_sha256.txt
+410c9906c4576aa8b2223515798d20addc61e33e852c41deb5132aae3c7f9475  runs/results/test_L/manifest.txt
+66fa44d01aa0637a6397fa3a8fd95a97a323eff6fdacb6b966af2f7e730fc6e6  runs/results/test_L2/manifest.txt
