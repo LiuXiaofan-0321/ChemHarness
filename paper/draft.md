@@ -124,7 +124,7 @@ ARC-GP chooses better than every LLM in both tests and on both sets of tables, b
 - *Four measured target rows:* the lead is significant on all three backbones in L2 (+9 to +12 points).
 - *All nine tables pooled:* +8.9, +7.2 and +5.0 points, significant on two backbones.
 
-The pre-registered contrast that LLMs depend on similarity *more* than ARC-GP held in test L but not on the L2 tables, where ARC-GP's accuracy also falls sharply when the nearest case misleads (80% → 19%). We therefore report ARC-GP's static advantage beyond the benchmark as consistent in direction but not established.
+The pre-registered contrast that LLMs depend on similarity *more* than ARC-GP held in test L but not on the L2 tables, where ARC-GP's accuracy also falls sharply when the nearest case misleads (80% → 19%). A third, final look was pre-registered to combine all tables at α = 0.01. Only one of seven further public candidates met its inclusion rules, so it added no tables, and on the nine tables the lead is significant at that level only for GLM-4.5-Air. We therefore report ARC-GP's static advantage beyond the benchmark as consistent in direction but not established.
 
 ### 5.2 Sequential optimisation on held-out tables
 
@@ -161,7 +161,7 @@ With tens of campaigns per table, the structure that the data identify, and that
 ## 6. Limitations
 
 - **LLMs.** We show *when* LLMs are right, not *how* they compute. Familiarity is defined by other LLMs, whose errors are correlated.
-- **Static selection beyond the benchmark.** ARC-GP's static lead over LLMs given similar cases is positive on every backbone over nine held-out tables, but significant on only two of three. The pre-registered replication met its bar on one backbone (Appendix D).
+- **Static selection beyond the benchmark.** ARC-GP's static lead over LLMs given similar cases is positive on every backbone over nine held-out tables, but significant on only two of three. The pre-registered replication met its bar on one backbone, and a final combined look at α = 0.01 on one as well. No further look will be run (Appendix D).
 - **Components.** On held-out data, condition-specific structure, decision-focused weights and the LLM prior add little over ARC-GP's simplest structure. The static winner on RxnOptBench is ARC-GP's zero-source case.
 - **Data.**
   - Separability is partial: it fails on the amide coupling T3, and the atlas is post hoc.
@@ -572,6 +572,37 @@ The completeness and constant-outcome rules dropped 20 tasks from S and 17 from 
 - Missing A cells are imputed as on the development tables and marked "not measured" in prompts.
 - "α-branched" was applied literally.
 - DeepSeek-Flash was not run because the provider account had no balance.
+
+### Test L3: final combined look (pre-registered)
+
+**Protocol.**
+- `research/prereg/test_L3_prereg.md` was pushed before any download.
+- It declared a third and final look at the L-P1 question:
+  - the primary test combines all qualifying held-out tables at two-sided α = 0.01 per backbone, with Holm correction over three backbones;
+  - the test holds if it holds on at least 2 of 3 backbones;
+  - no further look will be run.
+
+**Candidates.** Seven public ORD screens were downloaded and judged outcome-blind.
+- Six failed the pre-declared design rule of at least 8 tasks sharing at least 12 condition cells:
+  - three hold a single condition;
+  - two hold a single substrate pair;
+  - one holds 5 pairs;
+  - one holds at most 8 cells per reaction type.
+- One photochemistry informer library (18 aryl halides × 96 cells) qualified. The protocol requires at least two qualifying tables, so it was not used and none of its outcomes were read.
+
+**Result.** The primary test ran on the nine tables of L and L2. ARC-GP − LLM-retrieval (setting Z):
+
+| Backbone | Difference [CI] | Holm p | Holds at 0.01? |
+|---|---|---|---|
+| GLM-4.5-Air | +8.9 [+3.4, +14.5] | 0.003 | yes |
+| GLM-4.7 | +7.2 [+1.7, +12.7] | 0.019 | no |
+| GPT-6-Luna | +5.0 [−0.6, +10.6] | 0.081 | no |
+
+Only 1 of 3 backbones holds, so the paper keeps "consistent in direction, not established".
+
+**Secondary results.**
+- In setting R, the test holds at 0.01 on 2 of 3 backbones.
+- In the similarity-misleads stratum (300 questions), accuracy is 29.6% for ARC-GP and 3.9–10.0% for LLM-retrieval.
 
 ## Additional ARC-GP results
 
