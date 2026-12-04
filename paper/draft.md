@@ -175,7 +175,7 @@ Language-model agents and transfer methods reuse chemical knowledge by similarit
 
 ## AI Use Statement
 
-The LLMs studied in this paper (GLM, DeepSeek and GPT models) are experimental subjects: they answered the static questions of §3 and §5.1, supplied the role hypotheses of §4 and served as backbones in Appendix H, called through provider APIs. In addition, Claude models (Anthropic) were used as research and coding assistants under the authors' direction: they proposed and critiqued candidate algorithm designs, including the ARC-GP and SEAM-GP specifications and the pre-registration of the prospective test; wrote and ran experiment code, including the ARC-GP implementation, the corner presets, the atlas, the synthetic and task-stream studies, the ORD decoder and the held-out protocols; wrote the textbook role annotations (Appendix G); drafted and edited text; and checked bibliography entries against primary records. The authors are responsible for all content.
+The LLMs studied in this paper (GLM, DeepSeek and GPT models) are experimental subjects: they answered the static questions of §3 and §5.1, supplied the role hypotheses of §4 and served as backbones in Appendix G, called through provider APIs. In addition, Claude models (Anthropic) were used as research and coding assistants under the authors' direction: they proposed and critiqued candidate algorithm designs, including the ARC-GP and SEAM-GP specifications and the pre-registration of the prospective test; wrote and ran experiment code, including the ARC-GP implementation, the corner presets, the atlas, the synthetic and task-stream studies, the ORD decoder and the held-out protocols; wrote the textbook role annotations used by the LLM-prior study (released with the code); drafted and edited text; and checked bibliography entries against primary records. The authors are responsible for all content.
 
 ## Impact Statement
 
@@ -255,7 +255,7 @@ The Stage-2 mixture predictive is $p_{\mathrm{mix}}(y_t \mid \text{past}) = \sum
 
 Notation: a question $X$, its unknown outcome $Y$ (the best condition or a yield), and the model's sampling randomness $\xi$, independent of every $Y$. Every model output is a function of $(X, \xi)$.
 
-**Proposition A.1 (self-verified memory carries no outcome information).** A memory $M_t$ admits past questions $X_1, \ldots, X_t$ with model outputs $S_i = f(X_i, \xi_i)$ whenever an admission signal $G_i = g(S_i)$ fires (self-judgement, or agreement of two streams). Then for any new question $X'$, $I(Y'; M_t \mid X', X_1, \ldots, X_t) = 0$, so no predictor that reads $M_t$ has lower Bayes risk for $Y'$ than the best predictor that reads $(X', X_1, \ldots, X_t)$. *Proof.* $M_t$ is a deterministic function of $(X_{1:t}, \xi_{1:t})$, and $\xi$ is independent of all outcomes given the questions; by the data-processing inequality $M_t$ is conditionally independent of $(Y_{1:t}, Y')$. $\square$ The proposition concerns information, not computation: under a finite budget a solution memory can still help by caching reasoning, so its gains should be compared with spending the same compute on fresh samples (Appendix H does so). A measured outcome $Y_i$, by contrast, carries information about $Y'$ whenever the two remain dependent given the questions.
+**Proposition A.1 (self-verified memory carries no outcome information).** A memory $M_t$ admits past questions $X_1, \ldots, X_t$ with model outputs $S_i = f(X_i, \xi_i)$ whenever an admission signal $G_i = g(S_i)$ fires (self-judgement, or agreement of two streams). Then for any new question $X'$, $I(Y'; M_t \mid X', X_1, \ldots, X_t) = 0$, so no predictor that reads $M_t$ has lower Bayes risk for $Y'$ than the best predictor that reads $(X', X_1, \ldots, X_t)$. *Proof.* $M_t$ is a deterministic function of $(X_{1:t}, \xi_{1:t})$, and $\xi$ is independent of all outcomes given the questions; by the data-processing inequality $M_t$ is conditionally independent of $(Y_{1:t}, Y')$. $\square$ The proposition concerns information, not computation: under a finite budget a solution memory can still help by caching reasoning, so its gains should be compared with spending the same compute on fresh samples (Appendix G does so). A measured outcome $Y_i$, by contrast, carries information about $Y'$ whenever the two remain dependent given the questions.
 
 **Proposition 4 (the design centre of a one-factor-at-a-time table; §4).** Let the candidates be a centre $c$ and one-factor deviations, $d_a$ on factor $a$, $D = \sum_a d_a$ in total, over $m$ factors. The centre shares $m - 1$ levels with every deviation, $D(m - 1)$ in total; a deviation on factor $a$ shares $D(m - 1) - (D - d_a)$. Whenever some other factor is varied ($D > d_a$), the centre is the unique maximiser, so a model-free rule recovers the standard condition. If the authors report that condition as the optimum, the rule answers correctly. In ARC-GP-static the centre score enters the prior mean as $\beta c(x)$, so the centre rule is the corner $\beta \to \infty$ with uninformative observations.
 
@@ -347,7 +347,7 @@ Stage 1 costs $O(\sum_e \sum_h |\Pi_h| C^3)$, the nested LOSO $C$ times that, th
 
 ### Prospective tables K and C (pre-registered)
 
-**Protocol.** `research/prereg/holdout_v2_prereg.md` was pushed to the public repository before the two Open Reaction Database files were downloaded. It fixes, in advance:
+**Protocol.** `research/prereg/holdout_v2_prereg.md` was committed to the project repository (anonymised for review) before the two Open Reaction Database files were downloaded. It fixes, in advance:
 - the hypotheses, the arms and the budget rule;
 - the attribute rules (RDKit substructure tests on the varying substrate);
 - a heterogeneity-based prediction;
@@ -446,7 +446,7 @@ Table: Accuracy by familiarity stratum (single-factor and all-factor questions p
 - Single-factor only: every Holm p ≤ 0.001.
 - **Unfamiliar questions.** The separable reading beats the LLM with rows by +21.1, +18.4 and +19.2 points, every CI excluding 0.
 - **All-factor questions.** The separable reading's own familiarity gap is large (0.67 vs 0.25), so the comparison there is not informative.
-- **Caveat.** Familiarity is defined by other LLMs, whose errors are correlated with b's (Appendix H), so b's own no-data accuracy on unfamiliar questions (0.10–0.17) is below chance by construction. The test therefore relies on b *with rows* and on the LLM-free separable reading.
+- **Caveat.** Familiarity is defined by other LLMs, whose errors are correlated with b's (Appendix G), so b's own no-data accuracy on unfamiliar questions (0.10–0.17) is below chance by construction. The test therefore relies on b *with rows* and on the LLM-free separable reading.
 
 **A1, neighbour copying.**
 - For each question, the top-1 solved question retrieved by TF-IDF supplies its stored answer.
@@ -606,41 +606,6 @@ Only 1 of 3 backbones holds, so the paper keeps "consistent in direction, not es
 
 ## Additional ARC-GP results
 
-### The first version and its diagnosis
-
-The first version (preset `spec`) used the hypothesis class {private, pool, route(a), sim}, evidence weights, a 9-point scale grid and a near-optimum-probability acquisition, with checkpoints fixed in advance. All three failed as specified, each after its pre-specified fallback.
-
-Table: First version: checkpoint results (mean steps; lower is better), development tables.
-
-| Configuration | T1 | T2 | T3 | T4 | T5 |
-|---|---|---|---|---|---|
-| main effects only, NOP | 4.67 | 4.40 | 14.60 | 2.41 | 2.92 |
-| main effects only, fallback $\pi_{\min} = 0.05$ | 4.92 | 4.53 | 14.60 | 2.41 | 2.95 |
-| full model, NOP | 7.00 | 5.80 | 9.70 | 2.38 | 2.92 |
-| full model, fallback (LOO score, greedy) | 5.83 | 5.93 | 9.50 | 2.49 | 2.92 |
-| textbook-role routing (recorded) | 2.92 | 4.93 | 10.20 | 2.53 | 2.95 |
-| RGPE / MTGP | 9.78 / 10.08 | 5.89 / 6.47 | 9.01 / 10.90 | 2.98 / 2.65 | 3.10 / 3.22 |
-
-- *Structure recovery (G1, 3 of 6 checks).* The composite similarity hypothesis out-scored single-attribute routing: log Bayes factors against pooling on the T1 ligand +28.4 (similarity) versus +11.8 (leaving group), T2 additive +28.3 versus +17.5 (halogen), T5 ligand +176.4 versus +112.9 (aryl bromide); the two-attribute support, not in the class, scored +32.2 on the T1 ligand. No bug was found: the evidence matches numerical quadrature to $10^{-6}$ and reproduces an earlier probe.
-- *Main-effect transfer (G2).* T1 4.67 against a threshold of 3.5 (−5.12 [−7.4, −2.7] against RGPE, +1.75 [+0.4, +3.3] against textbook routing).
-- *Full model (G3).* Interaction terms over-transferred (T1 +2.33, T2 +1.40 over main effects only).
-- *Ranked causes* (paired differences on T1 and T2, diagnostic only): (1) the hypothesis class, i.e. one named kernel per term (+1.30 [0.00, +3.07] pooled over 27 targets when the pilot's target model was combined with the spec's source model; zero-shot walk 3.42 → 4.17 on T1); (2) target-side settings (9-point scale grid, NOP) interacting with near-threshold plateaus in 2–3 T1 targets (+0.85 [+0.15, +1.81], sign depending on the prior); quadrature versus MAP, floors, $\eta$, ties, imputation and scale-grid misses all ≈ 0. The scale grid missed the scale of 12 of 63 T5 targets, a coverage defect fixed by the wide grid.
-
-Table: Bulk versus tail: transferring interaction terms (full) versus main effects only, LOSO on completed campaigns, nats per held-out campaign [95% CI]. Log score: Gaussian predictive density of all cells; CSL(r): censored-likelihood score of the region above r standard deviations [@diks2011tails].
-
-| Table, class | Log score | CSL r = 1.0 | CSL r = 1.645 | CSL r = 2.0 |
-|---|---|---|---|---|
-| T1, single-attribute | +7.3 [−7.1, +18.7] | +2.2 [−3.6, +6.7] | −0.4 [−3.8, +2.2] | −0.6 [−3.6, +1.6] |
-| T1, lattice | +6.6 [−13.7, +22.5] | +2.2 [−5.0, +8.1] | −1.1 [−5.3, +2.4] | −1.2 [−4.9, +1.5] |
-| T2, single-attribute | **+34.8 [+10.3, +53.9]** | +0.3 [−13.3, +9.5] | −5.8 [−16.7, +0.3] | **−6.4 [−17.1, −0.3]** |
-| T2, lattice | **+38.5 [+10.0, +61.2]** | −0.3 [−16.2, +10.6] | −6.5 [−18.5, +0.8] | **−7.1 [−19.0, −0.1]** |
-| T3, lattice | +1.6 [−1.9, +4.5] | +0.1 [−2.1, +2.2] | −0.1 [−1.6, +1.2] | −0.1 [−1.3, +1.0] |
-| T4, lattice | **+0.27 [+0.05, +0.49]** | +0.08 [−0.03, +0.20] | +0.06 [−0.05, +0.18] | +0.01 [−0.06, +0.09] |
-
-**v2.** Four changes, each justified by a source-side score or the synthetic pilot: C1 the additive lattice (LOSO zero-shot density above the single-attribute class on 9 of 11 main terms, CI above 0 on 3, worst −0.04 nats); C2 the size prior; C3 a per-interaction-term gate $w_e = \sigma(\sum_s \Delta\mathrm{CSL}_e)$ from the tail score at $r = 1.645$; C4 the wide scale grid; and C5 EI. Run once on T1–T5 (development): 3.83 / 4.73 / 12.90 / 2.05 / 2.92. C3 under-transferred on T3 (whole-condition transfer forced on gave 7.70 in a diagnostic). An argmax-log-score gate (`v2-amls`: 3.42 / 5.27 / 9.60 / 2.24 / 2.92) was introduced after that run; because this is a forking path it was not adopted, and both gates are reported.
-
-**Interaction transfer under v3** (posterior probability of transfer, development): T1 ligand × base 0.54, ligand × solvent 0.27, base × solvent 0.75, three-way 0.23; T2 ligand × base 0.53, ligand × additive 0.53, base × additive 0.38, three-way 0.27; T3 activator × base 0.53, activator × solvent 0.70, base × solvent 0.37, three-way 0.96; T4 fluoride × base 0.58. **Main-term structures under v3** (MAP of the Gibbs weights): T1 the support {leaving group, boron reagent, similarity} for the ligand and solvent, with the base private or on the same support; T2 all attributes and similarity for all three factors; T3 the activator pooled or private, base and solvent mostly on all attributes and similarity; T4 all attributes and similarity for both factors on 34 of 37 targets (with the interaction transferred on 31); T5 all attributes and similarity on 64 of 64. With $\eta = \infty$ the selected supports are smaller (T4 route(cyclic) for both factors on 30 of 37 targets; T5 {imidazole, aryl bromide} on 27 of 64). Hard selection ($\eta = \infty$) reaches 2.67 / 4.87 / 9.60 / 2.59 / 2.95 on T1–T5: it matches the Gibbs weights on T1–T3 but overfits near-tied structures on T4. Corners not shown in the development table of §5.2: flat attributes 8.17 / 5.07 / 11.10 / 2.57 / 3.25; DFT similarity 10.83 / 4.47 / — on T1–T3; text similarity 9.33 / 5.27 / 10.80 / 2.68 / 3.25; LLM-role routing (GPT-6.2-Sol / GPT-6-Luna / GLM-4.7) 2.92 / 4.93 / 9.40 on T1–T3 for all three, 2.76 / 2.76 / 2.62 on T4 and 3.28 / 3.42 / 3.42 on T5. ARC-GP's 95% CIs on T1–T5: [1.75, 3.83], [2.00, 8.67], [4.70, 15.60], [1.59, 2.57], [2.30, 3.69]; the best-arm selection of the heuristics has an expected optimism of 0.13, 0.69, 1.40, 0.19 and 0.16 experiments. ARC-GP minus the Tanimoto corner: −6.50 [−11.00, −2.83] on T1 and −0.76 [−1.30, −0.27] on T4 (Holm p < 0.05); −0.07 [−2.20, +2.27], +2.10 [−3.50, +7.30] and −0.09 [−0.41, +0.20] on T2, T3 and T5.
-
 ### Development tables: paired differences
 
 Table: Development tables, post hoc: mean experiments to 95% of the campaign maximum (budget 20; 8 on T4–T5). Best rule: minimum over 16–22 hand-designed arms.
@@ -663,19 +628,6 @@ Table: Development tables (§5.2), post hoc: ARC-GP minus reference, mean [95% C
 | contextual GP | **−3.67 [−5.92, −1.75]** | −0.47 [−2.00, +0.67] | −0.40 [−4.00, +2.80] | −0.43 [−0.92, +0.00] | +0.05 [−0.05, +0.17] |
 | textbook-role corner | −0.25 [−1.42, +0.92] | −0.07 [−1.20, +1.40] | +0.00 [−2.00, +1.70] | −0.50 [−1.07, +0.03] | +0.02 [−0.58, +0.62] |
 | best heuristic (means) | −0.25 | +0.40 | +2.10 | −0.30 | +0.02 |
-
-### Synthetic planted-structure pilot
-
-Table: Synthetic pilot (30 worlds × 12 targets, paired): T1-like crossed 4 × 3 task design plus a nuisance attribute, grid 11 × 7 × 4, main factor planted additive in two attributes, factors 2–3 routed by one attribute, interactions mostly private, budget 20. Differences to the v2 class with NOP, world-bootstrap 95% CI.
-
-| Arm | Steps | Walk | Difference |
-|---|---|---|---|
-| single-attribute class, NOP | 4.67 | 5.46 | +0.22 [−0.02, +0.50] |
-| v2 class (additive lattice, size prior), NOP | 4.45 | 5.26 | 0 |
-| v2 class, greedy | 5.00 | 5.26 | +0.55 [+0.38, +0.74] |
-| v2 class, EI | **4.13** | 5.26 | **−0.32 [−0.55, −0.07]** |
-| oracle supports (weights still inferred), NOP | 4.58 | 5.38 | +0.13 [−0.02, +0.32] |
-| hard routing by the correct dominant attributes + ridge corrector | 6.53 | 7.10 | +2.08 [+1.49, +2.68] |
 
 ### Synthetic planted-structure study
 
@@ -738,20 +690,6 @@ Table: Table-level Spearman correlation of each index with ARC-GP's gain (n = 8;
 | V2 (exploratory) | −0.71 (0.060); −0.60 (0.242) | −0.25 (0.547); +0.03 (1.000) | −0.49 (0.222); +0.20 (0.714) |
 
 V1 ranks the tables T1, T2, T3, H3, T4, H1, T5, H2, the only index that puts T1 first. Over all indices, references and statistics of the primary analysis (7 indices × 3 references × Spearman, Pearson and weighted slope), four table-level tests reach permutation p < 0.05, three of them with the wrong sign, and none survives multiplicity; at the target level with table fixed effects, no slope reaches p < 0.05. In synthetic worlds (900 Stage-1 worlds with exact Het), H tracks the exact Het on the sources (Spearman +0.77; $H_{\mathrm{cv}}$ +0.63), and the exact target Het predicts the shared fit's excess zero-shot loss over the per-term fit (Spearman +0.35 [+0.30, +0.41]; within-cell +0.28 [+0.20, +0.34], p < 0.001). Over 8,000 campaign worlds, within-cell associations of exact Het with step gains are small (v3 − contextual GP −0.04, p = 0.005; v3 − shared −0.04; v3 − MTGP −0.03), H has none (|within-cell Spearman| ≤ 0.02), and the private kind (Het = 0) shows the largest mean gain over the contextual GP (−0.50 steps, against −0.18 to −0.45 for the other kinds). Over 2,400 worlds, exact V1 on the target has within-cell Spearman −0.07 (p = 0.002) with v3 − contextual GP and −0.05 (p = 0.005) with v3 − MTGP; only V2 computed on the target's own walk, an oracle that uses the target's grid, reaches −0.14. The candidate public tables for the planned prospective test of V1 are listed in `runs/results/arcgp/datasets_candidates.md`; none has been downloaded, and no unused local table meets the criterion of at least 6 tasks on one categorical grid of at least 12 cells with context attributes.
-
-### Source-side value of the LLM prior
-
-Table: Held-out predictive log density gain of the inclusion-tilt prior over $\rho = 0$, summed over main terms, nats per held-out campaign, after $k$ random completed campaigns (40 draws).
-
-| | k = 3 | k = 4 | k = 6 | k = 10 |
-|---|---|---|---|---|
-| T1, $\rho$ = 0.5 | +0.08 [+0.01, +0.16] | +0.11 [+0.02, +0.19] | +0.18 [+0.09, +0.26] | +0.02 |
-| T1, votes moved to the wrong attribute | −0.04 | −0.03 | +0.17 | +0.08 |
-| T2, $\rho$ = 0.5 | −0.15 [−0.38, +0.06] | −0.07 | −0.08 | −0.01 |
-| T3, $\rho$ = 0.5 | +0.05 | +0.10 [+0.04, +0.16] | +0.12 [+0.06, +0.19] | — |
-| T5, $\rho$ = 0.5 | −0.05 | −0.05 | +0.03 | 0.00 |
-
-On T1 the wrong votes help almost as much, because both attributes matter there and any tilt away from pooling helps. Pooled votes (9 per factor): T1 ligand ← leaving group 9/9, base ← boron reagent 9/9, solvent ← boron reagent 8/9; T2 ligand ← halogen 9/9, base "none" 9/9, additive ← ring 7/9; T3 activator "none" 8/9, base ← electronic 8/9, solvent ← steric 6/9; T4 fluoride ← carbon degree 8/9, base split; T5 imidazole C2 5/9, aryl-bromide class 4/9. The data overrule the votes: on T1 the textbook vote "ligand ← leaving group" could force route(leaving group) only with prior odds $e^{16.6} \approx 1.6 \times 10^7$ against the similarity support or $e^{20.3} \approx 6 \times 10^8$ against {leaving group, boron reagent}; the inclusion tilt supports the latter. On the full development tables (9–62 sources) the prior moves ARC-GP's means by less than 0.1 except on T3 (10.20 to 8.40; post hoc, untested). For proposals right with probability $a$, the log-loss-optimal trust is $\rho^\star = (aM - 1)/(M - 1)$ (Appendix A).
 
 ### Full holdout results
 
@@ -966,36 +904,7 @@ Table: Transfer-BO sensitivity variants (mean steps). Primary settings were fixe
 
 **Contextual GP** [@krause2011contextual] (`scripts/arcgp/contextual_gp.py`). Kernel $k_z \otimes k_x + \sigma^2 I$ on all source and target observations, with $k_z = \sum_b \theta_b G_b$ ($\theta \geq 0$) over ARC-GP's context dictionary (universal, attribute match, similarity if present, identity; kernels not identifiable on the sources dropped) and $k_x$ the exponentiated Hamming kernel, so one task kernel serves every input direction. Hyperparameters by type-II maximum likelihood on the standardised sources of each target (three deterministic starts); the zero-shot mean gives the first two picks, then the standardised target observations with a vague intercept ($\nu^2 = 10$) and log-EI; budgets, seeds, metric and tie-break as for ARC-GP. Unit tests check the likelihood and gradient and the zero-shot conditional against dense computations. It was implemented and run on T1–T5 after the ARC-GP holdout run, and on the holdouts once under its own manifest (Appendix D). Fitted context weights (median over targets): T1 universal 0.267, leaving group 0.194, boron reagent 0.249, similarity 0.0001, identity 0.356; T2 0.247, halogen 0.217, arene 0.201, ring 0.0001, similarity 0.0001, identity 0.234; T3 0.135, steric 0.0324, electronic 0.0145, ring 0.0001, similarity 0.348, identity 0.0001; T4 0.00432, degree 0.192, activation 0.0587, cyclic 0.124, similarity 0.464, identity 0.291; T5 0.361, imidazole 0.0001, imidazole C2 0.0001, aryl bromide 0.0521, aryl-bromide class 0.0424, similarity 0.227, identity 0.0305; H1 0.0758, electrophile 0.151, nucleophile 0.257, identity 0.413; H2 0.366, substrate 0.384, solvent 0.0296, identity 0.0469; H3 0.453, concentration 0.0001, temperature 0.0162, similarity 0.142, identity 0.0001. Per-target comparison with ARC-GP (faster / slower / tied): T1 9 / 0 / 3, T2 4 / 4 / 7, T3 3 / 2 / 5, T4 13 / 2 / 22, T5 2 / 3 / 59, H1 8 / 13 / 10, H2 7 / 8 / 51, H3 2 / 0 / 7. The contextual GP itself beats RGPE and MTGP on T1 (6.33 versus 9.78 and 10.08); on H2a (descriptive) ARC-GP − contextual GP is −0.67 [−1.45, +0.15].
 
-**Solution-memory baselines (application framework).** *ChemAgent-style memory* keeps the original's admission rule (the same model judges its own answer; only answers judged correct are stored) and stores the question, the chosen option and a one-line rationale; it retrieves by online TF-IDF top-3 instead of Llama-3 embeddings, omits the planning and knowledge memories and the evaluate-and-refine loop, and writes memory online in date order instead of from a development set. *Dual-stream memory, asymmetric* keeps the original's asymmetry: the memory-reading answer stream is verified by a memory-free CoT stream, and an item is stored only if both choose the same option (the original uses a 5% numerical tolerance); it has no program-execution stream (the task has no computable quantity), judge, stopping signal or within-question episodic memory. On SciBench-chem both are run as in Appendix H.
-
-## Transfer-kernel analysis and role annotations
-
-**Hypothesis.** For a condition factor (ligand, base, solvent, additive, activator), the agreement between two substrates' effect profiles is predicted by whether they share the substrate feature tied to the factor's mechanistic role, and not by their overall structural or text similarity.
-
-**Role annotations.** A *textbook role* assigns each factor the elementary step it mainly acts on and the substrate feature that step depends on (ligand → oxidative addition → leaving group). These annotations were written by the authors' LLM assistant from textbook mechanisms, not by a bench chemist. For T1–T3 they were written after those tables had been analysed (post hoc). For T4–T5, the role predictions and the analysis code were hashed (sha256) and time-stamped before any outcome statistic was computed; this pre-registration is internal, not an external registry. *LLM roles* were elicited (majority of 3 samples) from the reaction class, factor names, substrates and a list of candidate attributes, never outcomes: from GPT-6.2-Sol and GPT-6-Luna before the pre-registered analysis, and from GLM-4.7 after it.
-
-**Transfer kernel.** For every factor and pair of campaigns, the outcome is the Pearson agreement of the factor's main-effect profiles. We regress it on (a) sharing the role feature, (b) Tanimoto similarity of Morgan fingerprints of the varying substrates and (c) text similarity of their descriptions, with a campaign bootstrap [@efron1979bootstrap] and a role-label permutation test. Of the nine role-feature tests, three survive a Holm correction: the Suzuki ligand, the Buchwald–Hartwig ligand and the deoxyfluorination base (whose bootstrap CI nevertheless reaches 0).
-- **Suzuki.** The ligand's role feature is the electrophile a campaign uses. Ligand agreement rises with a shared leaving group: +0.68 [0.18, 1.19], permutation p = 0.001, with no positive partial association for Tanimoto similarity. For the base, the marginal same-nucleophile effect (+0.73 [0.20, 1.16]) shrinks to +0.38 [−0.47, 1.12] once similarities are controlled, because text similarity encodes the boron species (correlation 0.69); base transfer cannot be attributed to the role.
-- **Buchwald–Hartwig.** Ligand follows the halogen (+0.21 [−0.01, 0.46], p = 0.005). The base, whose role feature (the amine) is constant in the table, transfers across all substrates (r = 0.74).
-- **Amide coupling.** No similarity predicts single-factor transfer; interactions carry 28–39% of the variance.
-- **Pre-registered tables.** The textbook roles fail: 0 of 5 hypotheses pass on C–H arylation and one sub-test on deoxyfluorination. On C–H arylation the ligand transfers along the aryl bromide (oxidative addition, +0.19 [0.13, 0.25]), not along the pre-registered imidazole; GPT-6.2-Sol had pre-registered the aryl-bromide class.
-
-**Who assigns roles correctly?** We count annotated features whose attribute shows a significant marginal agreement gap (attribute permutation, p < 0.05; a test added after the pre-registration). On the nine post-hoc features, textbook roles are supported for 7, GPT-6.2-Sol for 6, GPT-6-Luna for 6 and GLM-4.7 for 6; the LLMs largely restate the textbook roles. On the three pre-registered features the counts are 3, 2, 1 and 1, but no annotator names the attribute with the largest gap. All fail on the Buchwald–Hartwig additive, which follows the halogen rather than the heteroarene.
-
-**Which structure predicts a held-out campaign?** Out of sample and without target steps, how well does each candidate structure for a main factor predict a held-out completed campaign (§3)?
-
-Table: LOSO zero-shot predictive log density of a held-out campaign per main factor, gain over pooling (nats per campaign). Textbook role: written by an LLM assistant (post hoc on T1–T2, pre-registered on T5). Similarity: composite fingerprint kernel.
-
-| Main factor ($d_e$) | Textbook role | Best single attribute | Other attribute | Additive pair | Similarity |
-|---|---|---|---|---|---|
-| T1 ligand (10) | leaving group | +1.80 (leaving group) | +0.06 (boron reagent) | **+5.66** | +5.60 |
-| T1 base (6) | boron reagent | +1.07 (boron reagent) | −0.27 (leaving group) | **+1.37** | +1.10 |
-| T2 additive (21) | ring (wrong) | +1.76 (halogen) | +0.20 (arene) | +4.21 | **+4.88** |
-| T5 ligand (23) | imidazole | +2.70 (aryl bromide) | +0.59 (imidazole) | +4.41 | **+4.44** |
-
-Transfer is additive across substrate attributes: the pair beats the better single attribute by 1.5–3.9 nats on the T1 ligand, T2 additive and T5 ligand. The textbook role is one term of the sum: where right it is the stronger single attribute, yet carries about a third of the signal on the T1 ligand; where wrong the data favour another attribute. Similarity approximates the sum when applied per factor, but as one weighting for all factors it is poor (Tanimoto corner 9.17 versus 2.67 on T1). The answer to the paper's question is therefore partial: condition knowledge transfers along attributes tied to the factor, not along one global similarity, but along additive combinations of them, of which the textbook role is one (Appendix G).
-
-**Routing under one planner.** On Suzuki, textbook-role routing beat Tanimoto routing by −6.25 [−10.0, −2.9] experiments and text routing by −6.4 [−10.3, −2.8], but not data-learned routing (−0.50 [−1.6, +0.4]); DFT similarity routed per factor reached 4.0 against 10.2 with one weight per source in an earlier run of the planner, so the win is over *global* similarity, not over per-factor routing as such. On Buchwald–Hartwig textbook routing tied with Tanimoto (0.0 [−1.8, +1.5]) and beat uniform transfer (−2.1 [−4.3, −0.4]). On amide coupling and the two pre-registered tables no routing differed from uniform or from Tanimoto (all CIs include 0). These arms are corners of ARC-GP (§5.2; further corners in Appendix E). The transfer-kernel analysis agrees with the table below: Suzuki ligand profiles agree more when campaigns share the electrophile (+0.44 [0.21, 0.68]) and, separately, the nucleophile (+0.19 [0.01, 0.42]). The table omits two rows: the T1 solvent (textbook role boron reagent; boron reagent +0.93, leaving group −0.22, additive pair +1.09, similarity +0.93 nats) and the T2 base (textbook role none; halogen +0.25, arene +0.04, pair +0.73, similarity +0.44). For the T2 additive all four annotators named the ring; for the T5 ligand GPT-6.2-Sol had pre-registered the aryl-bromide class, which the data favour. Conjunctions of attributes add nothing to the additive pair.
+**Solution-memory baselines (application framework).** *ChemAgent-style memory* keeps the original's admission rule (the same model judges its own answer; only answers judged correct are stored) and stores the question, the chosen option and a one-line rationale; it retrieves by online TF-IDF top-3 instead of Llama-3 embeddings, omits the planning and knowledge memories and the evaluate-and-refine loop, and writes memory online in date order instead of from a development set. *Dual-stream memory, asymmetric* keeps the original's asymmetry: the memory-reading answer stream is verified by a memory-free CoT stream, and an item is stored only if both choose the same option (the original uses a 5% numerical tolerance); it has no program-execution stream (the task has no computable quantity), judge, stopping signal or within-question episodic memory.
 
 ## Application-framework details
 
@@ -1039,7 +948,7 @@ Adding the with-precedents output as a second prior feature gives 61.3–65.8 / 
 
 ### Measurements in the prompt versus solution memories
 
-Papers are streamed in publication order; solution memory is written after each question and retrieved by TF-IDF top-3. A cross-question memory of measurements does not help here because papers rarely share conditions (Appendix I).
+Papers are streamed in publication order; solution memory is written after each question and retrieved by TF-IDF top-3. A cross-question memory of measurements does not help here because papers rarely share conditions (Appendix H).
 
 Table: Solution memories versus DSD on the precedent stream (GLM-4.5-Air): accuracy on single- and all-varying questions and LLM calls per question.
 
@@ -1083,37 +992,6 @@ On GLM-4.5-Air the memory arms gain 5–6 points over the prompt baseline, but n
 - Averaging over two option orders: +1.4.
 - Averaging over models: +1.7.
 
-### SciBench-chem: verified structure as a second view
-
-The LLM writes a typed, unit-annotated solution structure, executed in a sandbox with CODATA constants [@mohr2025codata], IUPAC atomic weights [@prohaska2022atomic], pint units [@grecco2026pint] and SciPy operators [@virtanen2020scipy], with exact checks of dimensions, a pV-work sign convention and magnitude. A direct CoT [@wei2022cot] answer is the second view: if the two agree within 5% the value is returned (2 calls); otherwise a second structure and a second CoT sample are drawn and a majority vote decides. All design choices were frozen on 43 disjoint development items, and every LLM call counts, cache hits included.
-
-Table: SciBench-chem accuracy (%) on the 229-item version and LLM calls per item; mean of 3 runs on GPT-6-Luna (dual-stream: 2) and 2 runs on GPT-6-Sol.
-
-| Method | GPT-6-Luna | GPT-6-Sol | Calls / item |
-|---|---|---|---|
-| direct CoT | 77.4 | 80.8 | 1 |
-| self-consistency @3 | 79.0 | 80.3 | 3 |
-| dual-stream memory | 79.9 | — | 2 |
-| ChemAgent-style memory | 77.9 | 80.3 | 3 |
-| ChemAgent, dev-seeded library | 77.3 | — | 3 |
-| **structure as second view (ours)** | **81.7** | **82.8** | **2.3 / 2.2** |
-
-On GPT-6-Luna the method beats direct CoT by +4.2 [+1.5, +7.1], SC@3 by +2.6 [+0.3, +5.2], ChemAgent-style memory by +3.8 [+0.9, +7.0] and the dev-seeded ChemAgent by +4.4 [+1.9, +7.0], and it is ahead in all 9 run pairs against each; against dual-stream memory, which uses 2 calls, the gain is +1.7 [−1.3, +4.7] (6/6 run pairs positive). On GPT-6-Sol it beats SC@3 by +2.4 [+0.2, +4.8], ChemAgent by +2.4 [−0.4, +5.5] and direct by +2.0 [+0.0, +4.1]. On a one-in-four subset with frontier GPT-6.2-Sol there is no gain (83.9 vs 83.9, n = 56). The gain comes from a second view that executes the model's own structure, with escalation on disagreement (sign errors fall from 5 to 1 per run), not from memory (a dev-verified equation-template memory adds nothing; ChemAgent's memory adds +0.4 over direct) and not from trusted values (values taken from the model give the same 78.3). About 12% of items are answered wrongly by both views in the same way (textbook conventions and gold-label noise), which no method that re-uses only the model's own knowledge can fix (Proposition A.1). Removing the LLM's structure leaves 1.7% accuracy.
-
-### LLM structural roles tested on information-bound tasks
-
-Table: Structural roles in which the LLM never states a yield, the setting, and the finding.
-
-| Role | Setting | Finding |
-|---|---|---|
-| similarity between measured and candidate levels | 262 single-varying questions where the level rule is silent | LLM similarity correlates with fingerprints (Spearman 0.80 / 0.63); transferring measured yields along either one *hurts* (−8.0 points vs DSD on these questions) |
-| which row is the standard condition | 310 all-varying precedent questions | agrees with the design centre on 75% of unique-centre questions; inside ties no better than the value prior (0.25–0.28 vs an oracle 0.67) |
-| identity merging (abbreviations, synonyms) | all subsets | proposes merges on 54% of questions; merges that change a decision are mostly wrong (same reagent, different loading) |
-| interacting factor pairs | 3 HTE tables, 1–4 source campaigns | −0.75 [−1.2, −0.3] experiments on Suzuki, but misjudges the interaction order on amide coupling; pooled: 0 |
-| most important factor for a first batch | cold start | wrong on Buchwald–Hartwig (ligand vs additive); no better than a D-optimal batch |
-| per-factor routing | 3 HTE tables, few sources | only DeepSeek-V4-Pro beats a flat-attribute prior, and its routing equals the textbook routing |
-| per-condition values | Suzuki, sequential | 17.5–20.5 experiments to reach 95%, against 15.3 for random |
-
 ## Negative results
 
 1. **Cross-paper residual memory of measurements.** Δacc between −1.3 and +1.4 points across 48 configurations; every CI includes 0.
@@ -1128,7 +1006,7 @@ Table: Structural roles in which the LLM never states a yield, the setting, and 
 10. **The zero-source soft model** (ARC-GP-static) did not beat the heuristic it contains (all CIs include 0; single-varying point estimates 1–3.4 points lower), and its first version, with DSD's candidate-only centre, was 13.3–17.5 points worse on single-varying questions (§4).
 11. **Per-term routing on the holdouts** (shared-support ablation, run once under its own manifest): no gain on any holdout (all Holm p = 1; Appendix E).
 12. **A continuously learned task metric** (SEAM-GP): all six pre-registered gates failed on the development tables; relevance weights are not identifiable at 9–63 campaigns (Appendix E). Holdouts were not run.
-13. **LLMs favour popular reagents**: not supported by either popularity measure (Appendix H).
+13. **LLMs favour popular reagents**: not supported by either popularity measure (Appendix G).
 14. **Prospective tables (pre-registered)**: ARC-GP did not beat the contextual GP on K or C, and per-term supports were worse than one shared support on K (Appendix D).
 
 ## Code and reports
