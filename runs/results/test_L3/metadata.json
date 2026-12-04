@@ -1,0 +1,1032 @@
+{
+ "a12fa15d": {
+  "id8": "a12fa15d",
+  "ord_id": "ord_dataset-a12fa15d036d489c971b0b514caeae52",
+  "prereg_name": "Fig 7 data from Golden paper (3-(1-chloroethyl)pyridine with a range of nucleophiles)",
+  "ord_name": "Fig 7 data from Golden paper",
+  "ord_description": "Cross-coupling of 3-(1-chloroethyl)pyridine with a range of\u00a0 nucleophiles. Data from Fig 7 of https://doi.org/10.1016/j.chempr.2024.04.001.",
+  "n_reactions": 288,
+  "subtables": [
+   {
+    "inputs": [
+     "3-(1-chloroethyl)pyridine in DMF",
+     "Cesium carbonate",
+     "KI in DMF",
+     "Nucleophile in DMF"
+    ],
+    "reaction_type_key": [],
+    "n_reactions": 288,
+    "reaction_types": [
+     ""
+    ],
+    "task_inputs": [
+     "Nucleophile in DMF"
+    ],
+    "grid": {
+     "n_tasks": 288,
+     "n_cells": 1,
+     "n_cells_kept": 1,
+     "dropped_cells_n_tasks_measured": [],
+     "n_qualifying": 288,
+     "status": "fails rule 1: the grid has 1 cells (< 12)",
+     "passes": false,
+     "measured_cells_per_task": {
+      "1": 288
+     },
+     "runs_per_task_cell": {
+      "1": 288
+     },
+     "completeness_counts": {
+      "1.0": 288
+     }
+    },
+    "factors": {
+     "varying_components": {},
+     "full_factorial_size": 1,
+     "complete_factorial": false
+    },
+    "outcome_kind": {
+     "AREA": 288
+    },
+    "rule3_nonnegative_kind": true,
+    "n_outcome_recorded": 288
+   }
+  ],
+  "rule4_overlap": {
+   "same_ord_id_as": null,
+   "shared_reaction_ids": {},
+   "same_doi_as": [],
+   "passes": true
+  },
+  "qualifies": false,
+  "reasons": [
+   "sub-table [3-(1-chloroethyl)pyridine in DMF, Cesium carbonate, KI in DMF, Nucleophile in DMF] (288 reactions; task = Nucleophile in DMF; 288 tasks x 1 cells): fails rule 1: the grid has 1 cells (< 12)"
+  ]
+ },
+ "eeba974d": {
+  "id8": "eeba974d",
+  "ord_id": "ord_dataset-eeba974d3c284aed86d1c1d442260a1e",
+  "prereg_name": "HTE Suzuki coupling dataset (JACS 2022, Figure 2)",
+  "ord_name": "HTE Suzuki coupling dataset",
+  "ord_description": "Pd-catalyzed Suzuki coupling HTE dataset from Figure 2 of doi:10.1021/jacs.2c08592",
+  "n_reactions": 376,
+  "subtables": [
+   {
+    "inputs": [
+     "aryl bromide",
+     "base",
+     "boronic acid",
+     "catalyst",
+     "ligand",
+     "solvent"
+    ],
+    "reaction_type_key": [
+     "Suzuki coupling"
+    ],
+    "n_reactions": 376,
+    "reaction_types": [
+     "Suzuki coupling"
+    ],
+    "task_inputs": [],
+    "grid": {
+     "n_tasks": 1,
+     "n_cells": 352,
+     "n_cells_kept": 12,
+     "dropped_cells_n_tasks_measured": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "n_qualifying": 1,
+     "status": "fails rules 1-2: fewer than 8 tasks reach 90% completeness even with the greedy cell drop down to 12 cells (1 tasks in all)",
+     "passes": false,
+     "measured_cells_per_task": {
+      "352": 1
+     },
+     "runs_per_task_cell": {
+      "1": 328,
+      "2": 24
+     },
+     "completeness_counts": {
+      "1.0": 1
+     }
+    },
+    "factors": {
+     "varying_components": {
+      "base": 8,
+      "ligand": 10,
+      "solvent": 4
+     },
+     "full_factorial_size": 320,
+     "complete_factorial": false
+    },
+    "outcome_kind": {
+     "YIELD": 376
+    },
+    "rule3_nonnegative_kind": true,
+    "n_outcome_recorded": 376
+   }
+  ],
+  "rule4_overlap": {
+   "same_ord_id_as": null,
+   "shared_reaction_ids": {},
+   "same_doi_as": [],
+   "passes": true
+  },
+  "qualifies": false,
+  "reasons": [
+   "sub-table [aryl bromide, base, boronic acid, catalyst, ligand, solvent] (376 reactions; task = none varies; 1 tasks x 352 cells): fails rules 1-2: fewer than 8 tasks reach 90% completeness even with the greedy cell drop down to 12 cells (1 tasks in all)"
+  ]
+ },
+ "10b940e7": {
+  "id8": "10b940e7",
+  "ord_id": "ord_dataset-10b940e7982c4622b1e1ac879394aba6",
+  "prereg_name": "Imidazopyridines dataset (3-component reaction)",
+  "ord_name": "Imidazopyridines dataset",
+  "ord_description": "Data form a 3 component reaction approach towards diverse imidazopyridines",
+  "n_reactions": 384,
+  "subtables": [
+   {
+    "inputs": [
+     "BB solution",
+     "Stock solution"
+    ],
+    "reaction_type_key": [],
+    "n_reactions": 384,
+    "reaction_types": [
+     ""
+    ],
+    "task_inputs": [
+     "BB solution"
+    ],
+    "grid": {
+     "n_tasks": 384,
+     "n_cells": 1,
+     "n_cells_kept": 1,
+     "dropped_cells_n_tasks_measured": [],
+     "n_qualifying": 384,
+     "status": "fails rule 1: the grid has 1 cells (< 12)",
+     "passes": false,
+     "measured_cells_per_task": {
+      "1": 384
+     },
+     "runs_per_task_cell": {
+      "1": 384
+     },
+     "completeness_counts": {
+      "1.0": 384
+     }
+    },
+    "factors": {
+     "varying_components": {},
+     "full_factorial_size": 1,
+     "complete_factorial": false
+    },
+    "outcome_kind": {
+     "YIELD": 384
+    },
+    "rule3_nonnegative_kind": true,
+    "n_outcome_recorded": 384
+   }
+  ],
+  "rule4_overlap": {
+   "same_ord_id_as": null,
+   "shared_reaction_ids": {},
+   "same_doi_as": [],
+   "passes": true
+  },
+  "qualifies": false,
+  "reasons": [
+   "sub-table [BB solution, Stock solution] (384 reactions; task = BB solution; 384 tasks x 1 cells): fails rule 1: the grid has 1 cells (< 12)"
+  ]
+ },
+ "ac784568": {
+  "id8": "ac784568",
+  "ord_id": "ord_dataset-ac78456835404910b3a4c840248b6ac9",
+  "prereg_name": "Nano CN Photochemistry Informers Library",
+  "ord_name": "Nano CN PhotoChemistry Informers Library",
+  "ord_description": "https://doi.org/10.1021/acs.accounts.0c00760 Data from\u00a0Figure S12. Data from experiment 2. Yields of products calculated by UPLC-MS using product standards.",
+  "n_reactions": 1728,
+  "subtables": [
+   {
+    "inputs": [
+     "Aryl Halide",
+     "Photocatalyst",
+     "Piperidine"
+    ],
+    "reaction_type_key": [
+     "Nano C-N"
+    ],
+    "n_reactions": 1728,
+    "reaction_types": [
+     "Nano C-N"
+    ],
+    "task_inputs": [
+     "Aryl Halide"
+    ],
+    "grid": {
+     "n_tasks": 18,
+     "n_cells": 96,
+     "n_cells_kept": 96,
+     "dropped_cells_n_tasks_measured": [],
+     "n_qualifying": 18,
+     "status": "passes rules 1-2",
+     "passes": true,
+     "measured_cells_per_task": {
+      "96": 18
+     },
+     "runs_per_task_cell": {
+      "1": 1728
+     },
+     "completeness_counts": {
+      "1.0": 18
+     }
+    },
+    "factors": {
+     "varying_components": {
+      "Photocatalyst": 48,
+      "Piperidine": 2
+     },
+     "full_factorial_size": 96,
+     "complete_factorial": true
+    },
+    "outcome_kind": {
+     "YIELD": 1728
+    },
+    "rule3_nonnegative_kind": true,
+    "n_outcome_recorded": 1728
+   }
+  ],
+  "rule4_overlap": {
+   "same_ord_id_as": null,
+   "shared_reaction_ids": {},
+   "same_doi_as": [],
+   "passes": true
+  },
+  "qualifies": true,
+  "reasons": [
+   "sub-table [Aryl Halide, Photocatalyst, Piperidine] (1728 reactions; task = Aryl Halide; 18 tasks x 96 cells): passes rules 1-2"
+  ]
+ },
+ "3b5db90e": {
+  "id8": "3b5db90e",
+  "ord_id": "ord_dataset-3b5db90e337942ea886b8f5bc5e3aa72",
+  "prereg_name": "Ni-catalysed Suzuki-Miyaura (aryl chlorides x boronic acids x phosphine ligands)",
+  "ord_name": "Ni-catalyzed Suzuki Miyaura cross-coupling",
+  "ord_description": "A nickel-catalyzed Suzuki-Miyaura cross-coupling reaction with various aryl chlorides and aryl boronic acids evaluated with phosphine ligands. From https://www.science.org/doi/10.1126/science.abj4213",
+  "n_reactions": 450,
+  "subtables": [
+   {
+    "inputs": [
+     "K3PO4 in dioxane ",
+     "Ni(cod)2 + phosphine ligand in dioxane",
+     "aryl chloride in dioxane",
+     "boronic acid + water in dioxane"
+    ],
+    "reaction_type_key": [
+     "Ni-catalyzed C(sp2)-C(sp2) Suzuki-Miyaura coupling"
+    ],
+    "n_reactions": 450,
+    "reaction_types": [
+     "Ni-catalyzed C(sp2)-C(sp2) Suzuki-Miyaura coupling"
+    ],
+    "task_inputs": [
+     "aryl chloride in dioxane",
+     "boronic acid + water in dioxane"
+    ],
+    "grid": {
+     "n_tasks": 5,
+     "n_cells": 90,
+     "n_cells_kept": 12,
+     "dropped_cells_n_tasks_measured": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "n_qualifying": 5,
+     "status": "fails rules 1-2: fewer than 8 tasks reach 90% completeness even with the greedy cell drop down to 12 cells (5 tasks in all)",
+     "passes": false,
+     "measured_cells_per_task": {
+      "90": 5
+     },
+     "runs_per_task_cell": {
+      "1": 450
+     },
+     "completeness_counts": {
+      "1.0": 5
+     }
+    },
+    "factors": {
+     "varying_components": {
+      "Ni(cod)2 + phosphine ligand in dioxane": 90
+     },
+     "full_factorial_size": 90,
+     "complete_factorial": false
+    },
+    "outcome_kind": {
+     "YIELD": 450
+    },
+    "rule3_nonnegative_kind": true,
+    "n_outcome_recorded": 450
+   }
+  ],
+  "rule4_overlap": {
+   "same_ord_id_as": null,
+   "shared_reaction_ids": {},
+   "same_doi_as": [],
+   "passes": true
+  },
+  "qualifies": false,
+  "reasons": [
+   "sub-table [K3PO4 in dioxane , Ni(cod)2 + phosphine ligand in dioxane, aryl chloride in dioxane, boronic acid + water in dioxane] (450 reactions; task = aryl chloride in dioxane + boronic acid + water in dioxane; 5 tasks x 90 cells): fails rules 1-2: fewer than 8 tasks reach 90% completeness even with the greedy cell drop down to 12 cells (5 tasks in all)"
+  ]
+ },
+ "cbcc4048": {
+  "id8": "cbcc4048",
+  "ord_id": "ord_dataset-cbcc4048add7468e850b6ec42549c70d",
+  "prereg_name": "Pd-catalysed Buchwald-Hartwig C-N (precatalysts, ligands, bases)",
+  "ord_name": "Pd-catalyzed Buchwald-Hartwig C-N cross-coupling",
+  "ord_description": "A palladium-catalyzed Buchwald-Hartwig cross coupling reaction with different precatalysts with different ligands, and bases.",
+  "n_reactions": 288,
+  "subtables": [
+   {
+    "inputs": [
+     "3-Bromopyridine (stock solution in DMSO)",
+     "4-Phenylpiperidine (stock solution in DMSO)",
+     "Base (stock solution in DMSO)",
+     "Pd precatalyst (stock solution in DMSO)"
+    ],
+    "reaction_type_key": [
+     "C-N cross coupling"
+    ],
+    "n_reactions": 288,
+    "reaction_types": [
+     "C-N cross coupling"
+    ],
+    "task_inputs": [],
+    "grid": {
+     "n_tasks": 1,
+     "n_cells": 96,
+     "n_cells_kept": 12,
+     "dropped_cells_n_tasks_measured": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "n_qualifying": 1,
+     "status": "fails rules 1-2: fewer than 8 tasks reach 90% completeness even with the greedy cell drop down to 12 cells (1 tasks in all)",
+     "passes": false,
+     "measured_cells_per_task": {
+      "96": 1
+     },
+     "runs_per_task_cell": {
+      "3": 96
+     },
+     "completeness_counts": {
+      "1.0": 1
+     }
+    },
+    "factors": {
+     "varying_components": {
+      "Base (stock solution in DMSO)": 6,
+      "Pd precatalyst (stock solution in DMSO)": 16
+     },
+     "full_factorial_size": 96,
+     "complete_factorial": true
+    },
+    "outcome_kind": {
+     "AREA": 288
+    },
+    "rule3_nonnegative_kind": true,
+    "n_outcome_recorded": 288
+   }
+  ],
+  "rule4_overlap": {
+   "same_ord_id_as": null,
+   "shared_reaction_ids": {},
+   "same_doi_as": [],
+   "passes": true
+  },
+  "qualifies": false,
+  "reasons": [
+   "sub-table [3-Bromopyridine (stock solution in DMSO), 4-Phenylpiperidine (stock solution in DMSO), Base (stock solution in DMSO), Pd precatalyst (stock solution in DMSO)] (288 reactions; task = none varies; 1 tasks x 96 cells): fails rules 1-2: fewer than 8 tasks reach 90% completeness even with the greedy cell drop down to 12 cells (1 tasks in all)"
+  ]
+ },
+ "d319c2a2": {
+  "id8": "d319c2a2",
+  "ord_id": "ord_dataset-d319c2a22ecf4ce59db1a18ae71d529c",
+  "prereg_name": "Pd CN Coupling Informer Library",
+  "ord_name": "Pd_CN_Coupling_Informer_Library",
+  "ord_description": "Ref: Chem. Sci., 2016, 7, 2604. doi: 10.1039/c5sc04751j This palladium catalyzed C-N cross coupling dataset is the first 8 rows of Figure 4D",
+  "n_reactions": 264,
+  "subtables": [
+   {
+    "inputs": [
+     "Pd ligand catalyst",
+     "amine and base",
+     "aryl halide"
+    ],
+    "reaction_type_key": [
+     "Pd catalyzed CN cross coupling"
+    ],
+    "n_reactions": 144,
+    "reaction_types": [
+     "Pd catalyzed CN cross coupling"
+    ],
+    "task_inputs": [
+     "aryl halide"
+    ],
+    "grid": {
+     "n_tasks": 18,
+     "n_cells": 8,
+     "n_cells_kept": 8,
+     "dropped_cells_n_tasks_measured": [],
+     "n_qualifying": 18,
+     "status": "fails rule 1: the grid has 8 cells (< 12)",
+     "passes": false,
+     "measured_cells_per_task": {
+      "8": 18
+     },
+     "runs_per_task_cell": {
+      "1": 144
+     },
+     "completeness_counts": {
+      "1.0": 18
+     }
+    },
+    "factors": {
+     "varying_components": {
+      "Pd ligand catalyst": 6,
+      "amine and base": 7,
+      "conditions": 4
+     },
+     "full_factorial_size": 168,
+     "complete_factorial": false
+    },
+    "outcome_kind": {
+     "YIELD": 144
+    },
+    "rule3_nonnegative_kind": true,
+    "n_outcome_recorded": 144
+   },
+   {
+    "inputs": [
+     "Aryl pinacol boronate",
+     "Pd ligand catalyst",
+     "base",
+     "indole halide"
+    ],
+    "reaction_type_key": [
+     "Suzuki-Miyaura"
+    ],
+    "n_reactions": 120,
+    "reaction_types": [
+     "Suzuki-Miyaura"
+    ],
+    "task_inputs": [
+     "Aryl pinacol boronate",
+     "indole halide"
+    ],
+    "grid": {
+     "n_tasks": 48,
+     "n_cells": 5,
+     "n_cells_kept": 5,
+     "dropped_cells_n_tasks_measured": [],
+     "n_qualifying": 0,
+     "status": "fails rule 1: the grid has 5 cells (< 12)",
+     "passes": false,
+     "measured_cells_per_task": {
+      "2": 24,
+      "3": 24
+     },
+     "runs_per_task_cell": {
+      "1": 120
+     },
+     "completeness_counts": {
+      "0.4": 24,
+      "0.6": 24
+     }
+    },
+    "factors": {
+     "varying_components": {
+      "Pd ligand catalyst": 3,
+      "base": 2,
+      "indole halide": 2,
+      "conditions": 4
+     },
+     "full_factorial_size": 48,
+     "complete_factorial": false
+    },
+    "outcome_kind": {
+     "YIELD": 120
+    },
+    "rule3_nonnegative_kind": true,
+    "n_outcome_recorded": 120
+   }
+  ],
+  "rule4_overlap": {
+   "same_ord_id_as": null,
+   "shared_reaction_ids": {},
+   "same_doi_as": [],
+   "passes": true
+  },
+  "qualifies": false,
+  "reasons": [
+   "sub-table [Pd ligand catalyst, amine and base, aryl halide] (144 reactions; task = aryl halide; 18 tasks x 8 cells): fails rule 1: the grid has 8 cells (< 12)",
+   "sub-table [Aryl pinacol boronate, Pd ligand catalyst, base, indole halide] (120 reactions; task = Aryl pinacol boronate + indole halide; 48 tasks x 5 cells): fails rule 1: the grid has 5 cells (< 12)"
+  ]
+ }
+}
