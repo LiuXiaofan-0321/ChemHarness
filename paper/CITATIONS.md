@@ -337,3 +337,8 @@ Abbreviations: **PMLR** = `proceedings.mlr.press` paper page (citation_* meta an
 **No page numbers.** The NeurIPS proceedings records leave `pages` empty for `bonilla2007multitask`, `krause2011contextual`, `duvenaud2011additive`, `perrone2018ablr` and `oh2019combo`. dblp would have them, but it served a bot challenge today on dblp.org and both mirrors. ICLR has no pages. Project Euclid served a bot wall.
 
 **Keys not added.** None.
+
+**Added 2026-12-04 (v10 introduction).** Verified by web search against the publisher records:
+- `white2023future`: A. D. White, "The future of chemistry is language", Nat. Rev. Chem. 7(7), 457–458 (2023), DOI 10.1038/s41570-023-00502-0. Abstract and the University of Rochester news release read; full text not read. Cited only for the claim that LLMs have been called the future of chemistry.
+- `martin2008buchwald`: R. Martin and S. L. Buchwald, Acc. Chem. Res. 41(11), 1461–1473 (2008), DOI 10.1021/ar800036s (PMC2645945). Cited for bulky, electron-rich dialkylbiaryl phosphines enabling unactivated aryl chlorides.
+- `lennox2014boron`: A. J. J. Lennox and G. C. Lloyd-Jones, Chem. Soc. Rev. 43, 412–443 (2014), DOI 10.1039/C3CS60197H (open access). Cited for boron reagent classes differing in how they transmetalate.

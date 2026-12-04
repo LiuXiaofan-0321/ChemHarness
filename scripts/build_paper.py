@@ -339,7 +339,7 @@ def build_icml(md: str) -> Path:
         body = body.replace(m.group(0), "\\begin{abstract}\n" + abs_txt + "\n\\end{abstract}\n")
     # drop the draft-status line under the title
     body = re.sub(r"^(\\emph\{|\*)Draft v.*$", "", body, flags=re.M)
-    running = "Similar in Description, Not in Effect"
+    running = "ARC-GP: Attribute-Routed Multi-Task GPs for Reaction Conditions"
     shutil.copy(PAPER / "refs.bib", ICML_DIR / "refs.bib")
     appendix = ""
     if "\\section*{Appendix}" in body:          # ICML: appendix goes after the references
