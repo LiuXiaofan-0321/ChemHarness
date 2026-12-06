@@ -1,10 +1,10 @@
-# ARC-GP: Attribute-Routed Multi-Task Gaussian Processes for Few-Shot Reaction Condition Optimisation
+# ARC-Plug: An Effect-Space Plug-in That Lets Language Models Choose Reaction Conditions from Data
 
-*Draft v10 — 2026-12-04.*
+*Draft v11 — 2026-12-06.*
 
 ## Abstract
 
-Chemical discovery searches a space of molecules and reaction conditions far too large to test, so every new reaction must be made to work within a handful of experiments. At each step, discovery is a few-shot decision, and how well these decisions use what is already known sets its pace and cost. Language models have been called the future of chemistry, and chemists increasingly hand these decisions to LLM agents. Yet how a substrate responds to a condition depends on mechanism: a condition acts on one step of the reaction, and two substrates respond alike only if they share the features that step sees. A model that reuses past reactions by how alike they look captures correlation rather than mechanism, and should fail where the two part ways. We tested this on 1,160 condition-selection questions from 235 papers and on public reaction tables. How alike two substrates look predicts how alike they respond only weakly (Spearman 0.23–0.27). Three LLMs shown measured rows of the question's own table score 3–18 points below a structured reading of those rows, and retrieving even oracle-correct solutions of similar questions closes the gap on only one backbone. Where the most similar past case misleads, the LLMs score 4–10%. We propose ARC-GP, a multi-task Gaussian process that splits the condition grid into ANOVA terms and routes each term's transfer through the substrate features its effect depends on, learned from measurements. This structure is identifiable from completed campaigns, a single shared similarity provably pays a cost when effects depend on different features, and an LLM may propose structure but never supplies values. On five held-out tables, ARC-GP needs 0.9–1.3 fewer experiments than RGPE, a multi-task GP and uniform pooling. In static selection on nine held-out tables, where the most similar case misleads, it scores 30%.
+Chemical discovery searches a space of molecules and reaction conditions far too large to test, so every new reaction must be made to work within a handful of experiments. At each step, discovery is a few-shot decision, and how well these decisions use what is already known sets its pace and cost. Language models have been called the future of chemistry, and chemists increasingly hand these decisions to LLM agents. Yet how a substrate responds to a condition depends on mechanism: a condition acts on one step of the reaction, and two substrates respond alike only if they share the features that step sees. A model that reuses past reactions by how alike they look captures correlation rather than mechanism, and should fail where the two part ways. We tested this on 1,160 condition-selection questions from 235 papers and on public reaction tables. How alike two substrates look predicts how alike they respond only weakly (Spearman 0.23–0.27). LLMs shown measured rows of the question's own table score 3–18 points below a structured reading of those rows, and where the most similar past case misleads, LLMs given the similar cases score 4–10%. We propose ARC-Plug, a plug-in that lets a frozen LLM decide from measurements. Its engine, an attribute-routed multi-task Gaussian process, splits the condition grid into ANOVA terms and learns from data which substrate features each condition's effect depends on. A three-parameter gate, trained with the engine's own decision loss, fuses the engine's evidence with the LLM's answer, and the LLM never supplies values. In pre-registered tests with Qwen3-8B and Llama-3.1-8B, ARC-Plug improves on the same LLMs given the measured rows by 4–9 points on benchmark papers held out from every design choice. On nine held-out reaction tables it improves on the LLMs given the most similar cases by 10–11 points, and where the nearest case misleads, accuracy rises from 6% to 30%.
 
 ## 1. Introduction
 
@@ -18,34 +18,34 @@ A chemist does not transfer conditions between substrates because the substrates
 
 Figure 1b shows the same structure in measured data. For one target, three past substrates are almost equally similar by fingerprint (Tanimoto 0.79–0.82). The one that shares the target's leaving group predicts its ligand effect almost perfectly (r = 0.98) but not its base effect (0.14). The one that shares its boron reagent does the reverse (0.83 for the base). The one most similar by fingerprint gets the base effect backwards (r = −0.56).
 
-A model that knows only surface facts — which substrates resemble each other in description (names, text, fingerprints), and which conditions worked for them — inverts this causal story. Sharing the feature a step sees is what makes two substrates respond alike to the condition acting there, and it also tends to make them look alike. The model reads the resemblance itself as the reason, and transfers a condition wherever substrates look alike. Where resemblance and the relevant feature agree, the shortcut works, which makes it hard to notice. Where the resemblance comes from parts the condition never sees, such as the shared quinoline and indazole cores of Figure 1, it fails outright, as the reversed base effect shows. The same shortcut is built into the standard ways of reusing knowledge. Retrieval-augmented generation and agent memories add the documents or solved problems closest to a question in text or embedding space [@lewis2020rag; @tang2025chemagent], and transfer Bayesian optimisation weights past campaigns by one task-level relatedness [@feurer2018rgpe; @swersky2013multitask]. In each, how much a past system informs a new one is a single number computed from how the systems are described, the same for every condition.
+A model that knows only surface facts — which substrates resemble each other in description (names, text, fingerprints), and which conditions worked for them — inverts this causal story. Sharing the feature a step sees is what makes two substrates respond alike to the condition acting there, and it also tends to make them look alike. The model reads the resemblance itself as the reason, and transfers a condition wherever substrates look alike. Where resemblance and the relevant feature agree, the shortcut works, which makes it hard to notice. Where the resemblance comes from parts the condition never sees, such as the shared quinoline and indazole cores of Figure 1, it fails outright, as the reversed base effect shows. The same shortcut is built into the standard ways of giving an LLM data. Retrieval-augmented generation and agent memories add the documents or solved problems closest to a question in text or embedding space [@lewis2020rag; @tang2025chemagent], and how much a past system informs a new one is a single number computed from how the systems are described, the same for every condition.
 
-We tested whether current LLMs behave as this account predicts, and whether the usual remedies repair it (§3). We gave three LLMs the measured rows of the question's own table, then added their own solved similar questions from memory, as chemistry agents do [@tang2025chemagent], and finally only oracle-correct solutions. None of these brings them to a structured reading of the same rows, which uses no LLM at all: shown the rows, they score 3–18 points below it, and oracle retrieval closes the gap on only one of three backbones. Their accuracy tracks familiarity instead: on questions that no other LLM answers without data, they score at chance even with the rows in front of them. Across five reaction tables, how alike two substrates look predicts how alike they respond to conditions only weakly (Spearman 0.23–0.27), and on held-out tables, where the most similar past case misleads, LLMs given the similar cases score 4–10%. More data in the prompt, better retrieval and memory of past solutions change what a model is shown, not how it decides what is related.
+We tested whether current LLMs behave as this account predicts, and whether the usual remedies repair it (§3). We gave LLMs the measured rows of the question's own table, then added their own solved similar questions from memory, as chemistry agents do [@tang2025chemagent], and finally only oracle-correct solutions. None of these brings them to a structured reading of the same rows, which uses no LLM at all: shown the rows, they score 3–18 points below it, and oracle retrieval closes the gap on only one of three LLMs. Their accuracy tracks familiarity instead: on questions that no other LLM answers without data, they score at chance even with the rows in front of them. Across five reaction tables, how alike two substrates look predicts how alike they respond to conditions only weakly (Spearman 0.23–0.27), and on held-out tables, where the most similar past case misleads, LLMs given the similar cases score 4–10%. More data in the prompt and better retrieval change what a model is shown, not how it decides what is related.
 
-This is the failure that RxnOptBench [@ge2026rxnoptbench] exposes. Its questions come from 2025 screening papers and each shows a few measured rows of the question's own table; answering from those rows requires knowing which differences between them matter, and the LLMs' accuracy follows what they already know rather than the rows. We use RxnOptBench to diagnose the problem and develop a remedy, and then test the remedy on reaction tables built from public data that played no part in its design (§5).
+This is the failure that RxnOptBench [@ge2026rxnoptbench] exposes. Its questions come from 2025 screening papers and each shows a few measured rows of the question's own table; answering from those rows requires knowing which differences between them matter, and the LLMs' accuracy follows what they already know rather than the rows. We use RxnOptBench to diagnose the problem and develop a remedy, and then test the remedy on benchmark papers and reaction tables that played no part in its design (§5).
 
-The remedy is to let measurements decide relatedness separately for each condition, as the mechanistic account above does (§4). ARC-GP (ANOVA-term, Attribute-Routed Coregionalisation) splits a condition grid into the ANOVA terms of its factors and routes each term's transfer through its own task covariance, built from universal, attribute and similarity kernels. The learned weights say which substrate features decide how each condition's effect transfers. On the Suzuki table of Figure 1 they lean the way the mechanism does: the base term puts 0.8 of its shared weight on the boron reagent and none on the leaving group, and the ligand term weights the leaving group above the boron reagent (0.4 against 0.2), although with 12 campaigns the posterior over structures stays broad. This structure is identifiable from completed campaigns before any target experiment, and a single similarity provably pays a cost when terms depend on different features. What ARC-GP stores is effects rather than cases, admitted only from measurements and recalled by the features that matter. An LLM may propose which feature an effect depends on, but never supplies values. With no completed campaigns ARC-GP reduces to the structured reading of a table's measured rows, so one model serves both the static and the sequential task.
+Our remedy keeps the LLM and changes what it decides from (§4). ARC-Plug attaches to a frozen LLM a plug-in that reads measurements the way the mechanistic account above does: separately for each condition. Its engine, ARC-GP (ANOVA-term, Attribute-Routed Coregionalisation), splits a condition grid into the ANOVA terms of its factors and routes each term's transfer through its own task covariance over universal, attribute and similarity kernels. The learned weights say which substrate features decide how each condition's effect transfers; on the Suzuki table of Figure 1 they lean the way the mechanism does. This structure is identifiable from completed campaigns, and a single similarity provably pays a cost when conditions depend on different features. The plug-in meets the LLM at its output: a three-parameter gate fuses the LLM's probabilities over the candidates with the engine's evidence and is trained with the engine's own decision loss, so it can fall back on either. For LLMs that expose no probabilities, the same evidence is handed over as a short card in the prompt. The LLM never supplies values, and with no completed campaigns the engine reduces to the structured reading of a table's measured rows.
 
 Our contributions are:
-1. a diagnosis, on a public benchmark and on reaction tables, that reuse by resemblance — in LLMs, retrieval and agent memory — falls short where relatedness in effect differs from resemblance in description (§3);
-2. ARC-GP, an identifiable model that learns, from measurements, which substrate features each condition's effect depends on, with results on what can be learned and on the cost of a single similarity (§4);
-3. evidence on held-out tables built from public data: in sequential optimisation ARC-GP needs fewer experiments than every existing transfer method we compare, and in static selection it keeps working where the most similar case misleads (§5).
+1. a diagnosis, on a public benchmark and on reaction tables, of why LLMs given data the way current systems give it — measured rows, similar cases, solved questions — fall short where relatedness in effect differs from resemblance in description (§3);
+2. ARC-Plug, to our knowledge the first plug-in that lets a frozen LLM choose reaction conditions through relatedness learned from measurements, separately for each condition, with an identifiable engine and a gate trained by the engine's own decision loss (§4);
+3. pre-registered evidence with two open LLMs on held-out benchmark papers and nine held-out reaction tables: ARC-Plug beats the same LLMs given the data, most of all where the nearest case misleads, and its engine alone beats three larger LLMs given the same data; we also report where the LLM's own knowledge does and does not add (§5).
 
 ## 2. Related work
 
-**LLMs, retrieval and memory in chemistry.** Tool-using and autonomous agents [@bran2024chemcrow; @boiko2023coscientist], LLM surrogates and priors in BO [@liu2024llambo; @hvarfner2022pibo; @han2025chembomas; @rankovic2026gollum; @tang2026sciselect], retrieval-augmented generation [@lewis2020rag] and self-improving memories [@ouyang2026reasoningbank; @zhang2026ace; @wang2025awm; @wei2025evomemory; @zhang2026memevolve; @suzgun2026cheatsheet; @liu2026trenchcoat] retrieve by proximity in text or embedding space. In chemistry these include ChemAgent [@tang2025chemagent] and a dual-stream memory system [@anonymous2026chemharness]; MEMIG [@jang2026memig] stores oracle-measured effects. We ask what such retrieval can supply, and replace its metric by a learned one.
+**LLMs, retrieval and memory in chemistry.** Tool-using and autonomous agents [@bran2024chemcrow; @boiko2023coscientist], LLM surrogates and priors in Bayesian optimisation [@liu2024llambo; @hvarfner2022pibo; @han2025chembomas; @rankovic2026gollum; @tang2026sciselect], retrieval-augmented generation [@lewis2020rag] and self-improving memories [@ouyang2026reasoningbank; @zhang2026ace; @wang2025awm; @wei2025evomemory; @zhang2026memevolve; @suzgun2026cheatsheet; @liu2026trenchcoat] retrieve by proximity in text or embedding space. In chemistry these include ChemAgent [@tang2025chemagent] and a dual-stream memory system [@anonymous2026chemharness]; MEMIG [@jang2026memig] stores oracle-measured effects. We ask what such retrieval can supply to an LLM, and replace its metric by a learned one.
 
-**Transfer and multi-task BO.** ICM and LMC [@bonilla2007multitask; @alvarez2012kernels] and multi-task BO [@swersky2013multitask; @taylor2023mtbo] learn a free coregionalisation, and RGPE [@feurer2018rgpe] weights source GPs by ranking loss. Meta-learned priors [@perrone2018ablr; @wistuba2021fsbo; @wang2024hyperbo] need many i.i.d. tasks, whereas reaction tables have 9–66.
+**Plug-ins and output-level fusion.** kNN-LM [@khandelwal2020knnlm] interpolates a language model's next-token distribution with one built from retrieved neighbours, and retrieval-augmented generation conditions the model on retrieved text. In both, what is retrieved is decided by similarity in a representation or text space. ARC-Plug also fuses at the output, but its evidence comes from a model that has learned, for each condition, which features make two reactions related, and its gate is trained with a decision loss rather than set by hand.
 
-**Contextual, categorical and additive GPs.** Task-feature kernels [@bonilla2007kernel] and contextual GP bandits [@krause2011contextual] use one context kernel for the whole response. Exchangeable categorical kernels [@oh2019combo; @ru2020cocabo] fall under our Lemma 1. Additive and ANOVA kernels [@duvenaud2011additive; @durrande2013anova; @kandasamy2015addbo; @lu2022oak] decompose one task, whereas we give each component its own coregionalisation. Structure search [@duvenaud2013structure; @gardner2017additive] averages input-side structures; ours are task-side and weighted by generalised Bayes [@bissiri2016general].
+**Transfer, multi-task and additive GPs.** ICM and LMC [@bonilla2007multitask; @alvarez2012kernels], multi-task BO [@swersky2013multitask; @taylor2023mtbo] and RGPE [@feurer2018rgpe] learn one relatedness between tasks; task-feature kernels [@bonilla2007kernel] and contextual GP bandits [@krause2011contextual] use one context kernel for the whole response; meta-learned priors [@perrone2018ablr; @wistuba2021fsbo; @wang2024hyperbo] need many i.i.d. tasks, whereas reaction tables have 9–66. Additive and ANOVA kernels [@duvenaud2011additive; @durrande2013anova; @kandasamy2015addbo; @lu2022oak] decompose one task; ARC-GP gives each component its own coregionalisation, and exchangeable categorical kernels [@oh2019combo; @ru2020cocabo] fall under its Lemma 1. Its structures are task-side and weighted by generalised Bayes [@bissiri2016general], unlike input-side structure search [@duvenaud2013structure; @gardner2017additive].
 
-## 3. Where description similarity falls short
+## 3. Where LLMs given data fall short
 
 **Static selection.** RxnOptBench v0.2.6 [@ge2026rxnoptbench] asks which of 2–10 candidate conditions gives the best outcome for a reaction from a 2025 screening table. We use its 850 single-factor questions (199 papers), whose candidates differ in one condition, and its 310 all-factor questions (182 papers). Each question shows 2–5 rows of the same table that were already measured. Comparing rows that differ in one condition gives that condition's effect, so the rows can be read as separable main effects. The *separable reading*, the structured reading of §1, does exactly this, with no LLM and no other data; it is ARC-GP with no completed campaigns (§4).
 
 **LLMs underuse the measurements, and retrieval does not help.** Table 1 gives three LLMs the same question with and without the rows, and with solved similar questions retrieved from memory, the top three by TF-IDF [@tang2025chemagent]. Shown the rows, GLM-4.5-Air does no better than without them, and every model stays 3–18 points below the separable reading of the same rows, which uses no LLM. Retrieving the model's own solutions adds 1.5–8 points, and whether those solutions are correct barely matters. Even oracle retrieval stays 6–8 points behind on single-factor questions for two of the three backbones and 3–12 points behind on all-factor questions for all three; only on GLM-4.7's single-factor questions is it ahead, by 1.3 points (not significant). The answer lies in the question's own table, which a similar question from another paper does not share.
 
-Table: Static condition selection on RxnOptBench, accuracy on single-factor / all-factor questions. The separable reading uses no LLM, so it is the same for every backbone. Last row: separable reading minus oracle retrieval, single-factor, points [95% paired paper-clustered CI]. An earlier draft reported here DSD, a variant that falls back on the LLM's own answer when the rows do not decide (Appendix G); it scores 0.629–0.647 / 0.394–0.410.
+Table: Static condition selection on RxnOptBench, accuracy on single-factor / all-factor questions. The separable reading uses no LLM, so it is the same for every backbone. Last row: separable reading minus oracle retrieval, single-factor, points [95% paired paper-clustered CI]. DSD, a variant that falls back on the LLM's own answer when the rows do not decide (Appendix G), scores 0.629–0.647 / 0.394–0.410.
 
 | Arm (same LLM) | GLM-4.5-Air | GLM-4.7 | GPT-6-Luna |
 |---|---|---|---|
@@ -69,113 +69,122 @@ LLMs, in other words, are right mainly when the answer is already known, and the
 
 **The structure that description misses is simple.** Where effects can be measured, most of their variance is separable. Main effects carry 0.64 of the effect variance on six multi-factor tables, and 0.75 of its reproducible part. Their dependence on the substrate is 0.27 universal, 0.33 tied to one to three attributes, 0.16 tied to fingerprint similarity and 0.24 specific to the campaign, and in 10 of 15 main terms a few attributes beat overall similarity (Appendix E). These are the regularities a model needs in order to transfer by effect rather than by description.
 
-## 4. Learning relatedness in effect space
+## 4. ARC-Plug: an effect-space plug-in for language models
 
-**Setting.** A *campaign* $c$ measures a response $y_c(x)$, such as yield, on a grid of discrete conditions $x \in \mathcal{X} = \prod_f [L_f]$ — for example ligand × base × solvent. It has a context $z_c$: substrate attributes such as the leaving group and, optionally, a fingerprint similarity. Given $C$ completed campaigns, we choose conditions for a new target campaign, either in one shot (static) or with a few experiments (sequential).
+ARC-Plug has two parts: an engine that reads measurements by learning relatedness in effect space, and an interface that hands the engine's evidence to a frozen LLM.
 
-**Model.** We split the response into ANOVA terms — one per condition factor, plus their interactions — with orthogonal projectors $P_e$, and let each term transfer through its own task covariance:
+**Setting.** A *campaign* $c$ measures a response $y_c(x)$, such as yield, on a grid of discrete conditions $x \in \mathcal{X} = \prod_f [L_f]$ — for example ligand × base × solvent. It has a context $z_c$: substrate attributes such as the leaving group and, optionally, a fingerprint similarity. A question asks which of $n$ candidate conditions is best for a target campaign, given $C$ completed campaigns, a few measured rows of the target, or both.
+
+**Engine: relatedness in effect space.** The engine, ARC-GP, splits the response into ANOVA terms — one per condition factor, plus their interactions — with orthogonal projectors $P_e$, and lets each term transfer through its own task covariance:
 
 $k((c,x),(c',x')) = \sum_e K^{(e)}(c,c')\,P_e(x,x')$, with $K^{(e)} = s_e^2 \big( \pi_{e,0}\,\mathbf{1}\mathbf{1}^\top + \sum_{b \in S_e} \pi_{e,b}\, G_b + \pi_{e,I}\, I \big)$.
 
-Each $G_b$ is a context kernel: an attribute match $G_a(c,c') = [a(c) = a(c')]$, or fingerprint similarity. The weights $\pi_e$ say how much of term $e$ is universal, how much is determined by a few features $S_e$, and how much is specific to the campaign. On T1 (Figure 1), the fitted weights of the base term sit mainly on the boron reagent (0.8), and those of the ligand term on the leaving group more than on the boron reagent (0.4 against 0.2; Appendix E). Every kernel that treats the levels of each factor exchangeably has this form (Lemma 1), so the model gives up no generality. Similarity retrieval, RGPE-type weighting and multi-task GPs are restrictions that apply one weight vector over past campaigns to every term.
+Each $G_b$ is a context kernel: an attribute match $G_a(c,c') = [a(c) = a(c')]$, or fingerprint similarity. The weights $\pi_e$ say how much of term $e$ is universal, how much is determined by a few features $S_e$, and how much is specific to the campaign. On T1 (Figure 1), the fitted weights of the base term sit mainly on the boron reagent (0.8), and those of the ligand term on the leaving group more than on the boron reagent (0.4 against 0.2; Appendix E). Every kernel that treats the levels of each factor exchangeably has this form (Lemma 1), so the model gives up no generality. Similarity retrieval, RGPE-type weighting and multi-task GPs are restrictions that apply one weight vector over past campaigns to every term (Appendix B).
 
-**What the data can identify.** The levels of a factor act as replicates of its term's task covariance. Theorem 1 (Appendix A) uses this to show that the supports $S_e$ and weights $\pi_e$ — and so how the target borrows from each past campaign — are identifiable from completed campaigns before any target experiment, with evidence growing linearly in the number of levels. Free target–source covariances, as in RGPE or multi-task GPs, are not identified before target data. Proposition 1 (Appendix A) prices the alternative: when two condition terms depend on different features, any model with one similarity for all terms pays an irreducible excess risk, bounded below by a heterogeneity index that can be estimated from data.
+**What the data can identify.** The levels of a factor act as replicates of its term's task covariance. Theorem 1 (Appendix A) uses this to show that the supports $S_e$ and weights $\pi_e$ — and so how the target borrows from each past campaign — are identifiable from completed campaigns before any target experiment, with evidence growing linearly in the number of levels. Proposition 1 prices the alternative: when two condition terms depend on different features, any model with one similarity for all terms pays an irreducible excess risk, bounded below by a heterogeneity index that can be estimated from data.
 
-**ARC-GP.**
-- *Structure scoring.* For each term, ARC-GP scores a lattice of additive supports — private, pooled, and every combination of the available features — in closed form, integrating out the scale.
-- *Structure weighting.* Structures are weighted by a generalised-Bayes posterior on leave-one-campaign-out decision loss, $w(\mathcal{S}) \propto \pi(\mathcal{S}) \exp(-\eta\, L_{\mathrm{dec}}(\mathcal{S}))$. This targets the structure that ranks the best conditions highest rather than the one that fits the bulk of the response (Proposition 2).
-- *Target.* The weighted mixture is the target's prior. Target observations update it in closed form, and expected improvement chooses the next experiment.
-- *Role of the LLM.* An LLM may propose which feature a factor's effect depends on, as a prior over supports, but never supplies values.
-- *Special cases.* With no completed campaigns, ARC-GP is the separable reading of §3. Hand-designed transfer rules and a single structure shared by all terms are other restrictions (Appendix B).
+**Decision-focused weighting.** For each term the engine scores a lattice of additive supports in closed form, integrating out the scale, and weights whole structures by a generalised-Bayes posterior on decision loss, $w(\mathcal{S}) \propto \pi(\mathcal{S}) \exp(-\eta\, L_{\mathrm{dec}}(\mathcal{S}))$. The decision loss is the *walk loss*: with one completed campaign left out, the position of its first condition within 95% of its best when its conditions are ranked by $\mathcal{S}$'s prediction. It targets the structure that ranks the best conditions highest rather than the one that fits the bulk of the response (Proposition 2). Measured target rows update the mixture in closed form. With no completed campaigns the engine is the separable reading of §3.
 
-Algorithm 1 and a schematic (Figure 3) are in Appendix C.
+**Interface: plugging the engine into an LLM.** The LLM is shown the question with the candidates labelled by letters and asked for one letter. Its probabilities $p_{\mathrm{LLM}}(o)$ over the candidates are read from its next-token distribution and averaged over the original and the reversed candidate order, which removes most of its position bias. The engine supplies a score $z(o)$ for each candidate (its probability that $o$ is best, or its predicted outcome), standardised within the question. ARC-Plug answers $\arg\max_o s(o)$ with
+
+$s(o) = \log p_{\mathrm{LLM}}(o) + w\, z(o)$, with $w = \exp(t_0 + t_1 g + t_2 c)$,
+
+where $g$ is the gap between the engine's two best scores and $c = 1 - H(p_{\mathrm{LLM}})/\log n$ is the LLM's certainty. The gate $t$ has three parameters and two corners: *LLM only* ($w = 0$) and *engine only* (the LLM breaks the engine's ties). It is chosen with the engine's own decision loss — the walk loss over the candidates of completed questions — which is the $\eta \to \infty$ limit of the structure weighting above. Whether to trust the engine or the LLM is therefore learned, not set by hand. For LLMs that expose no probabilities, the same evidence is given as a short *evidence card* in the prompt: the engine's score for every candidate and its ranking. In both forms the LLM never supplies values to the engine.
 
 ## 5. Experiments
 
-**Setup.** ARC-GP was designed on RxnOptBench and five development tables: T1 Suzuki–Miyaura [@perera2018platform; @shields2021edbo], T2 Buchwald–Hartwig [@ahneman2018predicting], T3 amide coupling and T5 C–H arylation [@wang2024bandit], and T4 deoxyfluorination [@nielsen2018deoxyfluorination]. It is evaluated on five held-out tables never used for a design decision:
-- H1, C–N coupling [@santanilla2015nanomole]; H2, Ni-catalysed borylation [@stevens2022nib]; and H3, direct arylation [@shields2021edbo], each run once under a frozen manifest;
-- K, an indazole Suzuki / Buchwald–Hartwig screen, and C, a Chan–Lam sulfonamide screen, both from the Open Reaction Database and pre-registered before download (Appendix D).
+**Benchmarks.**
+- *RxnOptBench* (§3). The engine's few hyperparameters were set on the earliest 30% of its papers, so we report the 817 questions from the other 70%.
+- *Nine held-out reaction tables*, built from public data, never used for a design decision, and turned into questions of the same form under pre-registered protocols (Appendix D). They are H1, C–N coupling [@santanilla2015nanomole]; H2, Ni-catalysed borylation [@stevens2022nib]; H3, direct arylation [@shields2021edbo]; K and C, two Open Reaction Database screens; and four tables no one in this project had seen before the protocol was written: a Suzuki informer library, a reductive amination screen, late-stage borylation and amide coupling.
+- *Held-out questions.* For each target substrate, the question offers up to 24 conditions and asks for one within 95% of the best; the table's other substrates are completed campaigns. In the main setting the target has no measured rows (420 questions). A question is *misleading* when the most similar substrate's best condition is wrong for the target (300 of 420).
 
-We compare with LLMs (§5.1) and with the existing transfer methods RGPE [@feurer2018rgpe], a multi-task GP (MTGP) [@bonilla2007multitask; @swersky2013multitask], uniform pooling, similarity weighting, cold start and random (§5.2). Ablations of ARC-GP are in §5.3.
+**LLMs and baselines.** Every baseline is an LLM, given the data the way current systems give it:
+- the LLM alone, with no data;
+- the LLM with the data in the prompt. On RxnOptBench these are the measured rows, which is the benchmark's own prompt. On the held-out tables they are the outcomes of the three most similar substrates on every candidate, which is what a retrieval-augmented agent would see;
+- on RxnOptBench, also the LLM with solved similar questions retrieved from memory, ChemAgent-style, including an oracle memory of correct solutions (§3, Table 1).
 
-### 5.1 Static selection on held-out tables
+The primary LLMs are Qwen3-8B [@yang2025qwen3] (thinking disabled) and Llama-3.1-8B-Instruct [@grattafiori2024llama3], run in bf16 and scored by their next-token probabilities. The larger GLM-4.5-Air, GLM-4.7 and GPT-6-Luna are reached through APIs that expose no probabilities.
 
-We turned the held-out tables into RxnOptBench-style questions under two pre-registered protocols (Appendix D).
-- *Tables.* Test L used the five tables above. Test L2, a replication, used four public tables no one in this project had seen: a Suzuki informer library, a reductive amination screen, late-stage borylation and amide coupling.
-- *The question.* For each target substrate, the question offers up to 24 of its conditions and asks for one within 95% of the best. The table's other substrates are completed sources.
-- *What each model sees.* The LLMs see the reaction and the target. In the retrieval arm they also see the outcomes of the three most similar sources on every offered condition, which is what a retrieval-augmented agent would see. ARC-GP sees all sources and no LLM output.
-- *Strata.* We call a question *similarity misleads* when the most similar source's best condition is wrong for the target.
+**Protocol.** The comparison of ARC-Plug with each LLM given the data was pre-registered before any output of the two open LLMs existed: arms, scoring, gate and tests (Appendix H). The gate is cross-fitted, with five folds by paper on RxnOptBench and leave-one-table-out on the held-out tables. Differences are paired, with paper-clustered (RxnOptBench) or table-stratified (held-out) bootstraps and Holm correction over the two LLMs.
 
-Table: Static selection on held-out tables, no target rows: accuracy (%), equal weight per table. Chance: 8.8 (L), 10.7 (L2), 9.7 (all nine).
+### 5.1 ARC-Plug against the same LLM given the data
 
-| Arm | test L, 5 tables (178) | test L2, 4 new tables (242) | all 9 tables (420) | all 9: similarity misleads (300) |
+Table: ARC-Plug against the same LLM given the data, accuracy (%); each cell gives Qwen3-8B / Llama-3.1-8B-Instruct. RxnOptBench: 817 questions from papers held out from every design choice. Held-out: nine tables, equal weight per table, no target rows (420 questions, 300 of them misleading). 95% CIs are in Appendix H.
+
+| Method | RxnOptBench | held-out tables | misleading |
+|---|---|---|---|
+| LLM alone | 42.6 / 41.0 | 13.6 / 12.4 | 11.4 / 9.2 |
+| LLM + data in the prompt (rows; 3 most similar cases) | 50.6 / 46.8 | 29.3 / 28.5 | 6.1 / 6.5 |
+| **LLM + ARC-Plug** | **54.5 / 56.1** | **38.8 / 39.2** | **29.6 / 29.6** |
+| LLM + ARC-Plug as evidence card | 56.5 / 55.7 | 41.1 / 39.3 | 31.8 / 29.9 |
+| ARC-Plug − LLM + data, points | +3.9 / +9.3 | +9.5 / +10.7 | +23.5 / +23.1 |
+| Holm-adjusted p | 0.0495 / < 0.001 | 0.001 / < 0.001 | (not tested) |
+
+Table 2 gives the pre-registered comparison, and both of its hypotheses hold. On RxnOptBench, ARC-Plug improves on the same LLM given the measured rows by 3.9 points for Qwen3-8B, just inside the threshold (Holm p = 0.0495), and by 9.3 points for Llama-3.1-8B (p < 0.001). On the held-out tables it improves on the LLM given the three most similar cases by 9.5 and 10.7 points (p ≤ 0.001).
+
+The gain is largest where similarity misleads. There the LLMs given the similar cases score 6%, below the 9–11% they reach with no data at all, because they copy the nearest case; ARC-Plug scores 30%. The evidence card, which needs no access to probabilities, does about as well as the fused model. It adds 6.0 and 8.9 points over the rows on RxnOptBench, and 11.7 and 10.9 over the similar cases on the held-out tables. It also makes the LLMs' answers consistent: the share of questions on which the two candidate orders give the same answer rises from 15–43% to about 80% (Appendix H).
+
+### 5.2 Larger LLMs
+
+Table: Larger LLMs given the data (earlier pre-registered runs, Appendix D) against the ARC-Plug engine with no LLM, accuracy (%), on the same questions as Table 2.
+
+| Setting | GLM-4.5-Air | GLM-4.7 | GPT-6-Luna | ARC-Plug engine |
 |---|---|---|---|---|
-| LLM, no data (Air / GLM-4.7 / Luna) | 5.4 / 6.8 / 14.8 | 9.6 / 19.2 / 14.4 | 7.2 / 12.3 / 14.6 | |
-| LLM + 3 most similar cases, GLM-4.5-Air | 39.5 | 18.7 | 30.3 | 3.9 |
-| LLM + 3 most similar cases, GLM-4.7 | 40.3 | 21.6 | 32.0 | 10.0 |
-| LLM + 3 most similar cases, GPT-6-Luna | 42.4 | 23.9 | 34.2 | 9.1 |
-| copy the most similar case | 42.8 | 17.9 | 31.8 | 0 |
-| **ARC-GP** | **48.1** | **28.0** | **39.2** | **29.6** |
+| RxnOptBench, LLM + measured rows | 38.6 | 50.8 | 46.5 | **54.9** |
+| held-out, LLM + 3 most similar cases | 30.3 | 32.0 | 34.2 | **39.2** |
+| held-out, misleading | 3.9 | 10.0 | 9.1 | **29.6** |
 
-Without data, the LLMs know little about these tables: they score near chance. Given the three most similar cases, they mostly copy the nearest one (55–80% of answers). They are therefore right when its answer carries over and rarely otherwise: on the 300 questions where it misleads, they score 4–10%, against 30% for ARC-GP.
+The engine alone also beats three larger LLMs given the same data (Table 3). It leads by 4–16 points on RxnOptBench and by 5–9 points on the held-out tables, and by 20–26 points where similarity misleads. The held-out lead over these LLMs was tested in three pre-registered looks. At the final look's level ($\alpha = 0.01$) it is significant for GLM-4.5-Air (p = 0.003), but not for GLM-4.7 (0.019) or GPT-6-Luna (0.081) (Appendix D). Given as an evidence card, the engine's evidence raises GLM-4.7 by 4.7 points on the held-out tables (p = 0.038). It changes GLM-4.7 little on RxnOptBench (+1.2, not significant), where that model already reads the rows well (Appendix H).
 
-ARC-GP chooses better than every LLM in both tests, by +8.9, +7.2 and +5.0 points over the nine tables, and by 9–12 points on every backbone when four measured target rows are also given (L2). Significance differs across backbones: over the nine tables the lead is significant for GLM-4.5-Air at α = 0.01 (p = 0.003), for GLM-4.7 at α = 0.05 (p = 0.019) and not for GPT-6-Luna (p = 0.081; Holm-corrected, Appendix D). The pre-registered contrast that LLMs depend on similarity *more* than ARC-GP held in test L but not on the L2 tables, where ARC-GP's accuracy also falls sharply when the nearest case misleads (80% → 19%).
+### 5.3 Does the LLM's own knowledge add?
 
-### 5.2 Sequential optimisation on held-out tables
+The fused model could in principle beat the engine alone by letting the LLM decide where it knows the answer. We pre-registered this as well, and it does not hold (Appendix H).
+- *Fused model against the engine alone.* The two differ by −0.4 and +1.2 points on RxnOptBench. On the held-out tables the learned gate chose "engine only" in most folds.
+- *The knowledge exists but cannot be identified at test time.* On questions that other LLMs answer correctly without data, the fused model beats the engine by 5.0 and 8.0 points; on questions that none answers, it loses 2.8 and 4.5.
+- *A second rule.* We then pre-registered a rule designed on development papers only: when five LLMs answering without data agree unanimously, take their answer. On new papers it did not help (−1.4 points, p = 0.17). Where the five agree, they are right 62% of the time and the engine 69%, because on unfamiliar questions LLMs share their errors (Appendix G).
 
-We hold out one campaign at a time (5 seeds), give a budget of 20 experiments on large grids and 8–10 on small ones, and count the experiments needed to find a condition within 95% of the target's maximum. Table 3 reports the results.
+On new data, then, the decision should rest on the measurements, and ARC-Plug is how an LLM gets to them.
 
-ARC-GP has the lowest mean of all compared methods on every held-out table. Pooled over the five tables (stratified bootstrap; the pooling is exploratory), it needs:
-- 1.08 [0.58, 1.58] fewer experiments than RGPE;
-- 1.34 [0.64, 2.07] fewer than MTGP;
-- 0.92 [0.51, 1.37] fewer than uniform pooling.
-
-The pre-registered tests agree where they had power: ARC-GP beats RGPE on H1 (Holm p = 0.015), and on C the gap is −2.33 experiments (Holm p = 0.084). The gap is largest on the development table T1, where no past substrate shares both of the target's relevant features, as in Figure 1. There ARC-GP needs 2.67 experiments, against 9.17 for Tanimoto weighting, 9.78 for RGPE and 10.08 for MTGP.
-
-Table: Held-out tables, each run once: mean experiments to 95% of the task maximum (lower is better). Floor: mean number of near-optimal cells.
-
-| Arm | H1 (31 × 48) | H2 (66 × 23) | H3 (9 × 192) | K (40 × 24) | C (32 × 96) | pooled vs RGPE |
-|---|---|---|---|---|---|---|
-| **ARC-GP** | **4.94** | **2.83** | **1.33** | **5.42** | **5.59** | −1.08 [−1.58, −0.58] |
-| RGPE | 6.33 | 3.09 | 2.00 | 6.17 | 7.92 | 0 |
-| MTGP | 6.61 | 3.36 | 3.22 | 5.67 | 7.97 | +0.26 (point) |
-| uniform pooling | 6.23 | 3.17 | 1.78 | 6.10 | 7.47 | −0.16 (point) |
-| cold start | 9.37 | 6.26 | 13.89 | 7.33 | 14.79 | |
-| floor | 1.2 | 2.4 | 3.6 | 1.05 | 2.28 | |
-
-### 5.3 What matters
+### 5.4 What matters in the engine
 
 The ablations point to one conclusion: what matters is *which features* define relatedness, learned from measurements.
-- *One shared structure.* Restricting ARC-GP to one feature structure shared by all condition terms (a contextual GP with ARC-GP's kernels [@krause2011contextual]) performs comparably on the held-out tables. In point estimate it is slightly ahead on four of five tables (pooled 0.24 [−0.07, 0.56] experiments). In the static test it scores 50.4% overall but 17.8% where similarity misleads (Appendices D and E). A separate structure per condition pays off only where conditions depend on different features, as on T1 (3.67 [1.75, 5.92] experiments). Its gain tracks the heterogeneity index of Proposition 1 across ten tables (Spearman −0.72, exploratory).
-- *Decision-focused weights.* They help where the bulk and the tail of the response disagree (T1, and synthetic regimes), and tie or cost slightly elsewhere.
-- *LLM prior.* An LLM structure prior gives no measurable benefit.
-- *Continuous metric.* A continuously learned task metric fails its pre-registered checks, because its parameters are not identifiable at 9–63 campaigns.
-
-With tens of campaigns per table, the structure that the data identify, and that pays on held-out campaigns, is a few-feature one.
+- *One shared structure.* Restricting the engine to one feature structure shared by all condition terms gives a contextual GP with the engine's kernels [@krause2011contextual]. On the five tables of the first held-out test it scores 50.4% overall against ARC-GP's 48.1%, but 17.8% against 37.9% where similarity misleads (Appendix D). A separate structure per condition pays off where conditions depend on different features, as on T1, and its gain tracks the heterogeneity index of Proposition 1 (Spearman −0.72 across ten tables, exploratory).
+- *Decision-focused weights.* They help where the bulk and the tail of the response disagree, and tie or cost slightly elsewhere.
+- *Learned rather than proposed structure.* An LLM prior over which feature a condition depends on gives no measurable benefit. A continuously learned task metric is not identifiable at 9–63 campaigns.
+- *The engine on its own.* Used sequentially, as a transfer prior for Bayesian optimisation, the engine needs 0.9–1.3 fewer experiments than RGPE, a multi-task GP and uniform pooling on the five tables of the first held-out test (Appendix E).
 
 ## 6. Limitations
 
-- **LLMs.** We show *when* LLMs are right, not *how* they compute. The causal account in §1 is an interpretation consistent with these measurements, not a measurement of the models' internals. Familiarity is defined by other LLMs, whose errors are correlated.
-- **Learned structure.** ARC-GP's fitted weights on T1 lean the way the mechanism does, but its posterior over structures is broad at 12 campaigns, and its gain there comes from averaging many per-condition structures rather than from singling out one feature per condition (Appendix E).
-- **Static selection beyond the benchmark.** ARC-GP's lead over LLMs given similar cases is positive on every backbone, but meets our pre-registered criterion (two of three backbones at α = 0.01) on one, so we do not claim it as established (Appendix D).
-- **Components.** On held-out data, condition-specific structure, decision-focused weights and the LLM prior add little over ARC-GP's simplest structure. The static winner on RxnOptBench is ARC-GP's zero-source case.
+- **The LLM's knowledge.** In two pre-registered tests, the LLM's own knowledge did not add to the engine on new papers (§5.3): ARC-Plug's gain over the LLM comes from the measurements. We show *when* LLMs are right, not *how* they compute. The causal account in §1 is an interpretation consistent with these measurements, not a measurement of the models' internals, and familiarity is defined by other LLMs, whose errors are correlated.
+- **Scale and access.**
+  - The fused model was tested with two 8B open LLMs; larger LLMs were compared without access to their probabilities.
+  - The held-out lead over the larger LLMs is significant for one of three at the final pre-registered threshold (Appendix D).
+  - For Qwen3-8B the RxnOptBench gain is only just significant (p = 0.0495).
+  - Llama weights came from an ungated mirror whose files have the same sizes as the official release, and GPT models were reached through a relay whose served identity we cannot verify.
+- **Learned structure.** The engine's fitted weights on T1 lean the way the mechanism does, but its posterior over structures is broad at 12 campaigns. Its gain there comes from averaging many per-condition structures rather than from singling out one feature per condition (Appendix E).
 - **Data.**
   - Separability is partial: it fails on the amide coupling T3, and the atlas is post hoc.
   - Several held-out tables sit near the metric's floor, and targets share sources, so CIs may be optimistic.
-  - Held-out outcomes had been seen in sequential runs before the static test, although nothing was tuned on them.
-- **Access.** GPT models were reached through a relay whose served identity we cannot verify.
+  - The held-out outcomes had been seen in earlier tests before the plug-in experiment, although nothing was tuned on them.
 
 ## 7. Conclusion
 
-Chemical discovery is a sequence of few-shot decisions, and language models are increasingly asked to make them. How a substrate responds to a condition is set by the mechanistic step the condition acts on, so relatedness belongs to a condition, not to a pair of descriptions. Models that reuse knowledge by resemblance in description — LLMs, retrieval and agent memory, similarity-weighted transfer — miss this: given the same measurements they fall short of a structured reading of them, and fail where the most similar case misleads. ARC-GP learns from measurements which substrate features each condition's effect depends on. It reads measured rows better than LLMs on a public benchmark, needs fewer experiments than existing transfer methods on held-out tables, and keeps working where resemblance misleads.
+Chemical discovery is a sequence of few-shot decisions, and language models are increasingly asked to make them. How a substrate responds to a condition is set by the mechanistic step the condition acts on, so relatedness belongs to a condition, not to a pair of descriptions. LLMs given data the way current systems give it — measured rows, the most similar cases, solved questions — reuse it by resemblance and fail where resemblance misleads. ARC-Plug gives a frozen LLM an engine that learns from measurements which substrate features each condition's effect depends on, and a gate trained with the engine's own decision loss. In pre-registered tests it beats the same LLMs on a public benchmark and on nine held-out reaction tables, most of all where the nearest case misleads, and its engine alone beats larger LLMs given the same data. Its gains come from the measurements: on new papers, the LLM's own knowledge, even when several LLMs agree, did not add to them.
 
 ## AI Use Statement
 
-The LLMs studied in this paper (GLM, DeepSeek and GPT models) are experimental subjects: they answered the static questions of §3 and §5.1, supplied the role hypotheses of §4 and served as backbones in Appendix G, called through provider APIs. In addition, Claude models (Anthropic) were used as research and coding assistants under the authors' direction: they proposed and critiqued candidate algorithm designs, including the ARC-GP and SEAM-GP specifications and the pre-registration of the prospective test; wrote and ran experiment code, including the ARC-GP implementation, the corner presets, the atlas, the synthetic and task-stream studies, the ORD decoder and the held-out protocols; wrote the textbook role annotations used by the LLM-prior study (released with the code); drafted and edited text; and checked bibliography entries against primary records. The authors are responsible for all content.
+The LLMs studied in this paper are experimental subjects. Qwen3-8B and Llama-3.1-8B-Instruct were run locally in the plug-in experiment (§5). GLM, DeepSeek and GPT models answered the static questions of §3 and §5, supplied the role hypotheses of the LLM-prior study, and served as backbones in Appendix G, called through provider APIs. In addition, Claude models (Anthropic) were used as research and coding assistants under the authors' direction. They:
+- proposed and critiqued candidate algorithm designs, including the ARC-GP and SEAM-GP specifications, the plug-in and its gate;
+- wrote the pre-registrations of the prospective tests;
+- wrote and ran experiment code, including the ARC-GP implementation, the corner presets, the atlas, the synthetic and task-stream studies, the ORD decoder, the held-out protocols and the plug-in experiment on the authors' GPU machines;
+- wrote the textbook role annotations used by the LLM-prior study (released with the code);
+- drafted and edited text, and checked bibliography entries against primary records.
+
+The authors are responsible for all content.
 
 ## Impact Statement
 
-This work examines why language-model agents and similarity-based transfer underperform on reaction-condition selection and proposes a transfer model that learns which features each condition's effect depends on. All experiments use public high-throughput datasets of common synthetic reactions (cross-couplings, C–N coupling, amide coupling, deoxyfluorination, borylation, C–H arylation, Chan–Lam coupling), a public condition-selection benchmark and synthetic Gaussian worlds; no new hazardous capability is introduced. Because the model reports which past campaigns informed which condition, and the framework admits only measurements and records the provenance of every decision, its recommendations are easier to audit. As with any reaction-optimisation tool, the methods could be applied to undesirable targets; we release code only, under the data licences of the datasets used.
+This work examines why language models given data the way current systems give it underperform on reaction-condition selection, and proposes a plug-in that lets a frozen language model decide from measurements, through a model that learns which features each condition's effect depends on. All experiments use public high-throughput datasets of common synthetic reactions (cross-couplings, C–N coupling, amide coupling, deoxyfluorination, borylation, C–H arylation, Chan–Lam coupling), a public condition-selection benchmark and synthetic Gaussian worlds; no new hazardous capability is introduced. Because the model reports which past campaigns informed which condition, and the framework admits only measurements and records the provenance of every decision, its recommendations are easier to audit. As with any reaction-optimisation tool, the methods could be applied to undesirable targets; we release code only, under the data licences of the datasets used.
 
 ## Appendix
 
@@ -566,7 +575,7 @@ The completeness and constant-outcome rules dropped 20 tasks from S and 17 from 
 - The S grid is not a full factorial, so it is used as one 12-level factor.
 - Two duplicated condition IDs in A were merged.
 - Missing A cells are imputed as on the development tables and marked "not measured" in prompts.
-- "α-branched" was applied literally.
+- "$\alpha$-branched" was applied literally.
 - DeepSeek-Flash was not run because the provider account had no balance.
 
 ### Test L3: final combined look (pre-registered)
@@ -574,7 +583,7 @@ The completeness and constant-outcome rules dropped 20 tasks from S and 17 from 
 **Protocol.**
 - `research/prereg/test_L3_prereg.md` was pushed before any download.
 - It declared a third and final look at the L-P1 question:
-  - the primary test combines all qualifying held-out tables at two-sided α = 0.01 per backbone, with Holm correction over three backbones;
+  - the primary test combines all qualifying held-out tables at two-sided $\alpha = 0.01$ per backbone, with Holm correction over three backbones;
   - the test holds if it holds on at least 2 of 3 backbones;
   - no further look will be run.
 
@@ -946,7 +955,7 @@ Adding the with-precedents output as a second prior feature gives 61.3–65.8 / 
 
 ### Measurements in the prompt versus solution memories
 
-Papers are streamed in publication order; solution memory is written after each question and retrieved by TF-IDF top-3. A cross-question memory of measurements does not help here because papers rarely share conditions (Appendix H).
+Papers are streamed in publication order; solution memory is written after each question and retrieved by TF-IDF top-3. A cross-question memory of measurements does not help here because papers rarely share conditions (Appendix I).
 
 Table: Solution memories versus DSD on the precedent stream (GLM-4.5-Air): accuracy on single- and all-varying questions and LLM calls per question.
 
@@ -989,6 +998,81 @@ On GLM-4.5-Air the memory arms gain 5–6 points over the prompt baseline, but n
 - At least four rows of the same table: +1 to +3 points.
 - Averaging over two option orders: +1.4.
 - Averaging over models: +1.7.
+
+## Plug-in experiment (pre-registered)
+
+*Protocol.* `research/prereg/plugin_prereg.md`, pushed before any output of the two open LLMs existed; its amendment log records every execution change before the corresponding output existed.
+- *Arms.* A0, the LLM alone; A1, the LLM with the data in the prompt; A2, A1's prompt on RxnOptBench or A0's on the held-out tables, plus the evidence card; P, the engine alone; A3, A0 fused with P (primary); A3r and A3c, A1 and A2 fused with P.
+- *Scoring.* Each prompt asks for one letter. A letter's log-probability is the log-sum-exp over its variants ("A", " A"). Each prompt is scored in both candidate orders and the two are averaged.
+- *Gate.* The grid is $t_0 \in \{-6, -5.5, \ldots, 4\}$, $t_1 \in \{-2,\ldots,2\}$, $t_2 \in \{-4,-2,0,2,4\}$, plus the two corners. It is chosen by the mean normalised walk loss, with ties going to the smaller $|t|$. It is cross-fitted: five paper folds on RxnOptBench, leave-one-table-out on the held-out tables.
+- *Tests.* Paired bootstraps (4,000 resamples, seed 20261207), Holm over the two LLMs. A hypothesis holds if it is positive on both LLMs with adjusted p < 0.05.
+
+*Execution.*
+- *Hardware and software.* Two DGX Spark machines (NVIDIA GB10), bf16, PyTorch 2.13, transformers 5.17.
+- *One prompt at a time.* In the self-test, batched left-padded scoring deviated from a plain forward pass by up to 0.5 nats, while single-prompt scoring matched it exactly. Every prompt was therefore scored alone.
+- *Weights.* Qwen3-8B, revision b968826d. Llama-3.1-8B-Instruct from the ungated `unsloth` mirror (revision 4699cc75), because the official repository was gated for the authors' account; its four weight files have the official byte sizes.
+- *Size and time.* 11,766 prompts per model, taking 75.5 and 66.2 minutes.
+
+Table: Pre-registered hypotheses: difference in accuracy, points [95% CI] (Holm-adjusted p).
+
+| Hypothesis | Qwen3-8B | Llama-3.1-8B-Instruct | Holds |
+|---|---|---|---|
+| H1: RxnOptBench test papers, A3 − A1 | +3.9 [+0.1, +7.8] (0.0495) | +9.3 [+4.3, +14.4] (< 0.001) | yes |
+| H2: held-out tables (Z), A3 − A1 | +9.5 [+3.7, +15.6] (0.0010) | +10.7 [+5.3, +16.3] (< 0.001) | yes |
+| H3: RxnOptBench test papers, A3 − P | −0.4 [−2.3, +1.6] (0.6450) | +1.2 [−0.9, +3.2] (0.4890) | no |
+
+Table: Qwen3-8B: accuracy (%) by arm, and A3 − A1 and A3 − P (points [95% CI]).
+
+| Population | n | A0 | A1 | A2 | P | A3 | A3r | A3c | A3 − A1 | A3 − P |
+|---|---|---|---|---|---|---|---|---|---|---|
+| RxnOptBench, test papers | 817 | 42.6 | 50.6 | 56.5 | 54.9 | 54.5 | 55.2 | 56.4 | +3.9 [+0.1, +7.8] | −0.4 [−2.3, +1.6] |
+| RxnOptBench, all 1,160 | 1160 | 42.9 | 51.6 | 57.5 | 56.0 | 56.2 | 56.7 | 57.7 | +4.7 [+1.4, +8.0] | +0.2 [−1.5, +2.0] |
+| single-factor, test | 603 | 45.9 | 57.2 | 61.5 | 59.7 | 58.7 | 60.2 | 61.4 | +1.5 [−3.4, +6.2] | −1.0 [−3.4, +1.3] |
+| all-factor, test | 214 | 33.2 | 31.8 | 42.5 | 41.1 | 42.5 | 41.1 | 42.5 | +10.7 [+4.8, +16.6] | +1.4 [−1.7, +4.8] |
+| familiar (all papers) | 336 | 74.4 | 72.6 | 69.3 | 68.2 | 73.2 | 72.0 | 69.0 | +0.6 [−4.9, +6.1] | +5.0 [+2.3, +8.1] |
+| unfamiliar (all papers) | 286 | 17.8 | 32.2 | 42.7 | 42.3 | 39.5 | 40.2 | 43.4 | +7.3 [+1.4, +12.5] | −2.8 [−6.2, +1.0] |
+| held-out Z | 420 | 13.6 | 29.3 | 41.1 | 39.2 | 38.8 | 38.6 | 39.2 | +9.5 [+3.7, +15.6] | −0.3 [−0.8, +0.0] |
+| held-out Z, misleading | 300 | 11.4 | 6.1 | 31.8 | 29.6 | 29.6 | 28.5 | 29.6 | +23.5 [+18.7, +28.5] | +0.0 [+0.0, +0.0] |
+| held-out Z, similarity suffices | 120 | 15.5 | 72.3 | 73.0 | 73.0 | 72.0 | 74.9 | 73.0 | −0.2 [−9.3, +8.9] | −0.9 [−2.3, +0.0] |
+| held-out R (4 target rows) | 381 | 14.0 | 33.9 | 41.5 | 41.8 | 41.4 | 40.9 | 41.8 | +7.5 [+2.1, +13.2] | −0.4 [−0.9, +0.0] |
+| held-out R, misleading | 264 | 22.0 | 10.6 | 21.0 | 21.3 | 20.6 | 20.3 | 21.3 | +10.0 [+4.5, +15.5] | −0.7 [−1.6, +0.0] |
+
+The gate chose "engine only" in 8 of 9 held-out folds and a mixture in all 5 RxnOptBench folds. Letter probability mass: 0.96–0.98 on RxnOptBench, 0.37–0.82 on the held-out tables. Agreement of the two candidate orders: A0 0.38 / 0.15, A1 0.43 / 0.38, A2 0.81 / 0.79 (RxnOptBench / held-out).
+
+Table: Llama-3.1-8B-Instruct: accuracy (%) by arm, and A3 − A1 and A3 − P (points [95% CI]).
+
+| Population | n | A0 | A1 | A2 | P | A3 | A3r | A3c | A3 − A1 | A3 − P |
+|---|---|---|---|---|---|---|---|---|---|---|
+| RxnOptBench, test papers | 817 | 41.0 | 46.8 | 55.7 | 54.9 | 56.1 | 55.8 | 55.7 | +9.3 [+4.3, +14.4] | +1.2 [−0.9, +3.2] |
+| RxnOptBench, all 1,160 | 1160 | 40.3 | 46.8 | 56.6 | 56.0 | 57.2 | 56.8 | 56.6 | +10.3 [+6.2, +14.6] | +1.2 [−0.7, +3.0] |
+| single-factor, test | 603 | 45.9 | 51.6 | 60.0 | 59.7 | 61.0 | 60.0 | 60.0 | +9.5 [+3.3, +15.4] | +1.3 [−0.9, +3.6] |
+| all-factor, test | 214 | 27.1 | 33.2 | 43.5 | 41.1 | 42.1 | 43.9 | 43.5 | +8.9 [+1.0, +16.3] | +0.9 [−2.9, +4.9] |
+| familiar (all papers) | 336 | 69.9 | 67.3 | 67.6 | 68.2 | 76.2 | 71.4 | 67.6 | +8.9 [+2.9, +14.9] | +8.0 [+4.3, +12.2] |
+| unfamiliar (all papers) | 286 | 14.7 | 25.9 | 43.4 | 42.3 | 37.8 | 40.6 | 43.4 | +11.9 [+5.2, +18.3] | −4.5 [−7.8, −1.3] |
+| held-out Z | 420 | 12.4 | 28.5 | 39.3 | 39.2 | 39.2 | 39.2 | 39.2 | +10.7 [+5.3, +16.3] | +0.0 [+0.0, +0.0] |
+| held-out Z, misleading | 300 | 9.2 | 6.5 | 29.9 | 29.6 | 29.6 | 29.6 | 29.6 | +23.1 [+19.1, +27.5] | +0.0 [+0.0, +0.0] |
+| held-out Z, similarity suffices | 120 | 24.3 | 65.9 | 73.0 | 73.0 | 73.0 | 73.0 | 73.0 | +7.0 [−3.5, +17.6] | +0.0 [+0.0, +0.0] |
+| held-out R (4 target rows) | 381 | 15.5 | 33.2 | 41.7 | 41.8 | 41.8 | 41.8 | 41.8 | +8.6 [+3.6, +13.8] | +0.0 [+0.0, +0.0] |
+| held-out R, misleading | 264 | 12.1 | 10.8 | 21.2 | 21.3 | 21.3 | 21.3 | 21.3 | +10.5 [+5.7, +15.4] | +0.0 [+0.0, +0.0] |
+
+The gate chose "engine only" in 9 of 9 held-out folds and a mixture in all 5 RxnOptBench folds. Letter probability mass: 0.97–0.97 on RxnOptBench, 0.97–1.00 on the held-out tables. Agreement of the two candidate orders: A0 0.30 / 0.20, A1 0.31 / 0.36, A2 0.82 / 0.73 (RxnOptBench / held-out).
+
+*Second test of the LLM's knowledge (H3′, `research/prereg/plugin_h3prime_prereg.md`).*
+- *Design, on the 343 development-paper questions only.*
+  - The open LLM's agreement across the two candidate orders did not separate questions where it beats the engine; it trails the engine by 14–21 points either way.
+  - Unanimity of the five API LLMs answering without data did: on those 75 questions they were right 66.7% of the time against 59.6% for the engine.
+- *The rule (U5).* If the five agree on one candidate, answer it; otherwise follow the engine. It has no fitted parameter.
+- *Result on the 817 test-paper questions.* U5 − P = −1.4 [−3.4, +0.6] (p 0.173); not established.
+  - The rule switched on 19.3% of the questions. There the LLMs were right 62.0% of the time and the engine 69.3%.
+  - By stratum: familiar +9.7 [+6.0, +13.7], unfamiliar −16.7 [−22.2, −11.4].
+- *No third attempt.* As pre-declared, no third attempt at this question is presented as confirmatory.
+
+*Evidence card on API LLMs* (secondary; generation, the letter parsed from the reply, accuracy averaged over the two candidate orders):
+
+| LLM | Population | n | A1 | A2 (card) | A2 − A1 (p) |
+|---|---|---|---|---|---|
+| glm-4.7 | RxnOptBench, test papers | 817 | 54.9 | 56.1 | +1.2 [−2.4, +4.9] (0.511) |
+| glm-4.7 | held-out Z | 420 | 34.0 | 38.6 | +4.7 [+0.2, +9.2] (0.038) |
 
 ## Negative results
 

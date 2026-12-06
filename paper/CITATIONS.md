@@ -342,3 +342,8 @@ Abbreviations: **PMLR** = `proceedings.mlr.press` paper page (citation_* meta an
 - `white2023future`: A. D. White, "The future of chemistry is language", Nat. Rev. Chem. 7(7), 457–458 (2023), DOI 10.1038/s41570-023-00502-0. Abstract and the University of Rochester news release read; full text not read. Cited only for the claim that LLMs have been called the future of chemistry.
 - `martin2008buchwald`: R. Martin and S. L. Buchwald, Acc. Chem. Res. 41(11), 1461–1473 (2008), DOI 10.1021/ar800036s (PMC2645945). Cited for bulky, electron-rich dialkylbiaryl phosphines enabling unactivated aryl chlorides.
 - `lennox2014boron`: A. J. J. Lennox and G. C. Lloyd-Jones, Chem. Soc. Rev. 43, 412–443 (2014), DOI 10.1039/C3CS60197H (open access). Cited for boron reagent classes differing in how they transmetalate.
+
+**Added 2026-12-06 (v11).** Verified by web search against the arXiv and conference records:
+- `khandelwal2020knnlm` (arXiv 1911.00172, ICLR 2020; Khandelwal, Levy, Jurafsky, Zettlemoyer and Lewis).
+- `yang2025qwen3` (arXiv 2505.09388, Qwen Team, first author An Yang).
+- `grattafiori2024llama3` (arXiv 2407.21783; first author Grattafiori in the current listing, Dubey in earlier versions).
