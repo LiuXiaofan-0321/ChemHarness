@@ -139,3 +139,7 @@ The analysis is run once. Changing the grid, the folds, the populations or the a
   - transformers 5.17 in the container renames `torch_dtype` to `dtype`, so `score_options.py` now tries `dtype` first. The computation is unchanged.
   - The self-test showed that batched scoring with left padding and explicit position ids deviates from a plain single-prompt forward pass, by up to 0.5 nats. Single-prompt scoring matched it exactly (difference 0.0).
   - Every prompt is therefore scored one at a time (`--max-batch-size 1`), with no padding.
+- **2026-12-06, Llama weights.** The authors' Hugging Face token has no access to the gated `meta-llama/Llama-3.1-8B-Instruct` (HTTP 403).
+  - By the authors' choice, the second backbone is loaded from the ungated mirror `unsloth/Llama-3.1-8B-Instruct`, with the mirror's tokenizer and chat template. Its four safetensors files have the same byte sizes as the official release; the official hashes are hidden from unauthorised accounts, so identity cannot be verified.
+  - The paper will state the weight source. The Llama 3.1 Community License applies.
+  - No Llama output exists at the time of this entry.
