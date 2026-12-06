@@ -1,0 +1,59 @@
+{
+ "prompts": 11766,
+ "prompts_by_src": {
+  "rxnopt": 6960,
+  "L": 2064,
+  "L2": 2742
+ },
+ "questions_by_src_setting": {
+  "rxnopt|-": 1160,
+  "L|Z": 178,
+  "L|R": 166,
+  "L2|Z": 242,
+  "L2|R": 215
+ },
+ "heldout_failed_fits": 0,
+ "rxnopt_plugin_expected_acc": {
+  "single_ref": 0.6097343310284488,
+  "all_ref": 0.42309888140533297
+ },
+ "rxnopt_split_counts": {
+  "dev": 343,
+  "test": 817
+ },
+ "rxnopt_familiarity": {
+  "familiar": 336,
+  "mixed": 538,
+  "unfamiliar": 286
+ },
+ "heldout_strata_Z": {
+  "H1|misleads": 23,
+  "H1|suffices": 8,
+  "H2|suffices": 24,
+  "H2|misleads": 42,
+  "H3|suffices": 8,
+  "H3|misleads": 1,
+  "K|misleads": 36,
+  "K|suffices": 4,
+  "C|misleads": 15,
+  "C|suffices": 17,
+  "S|misleads": 67,
+  "S|suffices": 17,
+  "R|misleads": 15,
+  "R|suffices": 1,
+  "B|misleads": 19,
+  "B|suffices": 3,
+  "A|misleads": 82,
+  "A|suffices": 38
+ },
+ "prompt_chars": {
+  "mean": 3213.595444501105,
+  "p95": 9762.0,
+  "max": 19159
+ },
+ "sha256": {
+  "prompts.jsonl": "8a9c9ec875b69994ced00a7ec9d3a864a22d62a36be1a349b81cd3b292c60c75",
+  "plugin_scores.jsonl": "21a1fe6db8ff89f70cc73ff454930978753f74e950d31774e93f81345038f86f",
+  "plugin_inputs.tar.gz": "eebd4fcdbd21c730897bf34717ab808dddbd38846bddb434d8205ada9df0b019"
+ }
+}

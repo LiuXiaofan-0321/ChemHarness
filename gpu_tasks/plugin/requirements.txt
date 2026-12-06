@@ -1,0 +1,4 @@
+# torch with CUDA is assumed to be installed already (any 2.x build that matches the server's driver).
+transformers>=4.51.0     # Qwen3 support starts at 4.51
+huggingface_hub>=0.23
+safetensors
