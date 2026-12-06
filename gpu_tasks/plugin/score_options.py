@@ -126,6 +126,8 @@ def main():
     ap.add_argument("--max-batch-tokens", type=int, default=32768)
     ap.add_argument("--max-batch-size", type=int, default=32)
     ap.add_argument("--selftest", action="store_true", help="check tokenisation, template and batching on 8 prompts")
+    ap.add_argument("--shortest-first", action="store_true", help="process the shortest prompts first (to split a run "
+                    "between two machines that start from opposite ends; merge by pid)")
     args = ap.parse_args()
 
     rows = [json.loads(l) for l in open(args.prompts)]
@@ -160,7 +162,7 @@ def main():
     if os.path.exists(args.out):
         done = {json.loads(l)["pid"] for l in open(args.out)}
     todo = [i for i in range(len(rows)) if rows[i]["pid"] not in done]
-    order = sorted(todo, key=lambda i: -lengths[i])
+    order = sorted(todo, key=lambda i: lengths[i] if args.shortest_first else -lengths[i])
     meta = {"model": args.model, "revision": getattr(model.config, "_commit_hash", None), "family": fam,
             "dtype": args.dtype, "torch": torch.__version__, "transformers": transformers.__version__,
             "python": platform.python_version(), "gpu": torch.cuda.get_device_name(0),
