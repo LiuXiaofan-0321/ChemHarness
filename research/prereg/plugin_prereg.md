@@ -131,3 +131,7 @@ The analysis is run once. Changing the grid, the folds, the populations or the a
 - **Authorship of the design.** The design was written by the assistant (Claude) after the earlier results had been seen: A1/A2, tests L, L2 and L3, and the paper. The plug-in's components and hyperparameters predate this design.
 - **Simulated outputs.** The analysis pipeline was tested end to end on simulated letter probabilities, i.e. random numbers with a planted bias, to check the code. No real LLM output was used, and the gate grid and loss were fixed after that test. While building the test, the first draft's loss, expected regret, was replaced by ARC-GP's walk loss, the loss that ARC-GP itself uses. Expected regret rewards "close to the best" options, while the accuracy metric needs near-optimal ones.
 - **Prior knowledge of the plug-in alone.** The plug-in alone (P) was already known: 61.0% and 42.3% on RxnOptBench; 39.2% on the held-out tables in setting Z, and 29.6% where similarity misleads.
+
+## Amendment log
+
+- **2026-12-06.** The authors started the run without amending §7, so §7 stands exactly as written above. The GPU run is on two DGX Spark machines (NVIDIA GB10), not an A100. Qwen3-8B runs on one machine and Llama-3.1-8B-Instruct on the other, both in bf16. The container is the machines' existing `vllm/vllm-openai:v0.31.0` image; only its PyTorch and transformers are used, and vLLM itself is not used. Scoring code, prompts and analysis are unchanged (sha256 as in §2). No GPU output exists at the time of this entry.
