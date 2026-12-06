@@ -134,7 +134,7 @@ Table: Larger LLMs given the data (earlier pre-registered runs, Appendix D) agai
 | held-out, LLM + 3 most similar cases | 30.3 | 32.0 | 34.2 | **39.2** |
 | held-out, misleading | 3.9 | 10.0 | 9.1 | **29.6** |
 
-The engine alone also beats three larger LLMs given the same data (Table 3). It leads by 4–16 points on RxnOptBench and by 5–9 points on the held-out tables, and by 20–26 points where similarity misleads. The held-out lead over these LLMs was tested in three pre-registered looks. At the final look's level ($\alpha = 0.01$) it is significant for GLM-4.5-Air (p = 0.003), but not for GLM-4.7 (0.019) or GPT-6-Luna (0.081) (Appendix D). Given as an evidence card, the engine's evidence raises GLM-4.7 by 4.7 points on the held-out tables (p = 0.038). It changes GLM-4.7 little on RxnOptBench (+1.2, not significant), where that model already reads the rows well (Appendix H).
+The engine alone also beats three larger LLMs given the same data (Table 3). It leads by 4–16 points on RxnOptBench and by 5–9 points on the held-out tables, and by 20–26 points where similarity misleads. The held-out lead over these LLMs was tested in three pre-registered looks. At the final look's level ($\alpha = 0.01$) it is significant for GLM-4.5-Air (p = 0.003), but not for GLM-4.7 (0.019) or GPT-6-Luna (0.081) (Appendix D). These LLMs expose no probabilities, so they receive the engine's evidence as a card. In pre-registered secondary tests (uncorrected), the card raises GPT-6-Luna by 8.4 points on RxnOptBench (48.2% → 56.6%, p = 0.001) and by 4.7 points on the held-out tables (p = 0.045), and raises GLM-4.7 by 4.7 points on the held-out tables (p = 0.038). It changes GLM-4.7 little on RxnOptBench (+1.2, not significant), where that model already reads the rows well (Appendix H).
 
 ### 5.3 Does the LLM's own knowledge add?
 
@@ -1071,8 +1071,12 @@ The gate chose "engine only" in 9 of 9 held-out folds and a mixture in all 5 Rxn
 
 | LLM | Population | n | A1 | A2 (card) | A2 − A1 (p) |
 |---|---|---|---|---|---|
-| glm-4.7 | RxnOptBench, test papers | 817 | 54.9 | 56.1 | +1.2 [−2.4, +4.9] (0.511) |
-| glm-4.7 | held-out Z | 420 | 34.0 | 38.6 | +4.7 [+0.2, +9.2] (0.038) |
+| GLM-4.7 | RxnOptBench, test papers | 817 | 54.9 | 56.1 | +1.2 [−2.4, +4.9] (0.511) |
+| GLM-4.7 | held-out Z | 420 | 34.0 | 38.6 | +4.7 [+0.2, +9.2] (0.038) |
+| GPT-6-Luna | RxnOptBench, test papers | 817 | 48.2 | 56.6 | +8.4 [+3.4, +13.5] (0.001) |
+| GPT-6-Luna | held-out Z | 420 | 34.4 | 39.2 | +4.7 [+0.2, +9.2] (0.045) |
+
+Both LLMs were also probed directly for token log-probabilities (`logprobs` requested); neither API returned them, so the fused arm A3 cannot be run on them. A1 here uses the plug-in experiment's letter prompt, so it differs from the earlier runs' yield-estimate elicitation in Table 3 (GPT-6-Luna 48.2% here, 46.5% there).
 
 ## Negative results
 

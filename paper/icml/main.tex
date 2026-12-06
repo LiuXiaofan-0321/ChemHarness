@@ -171,7 +171,7 @@ The gain is largest where similarity misleads. There the LLMs given the similar 
 \raggedright held-out, misleading & \raggedright 3.9 & \raggedright 10.0 & \raggedright 9.1 & \raggedright \textbf{29.6} \tabularnewline
 \bottomrule\end{tabular}\end{table*}
 
-The engine alone also beats three larger LLMs given the same data (Table 3). It leads by 4--16 points on RxnOptBench and by 5--9 points on the held-out tables, and by 20--26 points where similarity misleads. The held-out lead over these LLMs was tested in three pre-registered looks. At the final look's level ($\alpha = 0.01$) it is significant for GLM-4.5-Air (p = 0.003), but not for GLM-4.7 (0.019) or GPT-6-Luna (0.081) (Appendix D). Given as an evidence card, the engine's evidence raises GLM-4.7 by 4.7 points on the held-out tables (p = 0.038). It changes GLM-4.7 little on RxnOptBench (+1.2, not significant), where that model already reads the rows well (Appendix H).
+The engine alone also beats three larger LLMs given the same data (Table 3). It leads by 4--16 points on RxnOptBench and by 5--9 points on the held-out tables, and by 20--26 points where similarity misleads. The held-out lead over these LLMs was tested in three pre-registered looks. At the final look's level ($\alpha = 0.01$) it is significant for GLM-4.5-Air (p = 0.003), but not for GLM-4.7 (0.019) or GPT-6-Luna (0.081) (Appendix D). These LLMs expose no probabilities, so they receive the engine's evidence as a card. In pre-registered secondary tests (uncorrected), the card raises GPT-6-Luna by 8.4 points on RxnOptBench (48.2\% $\rightarrow$ 56.6\%, p = 0.001) and by 4.7 points on the held-out tables (p = 0.045), and raises GLM-4.7 by 4.7 points on the held-out tables (p = 0.038). It changes GLM-4.7 little on RxnOptBench (+1.2, not significant), where that model already reads the rows well (Appendix H).
 
 \subsection{Does the LLM's own knowledge add?}
 
@@ -1296,11 +1296,15 @@ The gate chose "engine only" in 9 of 9 held-out folds and a mixture in all 5 Rxn
 
 \emph{Evidence card on API LLMs} (secondary; generation, the letter parsed from the reply, accuracy averaged over the two candidate orders):
 
-\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\begin{tabular}{p{0.080\columnwidth}p{0.223\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}p{0.084\columnwidth}p{0.232\columnwidth}}\toprule
+\begin{table}[H]\centering\footnotesize\renewcommand{\arraystretch}{1.1}\begin{tabular}{p{0.088\columnwidth}p{0.211\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}p{0.080\columnwidth}p{0.229\columnwidth}}\toprule
 \raggedright LLM & \raggedright Population & \raggedright n & \raggedright A1 & \raggedright A2 (card) & \raggedright A2 $-$ A1 (p) \tabularnewline \midrule
-\raggedright glm-4.7 & \raggedright RxnOptBench, test papers & \raggedright 817 & \raggedright 54.9 & \raggedright 56.1 & \raggedright +1.2 [$-$2.4, +4.9] (0.511) \tabularnewline
-\raggedright glm-4.7 & \raggedright held-out Z & \raggedright 420 & \raggedright 34.0 & \raggedright 38.6 & \raggedright +4.7 [+0.2, +9.2] (0.038) \tabularnewline
+\raggedright GLM-4.7 & \raggedright RxnOptBench, test papers & \raggedright 817 & \raggedright 54.9 & \raggedright 56.1 & \raggedright +1.2 [$-$2.4, +4.9] (0.511) \tabularnewline
+\raggedright GLM-4.7 & \raggedright held-out Z & \raggedright 420 & \raggedright 34.0 & \raggedright 38.6 & \raggedright +4.7 [+0.2, +9.2] (0.038) \tabularnewline
+\raggedright GPT-6-Luna & \raggedright RxnOptBench, test papers & \raggedright 817 & \raggedright 48.2 & \raggedright 56.6 & \raggedright +8.4 [+3.4, +13.5] (0.001) \tabularnewline
+\raggedright GPT-6-Luna & \raggedright held-out Z & \raggedright 420 & \raggedright 34.4 & \raggedright 39.2 & \raggedright +4.7 [+0.2, +9.2] (0.045) \tabularnewline
 \bottomrule\end{tabular}\end{table}
+
+Both LLMs were also probed directly for token log-probabilities (\texttt{logprobs} requested); neither API returned them, so the fused arm A3 cannot be run on them. A1 here uses the plug-in experiment's letter prompt, so it differs from the earlier runs' yield-estimate elicitation in Table 3 (GPT-6-Luna 48.2\% here, 46.5\% there).
 
 \section{Negative results}
 
