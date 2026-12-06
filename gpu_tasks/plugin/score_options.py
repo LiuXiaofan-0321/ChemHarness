@@ -71,8 +71,11 @@ def render(tok, messages, family: str) -> str:
 
 def load(model_name: str, dtype: str):
     tok = AutoTokenizer.from_pretrained(model_name)
-    model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=getattr(torch, dtype),
-                                                 attn_implementation="sdpa")
+    try:                                               # transformers >= 5 names the argument `dtype`
+        model = AutoModelForCausalLM.from_pretrained(model_name, dtype=getattr(torch, dtype), attn_implementation="sdpa")
+    except TypeError:
+        model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=getattr(torch, dtype),
+                                                     attn_implementation="sdpa")
     model.to("cuda").eval()
     if tok.pad_token_id is None:
         tok.pad_token = tok.eos_token

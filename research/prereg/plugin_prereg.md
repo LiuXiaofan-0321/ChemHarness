@@ -135,3 +135,7 @@ The analysis is run once. Changing the grid, the folds, the populations or the a
 ## Amendment log
 
 - **2026-12-06.** The authors started the run without amending §7, so §7 stands exactly as written above. The GPU run is on two DGX Spark machines (NVIDIA GB10), not an A100. Qwen3-8B runs on one machine and Llama-3.1-8B-Instruct on the other, both in bf16. The container is the machines' existing `vllm/vllm-openai:v0.31.0` image; only its PyTorch and transformers are used, and vLLM itself is not used. Scoring code, prompts and analysis are unchanged (sha256 as in §2). No GPU output exists at the time of this entry.
+- **2026-12-06, execution note (recorded after the Qwen3-8B run started; no output has been analysed).**
+  - transformers 5.17 in the container renames `torch_dtype` to `dtype`, so `score_options.py` now tries `dtype` first. The computation is unchanged.
+  - The self-test showed that batched scoring with left padding and explicit position ids deviates from a plain single-prompt forward pass, by up to 0.5 nats. Single-prompt scoring matched it exactly (difference 0.0).
+  - Every prompt is therefore scored one at a time (`--max-batch-size 1`), with no padding.
