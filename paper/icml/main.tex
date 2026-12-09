@@ -43,9 +43,9 @@ Chemical discovery searches a combinatorial space too vast to enumerate: each tr
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.88\textwidth]{figs/fig_mechanism.png}
-  \vspace{-3pt}
-  \caption{Relatedness in chemistry depends on the condition. (a)~In Suzuki--Miyaura coupling, the ligand governs oxidative addition (which sees the leaving group), whereas the base governs transmetalation (which sees the boron reagent). (b)~In a $12 \times 308$ screen~\citep{perera2018platform}, three past substrates with nearly equal Tanimoto similarity ($0.79$--$0.82$) show opposite main-effect alignments across ligand and base.}
+  \includegraphics[width=\textwidth]{figs/fig_mechanism.pdf}
+  \vspace{-8pt}
+  \caption{Relatedness in chemistry depends on the condition. (a)~In Suzuki--Miyaura coupling, the ligand governs oxidative addition (which sees the leaving group), whereas the base governs transmetalation (which sees the boron reagent). (b)~In a $12 \times 308$ screen~\citep{perera2018platform}, three past substrates with nearly equal Tanimoto similarity ($0.79$--$0.82$) show opposite main-effect alignments across ligand and base (bars: Pearson $r$ with the target's main effects; highlights: features shared with the target).}
   \label{fig:mechanism}
 \end{figure*}
 
@@ -99,9 +99,9 @@ Output logit fusion for frozen LLMs builds on $k$NN-LM~\citep{khandelwal2020knnl
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.91\textwidth]{figs/fig_diagnosis.pdf}
-  \vspace{-4pt}
-  \caption{Empirical diagnosis of LLM data-use failure. (a)~On RxnOptBench, measured rows aid LLMs mainly on familiar papers ($73.6\%$--$73.8\%$), while unfamiliar papers sit at random chance ($23.7\%$--$24.8\%$ vs.\ $\sim 25\%$ chance), $18$--$21$ points below a structured reading of the same rows. (b)~Across five tables (H1--C, individual dots), Tanimoto ($\bar{\rho}=0.23$) and TF-IDF ($\bar{\rho}=0.27$; Chan--Lam $0.03$) align weakly with effect similarity, whereas ARC learned routing reaches $0.34$ ($0.72$ on H3). (c)~Across nine held-out tables, nearest-case prompting collapses to $4$--$10\%$ whenever the closest source misleads, whereas ARC recovers $30$--$32\%$.}
+  \includegraphics[width=\textwidth]{figs/fig_diagnosis.pdf}
+  \vspace{-8pt}
+  \caption{Empirical diagnosis of LLM data-use failure. (a)~On RxnOptBench, measured rows aid LLMs mainly on familiar papers ($73.6\%$--$73.8\%$), while unfamiliar papers sit at random chance ($23.7\%$--$24.8\%$ vs.\ $\sim 25\%$ chance), $18$--$21$ points below a structured reading of the same rows. (b)~Across five tables (H1--C, individual dots), Tanimoto ($\bar{\rho}=0.23$) and TF-IDF ($\bar{\rho}=0.27$; Chan--Lam $0.03$) align weakly with effect similarity, whereas ARC learned routing reaches $0.34$ ($0.72$ on H3). (c)~Across nine held-out tables, nearest-case prompting of five LLMs collapses from $62$--$81\%$ to $4$--$10\%$ whenever the closest source misleads, whereas ARC recovers $30$--$32\%$.}
   \label{fig:diagnosis}
 \end{figure*}
 
@@ -134,9 +134,9 @@ Variance decomposition across six multi-factor HTE tables confirms that reaction
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.78\textwidth]{figs/fig_arc_overview.png}
-  \vspace{-4pt}
-  \caption{\textbf{ARC} vs.\ conventional description-space retrieval. Rather than prompting a frozen LLM with top-$k$ cases under one global surface metric (\textbf{top}), \textbf{ARC} (\textbf{bottom}) decomposes measured yields into orthogonal ANOVA subspaces, learns factor-routed kernels and walk-loss Gibbs weights, and connects to any frozen LLM via an Epistemic Logit Gate (\texttt{ARC(Qwen3/Llama3)}) or training-free Evidence Card (\texttt{ARC(GLM-4.7/GPT-6)}).}
+  \includegraphics[width=\textwidth]{figs/fig_arc_overview.pdf}
+  \vspace{-8pt}
+  \caption{\textbf{ARC} vs.\ conventional description-space retrieval. Rather than prompting a frozen LLM with top-$k$ cases under one global surface metric (\textbf{top}), \textbf{ARC} (\textbf{bottom}) decomposes measured yields into orthogonal ANOVA subspaces, learns factor-routed kernels and walk-loss Gibbs weights, and connects to any frozen LLM via an Epistemic Logit Gate (\texttt{ARC(Qwen3/Llama3)}) or training-free Evidence Card (\texttt{ARC(GLM-4.7/GPT-6)}). Yields, weights and ranks are measured or fitted on the Suzuki screen of Figure~\ref{fig:mechanism} (a development table); the option scores and card ranking in stages~4--5 are schematic.}
   \label{fig:overview}
 \end{figure*}
 
@@ -273,9 +273,9 @@ Following a pre-registered evaluation protocol fixed prior to test evaluation, w
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.85\textwidth]{figs/fig_main_results.pdf}
-  \vspace{-5pt}
-  \caption{Cross-backbone LLM gains and bias mitigation. (a)~\texttt{ARC($M$)} and \texttt{ARC-C($M$)} lift accuracy over \texttt{+Data} across four open and frontier LLMs on RxnOptBench Test ($n=817$) and Held-out Z ($n=420$), with 8B \texttt{ARC} systems surpassing larger unassisted APIs. (b)~Where nearest-case retrieval misleads, accuracy jumps from $6.1\%$--$6.5\%$ to $29.6\%$--$31.8\%$ (Z) and $10.6\%$--$10.8\%$ to $20.6\%$--$21.3\%$ (R). (c)~\texttt{ARC-C} eliminates position bias, raising forward/reverse agreement from $31\%$--$43\%$ to $73\%$--$82\%$.}
+  \includegraphics[width=\textwidth]{figs/fig_main_results.pdf}
+  \vspace{-8pt}
+  \caption{Cross-backbone LLM gains and bias mitigation. (a)~\texttt{ARC($M$)} and \texttt{ARC-C($M$)} lift accuracy over \texttt{+Data} across four open and frontier LLMs on RxnOptBench Test ($n=817$) and Held-out Z ($n=420$), with 8B \texttt{ARC} systems surpassing larger unassisted APIs (right: paired gains with $95\%$ CIs). (b)~Where nearest-case retrieval misleads, accuracy jumps from $6.1\%$--$6.5\%$ to $29.6\%$--$31.8\%$ (Z) and $10.6\%$--$10.8\%$ to $20.6\%$--$21.3\%$ (R). (c)~\texttt{ARC-C} mitigates position bias, raising forward/reverse agreement from $31\%$--$43\%$ to $73\%$--$82\%$.}
   \label{fig:main_results}
 \end{figure*}
 
@@ -321,13 +321,13 @@ Table~\ref{tab:frontier_api} shows that \texttt{ARC(GPT-6-Luna)} gains $+8.4$ po
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.84\textwidth]{figs/fig_analysis.pdf}
-  \vspace{-5pt}
-  \caption{Mechanism deep dive. (a)~Learned 2D epistemic gate surface $\log\lambda(g,c)=\theta_0+\theta_1 g+\theta_2 c$ (median \texttt{ARC(Llama3)}: $\theta=(-1.5,+2.0,-4.0)$): high certainty enters the \emph{LLM-prior synergy} phase (\texttt{mix} on $5/5$ RxnOpt folds, $+8.9$ pp Familiar), while low certainty or high margin crosses $\lambda=1$ into the \emph{effect-dominant} phase (\texttt{plug} on $17/18$ held-out folds). (b)~Internal ablations confirm sharp drops without per-factor routing (\texttt{Shared}) or full-pool inference (\texttt{Top-3}). (c)~On Suzuki table T1, \texttt{ARC} recovers catalytic routing directly from yields.}
+  \includegraphics[width=\textwidth]{figs/fig_analysis.pdf}
+  \vspace{-8pt}
+  \caption{Mechanism deep dive. (a)~RxnOptBench questions binned over the gate coordinates $(g,c)$: tiles give engine-alone minus LLM-alone accuracy (points), bars the share of questions where the cross-fitted gate $\log\lambda=\theta_0+\theta_1 g+\theta_2 c$ sets $\lambda>1$ (median \texttt{ARC(Llama3)}: $\theta=(-1.5,+2.0,-4.0)$). The gate keeps the \emph{LLM-prior} phase mainly where rows tie (for \texttt{Llama3} also where the LLM is certain) and crosses $\lambda=1$ into the \emph{effect-dominant} phase where the engine leads (\texttt{plug} on $17/18$ held-out folds). (b)~Engine ablations ($95\%$ CIs): one shared structure (\texttt{Shared}) keeps overall accuracy but drops where the nearest case misleads in Setting~Z; three nearest sources only (\texttt{Top-3}) lowers accuracy throughout. (c)~On Suzuki table T1, measured main-effect correlations between the 12 campaigns block by leaving group (ligand) and boron reagent (base); \texttt{ARC} recovers this routing directly from yields.}
   \label{fig:analysis}
 \end{figure*}
 
-Figure~\ref{fig:analysis}a visualizes the 2D decision surface of our Epistemic Logit Gate over $(g,c)$. Across all $5/5$ RxnOptBench folds on both 8B models, cross-fitting selects interior \texttt{mix} with $\theta_1 \in \{+1,+2\}$ ($9/10$ folds) and $\theta_2 \in \{-2,-4\}$ ($8/10$ folds): confident familiar queries remain in the $\lambda<1$ synergy region to preserve parametric priors, whereas uncertain or high-margin queries cross into effect-dominant selection ($\lambda>1$). On held-out tables, where unseen couplings invalidate memorization, the gate shifts automatically to \texttt{plug} in $8/9$ (\texttt{ARC(Qwen3)}) and $9/9$ (\texttt{ARC(Llama3)}) folds (fusion variants in Appendix~\ref{app:extended}). Moreover, \texttt{ARC-C} cancels option-order bias (Figure~\ref{fig:main_results}c), raising forward/reverse agreement from $42.8\%/30.9\%$ (\texttt{+Data}) to $80.7\%/82.2\%$ on RxnOptBench ($37.6\%/36.3\% \to 79.3\%/73.2\%$ held-out) and option-letter mass on held-out tables from $71.2\% \to 81.9\%$ (\texttt{Qwen3}) and $95.5\% \to 99.8\%$ (\texttt{Llama3}).
+Figure~\ref{fig:analysis}a maps, over the gate's two coordinates $(g,c)$, where the engine alone beats the LLM alone and where the cross-fitted Epistemic Logit Gate sets $\lambda>1$. Across all $5/5$ RxnOptBench folds on both 8B models, cross-fitting selects interior \texttt{mix} with $\theta_1 \in \{+1,+2\}$ ($9/10$ folds) and $\theta_2 \in \{-2,-4\}$ ($8/10$ folds): confident familiar queries remain in the $\lambda<1$ synergy region to preserve parametric priors, whereas uncertain or high-margin queries cross into effect-dominant selection ($\lambda>1$). On held-out tables, where unseen couplings invalidate memorization, the gate shifts automatically to \texttt{plug} in $8/9$ (\texttt{ARC(Qwen3)}) and $9/9$ (\texttt{ARC(Llama3)}) folds (fusion variants in Appendix~\ref{app:extended}). Moreover, \texttt{ARC-C} cancels option-order bias (Figure~\ref{fig:main_results}c), raising forward/reverse agreement from $42.8\%/30.9\%$ (\texttt{+Data}) to $80.7\%/82.2\%$ on RxnOptBench ($37.6\%/36.3\% \to 79.3\%/73.2\%$ held-out) and option-letter mass on held-out tables from $71.2\% \to 81.9\%$ (\texttt{Qwen3}) and $95.5\% \to 99.8\%$ (\texttt{Llama3}).
 
 Internal ablations (Figure~\ref{fig:analysis}b; Table~\ref{tab:ablations}, Appendix~\ref{app:extended}) confirm both core mechanisms: sharing one support across factors drops misleading-case accuracy by $20.1$ points on 5 tables ($37.9 \to 17.8\%$) and $10.8$ points on all 9 tables ($29.6 \to 18.8\%$), while top-3 neighbor filtering lowers Setting~Z ($39.2 \to 35.7\%$) and Setting~R by $8.4$ points ($41.8 \to 33.4\%$, $p=0.001$). Per-table gains span diverse chemistries (Table~\ref{tab:pertable}: \texttt{H1} $19.4\to35.5\%$, \texttt{H3} $66.7\to100.0\%$, \texttt{S} $16.7\to32.1\%$, \texttt{R} $0.0/12.5\to18.8/31.2\%$). On Suzuki table T1~\citep{perera2018platform} (Figure~\ref{fig:analysis}c), \texttt{ARC} discovers without supervision that \textbf{Ligand} routes through leaving group ($0.40$) while \textbf{Base} ($0.80$) and \textbf{Solvent} ($0.90$) route through boron.
 
